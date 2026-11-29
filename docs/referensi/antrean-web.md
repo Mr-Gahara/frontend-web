@@ -66,7 +66,7 @@ tetap `AR`, `B`, dan `P`.
 | PW27 | Login ulang tanpa sesi lama (pola RG4a) dan status butir 180 | Sekarang | Selesai | `cb9b8bd` |
 | PW28 | Suite e2e penuh penutup PW27 | Menunggu izin | Selesai | `388938d` |
 | PW29 | Kartu Laporan Tutup Kasir kembali berpadding (TH1a) | Sekarang | Selesai | `a3993f3` |
-| PW30 | Langkah sesudah tarik backend `7ca1e9c` dan pemetaan B387 | Sekarang | Belum | |
+| PW30 | Langkah sesudah tarik backend `7ca1e9c` dan pemetaan B387 | Sekarang | Selesai | `60f4d0b` |
 | PW31 | Suite e2e penuh terhadap backend `7ca1e9c` (dependensi R30) | Menunggu izin | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
@@ -409,13 +409,13 @@ kode lama), dan berkas itu bersama `akses/syarat-rute` lolos 7 dari 7.
 
 ### PW30: langkah sesudah tarik backend `7ca1e9c`
 
-Belum. Backend `ridho` maju delapan commit di atas `c4aae0d` ke
-`7ca1e9c` (28 November 2026, AR56 sampai AR59); `nizar` dan `yoga` tidak
-punya commit di luarnya. Kode sumber yang berubah hanya
-`config/firebase.js` (B387); route, validator, model, seed, dan skrip
-migrasi tidak disentuh, sehingga tidak ada pekerjaan web. Dependensi
-produksi naik patch atau minor (R30), dan `node_modules` backend lokal
-sudah memuatnya. Rincian di `referensi/keputusan-penyesuaian-backend.md`
+Selesai 29 November 2026 (`60f4d0b`), dokumen saja. Backend `ridho`
+maju delapan commit di atas `c4aae0d` ke `7ca1e9c` (AR56 sampai AR59);
+`nizar` dan `yoga` tidak punya commit di luarnya. Hanya
+`config/firebase.js` (B387) yang berubah di kode sumber, sehingga tidak
+ada pekerjaan web; B387 masuk tabel di bawah, dan backend menyala dengan
+dependensi R30 (login 200). PW31 ditambah untuk suite penuh.
+Rincian di `referensi/keputusan-penyesuaian-backend.md`
 (`7ca1e9c`).
 
 ### PW31: suite e2e penuh terhadap backend `7ca1e9c`

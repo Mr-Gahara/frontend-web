@@ -106,8 +106,8 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 `PW01` sampai `PW31`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada; PW01 sampai PW30 selesai. PW30: pemetaan
-   backend `7ca1e9c` tanpa pekerjaan web, B387 di tabel perubahan
+1. **Sekarang:** tidak ada; PW01 sampai PW30 selesai. PW30 (`60f4d0b`):
+   pemetaan backend `7ca1e9c` tanpa pekerjaan web, B387 di tabel perubahan
    backend tanpa pekerjaan web. PW29 (`a3993f3`):
    kartu Laporan Tutup Kasir kembali berpadding di layout Keuangan
    (TH1a). PW28 (`388938d`): suite penuh 28 November 2026 sore, 838
