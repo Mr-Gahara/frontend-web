@@ -33,11 +33,17 @@ dibuktikan web (PW24 `fa97abd`, PW15 `0aef46e`) dan dipindah ke
 `arsip/laporan-backend.md`; suite e2e penuh 28 November 2026 siang
 (PW26, web `5085336`) membuktikan ulang seluruhnya, tanpa kegagalan
 yang berasal dari backend. Tidak ada laporan terbuka; di
-`docs/pengembangan/klien.md` backend kedua barisnya masih `Menunggu
-verifikasi` sampai Ridho menutupnya.
+`docs/pengembangan/klien.md` backend kedua barisnya ditutup `Selesai`
+oleh Ridho (AR56, `d4ff09a`).
+
+**Keadaan 29 November 2026:** backend `7ca1e9c` (AR56 sampai AR59) tidak
+memuat perbaikan butir web dan tidak memunculkan butir baru (PW30,
+`referensi/keputusan-penyesuaian-backend.md`). Di `docs/pengembangan/klien.md`
+backend yang masih terbuka hanya T3 (butir 31, menunggu tim aplikasi) dan struk
+dapur pasca-MVP (`Perlu diputuskan`).
 
 ## Prioritas seluruh laporan terbuka
 
 | Prioritas | Butir | Pemilik | Dampak |
 |---|---|---|---|
-| - | Tidak ada butir terbuka per 28 November 2026 | - | - |
+| - | Tidak ada butir terbuka per 29 November 2026 | - | - |

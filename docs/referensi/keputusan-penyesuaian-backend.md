@@ -1221,3 +1221,42 @@ digabung.
 - Kedua baris di `docs/pengembangan/klien.md` backend `Menunggu
   verifikasi` sampai web membuktikannya; butir 197 terbukti di PW24 dan
   butir 196 di PW15.
+
+## Penyesuaian backend `ridho` `7ca1e9c`
+
+Langkah sesudah tarik dikerjakan 29 November 2026 (PW30,
+`referensi/antrean-web.md`). Backend `ridho` maju delapan commit di atas
+`c4aae0d` ke `7ca1e9c` (28 November 2026, AR56 sampai AR59, B387);
+`nizar` dan `yoga` tidak punya commit di luarnya, sehingga tidak ada yang
+digabung.
+
+- **Permission, migrasi, dan index**: route, validator, service, model,
+  `seeds/`, dan skrip migrasi tidak disentuh kedelapan commit itu
+  (`git diff --stat c4aae0d..7ca1e9c`); kode sumber yang berubah hanya
+  `config/firebase.js`. Tinjauan permission, migrasi, dan
+  `npm run db:indeks` tidak dijalankan.
+- **Dependensi** (AR57, R30): `npm audit --omit=dev` 0 kerentanan lewat
+  naik patch atau minor, dengan mongoose 8.24.11, multer 2.5.0, sharp
+  0.35.5, firebase-admin 14.4.0, dan override berlingkup induk untuk
+  rantai firebase-admin. `npm ls` di backend lokal sudah memuat keempat
+  versi itu, sehingga `npm ci` tidak perlu diulang. Backend dinyalakan
+  dengan kode `7ca1e9c` (env inline, `inti/pengujian.md`): Redis dan
+  MongoDB tersambung, dan `POST /api/akun/auth/login` akun uji dijawab
+  200. Pembuktian luas dari sisi web menunggu suite penuh PW31.
+- **B387** (AR57): push notification "perangkat baru minta akses"
+  memakai API modular firebase-admin 14; tanpa pekerjaan web
+  (`referensi/antrean-web.md`, Perubahan backend tanpa pekerjaan web).
+- **AR56** (dokumen backend): laporan web 28 November 2026 sore dibaca
+  dari web `cc34fcb`, dan baris butir 196 dan 197 di
+  `docs/pengembangan/klien.md` ditutup `Selesai`. Tidak ada butir baru;
+  yang masih menunggu klien hanya T3 (butir 31, tim aplikasi).
+- **AR58 dan AR59** (deploy dan uji performa): `.dockerignore` tidak lagi
+  membuang skrip data RUNBOOK, dan perangkat uji beban 10 toko di folder
+  `perf/`. Tanpa pekerjaan web. Uji performa belum selesai: run pertama
+  dibatalkan karena alat ujinya cacat, dan run ulang dihentikan sesudah
+  `2c4g-diam` (`docs/pengembangan/performa.md` backend). Galat web 1,70%
+  dan 2,90% di run pertama berasal dari alat uji yang memanggil
+  `GET /akun/langganan` sebagai Manajer tanpa `read-langganan`; web
+  memanggilnya hanya bagi pemegang izin itu (`features/notifikasi/hooks.ts`,
+  `useLanggananLonceng`). Satu `POST /penjualan` gagal di tiga run 2 vCPU
+  dengan penyebab belum terbukti; ditelusuri backend dari log run ulang.

@@ -11,7 +11,9 @@ dari pembacaan `docs/pengembangan/klien.md`, `status/ridho.md`,
 `rencana/struk-tutup-kasir.md`, dan `docs/api/` backend, dicocokkan
 dengan kode web `82b24c1`. Diperbarui 28 November 2026 sesudah backend
 `ridho` maju lagi dari `6478d29` ke `c4aae0d` (AR53 sampai AR55, B385
-dan B386), dicocokkan dengan kode web `ffd3e38` (PW25).
+dan B386), dicocokkan dengan kode web `ffd3e38` (PW25), dan
+29 November 2026 sesudah `ridho` maju dari `c4aae0d` ke `7ca1e9c`
+(AR56 sampai AR59, B387), dicocokkan dengan kode web `cc34fcb` (PW30).
 
 Kode `PWnn` hanya penanda paket. Keputusan yang lahir di dalam paket
 tetap memakai kode keputusan modulnya (misalnya LN22a), dan kode backend
@@ -29,7 +31,7 @@ tetap `AR`, `B`, dan `P`.
   rincinya diringkas menjadi satu kalimat hasil. Paket yang memunculkan
   pekerjaan baru menambah baris di akhir kelompoknya.
 - PW01 (selesai) menyiapkan backend lokal: kode dan basis data `6478d29`;
-  PW25 (selesai) untuk `c4aae0d`.
+  PW25 (selesai) untuk `c4aae0d`, dan PW30 untuk `7ca1e9c`.
 
 ## Antrean
 
@@ -64,6 +66,8 @@ tetap `AR`, `B`, dan `P`.
 | PW27 | Login ulang tanpa sesi lama (pola RG4a) dan status butir 180 | Sekarang | Selesai | `cb9b8bd` |
 | PW28 | Suite e2e penuh penutup PW27 | Menunggu izin | Selesai | `388938d` |
 | PW29 | Kartu Laporan Tutup Kasir kembali berpadding (TH1a) | Sekarang | Selesai | `a3993f3` |
+| PW30 | Langkah sesudah tarik backend `7ca1e9c` dan pemetaan B387 | Sekarang | Belum | |
+| PW31 | Suite e2e penuh terhadap backend `7ca1e9c` (dependensi R30) | Menunggu izin | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -71,7 +75,9 @@ dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
 dimulai begitu backend menyediakan yang dibutuhkan. Urutan yang disarankan
 mengikuti tabel; PW10 sampai PW13 berurutan, dan PW11 serta PW12 butuh
 PW10. Sesudah PW25: PW24 (backend P1) lebih dulu, lalu PW15, lalu PW26
-atas izin pemilik proyek; ketiganya selesai.
+atas izin pemilik proyek; ketiganya selesai. Sesudah PW30: PW31 atas
+izin pemilik proyek, tidak bersamaan dengan run uji performa AR59
+backend di mesin yang sama.
 
 ## Rincian paket
 
@@ -401,6 +407,27 @@ modul menemukan hanya rute ini yang terdampak. Skenario daftar
 `keuangan/laporan-tutup-kasir` memeriksa padding kartu 24px (gagal pada
 kode lama), dan berkas itu bersama `akses/syarat-rute` lolos 7 dari 7.
 
+### PW30: langkah sesudah tarik backend `7ca1e9c`
+
+Belum. Backend `ridho` maju delapan commit di atas `c4aae0d` ke
+`7ca1e9c` (28 November 2026, AR56 sampai AR59); `nizar` dan `yoga` tidak
+punya commit di luarnya. Kode sumber yang berubah hanya
+`config/firebase.js` (B387); route, validator, model, seed, dan skrip
+migrasi tidak disentuh, sehingga tidak ada pekerjaan web. Dependensi
+produksi naik patch atau minor (R30), dan `node_modules` backend lokal
+sudah memuatnya. Rincian di `referensi/keputusan-penyesuaian-backend.md`
+(`7ca1e9c`).
+
+### PW31: suite e2e penuh terhadap backend `7ca1e9c`
+
+Belum; menunggu izin pemilik proyek. Kenaikan dependensi runtime backend
+(R30: mongoose 8.24.11, multer 2.5.0, sharp 0.35.5) belum dibuktikan
+dari sisi web; suite terakhir (PW28) terhadap `c4aae0d`. Jangan
+dijalankan bersamaan dengan run ulang uji performa AR59 backend
+(`docs/pengembangan/performa.md` backend), agar keduanya tidak berebut
+CPU di mesin yang sama. Kegagalan diperbaiki lalu dibuktikan per berkas,
+seperti PW28.
+
 ## Perubahan backend tanpa pekerjaan web
 
 Diperiksa 26 November 2026 terhadap kode web `82b24c1`:
@@ -420,6 +447,12 @@ PW13).
 Diperiksa 28 November 2026 terhadap kode web `ffd3e38`: B385 (PW24) dan
 B386 (PW15) sama-sama punya pekerjaan web, sehingga tidak ada label
 `c4aae0d` yang masuk tabel di atas.
+
+Diperiksa 29 November 2026 terhadap kode web `cc34fcb` (PW30):
+
+| Label | Isi | Alasan tidak ada pekerjaan web |
+|---|---|---|
+| B387 | Push notification "perangkat baru minta akses" terkirim lagi lewat API modular firebase-admin 14 | Hanya untuk perangkat aplikasi; web cukup menampilkan perangkat menunggu izin di lonceng tanpa push (PW08, LN23a: disetujui lewat aplikasi), dan bentuk API tidak berubah |
 
 ## Ditunda
 

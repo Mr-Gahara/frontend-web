@@ -320,6 +320,12 @@ sama dengannya; `nizar` dan `yoga` tidak punya commit di luarnya. Seed
 dan skrip migrasi tidak berubah; satu index parsial baru di sesi kasir
 dibentuk saat backend menyala. Pemetaannya PW25
 (`referensi/keputusan-penyesuaian-backend.md`).
+Pada hari yang sama `ridho` remote maju delapan commit di atas `c4aae0d`
+ke `7ca1e9c` (AR56 sampai AR59, B387), dan `ridho` lokal sudah sama
+dengannya; `nizar` dan `yoga` tidak punya commit di luarnya. Seed,
+model, dan skrip migrasi tidak berubah. Dependensi produksi naik patch
+atau minor (R30), dan `node_modules` lokal sudah memuatnya. Pemetaannya
+PW30, 29 November 2026 (`referensi/keputusan-penyesuaian-backend.md`).
 
 Sejak 16 November 2026 Ridho, sebagai pemimpin tim backend, mengambil
 alih seluruh pekerjaan backend di modul siapa pun sampai backend siap

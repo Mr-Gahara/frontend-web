@@ -39,9 +39,16 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 28 November 2026, sesudah PW15)
+### Mulai di sini (keadaan akhir 29 November 2026, sesudah PW30)
 
 **Keadaan:** web `main` bersih dan ter-push. Backend `ridho` lokal maju
+dari `c4aae0d` ke `7ca1e9c` (28 November 2026, delapan commit, AR56
+sampai AR59, B387): dependensi produksi tanpa kerentanan (R30), push
+notification aplikasi, image produksi, dan perangkat uji performa;
+route, model, seed, dan migrasi tidak berubah, sehingga tidak ada
+pekerjaan web (PW30, `referensi/keputusan-penyesuaian-backend.md`,
+`7ca1e9c`). Uji performa AR59 backend belum selesai. Sebelumnya
+backend `ridho` lokal maju
 dari `6478d29` ke `c4aae0d` (28 November 2026, lima commit, AR53 sampai
 AR55): butir 197 dikerjakan lewat B385 (AR54, P90) dan butir 196 lewat
 B386 (AR55, R29), keduanya `Menunggu verifikasi` di
@@ -96,10 +103,12 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW29`, satu paket per sesi lewat
+`PW01` sampai `PW31`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada; PW01 sampai PW29 selesai. PW29 (`a3993f3`):
+1. **Sekarang:** tidak ada; PW01 sampai PW30 selesai. PW30: pemetaan
+   backend `7ca1e9c` tanpa pekerjaan web, B387 di tabel perubahan
+   backend tanpa pekerjaan web. PW29 (`a3993f3`):
    kartu Laporan Tutup Kasir kembali berpadding di layout Keuangan
    (TH1a). PW28 (`388938d`): suite penuh 28 November 2026 sore, 838
    lolos dan 3 gagal dari 841; ketiganya sisa pola RG4a, diperbaiki dan
@@ -107,7 +116,9 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
 2. **Diawali dialog keputusan:** tidak ada paket tersendiri.
-3. **Menunggu izin pemilik proyek:** tidak ada. PW26 selesai
+3. **Menunggu izin pemilik proyek:** PW31, suite e2e penuh terhadap
+   backend `7ca1e9c` (kenaikan dependensi R30), tidak bersamaan dengan
+   run uji performa AR59 backend. PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend
    `c4aae0d`, 840 lolos dan 1 gagal dari 841; yang gagal bersih-bersih
    spec `roles/level-bukan-owner`, diperbaiki dan dibuktikan dengan
