@@ -31,7 +31,8 @@ tetap `AR`, `B`, dan `P`.
   rincinya diringkas menjadi satu kalimat hasil. Paket yang memunculkan
   pekerjaan baru menambah baris di akhir kelompoknya.
 - PW01 (selesai) menyiapkan backend lokal: kode dan basis data `6478d29`;
-  PW25 (selesai) untuk `c4aae0d`, dan PW30 untuk `7ca1e9c`.
+  PW25 (selesai) untuk `c4aae0d`, PW30 untuk `7ca1e9c`, dan PW32 untuk
+  `d4b8967`.
 
 ## Antrean
 
@@ -67,8 +68,8 @@ tetap `AR`, `B`, dan `P`.
 | PW28 | Suite e2e penuh penutup PW27 | Menunggu izin | Selesai | `388938d` |
 | PW29 | Kartu Laporan Tutup Kasir kembali berpadding (TH1a) | Sekarang | Selesai | `a3993f3` |
 | PW30 | Langkah sesudah tarik backend `7ca1e9c` dan pemetaan B387 | Sekarang | Selesai | `60f4d0b` |
-| PW31 | Suite e2e penuh terhadap backend `7ca1e9c` (dependensi R30) | Menunggu izin | Belum | |
-| PW32 | Langkah sesudah tarik backend `d4b8967` dan pemetaan B388 sampai B390 | Sekarang | Belum | |
+| PW31 | Suite e2e penuh terhadap backend `d4b8967` (dependensi R30, AR63, AR60) | Menunggu izin | Belum | |
+| PW32 | Langkah sesudah tarik backend `d4b8967` dan pemetaan B388 sampai B390 | Sekarang | Selesai | `7fb0371` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -76,9 +77,8 @@ dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
 dimulai begitu backend menyediakan yang dibutuhkan. Urutan yang disarankan
 mengikuti tabel; PW10 sampai PW13 berurutan, dan PW11 serta PW12 butuh
 PW10. Sesudah PW25: PW24 (backend P1) lebih dulu, lalu PW15, lalu PW26
-atas izin pemilik proyek; ketiganya selesai. Sesudah PW30: PW31 atas
-izin pemilik proyek, tidak bersamaan dengan run uji performa AR59
-backend di mesin yang sama.
+atas izin pemilik proyek; ketiganya selesai. Sesudah PW30 dan PW32: PW31
+atas izin pemilik proyek; uji performa AR59 backend sudah selesai.
 
 ## Rincian paket
 
@@ -419,26 +419,27 @@ dependensi R30 (login 200). PW31 ditambah untuk suite penuh.
 Rincian di `referensi/keputusan-penyesuaian-backend.md`
 (`7ca1e9c`).
 
-### PW31: suite e2e penuh terhadap backend `7ca1e9c`
+### PW31: suite e2e penuh terhadap backend `d4b8967`
 
 Belum; menunggu izin pemilik proyek. Kenaikan dependensi runtime backend
-(R30: mongoose 8.24.11, multer 2.5.0, sharp 0.35.5) belum dibuktikan
-dari sisi web; suite terakhir (PW28) terhadap `c4aae0d`. Jangan
-dijalankan bersamaan dengan run ulang uji performa AR59 backend
-(`docs/pengembangan/performa.md` backend), agar keduanya tidak berebut
-CPU di mesin yang sama. Kegagalan diperbaiki lalu dibuktikan per berkas,
-seperti PW28.
+(R30: mongoose 8.24.11, multer 2.5.0, sharp 0.35.5), keep-alive server
+(AR60), dan masa tenggang admin null (AR63) belum dibuktikan dari sisi
+web lewat suite penuh; suite terakhir (PW28) terhadap `c4aae0d`. Semula
+terhadap `7ca1e9c`; backend maju ke `d4b8967` (PW32). Uji performa AR59
+backend sudah selesai, sehingga tidak ada run lain yang berebut CPU;
+tumpukan uji performa `tachyon-perf-*` yang masih menyala di laptop
+dimatikan dulu. Kegagalan diperbaiki lalu dibuktikan per berkas, seperti
+PW28.
 
 ### PW32: langkah sesudah tarik backend `d4b8967`
 
-Belum. Backend `main` dan `ridho` maju 18 commit dari `7ca1e9c` ke
-`d4b8967` (29 dan 30 November 2026, AR32 dan AR59 sampai AR64): produksi
-di VPS, backup B2, masa tenggang akun admin, dan laman di domain utama.
-Petakan B388 (alamat produksi; README deploy web sudah diperbarui
-30 November 2026), B389 (`masaTenggangHari` null untuk akun admin), dan
-B390 (laman di `tachyonpos.com`; tautan `/login` dan `/daftar` laman
-dialihkan ke `app`, perilaku `<Link>` lintas asal belum diuji di browser,
-tautan absolut ke `app` opsional) seperti PW30.
+Selesai 30 November 2026 (`7fb0371`). Backend `ridho` maju 18 commit
+dari `7ca1e9c` ke `d4b8967` (AR32 dan AR59 sampai AR64); migrasi
+`tenggangAdmin.js` diterapkan ke basis data lokal (1 admin). B388 lewat
+README deploy web (`4ec5ffb`), B389 tanpa pekerjaan web (tabel di bawah),
+dan B390 lewat tautan akun laman berupa `<a>` (LU7a, `modul/ui-ux.md`),
+dengan image `7fb0371` di produksi. Rincian di
+`referensi/keputusan-penyesuaian-backend.md` (`d4b8967`).
 
 ## Perubahan backend tanpa pekerjaan web
 
@@ -465,6 +466,15 @@ Diperiksa 29 November 2026 terhadap kode web `cc34fcb` (PW30):
 | Label | Isi | Alasan tidak ada pekerjaan web |
 |---|---|---|
 | B387 | Push notification "perangkat baru minta akses" terkirim lagi lewat API modular firebase-admin 14 | Hanya untuk perangkat aplikasi; web cukup menampilkan perangkat menunggu izin di lonceng tanpa push (PW08, LN23a: disetujui lewat aplikasi), dan bentuk API tidak berubah |
+
+Diperiksa 30 November 2026 terhadap kode web `4ec5ffb` (PW32):
+
+| Label | Isi | Alasan tidak ada pekerjaan web |
+|---|---|---|
+| B389 | `masaTenggangHari` null untuk akun admin di respons admin | `halaman-detail-akun.tsx` sudah menampilkan `-` untuk null; akun client tidak berubah |
+
+B388 (README deploy, `4ec5ffb`) dan B390 (LU7a, `7fb0371`) punya pekerjaan
+web di PW32.
 
 ## Ditunda
 

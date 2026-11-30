@@ -329,6 +329,12 @@ dengannya; `nizar` dan `yoga` tidak punya commit di luarnya. Seed,
 model, dan skrip migrasi tidak berubah. Dependensi produksi naik patch
 atau minor (R30), dan `node_modules` lokal sudah memuatnya. Pemetaannya
 PW30, 29 November 2026 (`referensi/keputusan-penyesuaian-backend.md`).
+Pada 30 November 2026 `ridho` remote maju 18 commit di atas `7ca1e9c`
+ke `d4b8967` (AR32 dan AR59 sampai AR64, B388 sampai B390), dan `ridho`
+lokal sudah sama dengannya; `nizar` dan `yoga` tidak punya commit di
+luarnya. Seed tidak berubah; migrasi baru `tenggangAdmin.js` diterapkan
+ke basis data lokal. Pemetaannya PW32
+(`referensi/keputusan-penyesuaian-backend.md`).
 
 Sejak 16 November 2026 Ridho, sebagai pemimpin tim backend, mengambil
 alih seluruh pekerjaan backend di modul siapa pun sampai backend siap

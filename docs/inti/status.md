@@ -39,9 +39,17 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 29 November 2026, sesudah PW30)
+### Mulai di sini (keadaan akhir 30 November 2026, sesudah PW32)
 
-**Keadaan:** web `main` bersih dan ter-push. Backend `ridho` lokal maju
+**Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
+30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah).
+Backend `ridho` lokal maju 18 commit dari `7ca1e9c` ke `d4b8967`
+(30 November 2026, AR32 dan AR59 sampai AR64, B388 sampai B390):
+produksi di VPS, backup B2, masa tenggang akun admin null, dan laman di
+domain utama. PW32 selesai (`7fb0371`): migrasi `tenggangAdmin.js`
+diterapkan ke basis data lokal, B389 tanpa pekerjaan web, dan tautan
+akun laman menjadi `<a>` agar laman di `tachyonpos.com` tanpa galat CORS
+(LU7a, `modul/ui-ux.md`). Sebelumnya backend `ridho` lokal maju
 dari `c4aae0d` ke `7ca1e9c` (28 November 2026, delapan commit, AR56
 sampai AR59, B387): dependensi produksi tanpa kerentanan (R30), push
 notification aplikasi, image produksi, dan perangkat uji performa;
@@ -106,8 +114,9 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 `PW01` sampai `PW32`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** PW32, langkah sesudah tarik backend `d4b8967` (produksi,
-   B388 sampai B390). PW01 sampai PW30 selesai. PW30 (`60f4d0b`):
+1. **Sekarang:** tidak ada; PW01 sampai PW30 dan PW32 selesai. PW32
+   (`7fb0371`): pemetaan backend `d4b8967`, tautan akun laman berupa
+   `<a>` (LU7a). PW30 (`60f4d0b`):
    pemetaan backend `7ca1e9c` tanpa pekerjaan web, B387 di tabel perubahan
    backend tanpa pekerjaan web. PW29 (`a3993f3`):
    kartu Laporan Tutup Kasir kembali berpadding di layout Keuangan
@@ -118,8 +127,8 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    spec, dan butir 180 Tertutup.
 2. **Diawali dialog keputusan:** tidak ada paket tersendiri.
 3. **Menunggu izin pemilik proyek:** PW31, suite e2e penuh terhadap
-   backend `7ca1e9c` (kenaikan dependensi R30), tidak bersamaan dengan
-   run uji performa AR59 backend. PW26 selesai
+   backend `d4b8967` (dependensi R30, AR60, AR63); uji performa AR59
+   backend sudah selesai. PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend
    `c4aae0d`, 840 lolos dan 1 gagal dari 841; yang gagal bersih-bersih
    spec `roles/level-bukan-owner`, diperbaiki dan dibuktikan dengan
@@ -222,7 +231,7 @@ B390), API aplikasi di `https://api.tachyonpos.com`. Frontend berjalan
 sebagai container di VPS yang sama, di belakang Caddy backend, dengan
 image yang dibangun di laptop dan dikirim lewat `deploy/kirimFrontend.sh`
 repo backend; VPS tidak pernah membangunnya. Commit web di produksi:
-`a5d3946`. Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
+`7fb0371` (PW32). Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
 backend (`deploy/RUNBOOK.md`).
 
 Yang menjadi dasarnya (7 November 2026): `output: "standalone"` di

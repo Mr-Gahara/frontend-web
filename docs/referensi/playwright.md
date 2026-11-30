@@ -668,6 +668,23 @@ bersyarat).
   peristiwa itu dipicu sendiri dengan `dispatchEvent` sebelumnya
   (`keuangan/laporan-tutup-kasir`, PW11). Untuk melihat hasilnya,
   simpan PDF lalu ubah dengan `pdftoppm -png`.
+- Perilaku lintas domain produksi (Caddy, pengalihan, CORS) diuji lokal,
+  bukan di produksi: Caddyfile backend dijalankan di container dengan
+  domain `*.internal` (sertifikat internal Caddy), image frontend yang
+  sama dengan produksi, dan stub `backend`; Chromium diarahkan ke IP
+  container lewat `--host-resolver-rules=MAP *.internal <ip>` dan
+  `ignoreHTTPSErrors`, sehingga pengalihan ke port 443 tetap benar tanpa
+  mengganggu Caddy milik laptop. Domain `*.localhost` tidak dapat dipakai:
+  Chromium selalu mengarahkannya ke 127.0.0.1 (PW32, LU7a). Navigasi
+  `<Link>` ke path yang dialihkan ke asal lain tidak gagal, tetapi
+  memunculkan "Failed to fetch RSC payload ... Falling back to browser
+  navigation" dan galat CORS di console; galat console dihitung, bukan
+  hanya URL akhir.
+- Skrip uji yang mengulang klik per tautan menghitung tautan sesudah
+  kembali ke halaman yang diuji, bukan di halaman tujuan klik
+  sebelumnya: skrip PW32 berhenti diam-diam sesudah empat dari tujuh
+  tautan karena jumlahnya dihitung di halaman login. Cetak jumlah yang
+  diklik dan cocokkan dengan jumlah tautan sebelum menyimpulkan.
 
 ## Spec rujukan
 

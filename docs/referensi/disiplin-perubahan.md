@@ -952,3 +952,8 @@ Kesalahan yang pernah terjadi dan cara menghindarinya:
   berjalan. Rute pratinjau Mesin Kasir sempat ter-push tanpa entri
   (`0178550`, diperbaiki `23d00f0`), karena kesimpulan diambil dari
   perilaku saat berjalan tanpa mencari test yang menjaga aturannya.
+- **Angka di pesan commit diambil dari run yang lengkap, bukan dari
+  keluaran yang dipotong `head`.** Pesan `7fb0371` menulis "ketujuh tautan
+  ... 704 sampai 739 ms", padahal keluaran yang terbaca baru empat tautan;
+  run lengkap sesudahnya 702 sampai 724 ms (PW32). Sebelum menulis angka,
+  periksa bahwa jumlah baris keluaran sama dengan jumlah yang diklaim.

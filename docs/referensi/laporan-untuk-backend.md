@@ -42,6 +42,12 @@ memuat perbaikan butir web dan tidak memunculkan butir baru (PW30,
 backend yang masih terbuka hanya T3 (butir 31, menunggu tim aplikasi) dan struk
 dapur pasca-MVP (`Perlu diputuskan`).
 
+**Keadaan 30 November 2026:** backend `d4b8967` (AR32, AR59 sampai AR64)
+tidak memunculkan butir baru (PW32). Catatan B390 di
+`docs/pengembangan/klien.md` backend menyebut navigasi `<Link>` lintas asal
+belum diuji di browser: kini terbukti lewat uji lokal, dan tautan akun laman
+menjadi `<a>` (`7fb0371`, LU7a `modul/ui-ux.md`).
+
 ## Prioritas seluruh laporan terbuka
 
 | Prioritas | Butir | Pemilik | Dampak |

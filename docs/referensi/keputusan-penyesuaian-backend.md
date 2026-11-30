@@ -1260,3 +1260,28 @@ digabung.
   memanggilnya hanya bagi pemegang izin itu (`features/notifikasi/hooks.ts`,
   `useLanggananLonceng`). Satu `POST /penjualan` gagal di tiga run 2 vCPU
   dengan penyebab belum terbukti; ditelusuri backend dari log run ulang.
+
+## Penyesuaian backend `ridho` `d4b8967`
+
+Langkah sesudah tarik dikerjakan 30 November 2026 (PW32,
+`referensi/antrean-web.md`). Backend `ridho` maju 18 commit di atas
+`7ca1e9c` ke `d4b8967` (29 dan 30 November 2026, AR32 dan AR59 sampai
+AR64, B388 sampai B390); `nizar` dan `yoga` tidak punya commit di luarnya.
+
+- **Permission, migrasi, dan index**: `seeds/`, route, validator, dan
+  service tidak disentuh; kode sumber yang berubah hanya
+  `config/httpServer.js` dan `serverNew.js` (AR60, keep-alive di belakang
+  Caddy, tanpa perubahan kontrak), `models/akunModel.js` dan
+  `mappers/akunMapper.js` (AR63), serta berkas deploy dan `perf/`.
+  Migrasi baru `migrations/tenggangAdmin.js` mode laporan 1 admin
+  bertenggang, lalu `--terapkan` mengosongkan 1, dan laporan ulang 0.
+  Backend lokal menyala dengan kode `d4b8967` (`/healthz` 200).
+- **B388** (AR62): produksi di VPS. Pekerjaan webnya README deploy dan
+  dokumen status (`4ec5ffb`).
+- **B389** (AR63): `masaTenggangHari` null untuk akun admin; tanpa
+  pekerjaan web.
+- **B390**: laman di domain utama. Tautan akun laman menjadi `<a>`
+  (LU7a, `modul/ui-ux.md`, `7fb0371`), dan image `7fb0371` dikirim ke
+  produksi lewat `deploy/kirimFrontend.sh` backend; sesudahnya
+  `https://tachyonpos.com/` 200, `/login` di sana 308 ke app, dan
+  `https://app.tachyonpos.com/login` 200.

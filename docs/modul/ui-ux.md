@@ -699,6 +699,23 @@ di laman.
   dan transfer stok" hanya Pro. Diterapkan tanpa ditanyakan: teks baris
   tetap 14 px sampai 1024 px, karena di tablet 768 px kolom kartu sempit
   dan teks 16 px turun sampai tiga baris.
+- **LU7a: tautan akun tamu berupa `<a>`, bukan `<Link>`** (pemilik
+  proyek, 30 November 2026, PW32). Sejak backend B390 laman juga tampil
+  di `https://tachyonpos.com`, dan path selain laman dialihkan Caddy 308
+  ke `https://app.tachyonpos.com`. Dengan `<Link>`, prefetch dan klik
+  mengambil RSC lewat pengalihan lintas asal yang ditolak CORS, lalu
+  Next.js jatuh ke navigasi penuh. Masuk dan Coba gratis (navbar dan
+  banner) serta tiga tautan Akun kaki laman kini `<a href>` dengan href
+  yang sama; Buka dashboard tetap `<Link>`, karena hanya tampil bila sesi
+  pulih, yaitu di domain web. Di domain web, klik Masuk dari laman menjadi
+  muat halaman penuh. Ditolak: tautan absolut ke app (butuh alamat app
+  saat build lewat `deploy/kirimFrontend.sh` backend) dan membiarkannya.
+  Dibuktikan dengan uji lokal Caddyfile produksi (Catatan Playwright,
+  `referensi/playwright.md`): image `a5d3946` 4 sampai 6 galat console
+  saat laman dimuat dan galat CORS di setiap klik, image `7fb0371` 0 galat
+  CORS; ketujuh tautan akun mendarat di app dalam 702 sampai 724 ms. Pesan
+  commit `7fb0371` menulis 704 sampai 739 ms dari run yang baru mengklik
+  empat tautan.
 
 ### Kerapian seluruh laman
 
