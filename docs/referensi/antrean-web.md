@@ -74,6 +74,7 @@ tetap `AR`, `B`, dan `P`.
 | PW31 | Suite e2e penuh terhadap backend `d4b8967` (dependensi R30, AR63, AR60) | Menunggu izin | Selesai | `4f9fbbd` |
 | PW32 | Langkah sesudah tarik backend `d4b8967` dan pemetaan B388 sampai B390 | Sekarang | Selesai | `7fb0371` |
 | PW33 | Status butir lama temuan dan dokumen yang tertinggal sinkron | Sekarang | Selesai | `d22f96c` |
+| PW34 | Status butir lama temuan gelombang kedua dan butir 198 | Sekarang | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
