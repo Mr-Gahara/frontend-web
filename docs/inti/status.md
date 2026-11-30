@@ -39,7 +39,7 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 30 November 2026, sesudah PW32)
+### Mulai di sini (keadaan akhir 30 November 2026, sesudah PW31)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah).
@@ -49,7 +49,9 @@ produksi di VPS, backup B2, masa tenggang akun admin null, dan laman di
 domain utama. PW32 selesai (`7fb0371`): migrasi `tenggangAdmin.js`
 diterapkan ke basis data lokal, B389 tanpa pekerjaan web, dan tautan
 akun laman menjadi `<a>` agar laman di `tachyonpos.com` tanpa galat CORS
-(LU7a, `modul/ui-ux.md`). Sebelumnya backend `ridho` lokal maju
+(LU7a, `modul/ui-ux.md`). PW31 selesai (`4f9fbbd`): suite penuh
+terhadap `d4b8967`, 841 lolos dari 841 tanpa flaky (Baseline
+`inti/pengujian.md`). Sebelumnya backend `ridho` lokal maju
 dari `c4aae0d` ke `7ca1e9c` (28 November 2026, delapan commit, AR56
 sampai AR59, B387): dependensi produksi tanpa kerentanan (R30), push
 notification aplikasi, image produksi, dan perangkat uji performa;
@@ -114,7 +116,9 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 `PW01` sampai `PW32`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada; PW01 sampai PW30 dan PW32 selesai. PW32
+1. **Sekarang:** tidak ada; PW01 sampai PW32 selesai. PW31 (`4f9fbbd`):
+   suite penuh 30 November 2026 malam terhadap backend `d4b8967`, 841
+   lolos dari 841 tanpa flaky. PW32
    (`7fb0371`): pemetaan backend `d4b8967`, tautan akun laman berupa
    `<a>` (LU7a). PW30 (`60f4d0b`):
    pemetaan backend `7ca1e9c` tanpa pekerjaan web, B387 di tabel perubahan
@@ -126,13 +130,11 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
 2. **Diawali dialog keputusan:** tidak ada paket tersendiri.
-3. **Menunggu izin pemilik proyek:** PW31, suite e2e penuh terhadap
-   backend `d4b8967` (dependensi R30, AR60, AR63); uji performa AR59
-   backend sudah selesai. PW26 selesai
+3. **Menunggu izin pemilik proyek:** tidak ada. PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend
    `c4aae0d`, 840 lolos dan 1 gagal dari 841; yang gagal bersih-bersih
    spec `roles/level-bukan-owner`, diperbaiki dan dibuktikan dengan
-   berkasnya (Baseline `inti/pengujian.md`).
+   berkasnya.
 4. **Menunggu backend:** tidak ada. Langkah pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, petakan paket baru
    di `referensi/antrean-web.md`. Backend dijalankan dengan env inline

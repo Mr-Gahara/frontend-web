@@ -68,7 +68,7 @@ tetap `AR`, `B`, dan `P`.
 | PW28 | Suite e2e penuh penutup PW27 | Menunggu izin | Selesai | `388938d` |
 | PW29 | Kartu Laporan Tutup Kasir kembali berpadding (TH1a) | Sekarang | Selesai | `a3993f3` |
 | PW30 | Langkah sesudah tarik backend `7ca1e9c` dan pemetaan B387 | Sekarang | Selesai | `60f4d0b` |
-| PW31 | Suite e2e penuh terhadap backend `d4b8967` (dependensi R30, AR63, AR60) | Menunggu izin | Belum | |
+| PW31 | Suite e2e penuh terhadap backend `d4b8967` (dependensi R30, AR63, AR60) | Menunggu izin | Selesai | `4f9fbbd` |
 | PW32 | Langkah sesudah tarik backend `d4b8967` dan pemetaan B388 sampai B390 | Sekarang | Selesai | `7fb0371` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
@@ -78,7 +78,7 @@ dimulai begitu backend menyediakan yang dibutuhkan. Urutan yang disarankan
 mengikuti tabel; PW10 sampai PW13 berurutan, dan PW11 serta PW12 butuh
 PW10. Sesudah PW25: PW24 (backend P1) lebih dulu, lalu PW15, lalu PW26
 atas izin pemilik proyek; ketiganya selesai. Sesudah PW30 dan PW32: PW31
-atas izin pemilik proyek; uji performa AR59 backend sudah selesai.
+atas izin pemilik proyek; selesai.
 
 ## Rincian paket
 
@@ -421,15 +421,12 @@ Rincian di `referensi/keputusan-penyesuaian-backend.md`
 
 ### PW31: suite e2e penuh terhadap backend `d4b8967`
 
-Belum; menunggu izin pemilik proyek. Kenaikan dependensi runtime backend
-(R30: mongoose 8.24.11, multer 2.5.0, sharp 0.35.5), keep-alive server
-(AR60), dan masa tenggang admin null (AR63) belum dibuktikan dari sisi
-web lewat suite penuh; suite terakhir (PW28) terhadap `c4aae0d`. Semula
-terhadap `7ca1e9c`; backend maju ke `d4b8967` (PW32). Uji performa AR59
-backend sudah selesai, sehingga tidak ada run lain yang berebut CPU;
-tumpukan uji performa `tachyon-perf-*` yang masih menyala di laptop
-dimatikan dulu. Kegagalan diperbaiki lalu dibuktikan per berkas, seperti
-PW28.
+Selesai 30 November 2026 (`4f9fbbd`), dokumen saja. Suite penuh web
+`54fa5ba` terhadap backend `ridho` lokal `d4b8967`: e2e 841 lolos dari
+841 dalam 57,3 menit, tanpa gagal, flaky, maupun dilewati, dan vitest
+1359 lolos dari 159 berkas. Kenaikan dependensi runtime (R30),
+keep-alive server (AR60), dan masa tenggang admin null (AR63) terbukti
+tanpa perubahan kode atau harapan spec. Baseline di `inti/pengujian.md`.
 
 ### PW32: langkah sesudah tarik backend `d4b8967`
 
