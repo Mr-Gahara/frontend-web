@@ -124,10 +124,12 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW34`, satu paket per sesi lewat
+`PW01` sampai `PW41`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada; PW01 sampai PW34 selesai. PW34 (`e573713`):
+1. **Sekarang:** PW36 (teks Buat Penjualan dan finalisasi) dan PW37
+   (kueri tidak mengulang 4xx), dari uji produksi Nizar 30 November
+   2026 (`referensi/antrean-web.md`). PW01 sampai PW34 selesai. PW34 (`e573713`):
    status butir lama temuan gelombang kedua dan butir 198. PW33 (`d22f96c`):
    status butir lama temuan dan dokumen tertinggal sinkron. PW31 (`4f9fbbd`):
    suite penuh 30 November 2026 malam terhadap backend `d4b8967`, 841
@@ -142,8 +144,11 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    dibuktikan per berkas. PW27 (`cb9b8bd`):
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
-2. **Diawali dialog keputusan:** tidak ada paket tersendiri.
-3. **Menunggu izin pemilik proyek:** tidak ada. PW26 selesai
+2. **Diawali dialog keputusan:** PW35 (judul tab dan favicon), PW38
+   (uang diterima dan kembalian), PW39 (klik baris daftar), dan PW40
+   (label pembaca layar), dari uji produksi yang sama.
+3. **Menunggu izin pemilik proyek:** PW41, suite penuh sesudah PW35
+   sampai PW40. PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend
    `c4aae0d`, 840 lolos dan 1 gagal dari 841; yang gagal bersih-bersih
    spec `roles/level-bukan-owner`, diperbaiki dan dibuktikan dengan
