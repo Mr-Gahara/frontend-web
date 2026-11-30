@@ -74,7 +74,7 @@ tetap `AR`, `B`, dan `P`.
 | PW31 | Suite e2e penuh terhadap backend `d4b8967` (dependensi R30, AR63, AR60) | Menunggu izin | Selesai | `4f9fbbd` |
 | PW32 | Langkah sesudah tarik backend `d4b8967` dan pemetaan B388 sampai B390 | Sekarang | Selesai | `7fb0371` |
 | PW33 | Status butir lama temuan dan dokumen yang tertinggal sinkron | Sekarang | Selesai | `d22f96c` |
-| PW34 | Status butir lama temuan gelombang kedua dan butir 198 | Sekarang | Belum | |
+| PW34 | Status butir lama temuan gelombang kedua dan butir 198 | Sekarang | Selesai | `e573713` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -459,6 +459,20 @@ penyambungan jam operasional pekerjaan web dicatat di
 `inti/status.md`, jumlah berkas `tests/`, pembuka antrean ini, dan
 tanggal tabel prioritas laporan. Butir 48 (multi-outlet) dan 31 (tim
 aplikasi) tetap terbuka.
+
+### PW34: status butir lama temuan gelombang kedua dan butir 198
+
+Selesai 1 Desember 2026 (`e573713`), dokumen saja. Pemindaian seluruh
+tabel `kontrak/temuan.md` menemukan tujuh butir yang statusnya belum
+dinilai ulang, dicocokkan dengan kode backend `ridho` `d4b8967`: 5 dan 6
+`Selesai` dengan sisa disengaja (AR44), 45 tertutup sebagai keputusan
+gateway, 97 lewat B143, dan 98 lewat B151. Butir 74 sebagian tertutup
+oleh P77 (B317); sisanya tidak dipakai web. Butir 42 tertutup untuk
+penjualan dan pembayaran, dan sisanya di `absensiRoute.js` dan
+`izinCutiRoute.js` menjadi butir 198, dilaporkan lengkap di
+`referensi/laporan-untuk-backend.md` (prioritas rendah, web tidak
+terdampak), bersama baris Utang backend role `permissions` null yang
+sudah dijalankan di AR32.
 
 ## Perubahan backend tanpa pekerjaan web
 

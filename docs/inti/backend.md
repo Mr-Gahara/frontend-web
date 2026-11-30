@@ -409,6 +409,11 @@ atau AR tanpa nomor butir web, sehingga kolom status tertinggal. Pada
 1 Desember 2026 sebelas butir (PW33) masih "Dilaporkan" walau sudah
 diperbaiki sejak Oktober; `git log -S'<potongan kode>' -- <berkas>` di
 backend menemukan commit perbaikannya, misalnya `VALID_TIPE` butir 96.
+Pindai seluruh tabel, bukan butir berawalan "Dilaporkan" saja: PW33
+melewatkan tujuh butir yang statusnya berupa catatan lama ("Dicatat",
+"Per ... sebagian"), yang ditangkap PW34 dengan menyaring sel Status
+yang tidak memuat kata penutup (`Tertutup`, `Selesai`, `Diperbaiki`,
+`Terpenuhi`) lewat `awk -F'|'` atas kolom terakhir.
 
 Label B ditulis di kode, commit, dan laporan hanya setelah dicocokkan
 dengan barisnya di `docs/pengembangan/klien.md` backend. Paginasi stock

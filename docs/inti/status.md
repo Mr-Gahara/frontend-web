@@ -39,10 +39,15 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW33)
+### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW34)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah).
+PW34 selesai (`e573713`, dokumen saja): tujuh butir lain di
+`kontrak/temuan.md` (5, 6, 42, 45, 74, 97, 98) dinilai ulang terhadap
+`d4b8967`; 74 baru sebagian tertutup (P77) dan sisanya tidak dipakai
+web, dan sisa butir 42 di route absensi serta izin cuti menjadi butir
+baru 198 (laporan terbuka berprioritas rendah, web tidak terdampak).
 PW33 selesai (`d22f96c`, dokumen saja): sebelas butir lama
 `kontrak/temuan.md` yang statusnya masih "Dilaporkan" dicocokkan dengan
 kode backend `d4b8967` dan ditutup, empat aturan `kontrak/payload.md`
@@ -119,10 +124,11 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW33`, satu paket per sesi lewat
+`PW01` sampai `PW34`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada; PW01 sampai PW33 selesai. PW33 (`d22f96c`):
+1. **Sekarang:** tidak ada; PW01 sampai PW34 selesai. PW34 (`e573713`):
+   status butir lama temuan gelombang kedua dan butir 198. PW33 (`d22f96c`):
    status butir lama temuan dan dokumen tertinggal sinkron. PW31 (`4f9fbbd`):
    suite penuh 30 November 2026 malam terhadap backend `d4b8967`, 841
    lolos dari 841 tanpa flaky. PW32
