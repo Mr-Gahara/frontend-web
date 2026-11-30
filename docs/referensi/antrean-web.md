@@ -13,7 +13,10 @@ dengan kode web `82b24c1`. Diperbarui 28 November 2026 sesudah backend
 `ridho` maju lagi dari `6478d29` ke `c4aae0d` (AR53 sampai AR55, B385
 dan B386), dicocokkan dengan kode web `ffd3e38` (PW25), dan
 29 November 2026 sesudah `ridho` maju dari `c4aae0d` ke `7ca1e9c`
-(AR56 sampai AR59, B387), dicocokkan dengan kode web `cc34fcb` (PW30).
+(AR56 sampai AR59, B387), dicocokkan dengan kode web `cc34fcb` (PW30),
+dan 30 November 2026 sesudah `ridho` maju dari `7ca1e9c` ke `d4b8967`
+(AR32 dan AR59 sampai AR64, B388 sampai B390), dicocokkan dengan kode
+web `4ec5ffb` (PW32).
 
 Kode `PWnn` hanya penanda paket. Keputusan yang lahir di dalam paket
 tetap memakai kode keputusan modulnya (misalnya LN22a), dan kode backend
@@ -70,6 +73,7 @@ tetap `AR`, `B`, dan `P`.
 | PW30 | Langkah sesudah tarik backend `7ca1e9c` dan pemetaan B387 | Sekarang | Selesai | `60f4d0b` |
 | PW31 | Suite e2e penuh terhadap backend `d4b8967` (dependensi R30, AR63, AR60) | Menunggu izin | Selesai | `4f9fbbd` |
 | PW32 | Langkah sesudah tarik backend `d4b8967` dan pemetaan B388 sampai B390 | Sekarang | Selesai | `7fb0371` |
+| PW33 | Status butir lama temuan dan dokumen yang tertinggal sinkron | Sekarang | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;

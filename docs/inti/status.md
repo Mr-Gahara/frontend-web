@@ -57,7 +57,8 @@ sampai AR59, B387): dependensi produksi tanpa kerentanan (R30), push
 notification aplikasi, image produksi, dan perangkat uji performa;
 route, model, seed, dan migrasi tidak berubah, sehingga tidak ada
 pekerjaan web (PW30, `referensi/keputusan-penyesuaian-backend.md`,
-`7ca1e9c`). Uji performa AR59 backend belum selesai. Sebelumnya
+`7ca1e9c`). Uji performa AR59 backend selesai 29 November 2026
+(`4de99b3`): 2 vCPU/4 GB cukup untuk 10 outlet. Sebelumnya
 backend `ridho` lokal maju
 dari `6478d29` ke `c4aae0d` (28 November 2026, lima commit, AR53 sampai
 AR55): butir 197 dikerjakan lewat B385 (AR54, P90) dan butir 196 lewat
@@ -254,7 +255,7 @@ sekitar 112 sampai 165 MB RAM, build memuncak sekitar 2 GB.
   Per 31 Oktober 2026 API contributors hanya memuat `Mr-Gahara`; yang
   tertinggal panel Contributors halaman repo dan commit `68cd7da` yang
   diganti `8b5ad0f` (`inti/cara-kerja.md`, Atribusi commit).
-- Folder `tests/` (272 berkas per 20 November 2026) masih ikut di repo publik GitHub, termasuk
+- Folder `tests/` (310 berkas terlacak per 1 Desember 2026) masih ikut di repo publik GitHub, termasuk
   kredensial uji. Rencananya (pemilik proyek, 7 November 2026, dicatat
   sebagai utang): isi `tests/` dipindah ke repo privat terpisah, misalnya
   `Mr-Gahara/frontend-web-tests`; di `frontend-web`, `tests/` masuk

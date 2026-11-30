@@ -48,8 +48,19 @@ tidak memunculkan butir baru (PW32). Catatan B390 di
 belum diuji di browser: kini terbukti lewat uji lokal, dan tautan akun laman
 menjadi `<a>` (`7fb0371`, LU7a `modul/ui-ux.md`).
 
+**Keadaan 1 Desember 2026:** sebelas butir lama `kontrak/temuan.md` yang
+kolom statusnya masih "Dilaporkan" (21, 27, 67, 73, 92, 96, 99, 101 sampai
+103, dan 111) dicocokkan dengan kode backend `d4b8967` (PW33): sepuluh
+sudah diperbaiki backend, dan butir 21 kini tertulis sebagai kontrak di
+`docs/api/payload/pengajuanStok.md` backend. Tidak ada butir baru. Satu
+catatan dokumentasi backend: baris Utang "Klien belum memakai jam
+operasional toko (AR19)" di `docs/pengembangan/status/ridho.md` masih
+menyebut penyambungannya pekerjaan web, padahal langkah jam buka web
+tersambung ke `jamOperasional` sejak `46d90e1` (16 November 2026, JB8a,
+B331), juga di Profil Toko; barisnya dapat ditutup.
+
 ## Prioritas seluruh laporan terbuka
 
 | Prioritas | Butir | Pemilik | Dampak |
 |---|---|---|---|
-| - | Tidak ada butir terbuka per 29 November 2026 | - | - |
+| - | Tidak ada butir terbuka per 1 Desember 2026 | - | - |
