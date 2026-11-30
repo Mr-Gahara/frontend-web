@@ -36,17 +36,21 @@ export function TombolAkun({
     );
   }
 
+  // Tautan tamu berupa <a> biasa, bukan <Link>: di domain utama (backend B390) path selain laman
+  // dialihkan Caddy ke domain web, sehingga prefetch dan navigasi klien Next.js mengambil RSC
+  // lintas asal yang ditolak CORS lalu jatuh ke navigasi penuh. Buka dashboard tetap <Link>,
+  // karena hanya tampil bila sesi pulih, yaitu di domain web (PW32).
   const cobaGratis = (
-    <Link href="/daftar" className={utama}>
+    <a href="/daftar" className={utama}>
       Coba gratis
-    </Link>
+    </a>
   );
   if (varian === "navbar") {
     return (
       <div className={className}>
-        <Link href="/login" className={cn(DASAR, "h-8 bg-gading px-3 text-navy outline-gading sm:h-11 sm:bg-transparent sm:px-5 sm:text-gading sm:hover:text-karamel")}>
+        <a href="/login" className={cn(DASAR, "h-8 bg-gading px-3 text-navy outline-gading sm:h-11 sm:bg-transparent sm:px-5 sm:text-gading sm:hover:text-karamel")}>
           Masuk
-        </Link>
+        </a>
         <span className="hidden sm:contents">{cobaGratis}</span>
       </div>
     );
@@ -54,9 +58,9 @@ export function TombolAkun({
   return (
     <div className={className}>
       {cobaGratis}
-      <Link href="/login" className={cn(DASAR, "border border-gading/60 text-gading outline-gading hover:bg-gading/10")}>
+      <a href="/login" className={cn(DASAR, "border border-gading/60 text-gading outline-gading hover:bg-gading/10")}>
         Masuk
-      </Link>
+      </a>
     </div>
   );
 }

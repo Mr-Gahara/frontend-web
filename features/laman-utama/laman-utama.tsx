@@ -238,10 +238,11 @@ function Kaki() {
           </nav>
           <nav aria-label="Akun" className="flex flex-col gap-2.5 text-besar md:gap-3">
             <strong className="text-kecil uppercase tracking-[0.06em] md:text-isi">Akun</strong>
+            {/* <a>, bukan <Link>: lihat TombolAkun (domain utama, backend B390, PW32). */}
             {akun.map((n) => (
-              <Link key={n.href} href={n.href} className={cn("self-start", TAUTAN)}>
+              <a key={n.href} href={n.href} className={cn("self-start", TAUTAN)}>
                 {n.label}
-              </Link>
+              </a>
             ))}
           </nav>
         </div>
