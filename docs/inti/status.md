@@ -39,10 +39,15 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 30 November 2026, sesudah PW31)
+### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW33)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah).
+PW33 selesai (`d22f96c`, dokumen saja): sebelas butir lama
+`kontrak/temuan.md` yang statusnya masih "Dilaporkan" dicocokkan dengan
+kode backend `d4b8967` dan ditutup, empat aturan `kontrak/payload.md`
+dikoreksi, dan baris Utang AR19 backend yang usang dicatat di
+`referensi/laporan-untuk-backend.md`; tidak ada butir backend baru.
 Backend `ridho` lokal maju 18 commit dari `7ca1e9c` ke `d4b8967`
 (30 November 2026, AR32 dan AR59 sampai AR64, B388 sampai B390):
 produksi di VPS, backup B2, masa tenggang akun admin null, dan laman di
@@ -114,10 +119,11 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW32`, satu paket per sesi lewat
+`PW01` sampai `PW33`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada; PW01 sampai PW32 selesai. PW31 (`4f9fbbd`):
+1. **Sekarang:** tidak ada; PW01 sampai PW33 selesai. PW33 (`d22f96c`):
+   status butir lama temuan dan dokumen tertinggal sinkron. PW31 (`4f9fbbd`):
    suite penuh 30 November 2026 malam terhadap backend `d4b8967`, 841
    lolos dari 841 tanpa flaky. PW32
    (`7fb0371`): pemetaan backend `d4b8967`, tautan akun laman berupa

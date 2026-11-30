@@ -73,7 +73,7 @@ tetap `AR`, `B`, dan `P`.
 | PW30 | Langkah sesudah tarik backend `7ca1e9c` dan pemetaan B387 | Sekarang | Selesai | `60f4d0b` |
 | PW31 | Suite e2e penuh terhadap backend `d4b8967` (dependensi R30, AR63, AR60) | Menunggu izin | Selesai | `4f9fbbd` |
 | PW32 | Langkah sesudah tarik backend `d4b8967` dan pemetaan B388 sampai B390 | Sekarang | Selesai | `7fb0371` |
-| PW33 | Status butir lama temuan dan dokumen yang tertinggal sinkron | Sekarang | Belum | |
+| PW33 | Status butir lama temuan dan dokumen yang tertinggal sinkron | Sekarang | Selesai | `d22f96c` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -441,6 +441,23 @@ README deploy web (`4ec5ffb`), B389 tanpa pekerjaan web (tabel di bawah),
 dan B390 lewat tautan akun laman berupa `<a>` (LU7a, `modul/ui-ux.md`),
 dengan image `7fb0371` di produksi. Rincian di
 `referensi/keputusan-penyesuaian-backend.md` (`d4b8967`).
+
+### PW33: status butir lama temuan dan dokumen tertinggal
+
+Selesai 1 Desember 2026 (`d22f96c`), dokumen saja, dari pemeriksaan
+`/sisa-frontend-web` hari yang sama. Sebelas butir `kontrak/temuan.md`
+yang statusnya masih "Dilaporkan" dicocokkan dengan kode backend
+`ridho` `d4b8967`: 67 dan 73 tertutup di AR5 (`54c6c0b`, `93a59d6`), 92
+lewat B41, 96 di `yoga` `8e9ed38`, 99, 101, dan 103 lewat B156 sampai
+B158, 102 lewat B157 dan B203, 111 lewat B150, 27 `Selesai` di AR30,
+dan 21 tertutup sebagai kontrak tertulis backend. Empat aturan
+`kontrak/payload.md` dikoreksi (pajak, PIN lama, izin tenant, nama
+toko). Baris Utang AR19 di `status/ridho.md` backend yang masih menyebut
+penyambungan jam operasional pekerjaan web dicatat di
+`referensi/laporan-untuk-backend.md`. Juga dibetulkan: kalimat AR59 di
+`inti/status.md`, jumlah berkas `tests/`, pembuka antrean ini, dan
+tanggal tabel prioritas laporan. Butir 48 (multi-outlet) dan 31 (tim
+aplikasi) tetap terbuka.
 
 ## Perubahan backend tanpa pekerjaan web
 

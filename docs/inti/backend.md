@@ -402,6 +402,14 @@ dicocokkan dengan daftar laporan di bawah dan dengan
 `docs/pengembangan/klien.md` backend. Bila tidak ada temuan baru maupun
 pembuktian baru, tidak ada laporan yang dibuat.
 
+Status butir `kontrak/temuan.md` ikut ditutup saat backend memperbaikinya,
+dan dicocokkan dengan kode, bukan hanya dengan nomor web di
+`docs/pengembangan/klien.md`: perbaikan sering tercatat dengan label B
+atau AR tanpa nomor butir web, sehingga kolom status tertinggal. Pada
+1 Desember 2026 sebelas butir (PW33) masih "Dilaporkan" walau sudah
+diperbaiki sejak Oktober; `git log -S'<potongan kode>' -- <berkas>` di
+backend menemukan commit perbaikannya, misalnya `VALID_TIPE` butir 96.
+
 Label B ditulis di kode, commit, dan laporan hanya setelah dicocokkan
 dengan barisnya di `docs/pengembangan/klien.md` backend. Paginasi stock
 adjustment sempat ditulis B105 di `98054b8`, padahal B105 milik surat
