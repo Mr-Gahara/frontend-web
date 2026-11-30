@@ -12,18 +12,15 @@ riwayat baseline dan utang yang lunas di `arsip/riwayat-pengujian.md`.
 
 ## Baseline
 
-**Suite penuh 28 November 2026 sore** (web `fd7a60d`, backend `ridho`
-lokal `c4aae0d`, pukul 16.06 sampai 17.20 WIB, penutup PW27, PW28):
-vitest 1359 lolos dari 159 berkas, dan e2e 838 lolos dan 3 gagal dari
-841 dalam 73,9 menit, tanpa dilewati. Termasuk spec ber-OTP. Ketiganya
-pola RG4a yang dilewatkan pemindaian PW27 (login ulang sesudah pembungkus
-panah `masukSebagai` di `tests/helpers/terkunci-uji.ts`):
-`keuangan/struk-tutup-kasir-alur`, `pengaturan/kelola-metode-pembayaran`
-skenario tanpa `read-akunkas`, dan `reservasi/daftar/tandai-selesai`
-B347. Lima titik di empat spec kini memakai `masukUlang` (`388938d`).
-Harapan spec tidak berubah. Sesudah perbaikan, `kelola-metode-pembayaran`
-10 lolos dari 10, dan keempat skenario yang disentuh 12 lolos dari 12
-dengan `--repeat-each 3`.
+**Suite penuh 30 November 2026 malam** (web `54fa5ba`, backend `ridho`
+lokal `d4b8967`, pukul 18.55 sampai 19.53 WIB, PW31): vitest 1359 lolos
+dari 159 berkas, dan e2e 841 lolos dari 841 dalam 57,3 menit, tanpa
+gagal, flaky, maupun dilewati. Termasuk spec ber-OTP. Membuktikan dari
+sisi web kenaikan dependensi runtime backend (R30), keep-alive server
+(AR60), dan masa tenggang admin null (AR63, migrasi `tenggangAdmin.js`
+sudah diterapkan ke basis data lokal). Tumpukan uji performa
+`tachyon-perf-*` dihentikan selama run. Tidak ada perubahan kode atau
+harapan spec.
 
 Baseline 16 dan 17 November 2026, dari penyesuaian backend `4a19be8`
 sampai suite penuh per penyesuaian backend `3570bd4`, dan baseline
@@ -34,8 +31,9 @@ penyesuaian backend `ridho` `b5b367a` (21 Oktober 2026), dipindah ke
 kontrak sampai utang pengujian per kelompok, dipindah ke arsip yang sama
 pada 24 November 2026, suite penuh 24 dan 25 November 2026 pada
 26 November 2026, suite penuh 26 November 2026 pada 27 November 2026,
-suite penuh 27 November 2026 pada 28 November 2026, dan suite penuh
-28 November 2026 pagi dan siang pada hari yang sama; yang tersisa di
+suite penuh 27 November 2026 pada 28 November 2026, suite penuh
+28 November 2026 pagi dan siang pada hari yang sama, dan suite penuh
+28 November 2026 sore pada 30 November 2026; yang tersisa di
 atas hanya suite penuh terbaru.
 
 ## Kredensial uji

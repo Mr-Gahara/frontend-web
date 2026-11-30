@@ -90,7 +90,21 @@ Suite penuh 24 November 2026 dipindah dari `inti/pengujian.md` pada
 28 November 2026 pagi; suite penuh 28 November 2026 pagi dipindah pada
 siang harinya, digantikan suite penuh 28 November 2026 siang; suite penuh
 28 November 2026 siang dipindah pada sore harinya, digantikan suite penuh
-28 November 2026 sore.
+28 November 2026 sore; suite penuh 28 November 2026 sore dipindah pada
+30 November 2026, digantikan suite penuh 30 November 2026 malam (PW31).
+
+**Suite penuh 28 November 2026 sore** (web `fd7a60d`, backend `ridho`
+lokal `c4aae0d`, pukul 16.06 sampai 17.20 WIB, penutup PW27, PW28):
+vitest 1359 lolos dari 159 berkas, dan e2e 838 lolos dan 3 gagal dari
+841 dalam 73,9 menit, tanpa dilewati. Termasuk spec ber-OTP. Ketiganya
+pola RG4a yang dilewatkan pemindaian PW27 (login ulang sesudah pembungkus
+panah `masukSebagai` di `tests/helpers/terkunci-uji.ts`):
+`keuangan/struk-tutup-kasir-alur`, `pengaturan/kelola-metode-pembayaran`
+skenario tanpa `read-akunkas`, dan `reservasi/daftar/tandai-selesai`
+B347. Lima titik di empat spec kini memakai `masukUlang` (`388938d`).
+Harapan spec tidak berubah. Sesudah perbaikan, `kelola-metode-pembayaran`
+10 lolos dari 10, dan keempat skenario yang disentuh 12 lolos dari 12
+dengan `--repeat-each 3`.
 
 **Suite penuh 28 November 2026 siang** (web `5085336`, backend `ridho`
 lokal `c4aae0d`, pukul 12.57 sampai 13.54 WIB, penutup putaran PW24 dan
