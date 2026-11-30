@@ -68,6 +68,7 @@ tetap `AR`, `B`, dan `P`.
 | PW29 | Kartu Laporan Tutup Kasir kembali berpadding (TH1a) | Sekarang | Selesai | `a3993f3` |
 | PW30 | Langkah sesudah tarik backend `7ca1e9c` dan pemetaan B387 | Sekarang | Selesai | `60f4d0b` |
 | PW31 | Suite e2e penuh terhadap backend `7ca1e9c` (dependensi R30) | Menunggu izin | Belum | |
+| PW32 | Langkah sesudah tarik backend `d4b8967` dan pemetaan B388 sampai B390 | Sekarang | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -428,6 +429,17 @@ dijalankan bersamaan dengan run ulang uji performa AR59 backend
 CPU di mesin yang sama. Kegagalan diperbaiki lalu dibuktikan per berkas,
 seperti PW28.
 
+### PW32: langkah sesudah tarik backend `d4b8967`
+
+Belum. Backend `main` dan `ridho` maju 18 commit dari `7ca1e9c` ke
+`d4b8967` (29 dan 30 November 2026, AR32 dan AR59 sampai AR64): produksi
+di VPS, backup B2, masa tenggang akun admin, dan laman di domain utama.
+Petakan B388 (alamat produksi; README deploy web sudah diperbarui
+30 November 2026), B389 (`masaTenggangHari` null untuk akun admin), dan
+B390 (laman di `tachyonpos.com`; tautan `/login` dan `/daftar` laman
+dialihkan ke `app`, perilaku `<Link>` lintas asal belum diuji di browser,
+tautan absolut ke `app` opsional) seperti PW30.
+
 ## Perubahan backend tanpa pekerjaan web
 
 Diperiksa 26 November 2026 terhadap kode web `82b24c1`:
@@ -462,7 +474,6 @@ Tidak masuk antrean sampai keadaannya berubah:
   Kirim Barang (AR10a), lokasi beban (LR1a), dan cakupan penjualan
   (`inti/status.md`, Utang kecil).
 - **Aplikasi kasir rilis**: tombol Buka aplikasi (`modul/setup-akun.md`).
-- **VPS siap**: sisa Persiapan produksi (`inti/status.md`).
 - **Struk dapur** (pasca-MVP): backend AR52 `Perlu diputuskan`, tujuh
   keputusan terbuka di `referensi/rencana-struk-dapur.md`.
 - **Nomor WhatsApp admin Langganan** (LG1a).

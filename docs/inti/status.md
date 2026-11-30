@@ -103,10 +103,11 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW31`, satu paket per sesi lewat
+`PW01` sampai `PW32`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada; PW01 sampai PW30 selesai. PW30 (`60f4d0b`):
+1. **Sekarang:** PW32, langkah sesudah tarik backend `d4b8967` (produksi,
+   B388 sampai B390). PW01 sampai PW30 selesai. PW30 (`60f4d0b`):
    pemetaan backend `7ca1e9c` tanpa pekerjaan web, B387 di tabel perubahan
    backend tanpa pekerjaan web. PW29 (`a3993f3`):
    kartu Laporan Tutup Kasir kembali berpadding di layout Keuangan
@@ -135,11 +136,10 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 5. **Ditunda sampai keadaan tertentu:** multi-outlet (jurnal stok,
    Kirim Barang, beban per lokasi, cakupan penjualan; bagian Utang kecil
    di bawah), aplikasi kasir rilis (tombol Buka aplikasi,
-   `modul/setup-akun.md`), VPS siap (Persiapan produksi di bawah), dan
-   pasca-MVP (struk dapur). Nomor WhatsApp admin halaman Langganan ditunda
-   (LG1a, 26 November 2026; `NOMOR_WA_ADMIN` kosong di
-   `features/langganan/data.ts`). Foto profil tidak dipakai (PF9a,
-   26 November 2026).
+   `modul/setup-akun.md`), dan pasca-MVP (struk dapur). Nomor WhatsApp
+   admin halaman Langganan ditunda (LG1a, 26 November 2026;
+   `NOMOR_WA_ADMIN` kosong di `features/langganan/data.ts`). Foto profil
+   tidak dipakai (PF9a, 26 November 2026).
 
 Riwayat keadaan sebelum 24 November 2026 ada di
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 20 dan
@@ -213,32 +213,24 @@ backend menerima catatan per item.
 
 ## Utang kecil yang tertunda
 
-### Persiapan produksi di VPS
+### Produksi di VPS
 
-Frontend ditempatkan di VPS yang sama dengan backend, di belakang Caddy
-backend, dengan subdomain sendiri: `/api/*` diteruskan Caddy langsung ke
-backend, sisanya ke container frontend; domain API tetap untuk aplikasi
-Flutter (pemilik proyek, 7 November 2026). Syarat dari pemilik proyek:
-lebih cepat dan efisien dengan tampilan dan hasil yang sama. Yang sudah
-selesai:
+Produksi berjalan sejak 30 November 2026 (backend AR62): web di
+`https://app.tachyonpos.com`, laman pengenalan di `https://tachyonpos.com`
+(`www` dialihkan ke sana, path selain laman dialihkan ke `app`; backend
+B390), API aplikasi di `https://api.tachyonpos.com`. Frontend berjalan
+sebagai container di VPS yang sama, di belakang Caddy backend, dengan
+image yang dibangun di laptop dan dikirim lewat `deploy/kirimFrontend.sh`
+repo backend; VPS tidak pernah membangunnya. Commit web di produksi:
+`a5d3946`. Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
+backend (`deploy/RUNBOOK.md`).
 
-- `output: "standalone"` di `next.config.ts`; `npm run build` menyalin
-  `public` dan `.next/static`, dan `npm start` menjalankan
-  `.next/standalone/server.js`. Dev server dan e2e tetap `next dev`.
-- `Dockerfile`, `.dockerignore`, `deploy/Caddyfile.web`,
-  `deploy/compose.web.yml`, dan `deploy/README.md`. Image dibangun dan
-  container sehat (user `node`, sekitar 56 MB RAM); Caddyfile lolos
-  `caddy validate`.
-- Grafik dashboard outlet dimuat terpisah lewat `next/dynamic`, dengan
-  unduhan dimulai saat panel dipasang: muatan awal dashboard turun dari
-  449 menjadi 356 KB gzip, dan `tests/e2e/dashboard` 12 lolos.
-
-Sisa, dikerjakan pemilik proyek di repo backend saat VPS siap
-(`deploy/README.md`, Langkah sekali): blok Caddy web, service `frontend`
-di compose, `WEB_DOMAIN`, domain web di `CORS_ORIGINS`, dan bagian
-Arsitektur `deploy/RUNBOOK.md` yang masih mencatat frontend di Vercel.
-Ukuran pada 7 November 2026: server produksi sekitar 112 sampai 165 MB
-RAM, build memuncak sekitar 2 GB.
+Yang menjadi dasarnya (7 November 2026): `output: "standalone"` di
+`next.config.ts`, `Dockerfile` dan `.dockerignore`, serta grafik dashboard
+outlet lewat `next/dynamic` (muatan awal 449 menjadi 356 KB gzip).
+`deploy/Caddyfile.web` dan `deploy/compose.web.yml` dihapus 30 November
+2026 karena isinya sudah berada di repo backend. Ukuran: server produksi
+sekitar 112 sampai 165 MB RAM, build memuncak sekitar 2 GB.
 
 ### Utang kecil dari kerapian repo
 

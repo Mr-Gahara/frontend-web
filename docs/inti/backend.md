@@ -39,12 +39,15 @@ aktif bersaldo yang bukan sisa uji E2E, bukan baris pertama daftar, dan
 keluaran mode tinjaunya diperiksa sebelum mode kirim: pada 28 Oktober
 2026 baris pertama ternyata akun E2E nonaktif bersaldo 0.
 
-Data development adalah data pengujian; belum ada produksi (pemilik
-proyek, 21 September 2026). Yang dijaga adalah kebenaran alur dan aturan,
-bukan isi datanya: spec dan skrip boleh membuat, mengubah, dan membatalkan
-data, dan data cacat yang ditemukan dinilai sebagai sisa pengujian. Skrip
-yang mengubah data tetap punya mode tinjau, dan perubahannya dicatat di
-laporan untuk tim backend bila menyangkut bukti temuan.
+Data development adalah data pengujian (pemilik proyek, 21 September
+2026). Produksi berjalan sejak 30 November 2026
+(`https://app.tachyonpos.com`): spec e2e, skrip data, dan helper web hanya
+diarahkan ke backend lokal, tidak pernah ke produksi (pemilik proyek, 30
+November 2026). Yang dijaga adalah kebenaran alur dan aturan, bukan isi
+datanya: spec dan skrip boleh membuat, mengubah, dan membatalkan data, dan
+data cacat yang ditemukan dinilai sebagai sisa pengujian. Skrip yang
+mengubah data tetap punya mode tinjau, dan perubahannya dicatat di laporan
+untuk tim backend bila menyangkut bukti temuan.
 
 Untuk menilai apakah sebuah perilaku backend disengaja, lihat riwayatnya. Pada
 modul produk, `blame` menunjukkan bahwa pemeriksaan resep yang berbeda di

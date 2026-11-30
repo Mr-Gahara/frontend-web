@@ -1,85 +1,66 @@
-# Deploy frontend web ke VPS
+# Deploy frontend web
 
-Frontend berjalan di VPS yang sama dengan backend, sebagai satu container di
-belakang Caddy milik stack backend (keputusan pemilik proyek, 7 November
-2026). Panduan VPS, DNS, backup, dan update backend tetap di
-`deploy/RUNBOOK.md` repo backend; berkas ini hanya menambahkan frontend.
+Produksi berjalan sejak 30 November 2026 di VPS yang sama dengan backend,
+sebagai container `frontend` di belakang Caddy milik stack backend
+(keputusan pemilik proyek 7 November 2026, backend AR62). Seluruh
+konfigurasi produksi ada di repo backend: `docker-compose.prod.yml`,
+`deploy/Caddyfile`, `deploy/kirimFrontend.sh`, dan `deploy/RUNBOOK.md`
+(bagian 1, 4, 5.6, 7, dan 8.1). Berkas ini hanya ringkasan untuk sisi web.
+
+| Domain | Isi |
+|---|---|
+| `https://app.tachyonpos.com` (`WEB_DOMAIN`) | Seluruh web. `/api/*` diteruskan Caddy langsung ke `backend:4000`, sisanya ke `frontend:3000` |
+| `https://tachyonpos.com` (`LANDING_DOMAIN`) | Hanya laman pengenalan `/` beserta `/_next/*` dan `/favicon.ico`. Path lain dialihkan 308 ke `app` dengan path dan query utuh, `/api/*` dijawab Caddy 401 tanpa ke backend (backend B390) |
+| `https://www.tachyonpos.com` | Dialihkan 308 ke `tachyonpos.com` |
+| `https://api.tachyonpos.com` (`API_DOMAIN`) | API untuk aplikasi Flutter |
+
+Login dan aplikasi hanya di `app`: web dan API satu asal, sehingga browser
+tidak butuh CORS lintas domain dan cookie `refreshToken` tetap cookie pihak
+pertama. Rewrite `/api` di `next.config.ts` hanya dipakai di development.
 
 | Komponen | Keterangan |
 |---|---|
-| Domain web | Misalnya `app.domainkamu.id`. `/api/*` diteruskan Caddy langsung ke `backend:4000`; sisanya ke `frontend:3000` |
-| Domain API | `API_DOMAIN` (misalnya `api.domainkamu.id`) tetap untuk aplikasi Flutter, tidak berubah |
-| frontend | Next.js 16 output standalone, Node 22, port 3000 di jaringan internal |
-| Sumber daya | Sekitar 165 MB RAM saat berjalan; build memuncak sekitar 2 GB (diukur 7 November 2026) |
+| Image | `pos-frontend:<commit web>` dan `latest`, Next.js output standalone, Node 22, user `node` |
+| Sumber daya | Sekitar 165 MB RAM saat berjalan; build memuncak sekitar 2 GB (7 November 2026) |
+| Commit di produksi | `a5d3946` (dikirim 29 November 2026) |
 
-Web dan API satu asal, sehingga browser tidak butuh CORS lintas domain dan
-cookie `refreshToken` tetap cookie pihak pertama. Rewrite `/api` di
-`next.config.ts` hanya dipakai di development.
+## Rilis
 
-## Berkas
+VPS tidak pernah membangun frontend (backend AR61, RUNBOOK 5.6). Image
+dibangun di laptop dari commit repo web yang bersih, lalu dikirim lewat SSH
+dengan skrip repo backend:
 
-- `Dockerfile` dan `.dockerignore` di akar repo: image frontend.
-- `deploy/Caddyfile.web`: blok situs web untuk Caddyfile backend.
-- `deploy/compose.web.yml`: service `frontend` dan dua perubahan service
-  `caddy` untuk `docker-compose.prod.yml` backend.
+```bash
+# di laptop, dari repo backend; repo web harus bersih
+deploy/kirimFrontend.sh ~/Documents/frontend-web deploy@191.222.32.193
+```
 
-## Langkah sekali (di VPS, setelah stack backend berjalan)
+Skrip memberi tag commit web dan `latest`; `latest` sebelumnya disimpan
+sebagai `pos-frontend:sebelum-<waktu>`. Lalu di VPS:
 
-1. DNS: record `A` untuk domain web ke IP VPS, aktif sebelum Caddy dijalankan
-   ulang (sertifikat diterbitkan lewat port 80).
-2. Ambil kode:
+```bash
+cd /opt/pos-backend
+dc() { docker compose -f docker-compose.prod.yml --env-file deploy/.env.production "$@"; }
+dc up -d frontend
+dc ps frontend
+```
 
-   ```bash
-   sudo mkdir -p /opt/pos-frontend && sudo chown deploy:deploy /opt/pos-frontend
-   git clone https://github.com/Mr-Gahara/frontend-web.git /opt/pos-frontend
-   ```
-
-3. Di repo backend (`/opt/pos-backend`), diubah oleh pemilik repo backend:
-   - salin isi `deploy/Caddyfile.web` ke bawah `deploy/Caddyfile`;
-   - salin service `frontend` dari `deploy/compose.web.yml` ke
-     `docker-compose.prod.yml`, lalu tambahkan `depends_on` frontend dan
-     `WEB_DOMAIN` ke service `caddy`;
-   - di `deploy/.env.production`, tambahkan `WEB_DOMAIN=app.domainkamu.id`
-     dan pastikan `CORS_ORIGINS` memuat `https://app.domainkamu.id`.
-     Browser tetap mengirim header `Origin` pada POST walau satu asal, dan
-     backend menolak origin yang tidak terdaftar;
-   - perbarui `deploy/RUNBOOK.md` bagian Arsitektur, yang masih mencatat
-     frontend di Vercel.
-4. Jalankan:
-
-   ```bash
-   cd /opt/pos-backend
-   dc() { docker compose -f docker-compose.prod.yml --env-file deploy/.env.production "$@"; }
-   dc config --quiet && echo "compose valid"
-   dc up -d --build frontend caddy
-   dc ps
-   ```
+Rollback: `docker tag pos-frontend:sebelum-<waktu> pos-frontend:latest` lalu
+`dc up -d frontend`, atau paku tag lewat `FRONTEND_TAG` di
+`deploy/.env.production` backend (kosong berarti `latest`).
 
 ## Verifikasi
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}\n" https://app.domainkamu.id/login     # 200
-curl -s -o /dev/null -w "%{http_code}\n" https://app.domainkamu.id/api/tenant  # 401, dijawab backend
-dc logs caddy | grep -i certificate
+curl -s -o /dev/null -w "%{http_code}\n" https://app.tachyonpos.com/login       # 200
+curl -s -o /dev/null -w "%{http_code}\n" https://app.tachyonpos.com/api/tenant  # 401, dijawab backend
+curl -s -o /dev/null -w "%{http_code}\n" https://tachyonpos.com/                # 200, laman pengenalan
+curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://tachyonpos.com/login  # 308 ke app
 ```
 
 `/api/tenant` tanpa token dijawab 401 oleh backend, tanda `/api/*` sampai ke
-backend.
-
-## Update rutin
-
-```bash
-cd /opt/pos-frontend && git log --oneline -1 && git pull
-cd /opt/pos-backend
-docker tag pos-frontend:latest pos-frontend:sebelum-$(date +%Y%m%d%H%M)
-dc up -d --build frontend
-dc ps
-```
-
-Build memakai sekitar 2 GB RAM; di VPS 4 GB dengan swap 2 GB (RUNBOOK 3.3)
-jalankan di luar jam operasional outlet. Rollback:
-`docker tag pos-frontend:sebelum-<tanggal> pos-frontend:latest` lalu
-`dc up -d --no-build frontend`.
+backend. Ketersediaan `app/login` dipantau UptimeRobot tiap 5 menit
+(RUNBOOK backend bagian 10).
 
 ## Menjalankan build produksi di lokal
 
