@@ -1,8 +1,8 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient, type UseMutationOptions } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/queryKeys";
-import { isNotFound } from "@/lib/api/error";
 import { pengajuanStokApi } from "./api";
 import type { PayloadPengajuan } from "./payload";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 /**
  * Satu halaman pengajuan stok dari server (B104, B108, B109, B110). params
@@ -29,7 +29,7 @@ export function usePengajuanStok(id: string) {
     queryKey: queryKeys.pengajuanStok.detail(id),
     queryFn: () => pengajuanStokApi.detail(id),
     enabled: id !== "",
-    retry: (jumlah, err) => !isNotFound(err) && jumlah < 3,
+    retry: ulangKecuali4xx(3),
     refetchOnMount: "always",
   });
 }

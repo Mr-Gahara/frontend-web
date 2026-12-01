@@ -3,8 +3,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { metodePembayaranApi } from "./api";
 import { queryKeys } from "@/lib/queryKeys";
-import { isNotFound } from "@/lib/api/error";
 import type { MetodePembayaranBaru, PerubahanMetodePembayaran } from "@/types/metodePembayaran";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 /** Callback halaman untuk toast dan navigasi, sama dengan akun kas dan penjualan (butir 13). */
 type Callback = { onSuccess?: () => void; onError?: (err: unknown) => void };
@@ -30,7 +30,7 @@ export function useMetodePembayaran(id: string | undefined) {
     queryFn: () => metodePembayaranApi.detail(id as string),
     enabled: !!id,
     refetchOnMount: "always",
-    retry: (jumlah, galat) => !isNotFound(galat) && jumlah < 3,
+    retry: ulangKecuali4xx(3),
   });
 }
 

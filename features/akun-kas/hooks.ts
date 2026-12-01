@@ -4,7 +4,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 import { akunKasApi, type PayloadUbahAkunKas } from "./api";
 import { filterServerMutasi, paramPeriodeMutasi, type FilterMutasi } from "./mutasi";
 import { queryKeys } from "@/lib/queryKeys";
-import { isNotFound } from "@/lib/api/error";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 /**
  * Daftar akun kas tenant, dipakai halaman keuangan, kartu ringkasan,
@@ -29,7 +29,7 @@ export function useAkunKas(id: string) {
     queryFn: () => akunKasApi.detail(id),
     enabled: id !== "",
     refetchOnMount: "always",
-    retry: (jumlah, galat) => !isNotFound(galat) && jumlah < 3,
+    retry: ulangKecuali4xx(3),
   });
 }
 

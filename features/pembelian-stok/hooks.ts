@@ -15,6 +15,7 @@ import { pesanError } from "@/lib/api/error";
 import { pembelianStokApi } from "./api";
 import { ruangDariPembelian, urlDetailPembelian } from "./ruang";
 import { BATAS_SUPPLIER_TERATAS } from "./ringkasan";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 /** Callback halaman untuk toast, dialog, dan navigasi (keputusan rancangan butir 13). */
 type Callback<T = void> = { onSuccess?: (hasil: T) => void; onError?: (err: unknown) => void };
@@ -58,7 +59,7 @@ export function usePembelianStok(id: string) {
     queryKey: queryKeys.pembelianStok.detail(id),
     queryFn: () => pembelianStokApi.detail(id),
     refetchOnMount: "always",
-    retry: (hitungan, err) => !isNotFound(err) && hitungan < 3,
+    retry: ulangKecuali4xx(3),
   });
 }
 

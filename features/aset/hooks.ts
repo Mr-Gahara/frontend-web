@@ -13,9 +13,9 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { asetApi } from "./api";
-import { isNotFound } from "@/lib/api/error";
 import { queryKeys } from "@/lib/queryKeys";
 import type { AsetPayload } from "@/types/aset";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 export function useDaftarAset() {
   return useQuery({
@@ -31,7 +31,7 @@ export function useAset(id: string | null) {
     queryKey: queryKeys.aset.detail(id ?? ""),
     queryFn: () => asetApi.detail(id ?? ""),
     enabled: !!id,
-    retry: (jumlah, galat) => !isNotFound(galat) && jumlah < 3,
+    retry: ulangKecuali4xx(3),
   });
 }
 

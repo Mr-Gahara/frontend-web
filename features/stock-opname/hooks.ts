@@ -6,10 +6,10 @@ import {
   type UseMutationOptions,
 } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/queryKeys";
-import { isNotFound } from "@/lib/api/error";
 import { stockOpnameApi } from "./api";
 import type { ItemHitungan } from "./payload";
 import type { CreateOpnameRequest, StockOpname } from "@/types/stockOpname";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 /**
  * Satu halaman stock opname dari server. params null berarti cakupan lokasi
@@ -31,7 +31,7 @@ export function useStockOpname(id: string) {
     queryKey: queryKeys.stockOpname.detail(id),
     queryFn: () => stockOpnameApi.detail(id),
     enabled: !!id,
-    retry: (jumlah, err) => !isNotFound(err) && jumlah < 3,
+    retry: ulangKecuali4xx(3),
   });
 }
 

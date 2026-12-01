@@ -14,9 +14,9 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { tipeAsetApi } from "./api";
-import { isNotFound } from "@/lib/api/error";
 import { queryKeys } from "@/lib/queryKeys";
 import type { TipeAsetPayload } from "@/types/tipeAset";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 export function useDaftarTipeAset() {
   return useQuery({
@@ -31,7 +31,7 @@ export function useTipeAset(id: string | null) {
     queryKey: queryKeys.tipeAset.detail(id ?? ""),
     queryFn: () => tipeAsetApi.detail(id ?? ""),
     enabled: !!id,
-    retry: (jumlah, galat) => !isNotFound(galat) && jumlah < 3,
+    retry: ulangKecuali4xx(3),
   });
 }
 

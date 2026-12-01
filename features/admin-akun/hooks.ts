@@ -20,7 +20,8 @@ import type {
   UbahPlanPayload,
 } from "@/types/adminAkun";
 import { adminAkunApi } from "./api";
-import { akunTidakAda, paramJumlahAkun, type FilterStatusAkun } from "./tampilan";
+import { paramJumlahAkun, type FilterStatusAkun } from "./tampilan";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 /** Callback halaman (toast, pengalihan). Invalidasi diurus hook. */
 type OpsiMutasi<H, V> = Pick<UseMutationOptions<H, Error, V>, "onSuccess" | "onError">;
@@ -63,7 +64,7 @@ export function useAkun(id: string | undefined) {
     queryFn: () => adminAkunApi.detail(id!),
     enabled: Boolean(id),
     refetchOnMount: "always",
-    retry: (jumlah, err) => !akunTidakAda(err) && jumlah < 3,
+    retry: ulangKecuali4xx(3),
   });
 }
 

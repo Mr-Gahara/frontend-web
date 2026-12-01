@@ -15,9 +15,9 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { tarifApi } from "./api";
-import { isNotFound } from "@/lib/api/error";
 import { queryKeys } from "@/lib/queryKeys";
 import type { TarifPayload } from "@/types/tarif";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 export function useDaftarTarif() {
   return useQuery({
@@ -33,7 +33,7 @@ export function useTarif(id: string | null) {
     queryFn: () => tarifApi.detail(id ?? ""),
     enabled: !!id,
     refetchOnMount: "always",
-    retry: (jumlah, galat) => !isNotFound(galat) && jumlah < 3,
+    retry: ulangKecuali4xx(3),
   });
 }
 

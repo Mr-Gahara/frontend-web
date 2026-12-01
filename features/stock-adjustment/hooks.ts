@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { isNotFound } from "@/lib/api/error";
 import { queryKeys } from "@/lib/queryKeys";
 import { stockAdjustmentApi } from "./api";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 /**
  * Satu halaman stock adjustment dari server (B106, B108, B109). params null
@@ -23,6 +23,6 @@ export function useStockAdjustment(id: string) {
     queryKey: queryKeys.stockAdjustment.detail(id),
     queryFn: () => stockAdjustmentApi.detail(id),
     enabled: Boolean(id),
-    retry: (jumlah, galat) => !isNotFound(galat) && jumlah < 3,
+    retry: ulangKecuali4xx(3),
   });
 }

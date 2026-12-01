@@ -11,9 +11,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { absensiApi } from "./api";
 import { useLokasiRuang } from "@/features/inventaris/hooks";
-import { isForbidden } from "@/lib/api/error";
 import { queryKeys } from "@/lib/queryKeys";
 import { keTanggalLokal } from "@/lib/waktu";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 export function useMonitoringAbsensi(
   tanggal: Date,
@@ -28,7 +28,7 @@ export function useMonitoringAbsensi(
     queryFn: () => absensiApi.monitoring(tanggalStr, lokasi.lokasiId!),
     enabled: aktif && lokasi.lokasiId !== null,
     refetchInterval: hariIni ? 30_000 : false,
-    retry: (percobaan, galat) => !isForbidden(galat) && percobaan < 3,
+    retry: ulangKecuali4xx(3),
   });
   return {
     data: kueri.data,
@@ -49,7 +49,7 @@ export function useRekapAbsensi(bulan: string, ruang: "outlet" | "gudang") {
     queryKey: queryKeys.absensi.rekap(bulan, lokasi.lokasiId ?? ""),
     queryFn: () => absensiApi.rekap(bulan, lokasi.lokasiId!),
     enabled: lokasi.lokasiId !== null,
-    retry: (percobaan, galat) => !isForbidden(galat) && percobaan < 3,
+    retry: ulangKecuali4xx(3),
   });
   return {
     data: kueri.data,

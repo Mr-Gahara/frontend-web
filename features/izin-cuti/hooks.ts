@@ -8,9 +8,9 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { izinCutiApi, type FilterIzinCuti } from "./api";
-import { isForbidden } from "@/lib/api/error";
 import { queryKeys } from "@/lib/queryKeys";
 import { keTanggalLokal } from "@/lib/waktu";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 export function useIzinCutiHari(hari: Date, { aktif = true }: { aktif?: boolean } = {}) {
   const tanggal = keTanggalLokal(hari);
@@ -19,6 +19,6 @@ export function useIzinCutiHari(hari: Date, { aktif = true }: { aktif?: boolean 
     queryKey: queryKeys.izinCuti.daftar(filter),
     queryFn: () => izinCutiApi.daftar(filter),
     enabled: aktif,
-    retry: (percobaan, galat) => !isForbidden(galat) && percobaan < 3,
+    retry: ulangKecuali4xx(3),
   });
 }

@@ -1,5 +1,4 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryKey, type UseMutationOptions } from "@tanstack/react-query";
-import { isNotFound } from "@/lib/api/error";
 import { queryKeys } from "@/lib/queryKeys";
 import {
   transferStokApi,
@@ -8,6 +7,7 @@ import {
   type TransferDibuat,
 } from "./api";
 import type { ItemPayloadTerima } from "./payload";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 type OpsiMutasi<D, V> = Pick<UseMutationOptions<D, Error, V>, "onSuccess" | "onError">;
 
@@ -48,7 +48,7 @@ export function useTransferStok(id: string) {
     queryKey: queryKeys.transferStok.detail(id),
     queryFn: () => transferStokApi.detail(id),
     enabled: id !== "",
-    retry: (jumlah, err) => !isNotFound(err) && jumlah < 3,
+    retry: ulangKecuali4xx(3),
     refetchOnMount: "always",
   });
 }

@@ -4,9 +4,9 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 import { penjualanApi } from "./api";
 import { filterServerPenjualan, paramUrutanPenjualan } from "./filter";
 import { queryKeys } from "@/lib/queryKeys";
-import { isNotFound } from "@/lib/api/error";
 import { susunPayloadFinalisasi, susunPayloadVoidPenjualan } from "./payload";
 import type { Penjualan, PenjualanFilterParams, PenjualanRequest } from "@/types/penjualan";
+import { ulangKecuali4xx } from "@/lib/api/ulang";
 
 type Callback = { onSuccess?: () => void; onError?: (err: unknown) => void };
 
@@ -48,7 +48,7 @@ export function usePenjualan(id: string) {
     queryKey: queryKeys.penjualan.detail(id),
     queryFn: () => penjualanApi.detail(id),
     enabled: Boolean(id),
-    retry: (jumlah, err) => !isNotFound(err) && jumlah < 3,
+    retry: ulangKecuali4xx(3),
   });
 }
 
