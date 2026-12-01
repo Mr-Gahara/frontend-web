@@ -844,6 +844,32 @@ catatan awal.
   dijangkau Tab. Sebelumnya hanya klik yang tertahan; Tab ke tautan lalu
   Enter tetap berpindah halaman.
 
+### Judul tab, favicon, dan bahasa halaman (PW35, `1c13233`)
+
+Diputuskan pemilik proyek pada 1 Desember 2026, dari uji produksi
+30 November 2026 butir 1 (`referensi/antrean-web.md`).
+
+- **JT1a: satu judul tab dengan template**: root layout `title {
+  default: "Tachyon POS", template: "%s · Tachyon POS" }` dan
+  `description` sama dengan laman utama. Laman utama dan 404 tetap
+  berjudul sendiri. Judul per halaman tidak dikerjakan, karena 77 dari 119
+  `page.tsx` adalah komponen klien yang tidak dapat mengekspor
+  `metadata`; templatenya sudah siap bila kelak diminta.
+- **JT2a: favicon dari TandaTachyon** (kotak karamel `#D4A373` berhuruf T
+  navy `#0A2947`): `app/icon.svg`, lalu `app/apple-icon.png` 180 px dan
+  `app/favicon.ico` 16, 32, dan 48 px dibangkitkan dari SVG yang sama
+  (`rsvg-convert`, `magick`), berkas statis lewat konvensi ikon metadata.
+  Mengganti logo berarti mengganti `icon.svg` lalu membangkitkan ulang
+  kedua berkas lain.
+- **JT3a: `<html lang="id">`** di root layout, sama dengan
+  `app/global-error.tsx`.
+
+`title.template` root layout ikut berlaku di `app/not-found.tsx`,
+berbeda dari panduan Next.js yang menyebut template hanya untuk segmen
+anak: judul 404 sempat menjadi "Halaman tidak ditemukan · Tachyon POS ·
+Tachyon POS". 404 kini memakai `title.absolute`. Diuji
+`tests/e2e/tampilan/judul-ikon.spec.ts`.
+
 ## Catatan
 
 ### Catatan dari tabel seragam K-E

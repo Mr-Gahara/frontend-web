@@ -56,7 +56,8 @@ GR:
   satu komponen `components/galat/halaman-galat.tsx` bergaya halaman
   daftar dan verifikasi (panel krem dengan tanda Tachyon, "Kode galat",
   angka kode besar, dan "Data toko Anda aman"; di sampingnya judul,
-  penjelasan, tombol navy, dan tautan karamel). 404 (`app/not-found.tsx`)
+  penjelasan, tombol navy, dan tautan karamel). 404 (`app/not-found.tsx`,
+  judul `title.absolute` sejak PW35)
   dan 500 (`app/error.tsx`, `app/global-error.tsx`, dengan "Coba lagi"
   lewat `unstable_retry` dan kode galat `digest`) memakai halaman penuh;
   403 pesan di tempat GR2a memakai versi tertanam di area isi dashboard,

@@ -39,11 +39,16 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW37)
+### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW35)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah);
-PW36 dan PW37 belum ikut terkirim ke produksi.
+PW35 sampai PW37 belum ikut terkirim ke produksi.
+PW35 selesai (`1c13233`): judul tab "Tachyon POS" dengan template,
+favicon dari TandaTachyon, dan `<html lang="id">` (JT1a sampai JT3a,
+`modul/ui-ux.md`); judul 404 ganda karena template diperbaiki lewat
+`title.absolute`. Vitest 1365 lolos dari 160 berkas, spec baru
+`tampilan/judul-ikon` dan `galat/halaman-galat` 5 lolos dari 5.
 PW37 selesai (`869ae20`): kueri tidak mengulang galat 4xx, sedangkan
 jaringan dan 5xx tetap diulang (keputusan rancangan butir 40,
 `lib/api/ulang.ts`); vitest 1365 lolos dari 160 berkas, spec baru
@@ -142,7 +147,8 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada; paket berikutnya diawali dialog keputusan
-   (butir 2). PW01 sampai PW34, PW36, dan PW37 selesai. PW37
+   (butir 2). PW01 sampai PW37 selesai. PW35 (`1c13233`): judul tab,
+   favicon, dan `lang="id"` (JT1a sampai JT3a). PW37
    (`869ae20`): kueri tidak mengulang galat 4xx (keputusan rancangan
    butir 40). PW36 (`7e08435`): teks Buat Penjualan dan finalisasi
    (FS1a sampai FS3a). PW34 (`e573713`):
@@ -160,8 +166,7 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    dibuktikan per berkas. PW27 (`cb9b8bd`):
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
-2. **Diawali dialog keputusan:** PW35 (judul tab dan favicon), PW38
-   (uang diterima dan kembalian), PW39 (klik baris daftar), dan PW40
+2. **Diawali dialog keputusan:** PW38 (uang diterima dan kembalian), PW39 (klik baris daftar), dan PW40
    (label pembaca layar), dari uji produksi yang sama, serta PW42 (pil
    periode daftar penjualan pada tanggal 1, ditemukan saat PW36).
 3. **Menunggu izin pemilik proyek:** PW41, suite penuh sesudah PW35
