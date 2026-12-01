@@ -80,7 +80,7 @@ tetap `AR`, `B`, dan `P`.
 | PW37 | Kueri tidak mengulang galat 4xx (uji produksi butir 4) | Sekarang | Selesai | `869ae20` |
 | PW38 | Uang diterima dan kembalian di Terima Pembayaran tunai (uji produksi butir 3) | Keputusan | Selesai | `cbfbbd2` |
 | PW39 | Klik baris daftar membuka detail (uji produksi butir 5) | Keputusan | Selesai | `0add122` |
-| PW40 | Label pembaca layar untuk tombol ikon dan pilihan form (uji produksi butir 6) | Keputusan | Belum | |
+| PW40 | Label pembaca layar untuk tombol ikon dan pilihan form (uji produksi butir 6) | Keputusan | Selesai | `0f474d6` |
 | PW41 | Suite e2e penuh penutup PW35 sampai PW40 dan PW42 | Menunggu izin | Belum | |
 | PW42 | Pil periode daftar penjualan pada tanggal 1: Bulan ini sama dengan Hari ini | Keputusan | Belum | |
 
@@ -549,15 +549,17 @@ Terima Barang; menu Aksi tetap. Dibuktikan spec baru
 
 ### PW40: label pembaca layar
 
-Temuan uji produksi butir 6. Contoh dari kode: tombol menu Aksi daftar
-penjualan (`features/penjualan/halaman-daftar-penjualan.tsx` baris 268
-sampai 274) hanya berisi ikon tanpa `aria-label` maupun `sr-only`, dan
-label "Metode Pembayaran" di form pembayaran berupa `<label>` tanpa
-`htmlFor` yang terhubung ke `SelectTrigger` (baris 223 sampai 230).
-Hitungan kasar: 29 tombol `size="icon"` di `features` dan `components`,
-sebagian sudah berlabel. Keputusan cakupan: audit seluruh tombol ikon,
-pemicu Select, dan pilihan Command (produk, pelanggan, metode), atau
-bertahap per modul; bila seluruhnya, paket ini dapat dipecah.
+Selesai 1 Desember 2026 (`0f474d6`, keputusan NA1a sampai NA6a di
+`modul/ui-ux.md`, keputusan rancangan butir 41): cakupan diukur lewat
+audit axe-core di 94 halaman ditambah grep kode, lalu seluruh temuan
+dibereskan dalam satu paket. Tombol Aksi dan hapus baris bernama per
+baris, label terlihat tersambung ke Select dan isian, combobox popover
+dan baris resep lewat `aria-labelledby`, kotak cari Command dan pemilih
+bulan serta tahun kalender ber-`aria-label`, Hak Akses Platform menjadi
+grup radio yang terjangkau keyboard, dan empat label kelompok menjadi
+`role="group"` dengan `aria-pressed` pada tombol durasi. Dibuktikan spec
+baru `tampilan/label-pembaca-layar` (axe-core sebagai devDependency), yang
+gagal terhadap kode lama.
 
 ### PW41: suite e2e penuh penutup PW35 sampai PW40 dan PW42
 

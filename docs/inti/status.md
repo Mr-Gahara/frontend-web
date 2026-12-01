@@ -39,11 +39,17 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW39)
+### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW40)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah);
-PW35 sampai PW39 belum ikut terkirim ke produksi.
+PW35 sampai PW40 belum ikut terkirim ke produksi.
+PW40 selesai (`0f474d6`): label pembaca layar untuk tombol ikon dan
+pilihan form, grup radio Hak Akses Platform, dan label kelompok (NA1a
+sampai NA6a, `modul/ui-ux.md`; keputusan rancangan butir 41); spec baru
+`tampilan/label-pembaca-layar` 21 lolos dari 21 dan gagal terhadap kode
+lama, dan spec terdampak 335 lolos, 1 dilewati, 1 gagal di luar paket
+(PW42).
 PW39 selesai (`0add122`): nomor dokumen di daftar berdetail dan kartu
 Terima Barang menjadi tautan ke detail (TD1a sampai TD3a,
 `modul/ui-ux.md`); spec baru `tampilan/tautan-nomor-daftar` 11 lolos dan
@@ -143,7 +149,7 @@ sampai KS13a). PW20 selesai (`3198f5d`): bidang ruang gudang dan staf
 per ruang di kartu itu (KS14a sampai KS16a). PW21 selesai (`7553126`):
 staf akses aplikasi tampil di daftar ruang (RS1a, butir 197). Vitest
 1359 lolos dari 159 berkas sesudah PW15, 1361 sesudah PW36, 1365 sesudah PW37,
-kini 1370 lolos dari 160 berkas (PW38).
+kini 1370 lolos dari 160 berkas (PW38, tetap sesudah PW40).
 PW22 selesai (`0d124c7`): suite e2e
 penuh 28 November 2026 (`fb2a39f`, backend `6478d29`) 839 lolos dan
 1 gagal dari 840, termasuk spec ber-OTP; yang gagal adalah harapan spec
@@ -157,7 +163,8 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada; paket berikutnya diawali dialog keputusan
-   (butir 2). PW01 sampai PW39 selesai. PW39 (`0add122`): nomor dokumen
+   (butir 2). PW01 sampai PW40 selesai. PW40 (`0f474d6`): label
+   pembaca layar (NA1a sampai NA6a). PW39 (`0add122`): nomor dokumen
    sebagai tautan ke detail (TD1a sampai TD3a). PW38 (`cbfbbd2`): uang diterima
    dan kembalian tunai (UT1a sampai UT4a). PW35 (`1c13233`): judul tab,
    favicon, dan `lang="id"` (JT1a sampai JT3a). PW37
@@ -178,8 +185,8 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    dibuktikan per berkas. PW27 (`cb9b8bd`):
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
-2. **Diawali dialog keputusan:** PW40 (label pembaca layar), dari uji produksi yang sama, serta PW42 (pil
-   periode daftar penjualan pada tanggal 1, ditemukan saat PW36).
+2. **Diawali dialog keputusan:** PW42 (pil periode daftar penjualan
+   pada tanggal 1, ditemukan saat PW36).
 3. **Menunggu izin pemilik proyek:** PW41, suite penuh sesudah PW35
    sampai PW40 dan PW42. PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend

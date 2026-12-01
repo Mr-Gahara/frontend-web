@@ -165,6 +165,18 @@ bersyarat).
 
 ## Catatan Playwright
 
+- Audit nama aksesibel memakai axe-core (`pelanggaranNama` di
+  `tests/helpers/aksesibel-uji.ts`) ditambah pemeriksaan label
+  tersambung (`kontrolTanpaLabel`), karena axe menganggap pemicu Select
+  atau combobox yang berisi teks sudah bernama, padahal yang terbaca
+  hanya nilainya. Input bawaan Radix Checkbox di dalam `<form>` bertanda
+  `aria-hidden` dan bukan temuan; saring `[aria-hidden=true]`, karena
+  tanpa saringan itu audit PW40 menghitung 300 kotak centang palsu di
+  Generate Jadwal dan peran kostum. Audit halaman tertutup tidak
+  menjangkau dialog, popover, dan halaman detail tanpa data: buka
+  keadaan itu di spec, dan pilih data yang memunculkan form (penjualan
+  Belum Bayar untuk Terima Pembayaran, bukan detail pertama di daftar)
+  (PW40).
 - Hitung mundur berbentuk `setTimeout` berantai per detik
   (`features/auth/hitung-mundur.ts`) dilewati dengan `page.clock.runFor`
   satu detik per langkah dalam loop sampai tombolnya berubah; satu
@@ -1194,3 +1206,9 @@ bersyarat).
   disimpan lewat Blob dan tautan sementara. Satu tabel `DAFTAR` menjalankan
   skenario yang sama untuk delapan halaman beserta kunci tanggal yang
   harus absen dari query ekspor.
+- `tests/e2e/tampilan/label-pembaca-layar.spec.ts` (PW40): setiap halaman
+  yang diperbaiki diperiksa aturan nama axe-core dan label tersambung,
+  lalu nama yang dibacakan dibuktikan lewat `getByRole({ name })`,
+  `getByLabel`, `getByRole("group" | "radiogroup", { name })`, dan
+  keyboard (Tab, Spasi, Enter) untuk grup radio. Popover diperiksa dengan
+  lingkup `[data-slot=popover-content]`, dialog dengan `[role=dialog]`.

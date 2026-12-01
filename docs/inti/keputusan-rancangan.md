@@ -450,3 +450,13 @@ sama (submodul pengajuan stok, di bawah).
     (`isNotFound`, `isForbidden`). Sebelumnya halaman yang dijawab 403
     memanggil API dua kali (uji produksi 30 November 2026 butir 4; PW37,
     `869ae20`; dibuktikan `tests/e2e/galat/ulang-kueri.spec.ts`).
+41. **Setiap kontrol bernama untuk pembaca layar.** Label terlihat
+    disambung ke isiannya lewat `htmlFor` dan `id`, termasuk pemicu
+    Select; combobox popover lewat `aria-labelledby`; `aria-label` hanya
+    untuk kontrol tanpa label terlihat (tombol ikon, kotak cari Command),
+    dan tombol Aksi baris dinamai menurut barisnya. Pilihan berbentuk
+    kartu memakai tombol (`role="radio"` atau `aria-pressed`), bukan
+    `<div onClick>`. Penjaganya aturan nama axe-core di
+    `tests/e2e/tampilan/label-pembaca-layar.spec.ts`; halaman atau dialog
+    baru ditambahkan ke spec itu (uji produksi 30 November 2026 butir 6;
+    PW40; `modul/ui-ux.md`, NA1a sampai NA6a).

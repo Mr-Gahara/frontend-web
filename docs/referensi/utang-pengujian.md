@@ -49,6 +49,13 @@ backend `6478d29` (PW02, 26 November 2026;
   yang sedang dikirim; komponennya sama dengan Terima Barang outlet, yang
   menyiapkan surat jalan DIKIRIM sendiri dan teruji.
 
+- **Label pembaca layar (PW40) di luar halaman yang dibuka spec**
+  `tampilan/label-pembaca-layar` hanya terbukti dari kode: dialog stok
+  minimum dan penyesuaian di Stok outlet dan Inventaris gudang, halaman
+  ubah aset, tipe aset, dan bahan baku, serta dialog pengguna Ubah.
+  Terima Pembayaran dilewati bersyarat bila 100 penjualan terakhir tidak
+  memuat yang Belum Bayar.
+
 - **Tiga rute ubah di `akses/syarat-rute` memakai id uji yang tidak ada**
   (Ubah Pengajuan DRAFT, revisi surat jalan PENDING di outlet dan gudang),
   selama data uji tidak punya dokumen berstatus itu; form yang dipasang

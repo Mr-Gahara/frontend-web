@@ -895,6 +895,56 @@ anak: judul 404 sempat menjadi "Halaman tidak ditemukan · Tachyon POS ·
 Tachyon POS". 404 kini memakai `title.absolute`. Diuji
 `tests/e2e/tampilan/judul-ikon.spec.ts`.
 
+### Label pembaca layar (PW40)
+
+Diputuskan pemilik proyek pada 1 Desember 2026, dari uji produksi
+30 November 2026 butir 6 (`referensi/antrean-web.md`). Cakupan diukur
+lebih dulu: aturan nama axe-core di 94 halaman dasbor terbuka (11 halaman
+detail tanpa data, dialog dan popover tertutup) ditambah grep kode
+menemukan 34 tombol ikon tampil tanpa nama dari empat sumber, sekitar 22
+isian tanpa label tersambung di 12 halaman, 16 pemicu Select di 13
+berkas, lima combobox popover, dan 11 kotak cari Command yang hanya
+ber-placeholder.
+
+- **NA1a: seluruh temuan dalam satu paket**, termasuk yang di dialog:
+  tombol ikon, label Select dan isian, combobox popover, kotak cari
+  Command, dan pemilih bulan serta tahun kalender.
+- **NA2a: nama tombol Aksi kontekstual per baris**: "Aksi penjualan
+  {nomor}", "Aksi produk {nama}", "Aksi kategori {nama}"; tombol hapus
+  baris "Hapus item #n" (Buat Penjualan) dan "Hapus bahan #n" (resep
+  produk). Tombol "Buka menu" yang sudah ada tidak diubah.
+- **NA3a: label terlihat disambung lewat `htmlFor` dan `id`** (pemicu
+  Select ber-`id`), combobox popover dan baris resep lewat
+  `aria-labelledby` ke label terlihatnya, dan `aria-label` hanya untuk
+  yang tidak punya label terlihat: tombol ikon, kotak cari Command
+  ("Cari produk"), filter Lokasi di Stok, serta "Pilih bulan" dan "Pilih
+  tahun" di kalender (`labels` DayPicker, karena locale date-fns tidak
+  membawa label dan bawaannya berbahasa Inggris). Tampilan tidak berubah.
+  Label "Aktifkan Tarif Ini" kini `htmlFor`, menggantikan `onClick` yang
+  membalik nilai sendiri.
+- **NA4a: penjaga regresi berupa spec e2e axe-core**: aturan nama
+  (`button-name`, `label`, `aria-input-field-name`, dan seterusnya) dan
+  pemeriksaan label tersambung (`tests/helpers/aksesibel-uji.ts`), di
+  halaman yang diperbaiki dan dengan popover serta dialog utamanya
+  terbuka. `axe-core` 4.11.2 menjadi devDependency langsung (sebelumnya
+  hanya turunan `eslint-plugin-jsx-a11y`).
+- **NA5a: Hak Akses Platform menjadi grup radio**: wadah
+  `role="radiogroup"` bernama label, tiap kartu `<button role="radio"
+  aria-checked>` yang dicapai Tab dan dipilih Enter atau Spasi, dan
+  terkunci (`disabled`) saat mengedit diri sendiri. Sebelumnya tiga
+  `<div onClick>` yang tidak terjangkau keyboard; satu-satunya elemen
+  klik non-tombol di `app`, `components`, dan `features`. Tombol Tutup
+  dialognya ikut bernama.
+- **NA6a: label kelompok dan status pilihan**: "Hari Aktif" dan "Rentang
+  Waktu Berlaku" (form tarif), "Durasi Sewa" (buat reservasi), dan
+  "Wewenang Menu Sistem" (form role) menjadi `role="group"` dengan
+  `aria-labelledby` ke labelnya; tombol durasi memakai `aria-pressed`.
+
+NA5a dan NA6a diputuskan lewat dialog kedua, karena muncul saat
+menerapkan dan tidak disebut opsi pertama. Diuji
+`tests/e2e/tampilan/label-pembaca-layar.spec.ts`, yang sempat menemukan
+tombol hapus bahan resep tanpa nama di luar hitungan audit awal.
+
 ## Catatan
 
 ### Catatan dari tabel seragam K-E
