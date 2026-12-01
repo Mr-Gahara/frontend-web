@@ -276,7 +276,7 @@ function IsiStokInventoryPage() {
 
           {cakupan.status === "lintas" && (
           <Select value={selectedLocation} onValueChange={setSelectedLocation}>
-            <SelectTrigger className="w-full sm:w-48 bg-gading border-navy/20 text-navy font-semibold focus:ring-navy">
+            <SelectTrigger aria-label="Lokasi" className="w-full sm:w-48 bg-gading border-navy/20 text-navy font-semibold focus:ring-navy">
               <MapPin className="w-4 h-4 mr-2 text-karamel" />
               <SelectValue placeholder="Pilih Lokasi" />
             </SelectTrigger>
@@ -426,10 +426,10 @@ function IsiStokInventoryPage() {
             </DialogDescription>
           </DialogHeader>
           <div className="py-4 space-y-2">
-            <label className="text-isi font-bold text-navy">
+            <label htmlFor="stok-minimum" className="text-isi font-bold text-navy">
               Stok Minimum ({minStockModal.data?.item?.satuan || "pcs"})
             </label>
-            <Input
+            <Input id="stok-minimum"
               type="number"
               value={minStockModal.inputValue}
               onChange={(e) =>
@@ -497,10 +497,10 @@ function IsiStokInventoryPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-isi font-bold text-navy">
+              <label htmlFor="stok-fisik" className="text-isi font-bold text-navy">
                 Stok Fisik Sebenarnya <span className="text-rose-500">*</span>
               </label>
-              <Input
+              <Input id="stok-fisik"
                 type="number"
                 value={opnameModal.fisikAktual}
                 onChange={(e) =>
@@ -515,11 +515,11 @@ function IsiStokInventoryPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-isi font-bold text-navy">
+              <label htmlFor="catatan-penyesuaian" className="text-isi font-bold text-navy">
                 Alasan / Catatan Penyesuaian{" "}
                 <span className="text-rose-500">*</span>
               </label>
-              <Input
+              <Input id="catatan-penyesuaian"
                 value={opnameModal.catatan}
                 onChange={(e) =>
                   setOpnameModal((prev) => ({

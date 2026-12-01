@@ -107,10 +107,10 @@ export default function BuatAsetPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-isi font-bold text-navy">
+            <label htmlFor="nama-aset" className="text-isi font-bold text-navy">
               Nama Aset / Nomor Meja <span className="text-rose-500">*</span>
             </label>
-            <Input
+            <Input id="nama-aset"
               {...register("namaAset")}
               placeholder="Contoh: Meja Billiard 01, VIP Room A..."
               className={cn(
@@ -134,7 +134,7 @@ export default function BuatAsetPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-isi font-bold text-navy flex items-center gap-1.5">
+            <label htmlFor="kategori-aset" className="text-isi font-bold text-navy flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-navy/60" />
               Kategori Aset <span className="text-rose-500">*</span>
             </label>
@@ -147,7 +147,7 @@ export default function BuatAsetPage() {
                   value={field.value || undefined}
                   disabled={isLoadingTipeAset}
                 >
-                  <SelectTrigger
+                  <SelectTrigger id="kategori-aset"
                     className={cn(
                       "w-full bg-gading border-navy/20 text-navy font-bold h-11 focus:ring-1 focus:ring-navy",
                       errors.tipeAsetID &&
@@ -201,7 +201,7 @@ export default function BuatAsetPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-isi font-bold text-navy">
+            <label htmlFor="status-aset" className="text-isi font-bold text-navy">
               Status Awal
             </label>
             <Controller
@@ -209,7 +209,7 @@ export default function BuatAsetPage() {
               control={control}
               render={({ field }) => (
                 <Select onValueChange={field.onChange} value={field.value}>
-                  <SelectTrigger className="w-full bg-gading border-navy/20 text-navy font-bold h-11 focus:ring-1 focus:ring-navy">
+                  <SelectTrigger id="status-aset" className="w-full bg-gading border-navy/20 text-navy font-bold h-11 focus:ring-1 focus:ring-navy">
                     <SelectValue placeholder="Pilih Status" />
                   </SelectTrigger>
                   <SelectContent className="bg-gading border-navy/10 text-navy">

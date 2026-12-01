@@ -61,4 +61,6 @@ export interface BahanBakuComboboxProps {
   bahanBakuList: BahanBaku[];
   isLoading: boolean;
   hasError: boolean;
+  /** id label terlihat yang menamai pemicu untuk pembaca layar (PW40). */
+  labelId?: string;
 }

@@ -98,10 +98,10 @@ export default function BuatTipeAsetPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-isi font-bold text-navy">
+            <label htmlFor="nama-tipe-aset" className="text-isi font-bold text-navy">
               Nama Kategori Aset <span className="text-rose-500">*</span>
             </label>
-            <Input
+            <Input id="nama-tipe-aset"
               {...register("namaTipeAset")}
               placeholder="Contoh: Meja Billiard VIP, Lapangan Futsal, dsb."
               className={cn(
@@ -123,11 +123,11 @@ export default function BuatTipeAsetPage() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-isi font-bold text-navy flex items-center gap-1.5">
+            <label htmlFor="deskripsi-tipe-aset" className="text-isi font-bold text-navy flex items-center gap-1.5">
               <FileText className="w-4 h-4 text-navy/50" />
               Deskripsi <span className="text-navy/50 font-medium">(Opsional)</span>
             </label>
-            <Textarea
+            <Textarea id="deskripsi-tipe-aset"
               {...register("deskripsi")}
               placeholder="Catatan atau keterangan mengenai kategori aset ini..."
               rows={4}

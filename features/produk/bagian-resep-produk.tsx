@@ -103,7 +103,7 @@ export function BagianResepProduk({
               >
                 {/* Pilih Bahan Baku */}
                 <div className="col-span-1 sm:col-span-5">
-                  <label className="text-kecil font-bold text-navy mb-1.5 block sm:hidden">
+                  <label id={`resep-bahan-${index}`} className="text-kecil font-bold text-navy mb-1.5 block sm:hidden">
                     Bahan Baku
                   </label>
                   <Controller
@@ -111,6 +111,7 @@ export function BagianResepProduk({
                     control={control}
                     render={({ field: selectField }) => (
                       <BahanBakuCombobox
+                        labelId={`resep-bahan-${index}`}
                         value={selectField.value ?? field.bahanBakuID ?? ""}
                         onChange={selectField.onChange}
                         onSatuanChange={(satuan) =>
@@ -131,11 +132,12 @@ export function BagianResepProduk({
 
                 {/* Jumlah */}
                 <div className="col-span-1 sm:col-span-3">
-                  <label className="text-kecil font-bold text-navy mb-1.5 block sm:hidden">
+                  <label id={`resep-jumlah-${index}`} className="text-kecil font-bold text-navy mb-1.5 block sm:hidden">
                     Jumlah
                   </label>
                   <Input
                     type="number"
+                    aria-labelledby={`resep-jumlah-${index}`}
                     {...register(`resep.${index}.jumlah`, { setValueAs: keAngka })}
                     className={cn(
                       "w-full text-center bg-white border-navy/20 text-navy font-mono font-bold h-10 focus-visible:ring-1 focus-visible:ring-navy [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none",
@@ -153,7 +155,7 @@ export function BagianResepProduk({
 
                 {/* Satuan */}
                 <div className="col-span-1 sm:col-span-3">
-                  <label className="text-kecil font-bold text-navy mb-1.5 block sm:hidden">
+                  <label id={`resep-satuan-${index}`} className="text-kecil font-bold text-navy mb-1.5 block sm:hidden">
                     Satuan
                   </label>
                   <Controller
@@ -165,6 +167,7 @@ export function BagianResepProduk({
                         value={selectField.value}
                       >
                         <SelectTrigger
+                          aria-labelledby={`resep-satuan-${index}`}
                           className={cn(
                             "w-full bg-white border-navy/20 text-navy font-bold h-10 focus:ring-1 focus:ring-navy",
                             errors.resep?.[index]?.satuan &&
@@ -202,6 +205,7 @@ export function BagianResepProduk({
                     type="button"
                     variant="ghost"
                     onClick={() => remove(index)}
+                    aria-label={`Hapus bahan #${index + 1}`}
                     className="text-rose-500 hover:text-rose-700 hover:bg-rose-50 h-10 w-10 p-0"
                   >
                     <Trash2 className="w-5 h-5" />

@@ -77,6 +77,7 @@ export function KartuItemPenjualan({
               size="icon"
               className="h-7 w-7 text-red-500 hover:text-red-600 hover:bg-red-50 cursor-pointer"
               onClick={onHapus}
+              aria-label={`Hapus item #${index + 1}`}
             >
               <Trash2 className="h-4 w-4" />
             </Button>
@@ -84,7 +85,7 @@ export function KartuItemPenjualan({
         </div>
 
         <div className="space-y-2">
-          <label className="text-isi font-bold text-navy">
+          <label id={`label-produk-item-${index}`} className="text-isi font-bold text-navy">
             Produk
           </label>
           <Popover
@@ -97,6 +98,7 @@ export function KartuItemPenjualan({
               <Button
                 variant="outline"
                 role="combobox"
+                aria-labelledby={`label-produk-item-${index}`}
                 className="w-full justify-between font-bold cursor-pointer bg-white border-navy/20 text-navy h-[42px]"
               >
                 <span
@@ -120,6 +122,7 @@ export function KartuItemPenjualan({
               <Command className="bg-gading">
                 <CommandInput
                   placeholder="Cari produk..."
+                  aria-label="Cari produk"
                   className="text-navy"
                 />
                 <CommandList>
@@ -217,6 +220,7 @@ export function KartuItemPenjualan({
                   <Command className="bg-gading">
                     <CommandInput
                       placeholder="Cari diskon item..."
+                      aria-label="Cari diskon item"
                       className="text-navy"
                     />
                     <CommandList>

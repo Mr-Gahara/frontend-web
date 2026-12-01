@@ -25,6 +25,7 @@ export function BahanBakuCombobox({
   bahanBakuList,
   isLoading,
   hasError,
+  labelId,
 }: BahanBakuComboboxProps) {
   const [open, setOpen] = useState(false);
 
@@ -38,6 +39,7 @@ export function BahanBakuCombobox({
           variant="outline"
           role="combobox"
           aria-expanded={open}
+          aria-labelledby={labelId}
           className={cn(
             "w-full justify-between bg-white border-navy/20 text-navy h-[42px] focus:ring-1 focus:ring-navy",
             hasError && "border-rose-500",
@@ -61,6 +63,7 @@ export function BahanBakuCombobox({
         <Command className="bg-white">
           <CommandInput
             placeholder="Cari bahan baku..."
+            aria-label="Cari bahan baku"
             className="text-navy"
           />
           <CommandList>

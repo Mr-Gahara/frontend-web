@@ -163,7 +163,7 @@ function FormUbahBahanBaku({ detailBahan }: { detailBahan: BahanBaku }) {
             
             {/* Satuan */}
             <div className="space-y-2 sm:col-span-2">
-              <label className="text-isi font-bold text-navy">
+              <label htmlFor="satuan-bahan" className="text-isi font-bold text-navy">
                 Satuan <span className="text-red-500">*</span>
               </label>
               <Controller
@@ -174,7 +174,7 @@ function FormUbahBahanBaku({ detailBahan }: { detailBahan: BahanBaku }) {
                     onValueChange={field.onChange}
                     value={field.value}
                   >
-                    <SelectTrigger className="w-full h-12 bg-gading border-navy/20 text-navy font-bold focus:ring-1 focus:ring-navy">
+                    <SelectTrigger id="satuan-bahan" className="w-full h-12 bg-gading border-navy/20 text-navy font-bold focus:ring-1 focus:ring-navy">
                       <SelectValue placeholder="Pilih Satuan..." />
                     </SelectTrigger>
                     <SelectContent className="bg-gading border-navy/10 text-navy">

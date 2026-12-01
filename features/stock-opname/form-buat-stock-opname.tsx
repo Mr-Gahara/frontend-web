@@ -308,14 +308,14 @@ export default function FormBuatStockOpname({ ruang, sumberLokasi }: Props) {
 
               {/* Input Catatan */}
               <div className="space-y-2 pt-2 border-t border-navy/10 mt-2">
-                <label className="text-isi font-bold text-navy flex items-center gap-2">
+                <label htmlFor="catatan-opname" className="text-isi font-bold text-navy flex items-center gap-2">
                   <FileText className="h-4 w-4 text-karamel" />
                   Catatan Opname{" "}
                   <span className="text-navy/50 font-medium">
                     (Opsional)
                   </span>
                 </label>
-                <Input
+                <Input id="catatan-opname"
                   {...register("catatan")}
                   placeholder={teks.placeholderCatatan}
                   className="bg-gading h-12 border-navy/20 text-navy placeholder:text-navy/30 font-medium focus-visible:ring-1 focus-visible:ring-navy"

@@ -41,7 +41,7 @@ export function KartuPelanggan({
 
   return (
     <div className="rounded-2xl border border-navy/10 bg-krem p-6 shadow-sm space-y-4">
-      <h2 className="text-subjudul font-bold text-navy flex items-center gap-2">
+      <h2 id="label-pelanggan-penjualan" className="text-subjudul font-bold text-navy flex items-center gap-2">
         <Users className="w-5 h-5 text-karamel" /> Pelanggan
       </h2>
       <div className="space-y-2">
@@ -51,6 +51,7 @@ export function KartuPelanggan({
               variant="outline"
               role="combobox"
               aria-expanded={openPelanggan}
+              aria-labelledby="label-pelanggan-penjualan"
               className="w-full justify-between font-bold cursor-pointer bg-gading border-navy/20 text-navy h-[42px]"
             >
               <span
@@ -73,6 +74,7 @@ export function KartuPelanggan({
             <Command shouldFilter={false} className="bg-gading">
               <CommandInput
                 placeholder="Cari pelanggan..."
+                aria-label="Cari pelanggan"
                 value={pelangganSearch}
                 onValueChange={setPelangganSearch}
                 className="text-navy"

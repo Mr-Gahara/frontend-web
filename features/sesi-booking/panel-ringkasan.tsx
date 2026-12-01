@@ -72,7 +72,7 @@ export function PanelRingkasan({
                 </PopoverTrigger>
                 <PopoverContent align="end" className="w-64 p-0 border-navy/10">
                   <Command className="bg-gading">
-                    <CommandInput placeholder="Cari diskon transaksi..." className="text-navy" />
+                    <CommandInput placeholder="Cari diskon transaksi..." aria-label="Cari diskon transaksi" className="text-navy" />
                     <CommandList>
                       <CommandEmpty className="py-4 text-center text-kecil font-medium text-navy/60">
                         Belum ada diskon aktif.

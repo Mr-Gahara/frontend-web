@@ -227,7 +227,7 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {/* Pilihan Metode Pembayaran */}
               <div className="space-y-2">
-                <label className="text-isi font-bold text-navy">
+                <label htmlFor="metode-pembayaran" className="text-isi font-bold text-navy">
                   Metode Pembayaran <span className="text-red-500">*</span>
                 </label>
                 <Select
@@ -238,7 +238,7 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
                     if (metodeList.find((m) => m.id === id)?.kategori !== "tunai") setUangDiterimaStr("");
                   }}
                 >
-                  <SelectTrigger className="w-full cursor-pointer bg-gading border-navy/20 text-navy font-medium">
+                  <SelectTrigger id="metode-pembayaran" className="w-full cursor-pointer bg-gading border-navy/20 text-navy font-medium">
                     <SelectValue placeholder="Pilih metode..." />
                   </SelectTrigger>
                   <SelectContent className="bg-gading border-navy/10 text-navy">

@@ -83,7 +83,7 @@ export function KartuFasilitas({
 
       {/* Pilih Aset */}
       <div className="space-y-2">
-        <label className="text-kecil font-bold text-navy flex items-center gap-1.5">
+        <label htmlFor={`aset-fasilitas-${index}`} className="text-kecil font-bold text-navy flex items-center gap-1.5">
           <Box className="w-3.5 h-3.5 text-karamel" /> Pilih Aset / Meja / Ruangan
         </label>
         <Controller
@@ -91,7 +91,7 @@ export function KartuFasilitas({
           control={control}
           render={({ field: f }) => (
             <Select onValueChange={f.onChange} value={f.value || undefined} disabled={memuatAset}>
-              <SelectTrigger
+              <SelectTrigger id={`aset-fasilitas-${index}`}
                 className={cn(
                   "w-full bg-gading border-navy/20 text-navy font-bold h-11",
                   galatItem?.dataAset && "border-rose-500",
@@ -154,8 +154,8 @@ export function KartuFasilitas({
       </div>
 
       {/* PILIH DURASI */}
-      <div className="space-y-2">
-        <label className="text-kecil font-bold text-navy flex items-center gap-1.5">
+      <div role="group" aria-labelledby={`label-durasi-${index}`} className="space-y-2">
+        <label id={`label-durasi-${index}`} className="text-kecil font-bold text-navy flex items-center gap-1.5">
           <Timer className="w-3.5 h-3.5 text-karamel" /> Durasi Sewa
         </label>
         <div className="flex flex-wrap gap-2">
@@ -163,6 +163,7 @@ export function KartuFasilitas({
             <button
               key={d}
               type="button"
+              aria-pressed={waktu.durasi === d}
               onClick={() => onUbahWaktu({ durasi: d })}
               className={cn(
                 "h-10 px-4 rounded-lg text-isi font-bold border transition-all cursor-pointer",
@@ -195,7 +196,7 @@ export function KartuFasilitas({
             </PopoverTrigger>
             <PopoverContent align="end" className="w-64 p-0 border-navy/10">
               <Command className="bg-gading">
-                <CommandInput placeholder="Cari diskon fasilitas..." className="text-navy" />
+                <CommandInput placeholder="Cari diskon fasilitas..." aria-label="Cari diskon fasilitas" className="text-navy" />
                 <CommandList>
                   <CommandEmpty className="py-4 text-center text-kecil font-medium text-navy/60">
                     Belum ada diskon aktif.

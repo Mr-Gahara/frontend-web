@@ -321,7 +321,7 @@ export function FormProduk({ mode, produk }: PropsFormProduk) {
             </div>
 
             <div className="space-y-2 flex flex-col">
-              <label className="text-isi font-bold text-navy">
+              <label id="label-kategori-produk" className="text-isi font-bold text-navy">
                 Kategori <span className="text-red-500">*</span>
               </label>
               <Controller
@@ -334,6 +334,7 @@ export function FormProduk({ mode, produk }: PropsFormProduk) {
                         variant="outline"
                         role="combobox"
                         aria-expanded={openCombobox}
+                        aria-labelledby="label-kategori-produk"
                         className="w-full justify-between cursor-pointer bg-gading border-navy/20 text-navy hover:bg-navy/5 focus:ring-1 focus:ring-navy h-[42px]"
                       >
                         <span
@@ -362,6 +363,7 @@ export function FormProduk({ mode, produk }: PropsFormProduk) {
                       <Command className="bg-gading">
                         <CommandInput
                           placeholder="Cari kategori..."
+                          aria-label="Cari kategori"
                           className="text-navy"
                         />
                         <CommandList>

@@ -157,7 +157,7 @@ function Calendar({
           <CalendarDayButton locale={locale} {...props} />
         ),
         // 4. INJEKSI CUSTOM DROPDOWN SHADCN
-        Dropdown: ({ value, onChange, options }: DropdownProps) => {
+        Dropdown: ({ value, onChange, options, "aria-label": namaPilihan }: DropdownProps) => {
           const handleChange = (val: string) => {
             const changeEvent = {
               target: { value: val },
@@ -167,7 +167,10 @@ function Calendar({
 
           return (
             <Select value={value?.toString()} onValueChange={handleChange}>
-              <SelectTrigger className="h-auto! py-1! w-fit gap-1.5 border-none bg-transparent p-1 focus:ring-0 hover:bg-navy/5 font-bold text-besar text-navy shadow-none">
+              <SelectTrigger
+                aria-label={namaPilihan}
+                className="h-auto! py-1! w-fit gap-1.5 border-none bg-transparent p-1 focus:ring-0 hover:bg-navy/5 font-bold text-besar text-navy shadow-none"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent
@@ -188,6 +191,13 @@ function Calendar({
           );
         },
         ...components,
+      }}
+      // Nama pemilih bulan dan tahun untuk pembaca layar; locale date-fns
+      // tidak membawa label, sehingga bawaannya berbahasa Inggris (PW40).
+      labels={{
+        labelMonthDropdown: () => "Pilih bulan",
+        labelYearDropdown: () => "Pilih tahun",
+        ...props.labels,
       }}
       {...props}
     />

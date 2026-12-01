@@ -119,7 +119,7 @@ export default function BuatAkunKasPage() {
             </h2>
 
             <div className="space-y-2">
-              <label className="text-isi font-bold text-navy">
+              <label htmlFor="tipe-akun" className="text-isi font-bold text-navy">
                 Tipe Akun <span className="text-red-500">*</span>
               </label>
               <Controller
@@ -127,7 +127,7 @@ export default function BuatAkunKasPage() {
                 control={control}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger
+                    <SelectTrigger id="tipe-akun"
                       className={cn(
                         "bg-gading border-navy/20 text-navy w-full font-bold focus:ring-1 focus:ring-navy",
                         errors.tipeAkun && "border-rose-500",
@@ -169,10 +169,10 @@ export default function BuatAkunKasPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-isi font-bold text-navy">
+                <label htmlFor="nama-akun" className="text-isi font-bold text-navy">
                   Nama Akun <span className="text-red-500">*</span>
                 </label>
-                <Input
+                <Input id="nama-akun"
                   {...register("namaAkun")}
                   placeholder={
                     watchedTipeAkun === "Rekening Bank"
@@ -194,10 +194,10 @@ export default function BuatAkunKasPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-isi font-bold text-navy">
+                <label htmlFor="nomor-akun" className="text-isi font-bold text-navy">
                   Nomor Akun <span className="text-red-500">*</span>
                 </label>
-                <Input
+                <Input id="nomor-akun"
                   {...register("nomorAkun")}
                   placeholder={
                     watchedTipeAkun === "Rekening Bank"
@@ -220,13 +220,13 @@ export default function BuatAkunKasPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-isi font-bold text-navy">
+              <label htmlFor="keterangan-akun" className="text-isi font-bold text-navy">
                 Keterangan{" "}
                 <span className="text-navy/50 font-medium">
                   (Opsional)
                 </span>
               </label>
-              <Input
+              <Input id="keterangan-akun"
                 {...register("keterangan")}
                 placeholder="Catatan tambahan untuk akun ini..."
                 className="bg-gading border-navy/20 text-navy placeholder:text-navy/30 focus-visible:ring-1 focus-visible:ring-navy"
@@ -244,7 +244,7 @@ export default function BuatAkunKasPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-isi font-bold text-navy">
+                <label htmlFor="saldo-awal" className="text-isi font-bold text-navy">
                   Saldo Awal{" "}
                   <span className="text-navy/50 text-kecil font-medium">
                     (Opsional, Default 0)
@@ -268,7 +268,7 @@ export default function BuatAkunKasPage() {
                           : new Intl.NumberFormat("id-ID").format(numericValue);
 
                       return (
-                        <Input
+                        <Input id="saldo-awal"
                           placeholder="0"
                           value={displayValue}
                           onChange={(e) => {
@@ -300,7 +300,7 @@ export default function BuatAkunKasPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-isi font-bold text-navy">
+                <label htmlFor="status-akun" className="text-isi font-bold text-navy">
                   Status Operasional
                 </label>
                 <Controller
@@ -308,7 +308,7 @@ export default function BuatAkunKasPage() {
                   control={control}
                   render={({ field }) => (
                     <Select value={field.value} onValueChange={field.onChange}>
-                      <SelectTrigger className="bg-gading border-navy/20 text-navy w-full font-bold focus:ring-1 focus:ring-navy">
+                      <SelectTrigger id="status-akun" className="bg-gading border-navy/20 text-navy w-full font-bold focus:ring-1 focus:ring-navy">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="bg-gading border-navy/10 text-navy">

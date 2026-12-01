@@ -63,7 +63,6 @@ export function FormTarif({ tarif }: { tarif?: Tarif }) {
     register,
     handleSubmit,
     control,
-    setValue,
     formState: { errors },
   } = useForm<NilaiMasukTarif, unknown, NilaiFormTarif>({
     resolver: zodResolver(skemaTarif),
@@ -179,6 +178,7 @@ export function FormTarif({ tarif }: { tarif?: Tarif }) {
                   control={control}
                   render={({ field }) => (
                     <Checkbox
+                      id="tarif-aktif"
                       checked={field.value}
                       onCheckedChange={(val) => field.onChange(val === true)}
                       className="data-[state=checked]:bg-sage data-[state=checked]:border-sage data-[state=checked]:text-gading border-navy/30"
@@ -187,10 +187,8 @@ export function FormTarif({ tarif }: { tarif?: Tarif }) {
                 />
                 <div className="space-y-0.5">
                   <label
+                    htmlFor="tarif-aktif"
                     className="text-isi font-bold text-navy cursor-pointer"
-                    onClick={() =>
-                      setValue("isActive", !control._formValues.isActive)
-                    }
                   >
                     Aktifkan Tarif Ini
                   </label>
@@ -329,8 +327,8 @@ export function FormTarif({ tarif }: { tarif?: Tarif }) {
             </div>
 
             <div className="flex flex-col gap-6">
-              <div className="space-y-3">
-                <label className="text-isi font-bold text-navy">
+              <div role="group" aria-labelledby="label-hari-aktif" className="space-y-3">
+                <label id="label-hari-aktif" className="text-isi font-bold text-navy">
                   Hari Aktif
                 </label>
                 <div className="flex flex-wrap gap-4">
@@ -377,8 +375,8 @@ export function FormTarif({ tarif }: { tarif?: Tarif }) {
                 )}
               </div>
 
-              <div className="space-y-3">
-                <label className="text-isi font-bold text-navy">
+              <div role="group" aria-labelledby="label-rentang-waktu" className="space-y-3">
+                <label id="label-rentang-waktu" className="text-isi font-bold text-navy">
                   Rentang Waktu Berlaku
                 </label>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4 w-full">

@@ -168,6 +168,7 @@ export function StepSatuForm({
                 <Command className="bg-gading">
                   <CommandInput
                     placeholder="Cari pola roster..."
+                    aria-label="Cari pola roster"
                     className="text-navy"
                   />
                   <CommandList>

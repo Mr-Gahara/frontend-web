@@ -66,6 +66,7 @@ export function KartuDiskonGlobal({
               <Command className="bg-gading">
                 <CommandInput
                   placeholder="Cari diskon transaksi..."
+                  aria-label="Cari diskon transaksi"
                   className="text-navy"
                 />
                 <CommandList>

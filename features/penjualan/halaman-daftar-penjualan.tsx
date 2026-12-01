@@ -273,6 +273,7 @@ function IsiDaftarPenjualan({
                     variant="ghost"
                     size="icon"
                     className="h-8 w-8 cursor-pointer text-navy/70 hover:text-navy hover:bg-navy/5"
+                    aria-label={`Aksi penjualan ${row.original.noReferensi}`}
                   >
                     <MoreHorizontal className="h-4 w-4" />
                   </Button>

@@ -186,7 +186,7 @@ export default function HalamanBuatReservasi() {
               <h3 className="text-besar font-bold text-navy">Data Pelanggan</h3>
             </div>
             <div className="space-y-2">
-              <label className="text-isi font-bold text-navy">
+              <label id="label-pelanggan-reservasi" className="text-isi font-bold text-navy">
                 Pilih Pelanggan Penyewa <span className="text-rose-500">*</span>
               </label>
               <Controller
@@ -198,6 +198,7 @@ export default function HalamanBuatReservasi() {
                       <Button
                         variant="outline"
                         role="combobox"
+                        aria-labelledby="label-pelanggan-reservasi"
                         disabled={memuatPelanggan}
                         className={cn(
                           "w-full justify-between cursor-pointer bg-gading border-navy/20 text-navy font-bold h-[42px]",
@@ -216,7 +217,7 @@ export default function HalamanBuatReservasi() {
                     </PopoverTrigger>
                     <PopoverContent className="w-[--radix-popover-trigger-width] p-0 border-navy/10" align="start">
                       <Command className="bg-gading">
-                        <CommandInput placeholder="Cari nama pelanggan..." className="text-navy" />
+                        <CommandInput placeholder="Cari nama pelanggan..." aria-label="Cari nama pelanggan" className="text-navy" />
                         <CommandList>
                           <CommandEmpty className="py-6 text-center text-isi text-navy/60 font-medium">
                             Pelanggan tidak ditemukan.

@@ -181,7 +181,7 @@ export function DialogMember({
               </PopoverTrigger>
               <PopoverContent className="w-[--radix-popover-trigger-width] p-0 border-navy/10" align="start">
                 <Command className="bg-gading">
-                  <CommandInput placeholder="Cari nama pelanggan..." className="text-navy" />
+                  <CommandInput placeholder="Cari nama pelanggan..." aria-label="Cari nama pelanggan" className="text-navy" />
                   <CommandList>
                     <CommandEmpty className="py-6 text-center text-isi text-navy/60 font-medium">
                       Pelanggan tidak ditemukan.

@@ -418,13 +418,13 @@ function IsiGudangInventoryPage() {
 
           <div className="flex flex-col gap-4 py-4">
             <div className="space-y-2">
-              <label className="text-isi font-bold text-navy">Pilih Barang Master <span className="text-rose-500">*</span></label>
+              <label htmlFor="barang-master" className="text-isi font-bold text-navy">Pilih Barang Master <span className="text-rose-500">*</span></label>
               <Select 
                 value={newItem.bahanBakuID} 
                 onValueChange={(val) => setNewItem((prev) => ({ ...prev, bahanBakuID: val }))}
                 disabled={isLoadingMaster || memuatIsiGudang}
               >
-                <SelectTrigger className="w-full bg-white border-navy/20 text-navy font-bold focus:ring-emerald-700">
+                <SelectTrigger id="barang-master" className="w-full bg-white border-navy/20 text-navy font-bold focus:ring-emerald-700">
                   <SelectValue placeholder={isLoadingMaster || memuatIsiGudang ? "Memuat master data..." : "Pilih bahan baku..."} />
                 </SelectTrigger>
                 <SelectContent className="bg-white border-navy/10">

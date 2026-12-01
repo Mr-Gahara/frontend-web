@@ -401,10 +401,10 @@ function IsiFormRole({
           </div>
 
           {/* Area Hak Akses */}
-          <div className="flex flex-col gap-4 pt-4 border-t border-navy/10 mt-2">
+          <div role="group" aria-labelledby="label-wewenang-menu" className="flex flex-col gap-4 pt-4 border-t border-navy/10 mt-2">
             <div className="flex items-center justify-between">
               <div>
-                <label className="text-isi font-bold text-navy">
+                <label id="label-wewenang-menu" className="text-isi font-bold text-navy">
                   Wewenang Menu Sistem
                 </label>
                 <p className="text-kecil font-medium text-navy/60 mt-1">

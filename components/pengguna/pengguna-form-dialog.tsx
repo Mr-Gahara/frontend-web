@@ -100,6 +100,8 @@ export default function PenggunaFormDialog({
           </div>
           {/* TWEAK: Tombol X dibikin clean tanpa border bundar, cursor pointer */}
           <button 
+            type="button"
+            aria-label="Tutup"
             onClick={() => setShowDialog(false)}
             className="flex items-center justify-center p-2 rounded-md text-navy hover:bg-navy/10 transition-colors cursor-pointer"
           >
@@ -110,47 +112,35 @@ export default function PenggunaFormDialog({
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           
           {/* HAK AKSES PLATFORM - CARD SELECTION */}
+          {/* Grup radio agar dapat dipilih lewat keyboard dan terbaca
+              pembaca layar; kartu tetap terkunci saat mengedit diri sendiri (PW40). */}
           <div className="space-y-2.5">
-            <label className="text-isi font-bold text-navy">Hak Akses Platform</label>
-            <div className="grid grid-cols-3 gap-3">
-              {/* Opsi App */}
-              <div 
-                onClick={() => handleAksesSelect("app")}
-                className={`flex flex-col items-center justify-center py-4 px-2 rounded-xl border transition-all cursor-pointer ${
-                  isAppOnly 
-                    ? "bg-navy border-navy text-gading shadow-md" 
-                    : "bg-gading border-navy/15 text-navy hover:border-navy/40"
-                } ${isSelf ? "opacity-60 cursor-not-allowed" : ""}`}
-              >
-                <Smartphone className={`h-7 w-7 mb-2.5 ${isAppOnly ? "stroke-[2.5px]" : "stroke-[2px]"}`} />
-                <span className="text-isi font-bold">App Kasir</span>
-              </div>
-
-              {/* Opsi Web */}
-              <div 
-                onClick={() => handleAksesSelect("web")}
-                className={`flex flex-col items-center justify-center py-4 px-2 rounded-xl border transition-all cursor-pointer ${
-                  isWebOnly 
-                    ? "bg-navy border-navy text-gading shadow-md" 
-                    : "bg-gading border-navy/15 text-navy hover:border-navy/40"
-                } ${isSelf ? "opacity-60 cursor-not-allowed" : ""}`}
-              >
-                <Monitor className={`h-7 w-7 mb-2.5 ${isWebOnly ? "stroke-[2.5px]" : "stroke-[2px]"}`} />
-                <span className="text-isi font-bold">Web Backoffice</span>
-              </div>
-
-              {/* Opsi Keduanya */}
-              <div 
-                onClick={() => handleAksesSelect("both")}
-                className={`flex flex-col items-center justify-center py-4 px-2 rounded-xl border transition-all cursor-pointer ${
-                  isBoth 
-                    ? "bg-navy border-navy text-gading shadow-md" 
-                    : "bg-gading border-navy/15 text-navy hover:border-navy/40"
-                } ${isSelf ? "opacity-60 cursor-not-allowed" : ""}`}
-              >
-                <MonitorSmartphone className={`h-7 w-7 mb-2.5 ${isBoth ? "stroke-[2.5px]" : "stroke-[2px]"}`} />
-                <span className="text-isi font-bold">Keduanya</span>
-              </div>
+            <label id="label-hak-akses" className="text-isi font-bold text-navy">Hak Akses Platform</label>
+            <div role="radiogroup" aria-labelledby="label-hak-akses" className="grid grid-cols-3 gap-3">
+              {(
+                [
+                  { tipe: "app", label: "App Kasir", Ikon: Smartphone, terpilih: isAppOnly },
+                  { tipe: "web", label: "Web Backoffice", Ikon: Monitor, terpilih: isWebOnly },
+                  { tipe: "both", label: "Keduanya", Ikon: MonitorSmartphone, terpilih: isBoth },
+                ] as const
+              ).map(({ tipe, label, Ikon, terpilih }) => (
+                <button
+                  key={tipe}
+                  type="button"
+                  role="radio"
+                  aria-checked={terpilih}
+                  disabled={isSelf}
+                  onClick={() => handleAksesSelect(tipe)}
+                  className={`flex flex-col items-center justify-center py-4 px-2 rounded-xl border transition-all cursor-pointer ${
+                    terpilih
+                      ? "bg-navy border-navy text-gading shadow-md"
+                      : "bg-gading border-navy/15 text-navy hover:border-navy/40"
+                  } ${isSelf ? "opacity-60 cursor-not-allowed" : ""}`}
+                >
+                  <Ikon className={`h-7 w-7 mb-2.5 ${terpilih ? "stroke-[2.5px]" : "stroke-[2px]"}`} />
+                  <span className="text-isi font-bold">{label}</span>
+                </button>
+              ))}
             </div>
           </div>
 
@@ -218,13 +208,13 @@ export default function PenggunaFormDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <label className="text-isi font-bold text-navy">Peran / Role</label>
+              <label htmlFor="peran-pengguna" className="text-isi font-bold text-navy">Peran / Role</label>
               <Select
                 value={form.roleID}
                 onValueChange={(value) => setForm({ ...form, roleID: value })}
                 disabled={isSelf}
               >
-                <SelectTrigger className="w-full bg-gading text-navy text-isi border-navy/15 focus:ring-navy/50 font-medium h-12 rounded-xl px-4">
+                <SelectTrigger id="peran-pengguna" className="w-full bg-gading text-navy text-isi border-navy/15 focus:ring-navy/50 font-medium h-12 rounded-xl px-4">
                   <SelectValue placeholder="Pilih role" />
                 </SelectTrigger>
                 <SelectContent className="bg-krem border-navy/10 text-navy font-medium">
@@ -243,13 +233,13 @@ export default function PenggunaFormDialog({
             </div>
 
             <div className="space-y-2">
-              <label className="text-isi font-bold text-navy">Status</label>
+              <label htmlFor="status-pengguna" className="text-isi font-bold text-navy">Status</label>
               <Select
                 value={form.status}
                 onValueChange={(value) => setForm({ ...form, status: value as "aktif" | "non-aktif" })}
                 disabled={isSelf}
               >
-                <SelectTrigger className="w-full bg-gading text-navy text-isi border-navy/15 focus:ring-navy/50 font-medium h-12 rounded-xl px-4">
+                <SelectTrigger id="status-pengguna" className="w-full bg-gading text-navy text-isi border-navy/15 focus:ring-navy/50 font-medium h-12 rounded-xl px-4">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-krem border-navy/10 text-navy font-medium">

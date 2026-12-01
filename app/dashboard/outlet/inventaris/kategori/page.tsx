@@ -223,6 +223,7 @@ export default function KategoriPage() {
                   variant="ghost"
                   size="icon"
                   className="h-8 w-8 cursor-pointer text-navy/70 hover:text-navy hover:bg-navy/5"
+                  aria-label={`Aksi kategori ${row.original.namaKategori}`}
                 >
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>

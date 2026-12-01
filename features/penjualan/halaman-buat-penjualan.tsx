@@ -272,14 +272,14 @@ export default function HalamanBuatPenjualan() {
               Informasi Transaksi
             </h2>
             <div className="space-y-2">
-              <label className="text-isi font-bold text-navy">
+              <label htmlFor="jenis-penjualan" className="text-isi font-bold text-navy">
                 Jenis Penjualan
               </label>
               <Select
                 value={jenisPenjualan}
                 onValueChange={(val) => setJenisPenjualan(val as JenisPenjualan)}
               >
-                <SelectTrigger className="w-full h-12 cursor-pointer font-bold bg-gading border-navy/20 text-navy">
+                <SelectTrigger id="jenis-penjualan" className="w-full h-12 cursor-pointer font-bold bg-gading border-navy/20 text-navy">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-gading border-navy/10 text-navy">
