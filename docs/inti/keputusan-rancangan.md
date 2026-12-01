@@ -261,7 +261,9 @@ sama (submodul pengajuan stok, di bawah).
     dari `components/ui/table.tsx`.** Halaman tidak menulis `<table>`
     sendiri dan tidak membungkus tabel dengan panel berlatar. Aksi baris
     berada di menu titik tiga, dan kolom yang tidak muat pindah ke dialog
-    rincian (pemilik proyek, 11 Oktober 2026, `93490bb`, `cc1092e`,
+    rincian; nomor dokumen di daftar yang punya halaman detail juga
+    tautan ke detail (`modul/ui-ux.md`, TD1a sampai TD3a, PW39)
+    (pemilik proyek, 11 Oktober 2026, `93490bb`, `cc1092e`,
     `f44db05`, `9cd22e1`; keputusan TB1a sampai TB7a). Pengecualian:
     riwayat buka-tutup kasir Mesin Kasir dikelompokkan per hari, bukan
     `DataTable` (pemilik proyek, 6 November 2026; `modul/keuangan.md`,

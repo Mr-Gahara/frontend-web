@@ -44,6 +44,11 @@ backend `6478d29` (PW02, 26 November 2026;
 
 ## Tidak dapat dibuktikan dengan data atau lingkungan sekarang
 
+- **Tautan nomor Terima Barang gudang (PW39, TD3a) dilewati bersyarat**
+  di `tampilan/tautan-nomor-daftar` selama tidak ada pengembalian outlet
+  yang sedang dikirim; komponennya sama dengan Terima Barang outlet, yang
+  menyiapkan surat jalan DIKIRIM sendiri dan teruji.
+
 - **Tiga rute ubah di `akses/syarat-rute` memakai id uji yang tidak ada**
   (Ubah Pengajuan DRAFT, revisi surat jalan PENDING di outlet dan gudang),
   selama data uji tidak punya dokumen berstatus itu; form yang dipasang

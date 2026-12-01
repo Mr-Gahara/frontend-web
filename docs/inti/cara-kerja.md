@@ -192,6 +192,15 @@ lalu diputuskan pemilik proyek (LT6a dan LT5a, `modul/ui-ux.md`).
 Pelajarannya: perubahan yang muncul saat menerapkan, misalnya
 "agar konsisten", dicocokkan ulang dengan rencana sebelum ditulis.
 
+Kejadian ketiga (1 Desember 2026, PW39): deskripsi opsi cakupan menyebut
+"surat jalan (Terima Barang dan Kirim Barang)" dari nama berkas
+komponen, padahal Terima Barang memakai komponen lain berbentuk grid
+kartu. Ditemukan sebelum menulis kodenya dan diajukan sebagai dialog
+kedua (TD3a). Sebelum mengajukan opsi cakupan, setiap halaman yang
+disebut dicocokkan dengan rute dan menu sidebar (`grep` komponen di
+`app/` dan `components/sidebar-menu.ts`), bukan hanya dengan nama
+komponen.
+
 ## Tujuan pengujian
 
 Ditetapkan pemilik proyek pada 23 November 2026. Pengujian bukan untuk

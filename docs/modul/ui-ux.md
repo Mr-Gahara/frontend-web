@@ -844,6 +844,31 @@ catatan awal.
   dijangkau Tab. Sebelumnya hanya klik yang tertahan; Tab ke tautan lalu
   Enter tetap berpindah halaman.
 
+### Nomor dokumen sebagai tautan ke detail (PW39, `0add122`)
+
+Diputuskan pemilik proyek pada 1 Desember 2026, dari uji produksi
+30 November 2026 butir 5 (`referensi/antrean-web.md`). `DataTable` tidak
+punya klik baris, sehingga detail sebelumnya hanya lewat menu Aksi.
+
+- **TD1a: cakupan seluruh daftar berdetail**: penjualan, pengajuan stok,
+  surat jalan (Kirim Barang outlet dan Surat Jalan gudang), stock opname,
+  dan stock adjustment, di ruang outlet dan gudang. Pembelian stok,
+  belanja stok, akun admin, dan laporan tutup kasir sudah bertautan
+  sebelumnya. Daftar yang tujuannya halaman ubah (produk, bahan baku,
+  aset, tarif, tipe aset, metode pembayaran) tidak disentuh.
+- **TD2a: nomor dokumen menjadi `<Link>` ke detail** dengan
+  `hover:underline`, sama dengan pembelian stok, juga di kartu HP; menu
+  Aksi tetap. Seluruh baris tidak dibuat dapat diklik, agar dapat dibuka
+  di tab baru, terjangkau Tab, dan tidak bentrok dengan tautan lain di
+  baris (Sumber stock adjustment).
+- **TD3a: Terima Barang** (grid kartu, bukan `DataTable`) ikut: nomor
+  surat jalan di kartunya tautan ke halaman terima, dan tombol Proses
+  Terima tetap. Diputuskan lewat dialog kedua, karena opsi pertama
+  menyebut Terima Barang sebagai daftar surat jalan padahal bentuknya
+  berbeda.
+
+Diuji `tests/e2e/tampilan/tautan-nomor-daftar.spec.ts`.
+
 ### Judul tab, favicon, dan bahasa halaman (PW35, `1c13233`)
 
 Diputuskan pemilik proyek pada 1 Desember 2026, dari uji produksi

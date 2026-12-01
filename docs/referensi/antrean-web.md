@@ -79,7 +79,7 @@ tetap `AR`, `B`, dan `P`.
 | PW36 | Teks Buat Penjualan dan finalisasi sesuai status dan stok (uji produksi butir 2 dan 7) | Sekarang | Selesai | `7e08435` |
 | PW37 | Kueri tidak mengulang galat 4xx (uji produksi butir 4) | Sekarang | Selesai | `869ae20` |
 | PW38 | Uang diterima dan kembalian di Terima Pembayaran tunai (uji produksi butir 3) | Keputusan | Selesai | `cbfbbd2` |
-| PW39 | Klik baris daftar membuka detail (uji produksi butir 5) | Keputusan | Belum | |
+| PW39 | Klik baris daftar membuka detail (uji produksi butir 5) | Keputusan | Selesai | `0add122` |
 | PW40 | Label pembaca layar untuk tombol ikon dan pilihan form (uji produksi butir 6) | Keputusan | Belum | |
 | PW41 | Suite e2e penuh penutup PW35 sampai PW40 dan PW42 | Menunggu izin | Belum | |
 | PW42 | Pil periode daftar penjualan pada tanggal 1: Bulan ini sama dengan Hari ini | Keputusan | Belum | |
@@ -540,15 +540,12 @@ kas.
 
 ### PW39: klik baris daftar membuka detail
 
-Temuan uji produksi butir 5: baris daftar penjualan tidak dapat diklik;
-detail hanya lewat menu Aksi
-(`features/penjualan/halaman-daftar-penjualan.tsx` baris 280).
-`DataTable` (`components/ui/data-table.tsx` baris 232) tidak punya
-klik baris sama sekali, sehingga ini perilaku seluruh daftar, bukan bug
-penjualan saja. Keputusan: hanya daftar penjualan atau seluruh daftar
-yang punya halaman detail, dan bentuknya (seluruh baris, atau kolom
-nomor sebagai tautan) beserta perilaku di kartu HP (LT1a,
-`modul/ui-ux.md`).
+Selesai 1 Desember 2026 (`0add122`, keputusan TD1a sampai TD3a di
+`modul/ui-ux.md`): nomor dokumen menjadi tautan ke detail di lima daftar
+berdetail (penjualan, pengajuan stok, surat jalan, stock opname, stock
+adjustment) di ruang outlet dan gudang, juga di kartu HP, serta di kartu
+Terima Barang; menu Aksi tetap. Dibuktikan spec baru
+`tampilan/tautan-nomor-daftar`, yang gagal terhadap kode lama.
 
 ### PW40: label pembaca layar
 
