@@ -131,6 +131,34 @@ tiga revisi warna. Menutup VD3a.
   `tests/e2e/penjualan/tampilan-buat-penjualan.spec.ts` di 1024 dan
   1280 px, yang gagal terhadap kode lama.
 
+### Uang diterima dan kembalian tunai (PW38)
+
+Diputuskan pemilik proyek pada 1 Desember 2026, dari uji produksi
+30 November 2026 butir 3 (`referensi/antrean-web.md`, `cbfbbd2`). Backend
+menerima `uangDiterima` untuk metode berkategori tunai (opsional,
+minimal `jumlahBayar`), menghitung `kembalian` sendiri, dan menambah kas
+sebesar `jumlahBayar` (`kontrak/payload.md`, `POST /pembayaran`).
+
+- **UT1a: isian "Uang Diterima (Rp)" opsional, hanya untuk metode
+  tunai.** Kosong tidak dikirim; kurang dari jumlah bayar ditahan dengan
+  "Uang diterima tidak boleh kurang dari jumlah bayar."; berganti ke
+  metode non-tunai mengosongkannya. Metode tunai berlaci mesin kasir
+  tetap dinonaktifkan (PB15a).
+- **UT2a: isian nominal berlabel "Jumlah Bayar (Rp)"**, sebelumnya
+  "Jumlah Diterima (Rp)", agar berbeda dari uang fisik pelanggan.
+- **UT3a: kembalian di panel Simulasi Setelah Pembayaran** (baris Uang
+  Diterima dan Kembalian bila uang diterima diisi) **dan di dialog
+  konfirmasi** ("Uang diterima Rp..., kembalian Rp...").
+- **UT4a: riwayat pembayaran detail penjualan** menulis "Diterima Rp...
+  · Kembali Rp..." di bawah nominal bila `uangDiterima` tercatat, tanpa
+  kolom baru.
+
+Aturannya fungsi murni di `features/pembayaran/payload.ts`
+(`uangDiterimaDikirim`, `kembalianPembayaran`, `teksUangDiterima`), diuji
+unit test dan `tests/e2e/penjualan/buat-penjualan.spec.ts` (metode tunai
+yang bukan laci mesin kasir: POST, respons kembalian, saldo akun kas, dan
+riwayat).
+
 ### Teks buat penjualan dan finalisasi (PW36)
 
 Diputuskan pemilik proyek pada 1 Desember 2026, dari uji produksi

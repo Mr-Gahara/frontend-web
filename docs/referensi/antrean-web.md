@@ -78,7 +78,7 @@ tetap `AR`, `B`, dan `P`.
 | PW35 | Judul tab dan favicon aplikasi (uji produksi butir 1) | Keputusan | Selesai | `1c13233` |
 | PW36 | Teks Buat Penjualan dan finalisasi sesuai status dan stok (uji produksi butir 2 dan 7) | Sekarang | Selesai | `7e08435` |
 | PW37 | Kueri tidak mengulang galat 4xx (uji produksi butir 4) | Sekarang | Selesai | `869ae20` |
-| PW38 | Uang diterima dan kembalian di Terima Pembayaran tunai (uji produksi butir 3) | Keputusan | Belum | |
+| PW38 | Uang diterima dan kembalian di Terima Pembayaran tunai (uji produksi butir 3) | Keputusan | Selesai | `cbfbbd2` |
 | PW39 | Klik baris daftar membuka detail (uji produksi butir 5) | Keputusan | Belum | |
 | PW40 | Label pembaca layar untuk tombol ikon dan pilihan form (uji produksi butir 6) | Keputusan | Belum | |
 | PW41 | Suite e2e penuh penutup PW35 sampai PW40 dan PW42 | Menunggu izin | Belum | |
@@ -531,16 +531,12 @@ setup selesai tetap di luar paket ini.
 
 ### PW38: uang diterima dan kembalian di Terima Pembayaran
 
-Temuan uji produksi butir 3. Backend menerima `uangDiterima` untuk
-metode tunai dan menyimpan `kembalian` (`models/pembayaranModel.js` baris
-99 sampai 106, `services/pembayaranService.js` baris 299 sampai 305;
-kas tetap bertambah sebesar `jumlahBayar`), dan tipe web sudah membaca
-keduanya (`types/penjualan.ts` baris 72 dan 73), tetapi form
-`features/penjualan/halaman-pembayaran-penjualan.tsx` tidak punya
-isiannya (`kontrak/payload.md` `POST /pembayaran`). Keputusan: isian
-uang diterima hanya untuk metode tunai (wajib atau opsional), tampilan
-kembalian, dan penampilannya di detail pembayaran; metode tunai berlaci
-mesin kasir tetap dinonaktifkan di web (PB15a, `modul/penjualan.md`).
+Selesai 1 Desember 2026 (`cbfbbd2`, keputusan UT1a sampai UT4a di
+`modul/penjualan.md`): isian Uang Diterima opsional untuk metode tunai,
+label isian nominal menjadi Jumlah Bayar, kembalian di simulasi dan
+dialog konfirmasi, dan uang diterima beserta kembalian di riwayat
+pembayaran; dibuktikan spec `penjualan/buat-penjualan` sampai saldo akun
+kas.
 
 ### PW39: klik baris daftar membuka detail
 

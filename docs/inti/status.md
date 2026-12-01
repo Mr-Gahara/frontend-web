@@ -39,11 +39,16 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW35)
+### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW38)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah);
-PW35 sampai PW37 belum ikut terkirim ke produksi.
+PW35 sampai PW38 belum ikut terkirim ke produksi.
+PW38 selesai (`cbfbbd2`): uang diterima opsional dan kembalian untuk
+metode tunai di Terima Pembayaran, label Jumlah Bayar, dan riwayat
+pembayaran (UT1a sampai UT4a, `modul/penjualan.md`); vitest 1370 lolos
+dari 160 berkas, spec `penjualan/buat-penjualan` 3 lolos dari 3, dan spec
+lain yang membuka form atau riwayat pembayaran 52 lolos dari 52.
 PW35 selesai (`1c13233`): judul tab "Tachyon POS" dengan template,
 favicon dari TandaTachyon, dan `<html lang="id">` (JT1a sampai JT3a,
 `modul/ui-ux.md`); judul 404 ganda karena template diperbaiki lewat
@@ -132,8 +137,8 @@ syarat di Tambah Pengguna, Pola Roster, dan Generate Jadwal (KS10a
 sampai KS13a). PW20 selesai (`3198f5d`): bidang ruang gudang dan staf
 per ruang di kartu itu (KS14a sampai KS16a). PW21 selesai (`7553126`):
 staf akses aplikasi tampil di daftar ruang (RS1a, butir 197). Vitest
-1359 lolos dari 159 berkas sesudah PW15, 1361 sesudah PW36, kini 1365
-lolos dari 160 berkas (PW37).
+1359 lolos dari 159 berkas sesudah PW15, 1361 sesudah PW36, 1365 sesudah PW37,
+kini 1370 lolos dari 160 berkas (PW38).
 PW22 selesai (`0d124c7`): suite e2e
 penuh 28 November 2026 (`fb2a39f`, backend `6478d29`) 839 lolos dan
 1 gagal dari 840, termasuk spec ber-OTP; yang gagal adalah harapan spec
@@ -147,7 +152,8 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada; paket berikutnya diawali dialog keputusan
-   (butir 2). PW01 sampai PW37 selesai. PW35 (`1c13233`): judul tab,
+   (butir 2). PW01 sampai PW38 selesai. PW38 (`cbfbbd2`): uang diterima
+   dan kembalian tunai (UT1a sampai UT4a). PW35 (`1c13233`): judul tab,
    favicon, dan `lang="id"` (JT1a sampai JT3a). PW37
    (`869ae20`): kueri tidak mengulang galat 4xx (keputusan rancangan
    butir 40). PW36 (`7e08435`): teks Buat Penjualan dan finalisasi
@@ -166,7 +172,7 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    dibuktikan per berkas. PW27 (`cb9b8bd`):
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
-2. **Diawali dialog keputusan:** PW38 (uang diterima dan kembalian), PW39 (klik baris daftar), dan PW40
+2. **Diawali dialog keputusan:** PW39 (klik baris daftar) dan PW40
    (label pembaca layar), dari uji produksi yang sama, serta PW42 (pil
    periode daftar penjualan pada tanggal 1, ditemukan saat PW36).
 3. **Menunggu izin pemilik proyek:** PW41, suite penuh sesudah PW35
