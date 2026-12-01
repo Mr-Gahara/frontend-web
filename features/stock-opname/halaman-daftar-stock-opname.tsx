@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, type ReactNode } from "react";
+import Link from "next/link";
 import { BilahFilter } from "@/components/filter/bilah-filter";
 import { KelompokFilter, PanelFilter, PilihanPeriode, PilihanPil } from "@/components/filter/panel-filter";
 import { DialogUnduhBulan } from "@/components/unduh/dialog-unduh-bulan";
@@ -157,9 +158,12 @@ export default function HalamanDaftarStockOpname({
         meta: { label: "No. Opname" },
         header: () => <span className="text-kecil font-bold text-navy/60">No. Opname</span>,
         cell: ({ row }) => (
-          <span className="font-bold font-mono text-navy text-kecil sm:text-isi">
+          <Link
+            href={`${teks.urlDaftar}/${row.original.id}`}
+            className="font-bold font-mono text-navy text-kecil sm:text-isi hover:underline"
+          >
             {row.original.nomorOpname}
-          </span>
+          </Link>
         ),
       },
       {

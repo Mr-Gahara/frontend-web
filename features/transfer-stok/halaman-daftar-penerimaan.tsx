@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { KotakCari } from "@/components/filter/bilah-filter";
 import { useRouter } from "next/navigation";
 import { useDebounce } from "@/hooks/use-debounce";
@@ -188,9 +189,13 @@ export default function HalamanDaftarPenerimaan({ ruang }: { ruang: RuangSuratJa
               
               <div className="pl-5 pr-4 py-4 border-b border-navy/5 flex justify-between items-start">
                 <div className="flex flex-col gap-1">
-                  <span className="font-mono font-bold text-navy text-subjudul leading-none">
+                  {/* Nomor juga tautan ke halaman terima, seperti tombol Proses Terima (PW39). */}
+                  <Link
+                    href={`${konfig.urlPenerimaan}/${item.id}`}
+                    className="w-fit font-mono font-bold text-navy text-subjudul leading-none hover:underline"
+                  >
                     {item.nomorTransfer}
-                  </span>
+                  </Link>
                   <span className="text-kecil font-bold text-navy/50 capitalize">
                     Pengirim: {item.pengirim?.nama || "-"}
                   </span>

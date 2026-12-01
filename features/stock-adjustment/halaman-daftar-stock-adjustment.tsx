@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { BilahFilter } from "@/components/filter/bilah-filter";
 import { KelompokFilter, PanelFilter, PilihanPeriode } from "@/components/filter/panel-filter";
 import { DialogUnduhBulan } from "@/components/unduh/dialog-unduh-bulan";
@@ -98,9 +99,9 @@ export default function HalamanDaftarStockAdjustment({
         meta: { label: "No. Jurnal" },
         header: () => <div className="text-kecil font-bold text-navy/60">No. Jurnal</div>,
         cell: ({ row }) => (
-          <span className="font-bold font-mono text-navy text-isi">
+          <Link href={`${urlDaftar}/${row.original.id}`} className="font-bold font-mono text-navy text-isi hover:underline">
             {row.original.nomorAdjustment}
-          </span>
+          </Link>
         ),
       },
       {

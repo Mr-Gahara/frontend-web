@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
+import Link from "next/link";
 import { KotakCari } from "@/components/filter/bilah-filter";
 import type { ColumnDef } from "@tanstack/react-table";
 import { useRouter } from "next/navigation";
@@ -118,7 +119,12 @@ function IsiDaftarTransfer({ ruang }: { ruang: RuangSuratJalan }) {
         header: "Informasi Surat Jalan",
         cell: ({ row }) => (
           <div className="flex flex-col">
-            <span className="font-bold font-mono text-navy">{row.original.nomorTransfer}</span>
+            <Link
+              href={`${konfig.urlSuratJalan}/${row.original.id}`}
+              className="w-fit font-bold font-mono text-navy hover:underline"
+            >
+              {row.original.nomorTransfer}
+            </Link>
             <span className="text-kecil font-medium text-navy/50 mt-1">
               {formatTanggal(row.original.createdAt)}
             </span>

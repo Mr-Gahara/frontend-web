@@ -1,6 +1,7 @@
 "use client";
 
 import { TeksDuaBaris } from "@/components/ui/teks-dua-baris";
+import Link from "next/link";
 import { BilahFilter } from "@/components/filter/bilah-filter";
 import { KelompokFilter, PanelFilter, PilihanPeriode, PilihanPil, PilihanSegmen } from "@/components/filter/panel-filter";
 import { usePanelFilter } from "@/hooks/use-panel-filter";
@@ -204,9 +205,12 @@ function IsiDaftarPenjualan({
         meta: { label: "No. Referensi" },
         header: ({ column }) => <KepalaUrut column={column} judul="No. Referensi" />,
         cell: ({ row }) => (
-          <span className="font-bold font-mono text-navy text-kecil sm:text-isi">
+          <Link
+            href={`/dashboard/outlet/penjualan/${row.original.id}`}
+            className="font-bold font-mono text-navy text-kecil sm:text-isi hover:underline"
+          >
             {row.original.noReferensi}
-          </span>
+          </Link>
         ),
       },
       {

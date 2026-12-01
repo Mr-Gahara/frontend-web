@@ -1,6 +1,7 @@
 "use client";
 
 import { TeksDuaBaris } from "@/components/ui/teks-dua-baris";
+import Link from "next/link";
 import { BilahFilter } from "@/components/filter/bilah-filter";
 import { KelompokFilter, PanelFilter, PilihanSegmen } from "@/components/filter/panel-filter";
 import { usePanelFilter } from "@/hooks/use-panel-filter";
@@ -193,7 +194,9 @@ function IsiDaftarPengajuanStok({
         header: teks.kolomInfo,
         cell: ({ row }) => (
           <div className="flex flex-col">
-            <span className="font-bold font-mono text-navy">{row.original.nomorPengajuan}</span>
+            <Link href={`${teks.urlDaftar}/${row.original.id}`} className="w-fit font-bold font-mono text-navy hover:underline">
+              {row.original.nomorPengajuan}
+            </Link>
             <span className="text-kecil font-medium text-navy/50 mt-1">
               {formatTanggal(row.original.createdAt)}
             </span>
