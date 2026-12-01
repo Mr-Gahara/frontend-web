@@ -39,11 +39,19 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW40)
+### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW42)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah);
-PW35 sampai PW40 belum ikut terkirim ke produksi.
+PW35 sampai PW40 dan PW42 belum ikut terkirim ke produksi.
+PW42 selesai (`270a654`): periode cepat yang diklik disimpan bersama
+rentangnya, sehingga pada tanggal 1 (Bulan ini = Hari ini) dan tanggal 7
+(Bulan ini = 7 hari) tombol dan pil menyebut pilihan pengguna, di kedua
+belas halaman berpanel periode (FL21a, `modul/ui-ux.md`); spec
+`tanggal-filter` yang flaky juga terhadap kode lama diperbaiki. Vitest
+1379 lolos dari 161 berkas; e2e 14 berkas terdampak 126 lolos,
+1 dilewati bersyarat data, 1 gagal (flaky tadi, sesudah perbaikan 5 kali
+lolos), dan tiga skenario pemicu gagal terhadap kode lama.
 PW40 selesai (`0f474d6`): label pembaca layar untuk tombol ikon dan
 pilihan form, grup radio Hak Akses Platform, dan label kelompok (NA1a
 sampai NA6a, `modul/ui-ux.md`; keputusan rancangan butir 41); spec baru
@@ -149,7 +157,7 @@ sampai KS13a). PW20 selesai (`3198f5d`): bidang ruang gudang dan staf
 per ruang di kartu itu (KS14a sampai KS16a). PW21 selesai (`7553126`):
 staf akses aplikasi tampil di daftar ruang (RS1a, butir 197). Vitest
 1359 lolos dari 159 berkas sesudah PW15, 1361 sesudah PW36, 1365 sesudah PW37,
-kini 1370 lolos dari 160 berkas (PW38, tetap sesudah PW40).
+1370 sesudah PW38, kini 1379 lolos dari 161 berkas (PW42).
 PW22 selesai (`0d124c7`): suite e2e
 penuh 28 November 2026 (`fb2a39f`, backend `6478d29`) 839 lolos dan
 1 gagal dari 840, termasuk spec ber-OTP; yang gagal adalah harapan spec
@@ -162,8 +170,9 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 `PW01` sampai `PW42`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada; paket berikutnya diawali dialog keputusan
-   (butir 2). PW01 sampai PW40 selesai. PW40 (`0f474d6`): label
+1. **Sekarang:** tidak ada; paket berikutnya menunggu izin (butir 3).
+   PW01 sampai PW40 dan PW42 selesai. PW42 (`270a654`): periode cepat
+   mengikuti pilihan pengguna (FL21a). PW40 (`0f474d6`): label
    pembaca layar (NA1a sampai NA6a). PW39 (`0add122`): nomor dokumen
    sebagai tautan ke detail (TD1a sampai TD3a). PW38 (`cbfbbd2`): uang diterima
    dan kembalian tunai (UT1a sampai UT4a). PW35 (`1c13233`): judul tab,
@@ -185,8 +194,7 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    dibuktikan per berkas. PW27 (`cb9b8bd`):
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
-2. **Diawali dialog keputusan:** PW42 (pil periode daftar penjualan
-   pada tanggal 1, ditemukan saat PW36).
+2. **Diawali dialog keputusan:** tidak ada.
 3. **Menunggu izin pemilik proyek:** PW41, suite penuh sesudah PW35
    sampai PW40 dan PW42. PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend

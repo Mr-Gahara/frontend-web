@@ -644,6 +644,25 @@ di desktop.
   (padding 6 px, muat tanpa sisa di HP; padding 8 px masih luber 5 sampai
   7 px).
 
+Diputuskan pemilik proyek pada 1 Desember 2026 (PW42), setelah skenario
+panel filter `penjualan/daftar-penjualan` gagal setiap tanggal 1: rentang
+Bulan ini sama dengan Hari ini pada tanggal 1 dan sama dengan 7 hari pada
+tanggal 7, sedangkan `periodeCepatTerpilih` mengembalikan kecocokan
+pertama, sehingga tombol yang menyala dan pil menyebut periode lain dari
+yang diklik.
+
+- **FL21a: periode cepat mengikuti pilihan pengguna** (`270a654`). Periode cepat yang
+  diklik disimpan bersama rentangnya (`periodeCepat` di `RentangTanggal`
+  dan di filter kedua belas halaman berpanel periode), termasuk bawaan
+  7 hari Mesin Kasir dan Bulan ini di arus kas, mutasi, jurnal stok, dan
+  pembelian stok. Tombol dan pil menyebut periode itu selama rentangnya
+  masih sama; mengubah atau mengosongkan tanggal manual menghapusnya, dan
+  tanpa simpanan (atau setelah hari berganti) tetap kecocokan pertama.
+  Periode cepat hanya untuk tampilan dan tidak dikirim ke backend
+  (`filterServerDariPanel` di daftar penjualan). Opsi lain: semua tombol
+  yang cocok menyala dengan pil tanpa nama periode, atau perilaku tetap
+  dan spec yang menyesuaikan.
+
 ### Laman utama
 
 Dikerjakan 19 November 2026 dari kanvas desain "Laman Utama Tachyon POS"

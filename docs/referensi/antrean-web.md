@@ -82,7 +82,7 @@ tetap `AR`, `B`, dan `P`.
 | PW39 | Klik baris daftar membuka detail (uji produksi butir 5) | Keputusan | Selesai | `0add122` |
 | PW40 | Label pembaca layar untuk tombol ikon dan pilihan form (uji produksi butir 6) | Keputusan | Selesai | `0f474d6` |
 | PW41 | Suite e2e penuh penutup PW35 sampai PW40 dan PW42 | Menunggu izin | Belum | |
-| PW42 | Pil periode daftar penjualan pada tanggal 1: Bulan ini sama dengan Hari ini | Keputusan | Belum | |
+| PW42 | Pil periode daftar penjualan pada tanggal 1: Bulan ini sama dengan Hari ini | Keputusan | Selesai | `270a654` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -94,7 +94,7 @@ atas izin pemilik proyek; ketiganya selesai. Sesudah PW30 dan PW32: PW31
 atas izin pemilik proyek; selesai. Dari uji produksi 30 November 2026:
 PW36 dan PW37 lebih dulu (tanpa keputusan), lalu PW35, PW38, PW39, dan
 PW40 lewat dialog keputusan, lalu PW41 atas izin pemilik proyek. PW42
-(dari PW36) dikerjakan sebelum PW41.
+(dari PW36) dikerjakan sebelum PW41; selesai.
 
 ## Rincian paket
 
@@ -568,16 +568,16 @@ selesai; spec per berkas dijalankan di tiap paket.
 
 ### PW42: pil periode daftar penjualan pada tanggal 1
 
-Ditemukan saat spec terdampak PW36 dijalankan 1 Desember 2026. Skenario
-panel filter `penjualan/daftar-penjualan` ("Terapkan mengirim pilihan",
-FL1a sampai FL4a) memilih Periode cepat "Bulan ini" lalu mengharapkan pil
-"Bulan ini · ...", tetapi pada tanggal 1 rentang Bulan ini (1 sampai 1)
-sama dengan Hari ini, dan `periodeCepatTerpilih` (`lib/filter.ts`)
-mengembalikan kecocokan pertama, sehingga pil berbunyi "Hari ini · 1 Des
-2026". Gagal setiap tanggal 1, tidak terkait PW36. Keputusan: pil dan
-tombol Periode cepat menampilkan pilihan pengguna (periode cepat disimpan
-bersama rentangnya), atau tetap rentang yang setara dan spec memilih
-periode yang tidak bertumpuk pada tanggal itu.
+Selesai 1 Desember 2026 (`270a654`). Pada tanggal 1 Bulan ini sama
+dengan Hari ini dan pada tanggal 7 sama dengan 7 hari; dulu tombol dan
+pil menyebut kecocokan pertama. Keputusan FL21a (`modul/ui-ux.md`):
+periode cepat yang diklik disimpan bersama rentangnya di kedua belas
+halaman berpanel periode, termasuk bawaannya, dan tidak dikirim ke
+backend. Penunggu animasi spec `keuangan/tanggal-filter` yang flaky juga
+terhadap kode lama diperbaiki. Vitest 1379 lolos dari 161 berkas; e2e
+14 berkas terdampak 126 lolos, 1 dilewati bersyarat data, 1 gagal
+(`tanggal-filter`, sesudah perbaikan 5 kali berturut-turut lolos); tiga
+skenario pemicu gagal terhadap kode lama dan lolos sekarang.
 
 ## Perubahan backend tanpa pekerjaan web
 

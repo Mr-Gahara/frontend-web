@@ -165,6 +165,13 @@ bersyarat).
 
 ## Catatan Playwright
 
+- Menunggu animasi selesai lewat `Promise.all(getAnimations().map((a) =>
+  a.finished))` rapuh: animasi yang dibatalkan saat elemen dirender ulang
+  menolak `finished` dengan AbortError, dan animasi penggantinya belum
+  tentu ikut ditunggu, sehingga ukuran diambil saat panel masih bergerak.
+  Tunggu dengan `expect.poll` sampai tidak ada animasi berstatus
+  `running` (`keuangan/tanggal-filter`, PW42: flaky juga terhadap kode
+  lama, lalu 5 kali berturut-turut lolos).
 - Audit nama aksesibel memakai axe-core (`pelanggaranNama` di
   `tests/helpers/aksesibel-uji.ts`) ditambah pemeriksaan label
   tersambung (`kontrolTanpaLabel`), karena axe menganggap pemicu Select
