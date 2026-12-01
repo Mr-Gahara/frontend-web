@@ -39,10 +39,17 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW34)
+### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW36)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
-30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah).
+30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah);
+PW36 belum ikut terkirim ke produksi.
+PW36 selesai (`7e08435`): dialog Buat Penjualan menyebut Draft, toast
+finalisasi mengikuti `rincianStok` respons, dan dialog Finalisasi Invoice
+menyebut produk Stok Tak Terbatas tidak dipotong (FS1a sampai FS3a,
+`modul/penjualan.md`); vitest 1361 lolos dari 159 berkas, spec terdampak
+44 lolos, 3 dilewati bersyarat data, dan 1 gagal di luar paket (pil
+periode pada tanggal 1, menjadi PW42).
 PW34 selesai (`e573713`, dokumen saja): tujuh butir lain di
 `kontrak/temuan.md` (5, 6, 42, 45, 74, 97, 98) dinilai ulang terhadap
 `d4b8967`; 74 baru sebagian tertutup (P77) dan sisanya tidak dipakai
@@ -115,7 +122,8 @@ syarat di Tambah Pengguna, Pola Roster, dan Generate Jadwal (KS10a
 sampai KS13a). PW20 selesai (`3198f5d`): bidang ruang gudang dan staf
 per ruang di kartu itu (KS14a sampai KS16a). PW21 selesai (`7553126`):
 staf akses aplikasi tampil di daftar ruang (RS1a, butir 197). Vitest
-kini 1359 lolos dari 159 berkas (sesudah PW15). PW22 selesai (`0d124c7`): suite e2e
+1359 lolos dari 159 berkas sesudah PW15, kini 1361 (PW36).
+PW22 selesai (`0d124c7`): suite e2e
 penuh 28 November 2026 (`fb2a39f`, backend `6478d29`) 839 lolos dan
 1 gagal dari 840, termasuk spec ber-OTP; yang gagal adalah harapan spec
 Mesin Kasir yang bergantung jumlah mesin di toko uji, diperbaiki dan
@@ -124,12 +132,13 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW41`, satu paket per sesi lewat
+`PW01` sampai `PW42`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** PW36 (teks Buat Penjualan dan finalisasi) dan PW37
-   (kueri tidak mengulang 4xx), dari uji produksi Nizar 30 November
-   2026 (`referensi/antrean-web.md`). PW01 sampai PW34 selesai. PW34 (`e573713`):
+1. **Sekarang:** PW37 (kueri tidak mengulang 4xx), dari uji produksi
+   Nizar 30 November 2026 (`referensi/antrean-web.md`). PW01 sampai PW34
+   dan PW36 selesai. PW36 (`7e08435`): teks Buat Penjualan dan
+   finalisasi (FS1a sampai FS3a). PW34 (`e573713`):
    status butir lama temuan gelombang kedua dan butir 198. PW33 (`d22f96c`):
    status butir lama temuan dan dokumen tertinggal sinkron. PW31 (`4f9fbbd`):
    suite penuh 30 November 2026 malam terhadap backend `d4b8967`, 841
@@ -146,9 +155,10 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    spec, dan butir 180 Tertutup.
 2. **Diawali dialog keputusan:** PW35 (judul tab dan favicon), PW38
    (uang diterima dan kembalian), PW39 (klik baris daftar), dan PW40
-   (label pembaca layar), dari uji produksi yang sama.
+   (label pembaca layar), dari uji produksi yang sama, serta PW42 (pil
+   periode daftar penjualan pada tanggal 1, ditemukan saat PW36).
 3. **Menunggu izin pemilik proyek:** PW41, suite penuh sesudah PW35
-   sampai PW40. PW26 selesai
+   sampai PW40 dan PW42. PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend
    `c4aae0d`, 840 lolos dan 1 gagal dari 841; yang gagal bersih-bersih
    spec `roles/level-bukan-owner`, diperbaiki dan dibuktikan dengan

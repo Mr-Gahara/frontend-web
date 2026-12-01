@@ -76,12 +76,13 @@ tetap `AR`, `B`, dan `P`.
 | PW33 | Status butir lama temuan dan dokumen yang tertinggal sinkron | Sekarang | Selesai | `d22f96c` |
 | PW34 | Status butir lama temuan gelombang kedua dan butir 198 | Sekarang | Selesai | `e573713` |
 | PW35 | Judul tab dan favicon aplikasi (uji produksi butir 1) | Keputusan | Belum | |
-| PW36 | Teks Buat Penjualan dan finalisasi sesuai status dan stok (uji produksi butir 2 dan 7) | Sekarang | Belum | |
+| PW36 | Teks Buat Penjualan dan finalisasi sesuai status dan stok (uji produksi butir 2 dan 7) | Sekarang | Selesai | `7e08435` |
 | PW37 | Kueri tidak mengulang galat 4xx (uji produksi butir 4) | Sekarang | Belum | |
 | PW38 | Uang diterima dan kembalian di Terima Pembayaran tunai (uji produksi butir 3) | Keputusan | Belum | |
 | PW39 | Klik baris daftar membuka detail (uji produksi butir 5) | Keputusan | Belum | |
 | PW40 | Label pembaca layar untuk tombol ikon dan pilihan form (uji produksi butir 6) | Keputusan | Belum | |
-| PW41 | Suite e2e penuh penutup PW35 sampai PW40 | Menunggu izin | Belum | |
+| PW41 | Suite e2e penuh penutup PW35 sampai PW40 dan PW42 | Menunggu izin | Belum | |
+| PW42 | Pil periode daftar penjualan pada tanggal 1: Bulan ini sama dengan Hari ini | Keputusan | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -92,7 +93,8 @@ PW10. Sesudah PW25: PW24 (backend P1) lebih dulu, lalu PW15, lalu PW26
 atas izin pemilik proyek; ketiganya selesai. Sesudah PW30 dan PW32: PW31
 atas izin pemilik proyek; selesai. Dari uji produksi 30 November 2026:
 PW36 dan PW37 lebih dulu (tanpa keputusan), lalu PW35, PW38, PW39, dan
-PW40 lewat dialog keputusan, lalu PW41 atas izin pemilik proyek.
+PW40 lewat dialog keputusan, lalu PW41 atas izin pemilik proyek. PW42
+(dari PW36) dikerjakan sebelum PW41.
 
 ## Rincian paket
 
@@ -516,20 +518,12 @@ atau berkas logo lain dari pemilik proyek.
 
 ### PW36: teks Buat Penjualan dan finalisasi
 
-Temuan uji produksi butir 2 dan 7, keduanya teks yang tidak sesuai
-perilaku.
-- Dialog konfirmasi Buat Penjualan
-  (`features/penjualan/dialog-konfirmasi-penjualan.tsx` baris 37 dan 38)
-  berbunyi "Data akan disimpan sebagai transaksi baru yang belum
-  dibayar", padahal web selalu membuat invoice DRAFT
-  (`features/penjualan/payload.ts` baris 46) yang baru menjadi Belum
-  Bayar setelah difinalisasi.
-- Toast finalisasi (`features/penjualan/halaman-detail-penjualan.tsx`
-  baris 104) selalu berbunyi "stok telah dipotong", padahal backend
-  melewati produk `isUnlimitedStok` (`services/inventoryService.js`
-  baris 520), dan produk beresep memotong stok bahan, bukan stok produk.
-Langkah: teks dialog menyebut Draft dan langkah finalisasi; teks toast
-mengikuti isi penjualan (stok tidak disebut bila tidak ada yang dipotong).
+Selesai 1 Desember 2026 (`7e08435`, keputusan FS1a sampai FS3a di
+`modul/penjualan.md`): dialog Buat Penjualan menyebut Draft beserta
+syarat finalisasi, toast finalisasi dibaca dari `rincianStok` respons PUT
+(`kalimatFinalisasi`), dan dialog Finalisasi Invoice menyebut produk Stok
+Tak Terbatas tidak dipotong; dibuktikan spec `penjualan/stok-keluar`,
+termasuk skenario baru produk Stok Tak Terbatas.
 
 ### PW37: kueri tidak mengulang galat 4xx
 
@@ -583,10 +577,23 @@ sebagian sudah berlabel. Keputusan cakupan: audit seluruh tombol ikon,
 pemicu Select, dan pilihan Command (produk, pelanggan, metode), atau
 bertahap per modul; bila seluruhnya, paket ini dapat dipecah.
 
-### PW41: suite e2e penuh penutup PW35 sampai PW40
+### PW41: suite e2e penuh penutup PW35 sampai PW40 dan PW42
 
-Atas izin pemilik proyek, sesudah paket kode PW35 sampai PW40 selesai;
-spec per berkas dijalankan di tiap paket.
+Atas izin pemilik proyek, sesudah paket kode PW35 sampai PW40 dan PW42
+selesai; spec per berkas dijalankan di tiap paket.
+
+### PW42: pil periode daftar penjualan pada tanggal 1
+
+Ditemukan saat spec terdampak PW36 dijalankan 1 Desember 2026. Skenario
+panel filter `penjualan/daftar-penjualan` ("Terapkan mengirim pilihan",
+FL1a sampai FL4a) memilih Periode cepat "Bulan ini" lalu mengharapkan pil
+"Bulan ini · ...", tetapi pada tanggal 1 rentang Bulan ini (1 sampai 1)
+sama dengan Hari ini, dan `periodeCepatTerpilih` (`lib/filter.ts`)
+mengembalikan kecocokan pertama, sehingga pil berbunyi "Hari ini · 1 Des
+2026". Gagal setiap tanggal 1, tidak terkait PW36. Keputusan: pil dan
+tombol Periode cepat menampilkan pilihan pengguna (periode cepat disimpan
+bersama rentangnya), atau tetap rentang yang setara dan spec memilih
+periode yang tidak bertumpuk pada tanggal itu.
 
 ## Perubahan backend tanpa pekerjaan web
 

@@ -22,12 +22,18 @@ Tidak ada. Butir terakhir dilunasi 28 November 2026
 
 ## Menunggu keputusan pemilik proyek
 
-Tidak ada. Isi berkas Excel ekspor dibaca sejak 25 November 2026 lewat
-`exceljs` (dependency pengembangan, keputusan pemilik proyek):
-`unduh/ekspor-daftar` memeriksa judul kolom yang sama dengan CSV, lebar
-setiap baris, baris TOTAL, dan TOTAL yang menjumlah setiap kolom angka
-menurut status yang dihitung backend (penjualan tersimpan, pengeluaran
-tanpa VOID), termasuk laba rugi dan stok saat ini.
+- **Skenario panel filter `penjualan/daftar-penjualan` gagal setiap
+  tanggal 1**: pil periode Bulan ini berbunyi Hari ini karena rentangnya
+  sama (PW42, `referensi/antrean-web.md`). Ditemukan 1 Desember 2026 saat
+  spec terdampak PW36; menunggu keputusan bentuk pil.
+
+Sebelum PW42 tidak ada butir di bagian ini. Isi berkas Excel ekspor
+dibaca sejak 25 November 2026 lewat `exceljs` (dependency pengembangan,
+keputusan pemilik proyek): `unduh/ekspor-daftar` memeriksa judul kolom
+yang sama dengan CSV, lebar setiap baris, baris TOTAL, dan TOTAL yang
+menjumlah setiap kolom angka menurut status yang dihitung backend
+(penjualan tersimpan, pengeluaran tanpa VOID), termasuk laba rugi dan
+stok saat ini.
 
 ## Menunggu backend
 

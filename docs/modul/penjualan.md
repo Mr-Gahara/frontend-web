@@ -131,6 +131,32 @@ tiga revisi warna. Menutup VD3a.
   `tests/e2e/penjualan/tampilan-buat-penjualan.spec.ts` di 1024 dan
   1280 px, yang gagal terhadap kode lama.
 
+### Teks buat penjualan dan finalisasi (PW36)
+
+Diputuskan pemilik proyek pada 1 Desember 2026, dari uji produksi
+30 November 2026 butir 2 dan 7 (`referensi/antrean-web.md`, `7e08435`).
+
+- **FS1a: dialog Buat Penjualan menyebut Draft**: "Penjualan akan
+  disimpan sebagai Draft. Stok belum dipotong dan pembayaran belum dapat
+  dicatat sampai invoice difinalisasi di halaman detail." Sebelumnya
+  "transaksi baru yang belum dibayar", padahal web selalu membuat DRAFT.
+- **FS2a: toast finalisasi mengikuti `rincianStok` respons PUT**
+  (`kalimatFinalisasi` di `features/penjualan/stok-keluar.ts`;
+  `useFinalisasiPenjualan` meneruskan respons ke `onSuccess`): ada
+  rincian "Penjualan disimpan sebagai Belum Bayar dan stok keluar dicatat
+  di kartu Stok Keluar.", kosong "Penjualan disimpan sebagai Belum Bayar.
+  Tidak ada stok yang dipotong." Backend melewati produk Stok Tak
+  Terbatas dan memotong bahan untuk produk beresep.
+- **FS3a: dialog Finalisasi Invoice** menyebut "memotong stok yang
+  dipakai (stok produk, atau bahan baku untuk produk beresep; produk Stok
+  Tak Terbatas tidak dipotong)", menggantikan "memotong persediaan stok
+  barang secara permanen".
+
+Diuji `tests/e2e/penjualan/stok-keluar.spec.ts` (teks dialog finalisasi,
+toast berincian, dan produk Stok Tak Terbatas dengan respons tanpa
+rincian) dan `isiFormPenjualan` di `tests/helpers/penjualan-uji.ts` (teks
+dialog buat di setiap spec yang membuat draf lewat halaman).
+
 ### Sesi Booking dan tombol detail penjualan
 
 - **SB1a: Sesi Booking bergrid di bawah Informasi** (pemilik proyek,
