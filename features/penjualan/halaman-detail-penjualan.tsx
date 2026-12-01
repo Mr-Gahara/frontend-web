@@ -12,6 +12,7 @@ import { lokasiFinalisasi } from "./payload";
 import { aksiPenjualan, bolehBatalkanPembayaran, bolehCakupanPenjualan } from "./izin";
 import { DialogVoidPenjualan } from "./dialog-void-penjualan";
 import { KartuStokKeluar } from "./kartu-stok-keluar";
+import { kalimatFinalisasi } from "./stok-keluar";
 import { KOLOM_ITEM_PENJUALAN, kolomRiwayatPembayaran } from "./kolom-detail";
 import { DataTable } from "@/components/ui/data-table";
 import { BookingPenjualan } from "@/features/sesi-booking/booking-penjualan";
@@ -99,9 +100,9 @@ export default function HalamanDetailPenjualan({ id: idPenjualan }: PropsHalaman
   // Dialog finalisasi hanya tertutup saat berhasil; saat gagal tetap terbuka
   // beserta pesannya (keputusan Fase 0).
   const finalizeMutation = useFinalisasiPenjualan(idPenjualan, {
-    onSuccess: () => {
+    onSuccess: (hasil) => {
       toast.success("Berhasil Difinalisasi", {
-        description: "Penjualan disimpan sebagai Belum Bayar dan stok telah dipotong.",
+        description: kalimatFinalisasi(hasil.rincianStok),
       });
       setShowFinalizeConfirm(false);
     },
@@ -503,8 +504,10 @@ export default function HalamanDetailPenjualan({ id: idPenjualan }: PropsHalaman
             <AlertDialogDescription className="text-navy/70 font-medium">
               Tindakan ini akan menyimpan transaksi sebagai{" "}
               <strong className="text-navy">Belum Bayar</strong> dan memotong
-              persediaan stok barang secara permanen. Setelah disimpan, isi
-              transaksi tidak dapat diubah. Apakah Anda yakin ingin melanjutkan?
+              stok yang dipakai (stok produk, atau bahan baku untuk produk
+              beresep; produk Stok Tak Terbatas tidak dipotong). Setelah
+              disimpan, isi transaksi tidak dapat diubah. Apakah Anda yakin
+              ingin melanjutkan?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

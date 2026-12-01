@@ -34,8 +34,9 @@ export function DialogKonfirmasiPenjualan({
             Buat Transaksi Penjualan?
           </AlertDialogTitle>
           <AlertDialogDescription className="text-navy/70 font-medium">
-            Apakah Anda yakin detail transaksi sudah benar? Data akan disimpan
-            sebagai transaksi baru yang belum dibayar.
+            Apakah Anda yakin detail transaksi sudah benar? Penjualan akan
+            disimpan sebagai Draft. Stok belum dipotong dan pembayaran belum
+            dapat dicatat sampai invoice difinalisasi di halaman detail.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

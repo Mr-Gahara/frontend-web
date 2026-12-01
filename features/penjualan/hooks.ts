@@ -6,7 +6,7 @@ import { filterServerPenjualan, paramUrutanPenjualan } from "./filter";
 import { queryKeys } from "@/lib/queryKeys";
 import { isNotFound } from "@/lib/api/error";
 import { susunPayloadFinalisasi, susunPayloadVoidPenjualan } from "./payload";
-import type { PenjualanFilterParams, PenjualanRequest } from "@/types/penjualan";
+import type { Penjualan, PenjualanFilterParams, PenjualanRequest } from "@/types/penjualan";
 
 type Callback = { onSuccess?: () => void; onError?: (err: unknown) => void };
 
@@ -79,20 +79,24 @@ export function useVoidPenjualan({ onSuccess, onError }: Callback = {}) {
  * Finalisasi memotong stok bahan di outlet dan produk.stok, lalu menulis
  * jurnal stok, sehingga inventory, produk, dan jurnal stok ikut diinvalidasi.
  */
-export function useFinalisasiPenjualan(id: string, { onSuccess, onError }: Callback = {}) {
+/** onSuccess menerima respons PUT agar toast membaca rincianStok-nya (PW36). */
+export function useFinalisasiPenjualan(
+  id: string,
+  { onSuccess, onError }: { onSuccess?: (hasil: Penjualan) => void; onError?: (err: unknown) => void } = {},
+) {
   const queryClient = useQueryClient();
   const invalidasi = useInvalidasiPenjualan();
   return useMutation({
     mutationFn: (locationID: string | undefined) =>
       penjualanApi.perbarui(id, susunPayloadFinalisasi(locationID)),
-    onSuccess: async () => {
+    onSuccess: async (hasil) => {
       await Promise.all([
         invalidasi(),
         queryClient.invalidateQueries({ queryKey: queryKeys.inventory.semua }),
         queryClient.invalidateQueries({ queryKey: queryKeys.produk.semua }),
         queryClient.invalidateQueries({ queryKey: queryKeys.jurnalStok.semua }),
       ]);
-      onSuccess?.();
+      onSuccess?.(hasil);
     },
     onError,
   });

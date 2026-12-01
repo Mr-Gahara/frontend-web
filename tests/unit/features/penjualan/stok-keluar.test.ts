@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   formatJumlahStok,
+  kalimatFinalisasi,
   kalimatLokasiStok,
   kalimatStokKosong,
   susunStokKeluar,
@@ -78,5 +79,19 @@ describe("kalimatLokasiStok dan kalimatStokKosong", () => {
   it("DRAFT belum dipotong, selain itu tidak ada yang tercatat", () => {
     expect(kalimatStokKosong("DRAFT")).toMatch(/belum dipotong/);
     expect(kalimatStokKosong("VOID")).toBe("Tidak ada stok yang tercatat keluar untuk penjualan ini.");
+  });
+});
+
+describe("kalimatFinalisasi (PW36)", () => {
+  it("stok disebut keluar hanya bila respons membawa rincian, bahan resep maupun stok produk", () => {
+    const tercatat = "Penjualan disimpan sebagai Belum Bayar dan stok keluar dicatat di kartu Stok Keluar.";
+    expect(kalimatFinalisasi([bahan("kopi", "esp", "Espresso", "gram", 36)])).toBe(tercatat);
+    expect(kalimatFinalisasi([stokProduk("roti", "Croissant", 1)])).toBe(tercatat);
+  });
+
+  it("seluruh item Stok Tak Terbatas (rincian kosong atau tidak ada) tidak menyebut stok dipotong", () => {
+    const kosong = "Penjualan disimpan sebagai Belum Bayar. Tidak ada stok yang dipotong.";
+    expect(kalimatFinalisasi([])).toBe(kosong);
+    expect(kalimatFinalisasi(undefined)).toBe(kosong);
   });
 });

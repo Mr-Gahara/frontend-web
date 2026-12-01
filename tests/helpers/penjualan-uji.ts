@@ -220,7 +220,7 @@ async function tungguPopoverLepas(page: Page, placeholderCari: string) {
     .toBe("combobox");
 }
 
-export async function isiIsianPenjualan(page: Page, jumlah: number) {
+export async function isiIsianPenjualan(page: Page, jumlah: number, namaProduk = NAMA_PRODUK) {
   await page.goto(BASIS + "/dashboard/outlet/penjualan/buatPenjualan");
   await expect(page.getByRole("heading", { name: /buat penjualan/i })).toBeVisible();
 
@@ -230,8 +230,8 @@ export async function isiIsianPenjualan(page: Page, jumlah: number) {
   await tungguPopoverLepas(page, "Cari pelanggan...");
 
   await page.getByRole("combobox").filter({ hasText: /pilih produk/i }).click();
-  await page.getByPlaceholder("Cari produk...").fill(NAMA_PRODUK);
-  await page.getByRole("option", { name: new RegExp(NAMA_PRODUK) }).first().click();
+  await page.getByPlaceholder("Cari produk...").fill(namaProduk);
+  await page.getByRole("option", { name: new RegExp(namaProduk) }).first().click();
   await tungguPopoverLepas(page, "Cari produk...");
 
   const inputJumlah = page.getByLabel(/jumlah/i).first();
@@ -242,16 +242,24 @@ export async function isiIsianPenjualan(page: Page, jumlah: number) {
   await page.getByLabel(/keterangan/i).fill(`E2E alur penjualan ${Date.now()}`);
 }
 
-/** Mengisi halaman buat penjualan dengan produk uji sampai dialog konfirmasi terbuka. */
-export async function isiFormPenjualan(page: Page, jumlah: number) {
-  await isiIsianPenjualan(page, jumlah);
+/**
+ * Mengisi halaman buat penjualan dengan produk uji sampai dialog konfirmasi
+ * terbuka. Dialog menyebut Draft, karena web selalu membuat invoice DRAFT
+ * (PW36, uji produksi butir 2).
+ */
+export async function isiFormPenjualan(page: Page, jumlah: number, namaProduk = NAMA_PRODUK) {
+  await isiIsianPenjualan(page, jumlah, namaProduk);
   await page.getByLabel(/keterangan/i).press("Enter");
-  await expect(page.getByRole("alertdialog")).toBeVisible();
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText(
+    "Penjualan akan disimpan sebagai Draft. Stok belum dipotong dan pembayaran belum dapat dicatat sampai invoice difinalisasi di halaman detail.",
+  );
 }
 
 /** Membuat penjualan DRAFT lewat halaman buat; id dan nomor diambil dari respons POST. */
-export async function buatDraftLewatUi(page: Page, jumlah: number): Promise<PenjualanUji> {
-  await isiFormPenjualan(page, jumlah);
+export async function buatDraftLewatUi(page: Page, jumlah: number, namaProduk = NAMA_PRODUK): Promise<PenjualanUji> {
+  await isiFormPenjualan(page, jumlah, namaProduk);
   const tunggu = page.waitForResponse(
     (r) => r.request().method() === "POST" && /\/api\/penjualan(\?|$)/i.test(r.url()),
   );

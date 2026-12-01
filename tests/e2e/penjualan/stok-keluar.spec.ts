@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
-import { BASIS, bukaDenganAuth, login } from "../../helpers/transfer-uji";
+import { BASIS, api, bukaDenganAuth, login } from "../../helpers/transfer-uji";
+import { NAMA_PRODUK_UJI, pastikanProdukUji } from "../../helpers/pajak-uji";
 import { tanpaLuberWadah } from "../../helpers/tata-letak-uji";
 import {
   NAMA_BAHAN,
@@ -43,11 +44,18 @@ test.describe("Stok keluar di detail penjualan", () => {
 
       await test.step("tersimpan: bahan resep di bawah produknya", async () => {
         await page.getByRole("button", { name: /finalisasi invoice/i }).click();
+        await expect(page.getByRole("alertdialog")).toContainText(
+          "memotong stok yang dipakai (stok produk, atau bahan baku untuk produk beresep; produk Stok Tak Terbatas tidak dipotong)",
+        );
         const tunggu = page.waitForResponse(
           (r) => r.request().method() === "PUT" && polaPenjualan(penjualan.id).test(r.url()),
         );
         await page.getByRole("button", { name: /ya, finalisasi transaksi/i }).click();
         expect((await tunggu).status()).toBe(200);
+        // Toast dibaca dari rincianStok respons PUT (PW36, uji produksi butir 7).
+        await expect(
+          page.getByText("Penjualan disimpan sebagai Belum Bayar dan stok keluar dicatat di kartu Stok Keluar."),
+        ).toBeVisible();
 
         const k = kartu(page);
         await expect(k.getByRole("heading", { name: `${NAMA_PRODUK} × ${JUMLAH}` })).toBeVisible();
@@ -98,6 +106,32 @@ test.describe("Stok keluar di detail penjualan", () => {
         const kanan = await k.evaluate((el) => el.getBoundingClientRect().right);
         expect(kanan).toBeLessThanOrEqual(390);
       });
+    } finally {
+      await batalkanPenjualanUji(page, auth, penjualan.id);
+    }
+  });
+
+  test("produk Stok Tak Terbatas: finalisasi tidak menyebut stok dipotong, dan kartu tanpa rincian (PW36)", async ({ page }) => {
+    const auth = await bukaDenganAuth(page, DAFTAR);
+    const produk = await pastikanProdukUji(page, auth);
+    const baca = await api<{ isUnlimitedStok?: boolean }>(page, auth, "GET", `/produk/${produk.id}`);
+    expect(baca.data?.isUnlimitedStok, `produk uji ${NAMA_PRODUK_UJI} berstok tak terbatas`).toBe(true);
+    const penjualan = await buatDraftLewatUi(page, 1, NAMA_PRODUK_UJI);
+    try {
+      await page.goto(`${DAFTAR}/${penjualan.id}`);
+      await page.getByRole("button", { name: /finalisasi invoice/i }).click();
+      const tunggu = page.waitForResponse(
+        (r) => r.request().method() === "PUT" && polaPenjualan(penjualan.id).test(r.url()),
+      );
+      await page.getByRole("button", { name: /ya, finalisasi transaksi/i }).click();
+      const res = await tunggu;
+      expect(res.status()).toBe(200);
+      expect((await res.json()).data?.rincianStok ?? [], "respons tanpa rincian stok").toEqual([]);
+
+      await expect(page.getByText("Penjualan disimpan sebagai Belum Bayar. Tidak ada stok yang dipotong.")).toBeVisible();
+      await expect(page.getByText(/stok keluar dicatat/i)).toHaveCount(0);
+      await expect(kartu(page)).toContainText("Tidak ada stok yang tercatat keluar untuk penjualan ini.");
+      expect((await detailPenjualan(page, auth, penjualan.id)).statusPenjualan).toBe("UNPAID");
     } finally {
       await batalkanPenjualanUji(page, auth, penjualan.id);
     }

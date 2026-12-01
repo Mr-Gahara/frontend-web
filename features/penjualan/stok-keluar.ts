@@ -104,4 +104,15 @@ export function kalimatStokKosong(status: StatusPenjualan): string {
     : "Tidak ada stok yang tercatat keluar untuk penjualan ini.";
 }
 
-export const PESAN_VOID_STOK = "Penjualan ini di-VOID. Stok di bawah tetap keluar dan tidak dikembalikan.";
+/**
+ * Toast finalisasi dari rincianStok respons PUT (PW36, uji produksi butir 7):
+ * produk Stok Tak Terbatas tidak dipotong dan produk beresep memotong
+ * bahannya, sehingga stok disebut hanya bila ada yang tercatat keluar.
+ */
+export function kalimatFinalisasi(rincian: RincianStokPenjualan[] | undefined): string {
+  return (rincian ?? []).length > 0
+    ? "Penjualan disimpan sebagai Belum Bayar dan stok keluar dicatat di kartu Stok Keluar."
+    : "Penjualan disimpan sebagai Belum Bayar. Tidak ada stok yang dipotong.";
+}
+
+export const PESAN_VOID_STOK ="Penjualan ini di-VOID. Stok di bawah tetap keluar dan tidak dikembalikan.";
