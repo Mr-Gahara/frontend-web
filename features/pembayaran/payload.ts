@@ -36,6 +36,38 @@ export interface IsianPembayaran {
   metodePembayaranID: string;
   jumlahBayarStr: string;
   catatan: string;
+  /** Uang tunai dari pelanggan (UT1a); "" bila tidak diisi. */
+  uangDiterimaStr?: string;
+  /** Metode terpilih berkategori tunai; uang diterima hanya dikirim untuk tunai. */
+  tunai?: boolean;
+}
+
+/**
+ * Uang diterima yang dikirim: hanya untuk metode tunai dan bila diisi
+ * (opsional, UT1a); selain itu null, sehingga tidak dikirim.
+ */
+export function uangDiterimaDikirim(isian: Pick<IsianPembayaran, "uangDiterimaStr" | "tunai">): number | null {
+  if (!isian.tunai) return null;
+  return nominalDariTeks(isian.uangDiterimaStr ?? "");
+}
+
+/**
+ * Kembalian untuk tampilan form (UT3a), dihitung sama dengan backend
+ * (uangDiterima - jumlahBayar); null bila uang diterima tidak diisi atau
+ * kurang dari jumlah bayar.
+ */
+export function kembalianPembayaran(uangDiterima: number | null, jumlahBayar: number): number | null {
+  if (uangDiterima === null || uangDiterima < jumlahBayar) return null;
+  return uangDiterima - jumlahBayar;
+}
+
+/** Keterangan riwayat pembayaran tunai (UT4a); null bila uang diterima tidak tercatat. */
+export function teksUangDiterima(
+  p: { uangDiterima: number | null; kembalian: number | null },
+  formatRupiah: (angka: number) => string,
+): string | null {
+  if (p.uangDiterima === null || p.uangDiterima === undefined) return null;
+  return `Diterima ${formatRupiah(p.uangDiterima)} · Kembali ${formatRupiah(p.kembalian ?? 0)}`;
 }
 
 /**
@@ -44,7 +76,7 @@ export interface IsianPembayaran {
  * null berarti penjualan belum termuat, sehingga batas atas tidak diperiksa.
  */
 export function validasiPembayaran(
-  isian: Pick<IsianPembayaran, "metodePembayaranID" | "jumlahBayarStr">,
+  isian: Pick<IsianPembayaran, "metodePembayaranID" | "jumlahBayarStr" | "uangDiterimaStr" | "tunai">,
   sisaTagihan: number | null,
   formatRupiah: (angka: number) => string,
 ): string | null {
@@ -53,6 +85,10 @@ export function validasiPembayaran(
   if (nominal === null || nominal <= 0) return "Jumlah pembayaran tidak valid.";
   if (sisaTagihan !== null && nominal > sisaTagihan) {
     return `Jumlah bayar tidak boleh melebihi sisa tagihan (${formatRupiah(sisaTagihan)}).`;
+  }
+  const uangDiterima = uangDiterimaDikirim(isian);
+  if (uangDiterima !== null && uangDiterima < nominal) {
+    return "Uang diterima tidak boleh kurang dari jumlah bayar.";
   }
   return null;
 }
@@ -65,12 +101,15 @@ export function validasiPembayaran(
  */
 export function susunPayloadPembayaran(isian: IsianPembayaran, sekarang: Date): PembayaranRequest {
   const catatan = isian.catatan.trim();
+  const uangDiterima = uangDiterimaDikirim(isian);
   return {
     penjualanID: isian.penjualanID,
     metodePembayaranID: isian.metodePembayaranID,
     jumlahBayar: nominalDariTeks(isian.jumlahBayarStr) ?? 0,
     tanggalBayar: sekarang.toISOString(),
     ...(catatan ? { catatan } : {}),
+    // Hanya metode tunai dan bila diisi (UT1a); kembalian dihitung server.
+    ...(uangDiterima !== null ? { uangDiterima } : {}),
   };
 }
 

@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  kembalianPembayaran,
   metodeLaciMesinKasir,
   nominalDariTeks,
   susunPayloadBatalPembayaran,
   susunPayloadPembayaran,
   teksAkunTujuan,
+  teksUangDiterima,
+  uangDiterimaDikirim,
   validasiPembayaran,
 } from "@/features/pembayaran/payload";
 import { akunKasAktif } from "@/features/akun-kas/filter";
@@ -151,5 +154,46 @@ describe("metodeLaciMesinKasir (PB15a, K-10, B325)", () => {
     expect(metodeLaciMesinKasir(metode("tunai", "kas2"), mesin)).toBe(false);
     expect(metodeLaciMesinKasir(metode("tunai", null), mesin)).toBe(false);
     expect(metodeLaciMesinKasir(metode("tunai", "laci1"), [])).toBe(false);
+  });
+});
+
+describe("uang diterima dan kembalian tunai (PW38, UT1a sampai UT4a)", () => {
+  const sekarang = new Date("2026-12-01T04:00:00.000Z");
+  const tunai = { penjualanID: "p1", ...isianSah, catatan: "", tunai: true };
+
+  it("tunai yang diisi dikirim sebagai uangDiterima; kosong tidak dikirim", () => {
+    expect(susunPayloadPembayaran({ ...tunai, uangDiterimaStr: "Rp 100.000" }, sekarang)).toMatchObject({
+      jumlahBayar: 50000,
+      uangDiterima: 100000,
+    });
+    const kosong = susunPayloadPembayaran({ ...tunai, uangDiterimaStr: "" }, sekarang);
+    expect(kosong).not.toHaveProperty("uangDiterima");
+    expect(kosong).not.toHaveProperty("kembalian");
+  });
+
+  it("metode non-tunai tidak pernah mengirim uangDiterima, walau isiannya tersisa", () => {
+    const payload = susunPayloadPembayaran({ ...tunai, tunai: false, uangDiterimaStr: "Rp 100.000" }, sekarang);
+    expect(payload).not.toHaveProperty("uangDiterima");
+    expect(uangDiterimaDikirim({ tunai: false, uangDiterimaStr: "100.000" })).toBeNull();
+  });
+
+  it("validasi menolak uang diterima di bawah jumlah bayar; sama atau lebih dan kosong sah", () => {
+    const pesan = "Uang diterima tidak boleh kurang dari jumlah bayar.";
+    expect(validasiPembayaran({ ...isianSah, tunai: true, uangDiterimaStr: "49.999" }, 100000, rupiah)).toBe(pesan);
+    expect(validasiPembayaran({ ...isianSah, tunai: true, uangDiterimaStr: "50.000" }, 100000, rupiah)).toBeNull();
+    expect(validasiPembayaran({ ...isianSah, tunai: true, uangDiterimaStr: "" }, 100000, rupiah)).toBeNull();
+    expect(validasiPembayaran({ ...isianSah, tunai: false, uangDiterimaStr: "1" }, 100000, rupiah)).toBeNull();
+  });
+
+  it("kembalian sama dengan hitungan backend, null bila tidak diisi atau kurang", () => {
+    expect(kembalianPembayaran(50000, 36000)).toBe(14000);
+    expect(kembalianPembayaran(36000, 36000)).toBe(0);
+    expect(kembalianPembayaran(null, 36000)).toBeNull();
+    expect(kembalianPembayaran(20000, 36000)).toBeNull();
+  });
+
+  it("keterangan riwayat hanya bila uang diterima tercatat", () => {
+    expect(teksUangDiterima({ uangDiterima: 50000, kembalian: 14000 }, rupiah)).toBe("Diterima Rp50000 · Kembali Rp14000");
+    expect(teksUangDiterima({ uangDiterima: null, kembalian: 0 }, rupiah)).toBeNull();
   });
 });

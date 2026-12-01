@@ -5,6 +5,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatRupiah } from "@/lib/format";
+import { teksUangDiterima } from "@/features/pembayaran/payload";
 import type { ItemPenjualan, PembayaranPenjualan } from "@/types/penjualan";
 
 /**
@@ -88,9 +89,16 @@ export function kolomRiwayatPembayaran(
       id: "jumlah",
       header: () => <div className="text-right">Jumlah</div>,
       meta: { label: "Jumlah" },
-      cell: ({ row }) => (
-        <div className="sm:text-right font-bold text-navy font-mono">{formatRupiah(row.original.jumlahBayar)}</div>
-      ),
+      cell: ({ row }) => {
+        // Uang diterima dan kembalian tunai di bawah nominal (UT4a).
+        const tunai = teksUangDiterima(row.original, formatRupiah);
+        return (
+          <div className="sm:text-right">
+            <div className="font-bold text-navy font-mono">{formatRupiah(row.original.jumlahBayar)}</div>
+            {tunai && <div className="text-kecil font-medium text-navy/60">{tunai}</div>}
+          </div>
+        );
+      },
     },
     {
       id: "status",

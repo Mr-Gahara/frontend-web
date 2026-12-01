@@ -8,8 +8,10 @@ import { metodeAktif } from "@/features/metode-pembayaran/filter";
 import { useBuatPembayaran } from "@/features/pembayaran/hooks";
 import {
   KETERANGAN_METODE_LACI,
+  kembalianPembayaran,
   metodeLaciMesinKasir,
   nominalDariTeks,
+  uangDiterimaDikirim,
   teksAkunTujuan,
   susunPayloadPembayaran,
   validasiPembayaran,
@@ -60,6 +62,8 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
   const [jumlahBayarStr, setJumlahBayarStr] = useState("");
   const [metodePembayaranID, setMetodePembayaranID] = useState("");
   const [catatan, setCatatan] = useState("");
+  // Uang tunai dari pelanggan: opsional, hanya metode tunai (UT1a).
+  const [uangDiterimaStr, setUangDiterimaStr] = useState("");
   const [showConfirm, setShowConfirm] = useState(false);
   const [formError, setFormError] = useState("");
 
@@ -72,6 +76,7 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
   const daftarMetode = useDaftarMetodePembayaran();
   const metodeList = useMemo(() => metodeAktif(daftarMetode.data ?? []), [daftarMetode.data]);
   const metodeTerpilih = metodeList.find((m) => m.id === metodePembayaranID);
+  const tunai = metodeTerpilih?.kategori === "tunai";
   // PB15a: metode tunai berlaci mesin kasir dinonaktifkan bagi yang dapat
   // membaca daftar mesin kasir; yang lain menerima 409 lewat toast (B325).
   const { permissions } = useSession();
@@ -100,7 +105,7 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
   const handleValidation = (e: React.FormEvent) => {
     e.preventDefault();
     const pesan = validasiPembayaran(
-      { metodePembayaranID, jumlahBayarStr },
+      { metodePembayaranID, jumlahBayarStr, uangDiterimaStr, tunai },
       penjualan ? penjualan.sisaTagihan : null,
       formatRupiah,
     );
@@ -113,7 +118,7 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
   const executePayment = () => {
     createPembayaranMutation.mutate({
       payload: susunPayloadPembayaran(
-        { penjualanID, metodePembayaranID, jumlahBayarStr, catatan },
+        { penjualanID, metodePembayaranID, jumlahBayarStr, catatan, uangDiterimaStr, tunai },
         new Date(),
       ),
       kunci: kunciIdempotensi.current ?? crypto.randomUUID(),
@@ -124,6 +129,8 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
   const nominalInput = nominalDariTeks(jumlahBayarStr) ?? 0;
   const sisaTagihan = penjualan?.sisaTagihan || 0;
   const sisaSetelahBayar = Math.max(0, sisaTagihan - nominalInput);
+  const uangDiterima = uangDiterimaDikirim({ uangDiterimaStr, tunai });
+  const kembalian = kembalianPembayaran(uangDiterima, nominalInput);
 
   if (loadingPenjualan)
     return (
@@ -225,7 +232,11 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
                 </label>
                 <Select
                   value={metodePembayaranID}
-                  onValueChange={setMetodePembayaranID}
+                  onValueChange={(id) => {
+                    setMetodePembayaranID(id);
+                    // Metode non-tunai mengosongkan uang diterima (UT1a).
+                    if (metodeList.find((m) => m.id === id)?.kategori !== "tunai") setUangDiterimaStr("");
+                  }}
                 >
                   <SelectTrigger className="w-full cursor-pointer bg-gading border-navy/20 text-navy font-medium">
                     <SelectValue placeholder="Pilih metode..." />
@@ -274,7 +285,7 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
             {/* Input Nominal */}
             <div className="space-y-2 pt-2">
               <label className="text-isi font-bold text-navy" htmlFor="jumlahBayar">
-                Jumlah Diterima (Rp) <span className="text-red-500">*</span>
+                Jumlah Bayar (Rp) <span className="text-red-500">*</span>
               </label>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Input
@@ -308,6 +319,33 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
                 tagihan.
               </p>
             </div>
+
+            {/* Uang diterima: opsional, hanya metode tunai (UT1a) */}
+            {tunai && (
+              <div className="space-y-2 pt-2">
+                <label className="text-isi font-bold text-navy" htmlFor="uangDiterima">
+                  Uang Diterima (Rp) <span className="text-navy/50 font-medium">(Opsional)</span>
+                </label>
+                <Input
+                  id="uangDiterima"
+                  type="text"
+                  inputMode="numeric"
+                  className="text-subjudul font-bold h-12 bg-gading border-navy/20 text-navy"
+                  placeholder="0"
+                  value={uangDiterimaStr}
+                  onChange={(e) => {
+                    const raw = e.target.value.replace(/\D/g, "");
+                    setUangDiterimaStr(
+                      raw ? new Intl.NumberFormat("id-ID").format(parseInt(raw, 10)) : "",
+                    );
+                  }}
+                />
+                <p className="text-kecil font-medium text-navy/50 mt-1">
+                  Uang tunai dari pelanggan, untuk menghitung kembalian. Kas
+                  bertambah sebesar jumlah bayar.
+                </p>
+              </div>
+            )}
 
             {/* Catatan */}
             <div className="space-y-2 pt-2 border-t border-navy/10 mt-2">
@@ -399,6 +437,20 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
                     {formatRupiah(sisaSetelahBayar)}
                   </span>
                 </div>
+                {uangDiterima !== null && (
+                  <>
+                    <div className="flex justify-between text-isi font-medium text-gading/80 border-t border-gading/20 pt-3">
+                      <span>Uang Diterima</span>
+                      <span className="font-mono text-gading">{formatRupiah(uangDiterima)}</span>
+                    </div>
+                    <div className="flex justify-between text-isi font-bold">
+                      <span>Kembalian</span>
+                      <span className="font-mono text-subjudul text-karamel">
+                        {kembalian === null ? "-" : formatRupiah(kembalian)}
+                      </span>
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </div>
@@ -429,7 +481,15 @@ export default function HalamanPembayaranPenjualan({ id: penjualanID }: PropsHal
               <strong className="text-navy font-mono text-besar">
                 {formatRupiah(nominalInput)}
               </strong>{" "}
-              ke dalam sistem. Lanjutkan?
+              ke dalam sistem.
+              {uangDiterima !== null && kembalian !== null && (
+                <>
+                  {" "}
+                  Uang diterima {formatRupiah(uangDiterima)}, kembalian{" "}
+                  {formatRupiah(kembalian)}.
+                </>
+              )}{" "}
+              Lanjutkan?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -37,6 +37,8 @@ export interface PembayaranRequest {
   jumlahBayar: number;
   tanggalBayar: string;
   catatan?: string;
+  /** Uang tunai dari pelanggan, hanya metode tunai, minimal jumlahBayar; kembalian dihitung server. */
+  uangDiterima?: number;
 }
 
 /**
