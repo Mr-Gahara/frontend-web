@@ -224,7 +224,7 @@ export function PilihanPeriode({
               key={p.jenis}
               type="button"
               aria-pressed={terpilih}
-              onClick={() => onUbah(rentangPeriodeCepat(p.jenis, hariIni))}
+              onClick={() => onUbah({ ...rentangPeriodeCepat(p.jenis, hariIni), periodeCepat: p.jenis })}
               className={cn(
                 "h-8 cursor-pointer rounded-full border px-3 text-isi font-semibold focus-visible:ring-2 focus-visible:ring-navy/50 focus-visible:outline-none",
                 terpilih ? "border-navy bg-navy text-gading" : "border-navy/20 bg-permukaan text-navy hover:border-navy/40",
@@ -245,8 +245,8 @@ export function PilihanPeriode({
             label={labelDari}
             placeholder="Semua tanggal"
             value={rentang.dari}
-            onChange={(dari) => onUbah({ ...rentang, dari })}
-            onKosongkan={wajib ? undefined : () => onUbah({ ...rentang, dari: undefined })}
+            onChange={(dari) => onUbah({ dari, sampai: rentang.sampai })}
+            onKosongkan={wajib ? undefined : () => onUbah({ dari: undefined, sampai: rentang.sampai })}
             tanggalNonaktif={batasiUrutan && rentang.sampai ? { after: rentang.sampai } : undefined}
             className="h-10 w-full sm:h-11"
             formatTeks="pendek"
@@ -261,8 +261,8 @@ export function PilihanPeriode({
             label={labelSampai}
             placeholder="Semua tanggal"
             value={rentang.sampai}
-            onChange={(sampai) => onUbah({ ...rentang, sampai })}
-            onKosongkan={wajib ? undefined : () => onUbah({ ...rentang, sampai: undefined })}
+            onChange={(sampai) => onUbah({ dari: rentang.dari, sampai })}
+            onKosongkan={wajib ? undefined : () => onUbah({ dari: rentang.dari, sampai: undefined })}
             tanggalNonaktif={batasiUrutan && rentang.dari ? { before: rentang.dari } : undefined}
             className="h-10 w-full sm:h-11"
             formatTeks="pendek"

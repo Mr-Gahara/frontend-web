@@ -1,4 +1,4 @@
-import { labelPilPeriode, type PilFilter } from "@/lib/filter";
+import { labelPilPeriode, type PeriodeCepatTersimpan, type PilFilter } from "@/lib/filter";
 import { keTanggalLokal } from "@/lib/waktu";
 import type { AkunKas } from "@/types/akunKas";
 import type {
@@ -91,7 +91,7 @@ export function payloadBatalBeban(alasan: string): PayloadBatalBeban {
   return { status: "VOID", alasanVoid: alasan.trim() };
 }
 
-export type FilterBeban = {
+export type FilterBeban = PeriodeCepatTersimpan & {
   akunKasID: string;
   kategoriBebanID: string;
   status: "" | StatusBeban;
@@ -156,7 +156,7 @@ export function pilFilterBeban(
   if (filter.status) {
     pil.push({ kunci: "status", label: `Status: ${LABEL_STATUS_BEBAN[filter.status]}`, onHapus: () => terapkan({ ...filter, status: "" }) });
   }
-  const periode = labelPilPeriode({ dari: filter.dari, sampai: filter.sampai }, hariIni);
-  if (periode) pil.push({ kunci: "periode", label: periode, onHapus: () => terapkan({ ...filter, dari: undefined, sampai: undefined }) });
+  const periode = labelPilPeriode({ dari: filter.dari, sampai: filter.sampai, periodeCepat: filter.periodeCepat }, hariIni);
+  if (periode) pil.push({ kunci: "periode", label: periode, onHapus: () => terapkan({ ...filter, dari: undefined, sampai: undefined, periodeCepat: undefined }) });
   return pil;
 }

@@ -57,7 +57,14 @@ for (const [nama, ukuran] of [
       });
       const panel = await bukaPanelFilter(page);
       // Panel bergeser masuk (panel-filter-gerak); ukur setelah animasinya selesai.
-      await panel.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
+      // Animasi dapat dibatalkan lalu dimulai lagi saat panel dirender ulang
+      // (`finished` yang ditunggu menolak dengan AbortError), sehingga yang
+      // ditunggu adalah tidak ada lagi animasi yang berjalan.
+      await expect
+        .poll(() => panel.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length), {
+          message: `${h.url}: animasi panel selesai`,
+        })
+        .toBe(0);
       const dari = tombolTanggal(page, h.dari);
       const sampai = tombolTanggal(page, h.sampai);
       await expect(dari, `${h.url}: isian ${h.dari}`).toBeVisible();

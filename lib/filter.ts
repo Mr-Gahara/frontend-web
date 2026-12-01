@@ -18,6 +18,17 @@ export const PERIODE_CEPAT: { jenis: JenisPeriodeCepat; label: string }[] = [
 export interface RentangTanggal {
   dari: Date | undefined;
   sampai: Date | undefined;
+  /**
+   * Periode cepat yang diklik pengguna (PW42, FL21a). Pada tanggal 1 Bulan
+   * ini sama dengan Hari ini, dan pada tanggal 7 sama dengan 7 hari; tanpa
+   * simpanan ini tombol dan pil menyebut kecocokan pertama, bukan pilihannya.
+   */
+  periodeCepat?: JenisPeriodeCepat;
+}
+
+/** Isian filter yang menyimpan periode cepat terpilih bersama rentangnya (FL21a). */
+export interface PeriodeCepatTersimpan {
+  periodeCepat?: JenisPeriodeCepat;
 }
 
 /** Rentang periode cepat, dihitung dari hari ini lokal (useTanggalHariIni, butir 28). */
@@ -27,13 +38,22 @@ export function rentangPeriodeCepat(jenis: JenisPeriodeCepat, hariIni: Date): { 
   return { dari: startOfMonth(hariIni), sampai: hariIni };
 }
 
-/** Periode cepat yang cocok persis dengan rentang, atau null. */
+const cocok = (jenis: JenisPeriodeCepat, dari: Date, sampai: Date, hariIni: Date) => {
+  const r = rentangPeriodeCepat(jenis, hariIni);
+  return isSameDay(r.dari, dari) && isSameDay(r.sampai, sampai);
+};
+
+/**
+ * Periode cepat yang cocok persis dengan rentang, atau null. Periode yang
+ * diklik pengguna didahulukan selama rentangnya masih sama (FL21a); tanpa
+ * itu, atau setelah hari berganti, kecocokan pertama.
+ */
 export function periodeCepatTerpilih(rentang: RentangTanggal, hariIni: Date): JenisPeriodeCepat | null {
-  const { dari, sampai } = rentang;
+  const { dari, sampai, periodeCepat } = rentang;
   if (!dari || !sampai) return null;
+  if (periodeCepat && cocok(periodeCepat, dari, sampai, hariIni)) return periodeCepat;
   for (const { jenis } of PERIODE_CEPAT) {
-    const r = rentangPeriodeCepat(jenis, hariIni);
-    if (isSameDay(r.dari, dari) && isSameDay(r.sampai, sampai)) return jenis;
+    if (cocok(jenis, dari, sampai, hariIni)) return jenis;
   }
   return null;
 }

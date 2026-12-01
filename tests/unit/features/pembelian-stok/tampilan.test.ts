@@ -113,6 +113,7 @@ describe("filterAwalDaftarPembelian", () => {
       ...FILTER_AWAL_PEMBELIAN,
       dari: new Date(2026, 9, 1),
       sampai: new Date(2026, 9, 25),
+      periodeCepat: "bulan-ini",
     });
   });
 });

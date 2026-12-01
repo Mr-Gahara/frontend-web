@@ -218,9 +218,9 @@ export function HalamanArusKas() {
             labelSampai="Sampai"
             batasiUrutan
             wajib
-            rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai }}
-            onUbah={({ dari, sampai }) =>
-              panel.setDraf({ ...panel.draf, dari: dari ?? panel.draf.dari, sampai: sampai ?? panel.draf.sampai })
+            rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai, periodeCepat: panel.draf.periodeCepat }}
+            onUbah={({ dari, sampai, periodeCepat }) =>
+              panel.setDraf({ ...panel.draf, dari: dari ?? panel.draf.dari, sampai: sampai ?? panel.draf.sampai, periodeCepat })
             }
           />
         </KelompokFilter>

@@ -1,4 +1,4 @@
-import { labelPilPeriode, type PilFilter } from "@/lib/filter";
+import { labelPilPeriode, type PeriodeCepatTersimpan, type PilFilter } from "@/lib/filter";
 import { keTanggalLokal } from "@/lib/waktu";
 import type { AkunKas } from "@/types/akunKas";
 import type {
@@ -56,7 +56,7 @@ export function pilihanTujuan(akunAktif: AkunKas[], kasSumberID: string): AkunKa
   return akunAktif.filter((akun) => akun.id !== kasSumberID);
 }
 
-export type FilterTransfer = {
+export type FilterTransfer = PeriodeCepatTersimpan & {
   akunKasID: string;
   status: "" | StatusTransfer;
   /** Periode tanggal transfer; kosong berarti tanpa batas (keputusan NZ3a). */
@@ -119,7 +119,7 @@ export function pilFilterTransfer(
   if (filter.status) {
     pil.push({ kunci: "status", label: `Status: ${LABEL_STATUS_TRANSFER[filter.status]}`, onHapus: () => terapkan({ ...filter, status: "" }) });
   }
-  const periode = labelPilPeriode({ dari: filter.dari, sampai: filter.sampai }, hariIni);
-  if (periode) pil.push({ kunci: "periode", label: periode, onHapus: () => terapkan({ ...filter, dari: undefined, sampai: undefined }) });
+  const periode = labelPilPeriode({ dari: filter.dari, sampai: filter.sampai, periodeCepat: filter.periodeCepat }, hariIni);
+  if (periode) pil.push({ kunci: "periode", label: periode, onHapus: () => terapkan({ ...filter, dari: undefined, sampai: undefined, periodeCepat: undefined }) });
   return pil;
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { FILTER_KOSONG, jumlahFilterAktif, pilFilterPenjualan } from "@/features/penjualan/filter-panel";
+import { FILTER_KOSONG, filterServerDariPanel, jumlahFilterAktif, pilFilterPenjualan } from "@/features/penjualan/filter-panel";
 
 const HARI_INI = new Date(2026, 10, 19);
 
@@ -40,5 +40,23 @@ describe("pilFilterPenjualan", () => {
 
   it("tanpa filter tidak ada pil", () => {
     expect(pilFilterPenjualan(FILTER_KOSONG, HARI_INI, () => {})).toEqual([]);
+  });
+});
+
+describe("periode cepat pilihan pengguna (FL21a, PW42)", () => {
+  const TGL_1 = new Date(2026, 11, 1);
+  const f = { ...FILTER_KOSONG, startDate: "2026-12-01", endDate: "2026-12-01", periodeCepat: "bulan-ini" as const };
+
+  it("pil menyebut Bulan ini pada tanggal 1, dan hapus pil membuang simpanannya", () => {
+    const terapkan = vi.fn();
+    const [pil] = pilFilterPenjualan(f, TGL_1, terapkan);
+    expect(pil.label).toBe("Bulan ini · 1 Des 2026");
+    pil.onHapus();
+    expect(terapkan).toHaveBeenCalledWith({ ...FILTER_KOSONG, startDate: "", endDate: "", periodeCepat: undefined });
+  });
+
+  it("periode cepat tidak ikut dikirim ke backend", () => {
+    expect(filterServerDariPanel(f)).toEqual({ ...FILTER_KOSONG, startDate: "2026-12-01", endDate: "2026-12-01" });
+    expect("periodeCepat" in filterServerDariPanel(f)).toBe(false);
   });
 });

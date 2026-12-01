@@ -239,7 +239,7 @@ export function HalamanBelanjaStok() {
   const hariIni = useTanggalHariIni();
   const bawaanPanel = useMemo<FilterPanelPembelian>(() => {
     const awal = filterAwalDaftarPembelian(hariIni);
-    return { akunKasID: "", bahanBakuID: "", lokasiID: "", dari: awal.dari, sampai: awal.sampai };
+    return { akunKasID: "", bahanBakuID: "", lokasiID: "", dari: awal.dari, sampai: awal.sampai, periodeCepat: awal.periodeCepat };
   }, [hariIni]);
   const isianPanel: FilterPanelPembelian = {
     akunKasID: filter.akunKasID,
@@ -247,9 +247,10 @@ export function HalamanBelanjaStok() {
     lokasiID,
     dari: filter.dari,
     sampai: filter.sampai,
+    periodeCepat: filter.periodeCepat,
   };
   const terapkanPanel = (baru: FilterPanelPembelian) => {
-    setFilter((f) => ({ ...f, akunKasID: baru.akunKasID, dari: baru.dari, sampai: baru.sampai }));
+    setFilter((f) => ({ ...f, akunKasID: baru.akunKasID, dari: baru.dari, sampai: baru.sampai, periodeCepat: baru.periodeCepat }));
     setLokasiID(baru.lokasiID);
   };
   const panel = usePanelFilter({ terapan: isianPanel, bawaan: bawaanPanel, onTerapkan: terapkanPanel });
@@ -418,8 +419,8 @@ export function HalamanBelanjaStok() {
               labelDari="Pembelian dari"
               labelSampai="Pembelian sampai"
               batasiUrutan
-              rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai }}
-              onUbah={({ dari, sampai }) => panel.setDraf({ ...panel.draf, dari, sampai })}
+              rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai, periodeCepat: panel.draf.periodeCepat }}
+              onUbah={({ dari, sampai, periodeCepat }) => panel.setDraf({ ...panel.draf, dari, sampai, periodeCepat })}
             />
           </KelompokFilter>
         </PanelFilter>

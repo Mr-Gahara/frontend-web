@@ -1,11 +1,11 @@
 import { formatRupiah } from "@/lib/format";
-import { labelPilPeriode, rentangSama, type PilFilter } from "@/lib/filter";
+import { labelPilPeriode, rentangSama, type PeriodeCepatTersimpan, type PilFilter } from "@/lib/filter";
 import { keTanggalLokal } from "@/lib/waktu";
 import { urlRincianTransfer } from "@/features/jurnal-transfer/payload";
 import type { AkunKas, ArahMutasi, JenisMutasi, MutasiKas } from "@/types/akunKas";
 
 /** Filter halaman mutasi. Teks kosong berarti tidak disaring. */
-export interface FilterMutasi {
+export interface FilterMutasi extends PeriodeCepatTersimpan {
   akunKasID: string;
   dari: Date | undefined;
   sampai: Date | undefined;
@@ -61,6 +61,7 @@ export function filterAwalMutasi(sekarang: Date = new Date()): FilterMutasi {
     akunKasID: "",
     dari: new Date(sekarang.getFullYear(), sekarang.getMonth(), 1),
     sampai: new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate()),
+    periodeCepat: "bulan-ini",
     arah: "",
     jenis: "",
   };
@@ -197,8 +198,8 @@ export function pilFilterMutasi(
     pil.push({ kunci: "jenis", label: `Jenis: ${LABEL_JENIS[filter.jenis]}`, onHapus: () => terapkan({ ...filter, jenis: "" }) });
   }
   if (periodeDiubah(filter, bawaan)) {
-    const label = labelPilPeriode({ dari: filter.dari, sampai: filter.sampai }, hariIni) ?? "Semua tanggal";
-    pil.push({ kunci: "periode", label, onHapus: () => terapkan({ ...filter, dari: bawaan.dari, sampai: bawaan.sampai }) });
+    const label = labelPilPeriode(filter, hariIni) ?? "Semua tanggal";
+    pil.push({ kunci: "periode", label, onHapus: () => terapkan({ ...filter, dari: bawaan.dari, sampai: bawaan.sampai, periodeCepat: bawaan.periodeCepat }) });
   }
   return pil;
 }

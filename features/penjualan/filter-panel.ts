@@ -1,5 +1,5 @@
 import type { JenisPenjualan, JenisTransaksi, PenjualanFilterParams } from "@/types/penjualan";
-import { labelPilPeriode, type PilFilter } from "@/lib/filter";
+import { labelPilPeriode, type PeriodeCepatTersimpan, type PilFilter } from "@/lib/filter";
 import { dariTanggalLokal } from "@/lib/waktu";
 import { TAMPILAN_STATUS_PENJUALAN } from "./tampilan";
 
@@ -10,7 +10,15 @@ import { TAMPILAN_STATUS_PENJUALAN } from "./tampilan";
 export type FilterPanelPenjualan = Pick<
   PenjualanFilterParams,
   "statusPenjualan" | "jenisTransaksi" | "jenisPenjualan" | "startDate" | "endDate"
->;
+> &
+  PeriodeCepatTersimpan;
+
+/** Filter yang dikirim ke backend: periode cepat hanya untuk tampilan (FL21a). */
+export function filterServerDariPanel(f: FilterPanelPenjualan): PenjualanFilterParams {
+  const server: FilterPanelPenjualan = { ...f };
+  delete server.periodeCepat;
+  return server;
+}
 
 /**
  * Status dari URL (?status=), agar pemberitahuan "penjualan belum lunas" di
@@ -82,11 +90,11 @@ export function pilFilterPenjualan(
     pil.push({ kunci: "metode", label: `Metode: ${label}`, onHapus: () => terapkan({ ...f, jenisPenjualan: undefined }) });
   }
   const periode = labelPilPeriode(
-    { dari: dariTanggalLokal(f.startDate), sampai: dariTanggalLokal(f.endDate) },
+    { dari: dariTanggalLokal(f.startDate), sampai: dariTanggalLokal(f.endDate), periodeCepat: f.periodeCepat },
     hariIni,
   );
   if (periode) {
-    pil.push({ kunci: "periode", label: periode, onHapus: () => terapkan({ ...f, startDate: "", endDate: "" }) });
+    pil.push({ kunci: "periode", label: periode, onHapus: () => terapkan({ ...f, startDate: "", endDate: "", periodeCepat: undefined }) });
   }
   return pil;
 }

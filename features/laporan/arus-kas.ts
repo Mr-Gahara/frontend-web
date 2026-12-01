@@ -1,5 +1,5 @@
 import type { FormatLaporan } from "@/lib/unduh";
-import { labelPilPeriode, rentangSama, type PilFilter } from "@/lib/filter";
+import { labelPilPeriode, rentangSama, type PeriodeCepatTersimpan, type PilFilter } from "@/lib/filter";
 import { keTanggalLokal } from "@/lib/waktu";
 import type { AngkaArusKas, BarisArusKas } from "@/types/laporan";
 
@@ -11,7 +11,7 @@ import type { AngkaArusKas, BarisArusKas } from "@/types/laporan";
 export type KelompokArusKas = "hari" | "minggu" | "bulan";
 export type FormatUnduhan = FormatLaporan;
 
-export interface FilterArusKas {
+export interface FilterArusKas extends PeriodeCepatTersimpan {
   /** Kosong berarti seluruh akun kas; transfer antar akun tidak dihitung. */
   akunKasID: string;
   dari: Date;
@@ -31,6 +31,7 @@ export function filterAwalArusKas(sekarang: Date = new Date()): FilterArusKas {
     akunKasID: "",
     dari: new Date(sekarang.getFullYear(), sekarang.getMonth(), 1),
     sampai: new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate()),
+    periodeCepat: "bulan-ini",
     kelompok: "hari",
   };
 }
@@ -218,8 +219,8 @@ export function pilFilterArusKas(
     pil.push({ kunci: "akun", label: `Akun: ${nama}`, onHapus: () => terapkan({ ...filter, akunKasID: "" }) });
   }
   if (periodeArusKasDiubah(filter, bawaan)) {
-    const label = labelPilPeriode({ dari: filter.dari, sampai: filter.sampai }, hariIni) ?? "";
-    pil.push({ kunci: "periode", label, onHapus: () => terapkan({ ...filter, dari: bawaan.dari, sampai: bawaan.sampai }) });
+    const label = labelPilPeriode(filter, hariIni) ?? "";
+    pil.push({ kunci: "periode", label, onHapus: () => terapkan({ ...filter, dari: bawaan.dari, sampai: bawaan.sampai, periodeCepat: bawaan.periodeCepat }) });
   }
   return pil;
 }

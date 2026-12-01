@@ -137,7 +137,7 @@ export default function HalamanDaftarStockOpname({
   type FilterPanelOpname = { status: StatusOpname | "ALL" } & PeriodeDaftar;
   const terapkanPanel = (f: FilterPanelOpname) => {
     setStatusFilter(f.status);
-    setPeriode({ dari: f.dari, sampai: f.sampai });
+    setPeriode({ dari: f.dari, sampai: f.sampai, periodeCepat: f.periodeCepat });
   };
   const panel = usePanelFilter<FilterPanelOpname>({
     terapan: { status: statusFilter, ...periode },
@@ -309,8 +309,8 @@ export default function HalamanDaftarStockOpname({
             labelDari="Dibuat dari"
             labelSampai="Dibuat sampai"
             batasiUrutan
-            rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai }}
-            onUbah={({ dari, sampai }) => panel.setDraf({ ...panel.draf, dari, sampai })}
+            rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai, periodeCepat: panel.draf.periodeCepat }}
+            onUbah={({ dari, sampai, periodeCepat }) => panel.setDraf({ ...panel.draf, dari, sampai, periodeCepat })}
           />
         </KelompokFilter>
       </PanelFilter>

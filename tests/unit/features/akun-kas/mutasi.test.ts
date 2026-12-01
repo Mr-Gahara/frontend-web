@@ -30,6 +30,7 @@ describe("periode mutasi", () => {
       akunKasID: "",
       dari: new Date(2026, 9, 1),
       sampai: new Date(2026, 9, 3),
+      periodeCepat: "bulan-ini",
       arah: "",
       jenis: "",
     });

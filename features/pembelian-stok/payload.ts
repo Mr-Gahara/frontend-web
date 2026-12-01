@@ -1,4 +1,4 @@
-import { labelPilPeriode, rentangSama, type PilFilter } from "@/lib/filter";
+import { labelPilPeriode, rentangSama, type PeriodeCepatTersimpan, type PilFilter } from "@/lib/filter";
 import { keTanggalLokal } from "@/lib/waktu";
 import type {
   PayloadBuatPembelianStok,
@@ -118,7 +118,7 @@ export function payloadUbahPembelian(
   return payload;
 }
 
-export type FilterPembelian = {
+export type FilterPembelian = PeriodeCepatTersimpan & {
   akunKasID: string;
   bahanBakuID: string;
   supplier: string;
@@ -138,6 +138,7 @@ export function filterAwalDaftarPembelian(sekarang: Date = new Date()): FilterPe
     ...FILTER_AWAL_PEMBELIAN,
     dari: new Date(sekarang.getFullYear(), sekarang.getMonth(), 1),
     sampai: new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate()),
+    periodeCepat: "bulan-ini",
   };
 }
 
@@ -184,7 +185,7 @@ export function adaFilterPembelian(filter: FilterPembelian): boolean {
  * Isian panel filter pembelian (FL1a): akun kas, bahan (daftar per ruang),
  * lokasi penerima (Belanja Stok), dan periode. Supplier kotak cari di bilah.
  */
-export type FilterPanelPembelian = {
+export type FilterPanelPembelian = PeriodeCepatTersimpan & {
   akunKasID: string;
   bahanBakuID: string;
   lokasiID: string;
@@ -219,8 +220,8 @@ export function pilFilterPembelian(
     pil.push({ kunci: "bahan", label: `Bahan: ${nama.bahan(f.bahanBakuID) ?? "terpilih"}`, onHapus: () => terapkan({ ...f, bahanBakuID: "" }) });
   }
   if (periodePembelianDiubah(f, bawaan)) {
-    const label = labelPilPeriode({ dari: f.dari, sampai: f.sampai }, hariIni) ?? "Semua tanggal";
-    pil.push({ kunci: "periode", label, onHapus: () => terapkan({ ...f, dari: bawaan.dari, sampai: bawaan.sampai }) });
+    const label = labelPilPeriode({ dari: f.dari, sampai: f.sampai, periodeCepat: f.periodeCepat }, hariIni) ?? "Semua tanggal";
+    pil.push({ kunci: "periode", label, onHapus: () => terapkan({ ...f, dari: bawaan.dari, sampai: bawaan.sampai, periodeCepat: bawaan.periodeCepat }) });
   }
   return pil;
 }

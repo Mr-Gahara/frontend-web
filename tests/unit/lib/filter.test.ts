@@ -55,3 +55,38 @@ describe("labelPilPeriode", () => {
     expect(labelPilPeriode({ dari: undefined, sampai: undefined }, HARI_INI)).toBeNull();
   });
 });
+
+describe("periode cepat pilihan pengguna (FL21a, PW42)", () => {
+  const TGL_1 = t(2026, 12, 1);
+  const TGL_7 = t(2026, 12, 7);
+
+  it("tanggal 1: Bulan ini dan Hari ini berentang sama, yang diklik yang disebut", () => {
+    const bulanIni = { ...rentangPeriodeCepat("bulan-ini", TGL_1), periodeCepat: "bulan-ini" as const };
+    const hariIni = { ...rentangPeriodeCepat("hari-ini", TGL_1), periodeCepat: "hari-ini" as const };
+    expect(periodeCepatTerpilih(bulanIni, TGL_1)).toBe("bulan-ini");
+    expect(periodeCepatTerpilih(hariIni, TGL_1)).toBe("hari-ini");
+    expect(labelPilPeriode(bulanIni, TGL_1)).toBe("Bulan ini · 1 Des 2026");
+    expect(labelPilPeriode(hariIni, TGL_1)).toBe("Hari ini · 1 Des 2026");
+  });
+
+  it("tanggal 7: Bulan ini dan 7 hari berentang sama, yang diklik yang disebut", () => {
+    const bulanIni = { ...rentangPeriodeCepat("bulan-ini", TGL_7), periodeCepat: "bulan-ini" as const };
+    expect(periodeCepatTerpilih(bulanIni, TGL_7)).toBe("bulan-ini");
+    expect(labelPilPeriode(bulanIni, TGL_7)).toBe("Bulan ini · 1 – 7 Des 2026");
+    expect(periodeCepatTerpilih({ ...bulanIni, periodeCepat: "7-hari" }, TGL_7)).toBe("7-hari");
+  });
+
+  it("tanpa simpanan tetap kecocokan pertama", () => {
+    expect(periodeCepatTerpilih(rentangPeriodeCepat("bulan-ini", TGL_1), TGL_1)).toBe("hari-ini");
+    expect(periodeCepatTerpilih(rentangPeriodeCepat("bulan-ini", TGL_7), TGL_7)).toBe("7-hari");
+  });
+
+  it("simpanan yang rentangnya tidak lagi cocok tidak dipakai", () => {
+    // Bulan ini dipilih tanggal 1, lalu hari berganti ke tanggal 2.
+    const kemarin = { ...rentangPeriodeCepat("bulan-ini", TGL_1), periodeCepat: "bulan-ini" as const };
+    expect(periodeCepatTerpilih(kemarin, t(2026, 12, 2))).toBeNull();
+    expect(labelPilPeriode(kemarin, t(2026, 12, 2))).toBe("1 Des 2026");
+    // Simpanan Bulan ini pada rentang yang kini hanya cocok Hari ini.
+    expect(periodeCepatTerpilih({ dari: HARI_INI, sampai: HARI_INI, periodeCepat: "bulan-ini" }, HARI_INI)).toBe("hari-ini");
+  });
+});

@@ -4,13 +4,13 @@
  * rancangan butir 27).
  */
 
-import { labelPilPeriode, rentangSama, type PilFilter } from "@/lib/filter";
+import { labelPilPeriode, rentangSama, type PeriodeCepatTersimpan, type PilFilter } from "@/lib/filter";
 import { keTanggalLokal } from "@/lib/waktu";
 
 /** Nilai pilihan "Semua mesin kasir" di filter riwayat. */
 export const SEMUA_MESIN = "semua";
 
-export interface NilaiFilterRiwayat {
+export interface NilaiFilterRiwayat extends PeriodeCepatTersimpan {
   mesin: string;
   dari: Date | undefined;
   sampai: Date | undefined;
@@ -30,7 +30,7 @@ export const BATAS_KASIR_BUKA = 100;
 export function filterAwalRiwayat(sekarang: Date): NilaiFilterRiwayat {
   const dari = new Date(sekarang);
   dari.setDate(dari.getDate() - 6);
-  return { mesin: SEMUA_MESIN, dari, sampai: new Date(sekarang) };
+  return { mesin: SEMUA_MESIN, dari, sampai: new Date(sekarang), periodeCepat: "7-hari" };
 }
 
 /**
@@ -82,8 +82,8 @@ export function pilFilterRiwayat(
     pil.push({ kunci: "mesin", label: `Mesin: ${namaMesin(nilai.mesin) ?? "terpilih"}`, onHapus: () => terapkan({ ...nilai, mesin: SEMUA_MESIN }) });
   }
   if (periodeRiwayatDiubah(nilai, bawaan)) {
-    const label = labelPilPeriode({ dari: nilai.dari, sampai: nilai.sampai }, hariIni) ?? "Semua tanggal";
-    pil.push({ kunci: "periode", label, onHapus: () => terapkan({ ...nilai, dari: bawaan.dari, sampai: bawaan.sampai }) });
+    const label = labelPilPeriode(nilai, hariIni) ?? "Semua tanggal";
+    pil.push({ kunci: "periode", label, onHapus: () => terapkan({ ...nilai, dari: bawaan.dari, sampai: bawaan.sampai, periodeCepat: bawaan.periodeCepat }) });
   }
   return pil;
 }

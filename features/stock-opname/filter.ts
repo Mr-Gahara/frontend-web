@@ -1,5 +1,5 @@
 import { PANJANG_CARI_SERVER, queryCari, queryLingkup, type LingkupLokasi } from "@/features/inventaris/cakupan";
-import { labelPilPeriode, type PilFilter } from "@/lib/filter";
+import { labelPilPeriode, type PeriodeCepatTersimpan, type PilFilter } from "@/lib/filter";
 import { keTanggalLokal } from "@/lib/waktu";
 import type { StatusOpname } from "@/types/stockOpname";
 
@@ -32,7 +32,7 @@ export function paramHalamanOpname(
 }
 
 /** Periode opsional daftar opname dan adjustment (B356); kosong berarti seluruhnya. */
-export interface PeriodeDaftar {
+export interface PeriodeDaftar extends PeriodeCepatTersimpan {
   dari?: Date;
   sampai?: Date;
 }
@@ -47,7 +47,7 @@ export function queryPeriode(periode: PeriodeDaftar): Record<string, string> {
 
 /** Pil periode aktif (FL4a), dipakai daftar opname dan adjustment. */
 export function pilPeriodeDaftar(periode: PeriodeDaftar, hariIni: Date, hapus: () => void): PilFilter[] {
-  const label = labelPilPeriode({ dari: periode.dari, sampai: periode.sampai }, hariIni);
+  const label = labelPilPeriode({ dari: periode.dari, sampai: periode.sampai, periodeCepat: periode.periodeCepat }, hariIni);
   return label ? [{ kunci: "periode", label, onHapus: hapus }] : [];
 }
 /** Pilihan status di panel filter (FL10a: 5 pilihan berupa pil). */

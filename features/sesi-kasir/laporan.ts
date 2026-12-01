@@ -5,7 +5,7 @@
  * sesi kasir di outlet per shift atau hari toko.
  */
 
-import { labelPilPeriode, rentangSama, type PilFilter } from "@/lib/filter";
+import { labelPilPeriode, rentangSama, type PeriodeCepatTersimpan, type PilFilter } from "@/lib/filter";
 import { keTanggalLokal } from "@/lib/waktu";
 import type { PeriodeKasir, StatusPeriodeKasir } from "@/types/sesiKasir";
 import { jamLokal, rentangJam } from "./tampilan";
@@ -17,7 +17,7 @@ export const urlLaporanPeriode = (id: string) => `${URL_LAPORAN_TUTUP_KASIR}/${i
 export const PILIHAN_UKURAN_PERIODE = [10, 20, 50] as const;
 export const UKURAN_PERIODE_BAWAAN = 10;
 
-export interface FilterPeriode {
+export interface FilterPeriode extends PeriodeCepatTersimpan {
   dari: Date | undefined;
   sampai: Date | undefined;
 }

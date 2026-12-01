@@ -1,4 +1,4 @@
-import { labelPilPeriode, rentangSama, type PilFilter } from "@/lib/filter";
+import { labelPilPeriode, rentangSama, type JenisPeriodeCepat, type PeriodeCepatTersimpan, type PilFilter } from "@/lib/filter";
 import { queryCari } from "@/features/inventaris/cakupan";
 import { keTanggalLokal } from "@/lib/waktu";
 import type { AlasanJurnal, TipeKoreksi } from "@/types/jurnalStok";
@@ -7,8 +7,9 @@ export type FilterArah = TipeKoreksi | "ALL";
 export type FilterAlasan = AlasanJurnal | "ALL";
 
 /** Periode awal halaman jurnal: tanggal 1 bulan berjalan sampai hari ini, sama dengan mutasi arus kas. */
-export function periodeAwalJurnal(sekarang: Date = new Date()): { dari: Date; sampai: Date } {
+export function periodeAwalJurnal(sekarang: Date = new Date()): { dari: Date; sampai: Date; periodeCepat: JenisPeriodeCepat } {
   return {
+    periodeCepat: "bulan-ini",
     dari: new Date(sekarang.getFullYear(), sekarang.getMonth(), 1),
     sampai: new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate()),
   };
@@ -47,7 +48,7 @@ export function paramHalamanJurnal(
   };
 }
 /** Isian panel filter jurnal (FL1a); nama bahan kotak cari di bilah. */
-export interface FilterPanelJurnal {
+export interface FilterPanelJurnal extends PeriodeCepatTersimpan {
   arah: FilterArah;
   alasan: FilterAlasan;
   dari: Date;
@@ -95,8 +96,8 @@ export function pilFilterJurnal(
     pil.push({ kunci: "alasan", label: `Alasan: ${label}`, onHapus: () => terapkan({ ...f, alasan: "ALL" }) });
   }
   if (periodeJurnalDiubah(f, bawaan)) {
-    const label = labelPilPeriode({ dari: f.dari, sampai: f.sampai }, hariIni) ?? "";
-    pil.push({ kunci: "periode", label, onHapus: () => terapkan({ ...f, dari: bawaan.dari, sampai: bawaan.sampai }) });
+    const label = labelPilPeriode(f, hariIni) ?? "";
+    pil.push({ kunci: "periode", label, onHapus: () => terapkan({ ...f, dari: bawaan.dari, sampai: bawaan.sampai, periodeCepat: bawaan.periodeCepat }) });
   }
   return pil;
 }

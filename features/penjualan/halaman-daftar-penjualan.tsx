@@ -35,6 +35,7 @@ import {
   OPSI_METODE_PENJUALAN,
   OPSI_TIPE_TRANSAKSI,
   jumlahFilterAktif,
+  filterServerDariPanel,
   pilFilterPenjualan,
   type FilterPanelPenjualan,
 } from "./filter-panel";
@@ -147,7 +148,7 @@ function IsiDaftarPenjualan({
   const [voidTarget, setVoidTarget] = useState<Penjualan | null>(null);
 
   const daftar = useDaftarPenjualan(
-    { ...appliedFilters, noReferensi: cariTertunda.trim() },
+    { ...filterServerDariPanel(appliedFilters), noReferensi: cariTertunda.trim() },
     halaman,
     ukuranHalaman,
     lingkup !== null && !penghalang,
@@ -364,7 +365,7 @@ function IsiDaftarPenjualan({
                   {
                     ...paramEkspor(
                       {
-                        ...filterServerPenjualan({ ...appliedFilters, noReferensi: cariTertunda.trim() }),
+                        ...filterServerPenjualan({ ...filterServerDariPanel(appliedFilters), noReferensi: cariTertunda.trim() }),
                         ...paramUrutanPenjualan(urutan),
                         ...paramLingkupPenjualan(lingkup),
                       },
@@ -439,12 +440,17 @@ function IsiDaftarPenjualan({
           <PilihanPeriode
             idAwalan="filter-penjualan"
             hariIni={hariIni}
-            rentang={{ dari: dariTanggalLokal(panel.draf.startDate), sampai: dariTanggalLokal(panel.draf.endDate) }}
-            onUbah={({ dari, sampai }) =>
+            rentang={{
+              dari: dariTanggalLokal(panel.draf.startDate),
+              sampai: dariTanggalLokal(panel.draf.endDate),
+              periodeCepat: panel.draf.periodeCepat,
+            }}
+            onUbah={({ dari, sampai, periodeCepat }) =>
               panel.setDraf({
                 ...panel.draf,
                 startDate: dari ? keTanggalLokal(dari) : "",
                 endDate: sampai ? keTanggalLokal(sampai) : "",
+                periodeCepat,
               })
             }
           />

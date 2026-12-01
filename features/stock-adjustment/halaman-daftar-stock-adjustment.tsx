@@ -217,8 +217,8 @@ export default function HalamanDaftarStockAdjustment({
                 labelDari="Dibuat dari"
                 labelSampai="Dibuat sampai"
                 batasiUrutan
-                rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai }}
-                onUbah={({ dari, sampai }) => panel.setDraf({ dari, sampai })}
+                rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai, periodeCepat: panel.draf.periodeCepat }}
+                onUbah={({ dari, sampai, periodeCepat }) => panel.setDraf({ dari, sampai, periodeCepat })}
               />
             </KelompokFilter>
           </PanelFilter>

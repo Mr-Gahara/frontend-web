@@ -484,8 +484,8 @@ function RiwayatTransfer({ akun, bolehBatal }: { akun: AkunKas[]; bolehBatal: bo
             labelDari="Transfer dari"
             labelSampai="Transfer sampai"
             batasiUrutan
-            rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai }}
-            onUbah={({ dari, sampai }) => panel.setDraf({ ...panel.draf, dari, sampai })}
+            rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai, periodeCepat: panel.draf.periodeCepat }}
+            onUbah={({ dari, sampai, periodeCepat }) => panel.setDraf({ ...panel.draf, dari, sampai, periodeCepat })}
           />
         </KelompokFilter>
       </PanelFilter>
