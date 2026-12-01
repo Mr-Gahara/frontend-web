@@ -135,6 +135,11 @@ apiData.post<Produk>(EP.produk.list, payload)
 `isUnauthorized`, `isForbidden`, `isNotFound`, `isConflict`, `isRateLimited`,
 dan `pesanError(err, fallback)` untuk menampilkan pesan.
 
+### `lib/api/ulang.ts`
+`bolehUlangKueri` dan `ulangKecuali4xx(batas)`: aturan `retry` seluruh
+kueri. Galat 4xx tidak diulang, galat jaringan dan 5xx sampai batas
+(keputusan rancangan butir 40, PW37).
+
 ### `lib/api/normalize.ts`
 `unwrap` membuka keenam bentuk envelope backend; `normalizeId` mengubah `_id`
 menjadi `id` secara rekursif dan membuang `__v`. **Tipe di `types/` wajib
@@ -255,7 +260,8 @@ jalan.
 
 - `query-provider.tsx` — penyedia TanStack Query, dengan `staleTime` bawaan
   5 menit: kembali ke kunci yang masih segar tidak memicu permintaan
-  (`inti/pengujian.md`, Urutan debug kegagalan e2e).
+  (`inti/pengujian.md`, Urutan debug kegagalan e2e). `retry` bawaan
+  `ulangKecuali4xx(1)`: 4xx tidak diulang, jaringan dan 5xx sekali (PW37).
 - `session-provider.tsx` — memulihkan sesi saat aplikasi dimuat, dengan
   memanggil refresh akun lalu refresh pengguna; untuk akun admin refresh
   pengguna dilewati (PA1a). Keduanya dipasang di

@@ -39,11 +39,16 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW36)
+### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW37)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah);
-PW36 belum ikut terkirim ke produksi.
+PW36 dan PW37 belum ikut terkirim ke produksi.
+PW37 selesai (`869ae20`): kueri tidak mengulang galat 4xx, sedangkan
+jaringan dan 5xx tetap diulang (keputusan rancangan butir 40,
+`lib/api/ulang.ts`); vitest 1365 lolos dari 160 berkas, spec baru
+`galat/ulang-kueri` gagal terhadap kode lama dan lolos sekarang, dan spec
+terdampak 32 lolos dari 32.
 PW36 selesai (`7e08435`): dialog Buat Penjualan menyebut Draft, toast
 finalisasi mengikuti `rincianStok` respons, dan dialog Finalisasi Invoice
 menyebut produk Stok Tak Terbatas tidak dipotong (FS1a sampai FS3a,
@@ -122,7 +127,8 @@ syarat di Tambah Pengguna, Pola Roster, dan Generate Jadwal (KS10a
 sampai KS13a). PW20 selesai (`3198f5d`): bidang ruang gudang dan staf
 per ruang di kartu itu (KS14a sampai KS16a). PW21 selesai (`7553126`):
 staf akses aplikasi tampil di daftar ruang (RS1a, butir 197). Vitest
-1359 lolos dari 159 berkas sesudah PW15, kini 1361 (PW36).
+1359 lolos dari 159 berkas sesudah PW15, 1361 sesudah PW36, kini 1365
+lolos dari 160 berkas (PW37).
 PW22 selesai (`0d124c7`): suite e2e
 penuh 28 November 2026 (`fb2a39f`, backend `6478d29`) 839 lolos dan
 1 gagal dari 840, termasuk spec ber-OTP; yang gagal adalah harapan spec
@@ -135,10 +141,11 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 `PW01` sampai `PW42`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** PW37 (kueri tidak mengulang 4xx), dari uji produksi
-   Nizar 30 November 2026 (`referensi/antrean-web.md`). PW01 sampai PW34
-   dan PW36 selesai. PW36 (`7e08435`): teks Buat Penjualan dan
-   finalisasi (FS1a sampai FS3a). PW34 (`e573713`):
+1. **Sekarang:** tidak ada; paket berikutnya diawali dialog keputusan
+   (butir 2). PW01 sampai PW34, PW36, dan PW37 selesai. PW37
+   (`869ae20`): kueri tidak mengulang galat 4xx (keputusan rancangan
+   butir 40). PW36 (`7e08435`): teks Buat Penjualan dan finalisasi
+   (FS1a sampai FS3a). PW34 (`e573713`):
    status butir lama temuan gelombang kedua dan butir 198. PW33 (`d22f96c`):
    status butir lama temuan dan dokumen tertinggal sinkron. PW31 (`4f9fbbd`):
    suite penuh 30 November 2026 malam terhadap backend `d4b8967`, 841

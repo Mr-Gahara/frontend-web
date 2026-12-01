@@ -77,7 +77,7 @@ tetap `AR`, `B`, dan `P`.
 | PW34 | Status butir lama temuan gelombang kedua dan butir 198 | Sekarang | Selesai | `e573713` |
 | PW35 | Judul tab dan favicon aplikasi (uji produksi butir 1) | Keputusan | Belum | |
 | PW36 | Teks Buat Penjualan dan finalisasi sesuai status dan stok (uji produksi butir 2 dan 7) | Sekarang | Selesai | `7e08435` |
-| PW37 | Kueri tidak mengulang galat 4xx (uji produksi butir 4) | Sekarang | Belum | |
+| PW37 | Kueri tidak mengulang galat 4xx (uji produksi butir 4) | Sekarang | Selesai | `869ae20` |
 | PW38 | Uang diterima dan kembalian di Terima Pembayaran tunai (uji produksi butir 3) | Keputusan | Belum | |
 | PW39 | Klik baris daftar membuka detail (uji produksi butir 5) | Keputusan | Belum | |
 | PW40 | Label pembaca layar untuk tombol ikon dan pilihan form (uji produksi butir 6) | Keputusan | Belum | |
@@ -527,18 +527,13 @@ termasuk skenario baru produk Stok Tak Terbatas.
 
 ### PW37: kueri tidak mengulang galat 4xx
 
-Temuan uji produksi butir 4: Sesi Booking, Pengajuan, Terima Barang, dan
-Kirim Barang memanggil API dua kali saat dijawab 403 (setup booking dan
-gudang toko uji belum selesai). Penyebab dari kode: `QueryClient`
-(`components/providers/query-provider.tsx` baris 19) memakai
-`retry: 1` untuk seluruh kueri, sehingga 403 diulang sekali; beberapa
-hook juga mengulang sampai 3 kali selain 404 (`features/penjualan`,
-`transfer-stok`, `aset`, `tarif`, `tipe-aset`, `metode-pembayaran`), dan
-hanya `features/absensi` yang tidak mengulang 403. Langkah: bawaan
-tidak mengulang galat 4xx (hanya galat jaringan dan 5xx), lalu
-buktikan dengan trace jaringan di halaman yang dijawab 403. Apakah
-halaman itu seharusnya menahan pengguna sebelum setup selesai (403 yang
-wajar menurut Nizar) bukan bagian paket ini.
+Selesai 1 Desember 2026 (`869ae20`, keputusan rancangan butir 40):
+`ulangKecuali4xx` (`lib/api/ulang.ts`) dipakai `QueryClient` (batas 1) dan
+15 hook detail di 14 modul (batas 3), sehingga 4xx tidak diulang dan
+jaringan serta 5xx tetap diulang dengan jumlah lama. Dibuktikan spec baru
+`galat/ulang-kueri` (403 satu permintaan, 500 dua dan empat), yang gagal
+terhadap kode lama. Halaman yang seharusnya menahan pengguna sebelum
+setup selesai tetap di luar paket ini.
 
 ### PW38: uang diterima dan kembalian di Terima Pembayaran
 

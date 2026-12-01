@@ -439,3 +439,12 @@ sama (submodul pengajuan stok, di bawah).
     dan kelas `aria-disabled:pointer-events-none aria-disabled:opacity-50`,
     karena `disabled` tidak berlaku pada `<a>` (pemilik proyek,
     24 November 2026; `modul/ui-ux.md`, BT1a dan BT2a).
+40. **Kueri tidak mengulang galat 4xx.** Opsi `retry` setiap `useQuery`
+    memakai `ulangKecuali4xx(batas)` (`lib/api/ulang.ts`): `ApiError`
+    berstatus 400 sampai 499 tidak diulang, karena permintaan yang sama
+    ditolak dengan alasan yang sama, sedangkan galat jaringan dan 5xx
+    diulang sampai batas. Bawaan `QueryClient` berbatas 1, dan hook
+    detail berbatas 3. Hook baru tidak menulis pengecualian status sendiri
+    (`isNotFound`, `isForbidden`). Sebelumnya halaman yang dijawab 403
+    memanggil API dua kali (uji produksi 30 November 2026 butir 4; PW37,
+    `869ae20`; dibuktikan `tests/e2e/galat/ulang-kueri.spec.ts`).

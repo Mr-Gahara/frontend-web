@@ -976,8 +976,8 @@ disetujui pemilik proyek sebelum diterapkan.
 - Isi kelima kolom dan urutan server tidak berubah. Tanggal yang tampil
   tetap `createdAt`, walau urutannya menurut `tanggalKirim`.
 - Spec mendapat skenario galat: setiap `GET` daftar dijawab 500, React
-  Query mengulang sekali (`retry: 1` di
-  `components/providers/query-provider.tsx`), lalu pesan `role="alert"`
+  Query mengulang sekali (bawaan `components/providers/query-provider.tsx`;
+  sejak PW37 hanya untuk jaringan dan 5xx), lalu pesan `role="alert"`
   tampil tanpa `<table>`.
 - Gerbang commit pertama menolak karena `/tmp/v.log` berisi kode warna
   ANSI; yang diperbaiki gerbangnya, bukan kodenya (`arsip/pelajaran.md`).
