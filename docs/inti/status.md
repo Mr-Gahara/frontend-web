@@ -41,14 +41,17 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW50)
+### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW51)
+
+PW51 selesai (`3424d99`, dokumen saja): berkas ini kembali di bawah
+sekitar 400 baris; ringkasan PW15 sampai PW47 dan rantai antrean
+dipindah ke `arsip/catatan-putaran.md`. Antrean tidak punya paket Belum.
 
 PW50 selesai (`1962d2e`): PW48 dan PW49 dikirim ke produksi atas izin
 pemilik proyek, image web `405efbe` (kode sama dengan `76af571`);
 container frontend sehat, keempat URL verifikasi `deploy/README.md`
 sesuai, dan CSS produksi memuat kelas kartu PW48. Rollback lewat
-`pos-frontend:sebelum-202612021836` (`25069f8`). Antrean tidak punya
-paket Belum.
+`pos-frontend:sebelum-202612021836` (`25069f8`).
 
 PW46 selesai (`51859ee`): suite penuh utuh 2 Desember 2026 malam
 terhadap web `9db9796` dan backend `d4b8967`, 877 lolos, 2 dilewati

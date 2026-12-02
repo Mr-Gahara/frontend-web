@@ -91,7 +91,7 @@ tetap `AR`, `B`, dan `P`.
 | PW48 | Kartu kosong dan memuat `DataTable` selebar wadah di HP | Sekarang | Selesai | `4f7f508` |
 | PW49 | Tombol Pindah Dana dan Tambah Akun di Akun Kas & Bank meluber di lebar 640 px ke atas | Sekarang | Selesai | `76af571` |
 | PW50 | Kirim PW48 dan PW49 ke produksi | Menunggu izin | Selesai | `1962d2e` |
-| PW51 | `inti/status.md` kembali di bawah sekitar 400 baris dan tiga hal tertinggal sinkron | Sekarang | Belum | |
+| PW51 | `inti/status.md` kembali di bawah sekitar 400 baris dan tiga hal tertinggal sinkron | Sekarang | Selesai | `3424d99` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -691,15 +691,13 @@ Rollback lewat tag `pos-frontend:sebelum-202612021836` (`25069f8`).
 
 ### PW51: `inti/status.md` ringkas kembali
 
-Dari laporan sisa 2 Desember 2026 sesudah PW50, dokumen saja.
-`inti/status.md` 462 baris, melewati batas sekitar 400 untuk lapis inti
-(README, Cara memperbarui dokumentasi), terutama karena rantai ringkasan
-PW15 sampai PW50 di "Mulai di sini" dan Antrean pekerjaan. Ringkasan
-paket yang selesai dipindah ke `arsip/catatan-putaran.md` dengan skrip
-pemotong blok, bukan disalin tangan. Sekalian tiga hal tertinggal:
-jumlah berkas `tests/` (310, kini 319), perintah cek backend belum
-memeriksa `main` (cabang rilis sejak backend AR64), dan judul kolom
-metrik yang masih `4dc08e2` padahal diukur ulang sampai `6ea796e`.
+Selesai 2 Desember 2026 (`3424d99`, dokumen saja): `inti/status.md` dari
+462 menjadi 276 baris. Ringkasan PW15 sampai PW47 di "Mulai di sini"
+serta rantai butir 1 dan 3 Antrean pekerjaan (192 baris) dipindah tanpa
+perubahan teks ke `arsip/catatan-putaran.md` (Status yang selesai,
+dipindah 2 Desember 2026). Jumlah berkas `tests/` menjadi 319, perintah
+cek backend ikut memeriksa `main`, dan judul kolom metrik menjadi
+`6ea796e`.
 
 ## Perubahan backend tanpa pekerjaan web
 
