@@ -965,6 +965,20 @@ menerapkan dan tidak disebut opsi pertama. Diuji
 `tests/e2e/tampilan/label-pembaca-layar.spec.ts`, yang sempat menemukan
 tombol hapus bahan resep tanpa nama di luar hitungan audit awal.
 
+### Kartu pesan tabel (PW48, `4f7f508`)
+
+Temuan pemilik proyek 2 Desember 2026 (tangkapan Kelola Diskon di HP):
+
+- **KP1a: kartu pesan kosong dan Memuat data selebar wadah di mode
+  kartu.** Baris pesan `DataTable` ber-`kartu:block` dan selnya
+  `kartu:flex` dengan teks di tengah, sehingga kartunya selebar wadah
+  seperti kartu baris data, di HP dan di mode kartu lebar meja. Sebelumnya
+  sel tetap `table-cell` di dalam `tbody` yang sudah blok, dan browser
+  membungkusnya dengan tabel anonim selebar teks (190 dari 330 px di
+  390 px). Berlaku untuk seluruh 41 pemakai `DataTable`; mode tabel tidak
+  berubah. Diuji `tests/e2e/tampilan/kartu-pesan-tabel.spec.ts` dan test
+  integrasi `DataTable`.
+
 ## Catatan
 
 ### Catatan dari tabel seragam K-E

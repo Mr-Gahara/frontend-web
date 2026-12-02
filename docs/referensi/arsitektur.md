@@ -370,7 +370,8 @@ Penerimaan dan Pengiriman (TS2a). Prop `kartuLega` melonggarkan kartu
 HP (jarak antar-field 12 px, padding 16 px, jarak antarkartu 12 px, label
 berjarak dari nilai); diperkenalkan di daftar pengajuan stok (PI1a), dan
 sejak KL1b (20 November 2026) bawaannya `true` untuk semua `DataTable`;
-`false` mengembalikan kartu rapat.
+`false` mengembalikan kartu rapat. Baris pesan kosong dan "Memuat
+data..." ikut menjadi kartu selebar wadah di mode kartu (KP1a, PW48).
 Tabel semacam itu juga mengisi `urutanServer` (`UrutanServerTabel`) bila
 backend menerima urutan: pengurutan klien dimatikan (`manualSorting`), dan
 pergantian urutan diteruskan ke pemakai tabel, yang mengirimnya ke server

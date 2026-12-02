@@ -88,7 +88,8 @@ tetap `AR`, `B`, dan `P`.
 | PW45 | Ringkasan antrean dan angka vitest di `inti/status.md` sinkron sesudah PW44 | Sekarang | Selesai | `4b27b2a` |
 | PW46 | Suite e2e penuh utuh sebagai baseline baru sesudah PW43 | Menunggu izin | Belum | |
 | PW47 | Kirim PW35 sampai PW43 ke produksi | Menunggu izin | Selesai | `4b1ec0f` |
-| PW48 | Kartu kosong dan memuat `DataTable` selebar wadah di HP | Sekarang | Belum | |
+| PW48 | Kartu kosong dan memuat `DataTable` selebar wadah di HP | Sekarang | Selesai | `4f7f508` |
+| PW49 | Tombol Pindah Dana dan Tambah Akun di Akun Kas & Bank meluber di lebar 640 px ke atas | Sekarang | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -105,8 +106,9 @@ PW40 lewat dialog keputusan, lalu PW41 atas izin pemilik proyek. PW42
 dialog keputusan; PW44 atas izin pemilik proyek; selesai. Dari laporan
 sisa 2 Desember 2026 sesudah PW44: PW45 selesai; PW47 selesai atas
 izin pemilik proyek sebelum PW46; PW46 tetap menunggu izin. PW48 (temuan
-pemilik proyek 2 Desember 2026) dapat dikerjakan sebelum PW46, agar suite
-utuh ikut membuktikannya.
+pemilik proyek 2 Desember 2026) selesai sebelum PW46, agar suite utuh ikut
+membuktikannya. PW49 (temuan pemilik proyek 2 Desember 2026,
+produksi) juga sebelum PW46.
 
 ## Rincian paket
 
@@ -646,50 +648,43 @@ dan `/dashboard/gudang/setup` 404 (PW43). Rollback lewat tag
 
 ### PW48: kartu kosong dan memuat `DataTable` selebar wadah di HP
 
-Temuan pemilik proyek 2 Desember 2026 (tangkapan layar Kelola Diskon di
-HP): kotak putih "Belum ada data diskon." hanya selebar teksnya, tidak
-selebar wadah. Penyebabnya di `components/ui/data-table.tsx`, bukan di
-halaman: dalam mode kartu (`kartu:`, di bawah 640 px atau `[data-kartu]`)
-`Table` dan `TableBody` menjadi `block`, tetapi baris keadaan kosong dan
-"Memuat data..." tetap `table-row` dengan satu `TableCell` ber-`colSpan`,
-sehingga browser membungkusnya dengan tabel anonim selebar isinya. Bingkai
-dan sudut bulat sel (`first:`/`last:` di `TableCell`) membuatnya tampak
-sebagai kartu sempit. Baris data tidak terdampak, karena ber-`KELAS_BARIS_HP`
-(`kartu:flex`) dan selnya `kartu:block`.
+Selesai 2 Desember 2026 (`4f7f508`, temuan pemilik proyek di Kelola
+Diskon HP; KP1a `modul/ui-ux.md`): di mode kartu baris pesan kosong dan
+"Memuat data..." menjadi blok dan selnya flex dengan teks di tengah,
+sehingga kartunya selebar wadah (sebelumnya 190 dari 330 px di 390 px,
+karena sel tetap `table-cell` di dalam `tbody` yang sudah blok) di
+seluruh 41 pemakai `DataTable`; mode tabel lebar meja tidak berubah.
+Vitest 1388 lolos dari 162 berkas; spec baru `tampilan/kartu-pesan-tabel`
+3 lolos dari 3 dan 2 gagal terhadap kode lama; spec terdampak 9 berkas
+116 lolos dari 116.
 
-Karena komponennya bersama, seluruh 41 pemakai `DataTable` terdampak saat
-datanya kosong atau sedang dimuat (cabang bersyarat di sekitar tabel hanya
-untuk keadaan galat):
+### PW49: tombol Akun Kas & Bank meluber di lebar meja
 
-- Inventaris outlet: Produk, Kategori, Bahan Baku, Stok, Stock Opname
-  (daftar dan detail), Stock Adjustment (daftar dan detail), Jurnal Stok,
-  Pengajuan Stok (daftar, detail outlet, detail gudang), Belanja Stok,
-  Pembelian Stok (daftar dan detail), Surat Jalan dan Terima Barang
-  (daftar, detail, revisi).
-- Gudang: Inventaris gudang, dan rute gudang yang memakai komponen yang
-  sama dengan outlet (Pengguna, Shift, Pola Roster, Surat Jalan,
-  Pembelian Stok, Pengajuan Stok, Stock Opname, Stock Adjustment, Jurnal
-  Stok, beserta detailnya).
-- Reservasi: Aset, Tipe Aset, Tarif.
-- Penjualan: Daftar Penjualan dan item di Detail Penjualan.
-- Keuangan: Pengeluaran (beban), Kategori Beban, Pindah Dana, Mutasi Arus
-  Kas, Laporan Pembayaran per Metode, Laporan Tutup Kasir.
-- Pengaturan: Diskon, Pelanggan, Membership, Metode Pembayaran, Pajak dan
-  tab pajak per produk, Pengguna, Langganan (riwayat).
-- Jadwal: Shift dan Pola Roster.
-- Panel admin: Daftar Akun.
+Temuan pemilik proyek 2 Desember 2026 (tangkapan layar produksi
+`app.tachyonpos.com/dashboard/outlet/keuangan/akunkas`, layar sekitar
+1900 px): tombol Tambah Akun keluar dari halaman dan terpotong
+("Tamb"), dan Pindah Dana tidak sejajar tepi kanan. Penyebabnya di
+`app/dashboard/outlet/keuangan/akunkas/page.tsx` baris tombol aksi: kedua
+tautan `Button asChild` berkelas `w-full` tanpa `sm:w-auto`, di dalam
+baris `sm:w-auto`. Mulai 640 px lebar baris dihitung dari isinya, lalu
+setiap tautan selebar 100 % baris itu, sehingga tautan kedua jatuh di
+luar baris. Terukur di web lokal `7696a7c` (spec sekali pakai): baris
+348 px, kedua tautan masing-masing 348 px, dan Tambah Akun berada di
+1710 sampai 2058 px pada layar 1900 px (wadah halaman berakhir di
+1698 px), 1220 sampai 1568 px pada 1280 px (wadah 1208 px), dan 708
+sampai 1056 px pada 768 px (wadah 696 px). Di 390 px tidak terjadi,
+karena keduanya berbagi baris selebar wadah. Pola `w-full` tanpa
+`sm:w-auto` di tombol `sm:flex-none` hanya ada di halaman ini (grep
+`app features components`); kemungkinan masuk sejak BT1a (`3494bdd`),
+saat tombol menjadi tautan.
 
-Tidak terdampak: `features/jadwal/grid-jadwal.tsx` (tabel sendiri tanpa
-mode kartu).
-
-Arah perbaikan (dipilih saat paket dikerjakan): baris kosong dan memuat
-ikut menjadi blok selebar wadah dalam mode kartu (misalnya `kartu:block`
-pada baris dan sel, dengan bingkai dan sudut kartu utuh), tanpa mengubah
-tampilan tabel di lebar meja. Bukti: test integrasi
-`tests/integration/components/data-table/data-table.test.tsx` untuk kelas
-mode kartu keadaan kosong dan memuat, spec e2e di lebar HP yang mengukur
-lebar kartu kosong sama dengan lebar wadah (gagal terhadap kode lama), dan
-tangkapan di beberapa halaman di atas.
+Arah perbaikan: tautan memakai `sm:w-auto` (atau `w-full` dibuang
+seperti tombol nonaktif di sebelahnya), sehingga mulai 640 px lebarnya
+mengikuti teks dan rata kanan seperti keputusan 19 November 2026 di
+komentar kode, tanpa mengubah susunan HP. Bukti: spec e2e yang mengukur
+kedua tombol berada di dalam wadah halaman di 768, 1280, dan 1900 px dan
+berbagi lebar sama di 390 px (gagal terhadap kode lama), lalu tangkapan
+pembanding.
 
 ## Perubahan backend tanpa pekerjaan web
 

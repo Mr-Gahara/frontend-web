@@ -41,7 +41,15 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW47)
+### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW48)
+
+PW48 selesai (`4f7f508`): kartu pesan kosong dan "Memuat data..."
+`DataTable` di mode kartu selebar wadah, di seluruh 41 pemakainya
+(temuan pemilik proyek 2 Desember 2026; KP1a, `modul/ui-ux.md`). Vitest
+1388 lolos dari 162 berkas, spec baru `tampilan/kartu-pesan-tabel` 3
+lolos dan gagal terhadap kode lama, spec terdampak 116 lolos dari 116.
+Belum dikirim ke produksi. Berikutnya PW49 (tombol Akun Kas & Bank
+meluber mulai 640 px), lalu PW46 atas izin.
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026; image web `25069f8` sejak 2 Desember 2026 (PW47,
@@ -186,8 +194,8 @@ sampai KS13a). PW20 selesai (`3198f5d`): bidang ruang gudang dan staf
 per ruang di kartu itu (KS14a sampai KS16a). PW21 selesai (`7553126`):
 staf akses aplikasi tampil di daftar ruang (RS1a, butir 197). Vitest
 1359 lolos dari 159 berkas sesudah PW15, 1361 sesudah PW36, 1365 sesudah PW37,
-1370 sesudah PW38, 1379 sesudah PW42, kini 1387 lolos dari 162 berkas
-(PW43).
+1370 sesudah PW38, 1379 sesudah PW42, 1387 sesudah PW43, kini 1388 lolos
+dari 162 berkas (PW48).
 PW22 selesai (`0d124c7`): suite e2e
 penuh 28 November 2026 (`fb2a39f`, backend `6478d29`) 839 lolos dan
 1 gagal dari 840, termasuk spec ber-OTP; yang gagal adalah harapan spec
@@ -197,13 +205,14 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW48`, satu paket per sesi lewat
+`PW01` sampai `PW49`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** PW48, kartu keadaan kosong dan memuat `DataTable` di
-   HP selebar wadah (temuan pemilik proyek 2 Desember 2026; seluruh 41
-   pemakai `DataTable` terdampak), sebaiknya sebelum PW46.
-   PW01 sampai PW45 dan PW47 selesai. PW47 (`4b1ec0f`): PW35 sampai PW43
+1. **Sekarang:** PW49, tombol Pindah Dana dan Tambah Akun di Akun Kas &
+   Bank meluber mulai 640 px (temuan pemilik proyek di produksi,
+   2 Desember 2026), sebaiknya sebelum PW46. PW48 (`4f7f508`): kartu
+   pesan kosong dan Memuat data `DataTable` selebar wadah di HP (KP1a).
+   PW01 sampai PW45, PW47, dan PW48 selesai. PW47 (`4b1ec0f`): PW35 sampai PW43
    dikirim ke produksi, image web `25069f8`. PW45 (`4b27b2a`):
    ringkasan antrean dan angka vitest di berkas ini sinkron sesudah
    PW44. PW44 (`8d07d5f`): suite penuh
