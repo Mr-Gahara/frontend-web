@@ -88,6 +88,7 @@ tetap `AR`, `B`, dan `P`.
 | PW45 | Ringkasan antrean dan angka vitest di `inti/status.md` sinkron sesudah PW44 | Sekarang | Selesai | `4b27b2a` |
 | PW46 | Suite e2e penuh utuh sebagai baseline baru sesudah PW43 | Menunggu izin | Belum | |
 | PW47 | Kirim PW35 sampai PW43 ke produksi | Menunggu izin | Selesai | `4b1ec0f` |
+| PW48 | Kartu kosong dan memuat `DataTable` selebar wadah di HP | Sekarang | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -103,7 +104,9 @@ PW40 lewat dialog keputusan, lalu PW41 atas izin pemilik proyek. PW42
 2 Desember 2026. PW43 (dari laporan sisa 2 Desember 2026) selesai lewat
 dialog keputusan; PW44 atas izin pemilik proyek; selesai. Dari laporan
 sisa 2 Desember 2026 sesudah PW44: PW45 selesai; PW47 selesai atas
-izin pemilik proyek sebelum PW46; PW46 tetap menunggu izin.
+izin pemilik proyek sebelum PW46; PW46 tetap menunggu izin. PW48 (temuan
+pemilik proyek 2 Desember 2026) dapat dikerjakan sebelum PW46, agar suite
+utuh ikut membuktikannya.
 
 ## Rincian paket
 
@@ -640,6 +643,53 @@ frontend dinyalakan ulang; backend produksi tetap `d4b8967`. Keempat URL
 verifikasi `deploy/README.md` sesuai, judul dan `lang="id"` (PW35) tampil,
 dan `/dashboard/gudang/setup` 404 (PW43). Rollback lewat tag
 `pos-frontend:sebelum-202612021634` (`7fb0371`).
+
+### PW48: kartu kosong dan memuat `DataTable` selebar wadah di HP
+
+Temuan pemilik proyek 2 Desember 2026 (tangkapan layar Kelola Diskon di
+HP): kotak putih "Belum ada data diskon." hanya selebar teksnya, tidak
+selebar wadah. Penyebabnya di `components/ui/data-table.tsx`, bukan di
+halaman: dalam mode kartu (`kartu:`, di bawah 640 px atau `[data-kartu]`)
+`Table` dan `TableBody` menjadi `block`, tetapi baris keadaan kosong dan
+"Memuat data..." tetap `table-row` dengan satu `TableCell` ber-`colSpan`,
+sehingga browser membungkusnya dengan tabel anonim selebar isinya. Bingkai
+dan sudut bulat sel (`first:`/`last:` di `TableCell`) membuatnya tampak
+sebagai kartu sempit. Baris data tidak terdampak, karena ber-`KELAS_BARIS_HP`
+(`kartu:flex`) dan selnya `kartu:block`.
+
+Karena komponennya bersama, seluruh 41 pemakai `DataTable` terdampak saat
+datanya kosong atau sedang dimuat (cabang bersyarat di sekitar tabel hanya
+untuk keadaan galat):
+
+- Inventaris outlet: Produk, Kategori, Bahan Baku, Stok, Stock Opname
+  (daftar dan detail), Stock Adjustment (daftar dan detail), Jurnal Stok,
+  Pengajuan Stok (daftar, detail outlet, detail gudang), Belanja Stok,
+  Pembelian Stok (daftar dan detail), Surat Jalan dan Terima Barang
+  (daftar, detail, revisi).
+- Gudang: Inventaris gudang, dan rute gudang yang memakai komponen yang
+  sama dengan outlet (Pengguna, Shift, Pola Roster, Surat Jalan,
+  Pembelian Stok, Pengajuan Stok, Stock Opname, Stock Adjustment, Jurnal
+  Stok, beserta detailnya).
+- Reservasi: Aset, Tipe Aset, Tarif.
+- Penjualan: Daftar Penjualan dan item di Detail Penjualan.
+- Keuangan: Pengeluaran (beban), Kategori Beban, Pindah Dana, Mutasi Arus
+  Kas, Laporan Pembayaran per Metode, Laporan Tutup Kasir.
+- Pengaturan: Diskon, Pelanggan, Membership, Metode Pembayaran, Pajak dan
+  tab pajak per produk, Pengguna, Langganan (riwayat).
+- Jadwal: Shift dan Pola Roster.
+- Panel admin: Daftar Akun.
+
+Tidak terdampak: `features/jadwal/grid-jadwal.tsx` (tabel sendiri tanpa
+mode kartu).
+
+Arah perbaikan (dipilih saat paket dikerjakan): baris kosong dan memuat
+ikut menjadi blok selebar wadah dalam mode kartu (misalnya `kartu:block`
+pada baris dan sel, dengan bingkai dan sudut kartu utuh), tanpa mengubah
+tampilan tabel di lebar meja. Bukti: test integrasi
+`tests/integration/components/data-table/data-table.test.tsx` untuk kelas
+mode kartu keadaan kosong dan memuat, spec e2e di lebar HP yang mengukur
+lebar kartu kosong sama dengan lebar wadah (gagal terhadap kode lama), dan
+tangkapan di beberapa halaman di atas.
 
 ## Perubahan backend tanpa pekerjaan web
 

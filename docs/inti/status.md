@@ -197,10 +197,12 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW47`, satu paket per sesi lewat
+`PW01` sampai `PW48`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada; paket berikutnya menunggu izin (butir 3).
+1. **Sekarang:** PW48, kartu keadaan kosong dan memuat `DataTable` di
+   HP selebar wadah (temuan pemilik proyek 2 Desember 2026; seluruh 41
+   pemakai `DataTable` terdampak), sebaiknya sebelum PW46.
    PW01 sampai PW45 dan PW47 selesai. PW47 (`4b1ec0f`): PW35 sampai PW43
    dikirim ke produksi, image web `25069f8`. PW45 (`4b27b2a`):
    ringkasan antrean dan angka vitest di berkas ini sinkron sesudah
