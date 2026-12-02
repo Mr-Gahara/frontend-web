@@ -68,7 +68,9 @@ export default function AkunKasPage() {
         {/* 
           Tombol aksi: di HP baris tombol selebar penuh dan kedua tombol
           berbagi lebar sama rata; mulai sm lebarnya mengikuti teks (pemilik
-          proyek, 19 November 2026).
+          proyek, 19 November 2026). Tautan tanpa w-full: di dalam baris
+          sm:w-auto, w-full membuat setiap tautan selebar baris sehingga
+          Tambah Akun keluar dari halaman mulai 640 px (PW49).
         */}
         <div className="flex w-full items-center gap-2 sm:w-auto sm:gap-3">
           {aksiTransfer(permissions).buat || aksiTransfer(permissions).baca ? (
@@ -76,7 +78,7 @@ export default function AkunKasPage() {
               asChild
               variant="outline"
               size="aksi"
-              className="min-w-0 flex-1 sm:flex-none w-full border-navy/20 text-navy cursor-pointer"
+              className="min-w-0 flex-1 sm:flex-none border-navy/20 text-navy cursor-pointer"
             >
               <Link href={URL_PINDAH_DANA}>
                 <ArrowLeftRight className="h-4 w-4" />
@@ -104,7 +106,7 @@ export default function AkunKasPage() {
             <Button
               asChild
               size="aksi"
-              className="min-w-0 flex-1 sm:flex-none w-full bg-navy text-gading hover:bg-navy/90 border-navy shadow-sm cursor-pointer"
+              className="min-w-0 flex-1 sm:flex-none bg-navy text-gading hover:bg-navy/90 border-navy shadow-sm cursor-pointer"
             >
               <Link href="/dashboard/outlet/keuangan/akunkas/buatAkunKas">
                 <Plus className="h-4 w-4" />

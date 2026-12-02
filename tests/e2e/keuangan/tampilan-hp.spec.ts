@@ -136,4 +136,45 @@ test.describe("tampilan laman Keuangan", () => {
     expect(Math.abs(kPindah.y - kTambah.y), "kedua tombol sebaris").toBeLessThan(2);
     expect(kTambah.x, "Tambah Akun di kanan Pindah Dana").toBeGreaterThan(kPindah.x);
   });
+
+  // PW49 (temuan pemilik proyek di produksi, 2 Desember 2026): mulai 640 px
+  // kedua tautan selebar baris karena w-full, sehingga Tambah Akun keluar
+  // dari halaman (1710 sampai 2058 px di layar 1900 px, wadah berakhir di
+  // 1698 px). Sesuai TK2a, mulai 640 px lebar tombol mengikuti teks dan
+  // tombol terakhir rata kanan dengan isi.
+  for (const lebar of [768, 1280, 1900]) {
+    test(`di lebar ${lebar} px Pindah Dana dan Tambah Akun di dalam isi, Tambah Akun rata kanan, lebar mengikuti teks`, async ({
+      page,
+    }) => {
+      await bukaAkunKas(page, { width: lebar, height: 900 });
+      const pindah = page.getByRole("link", { name: "Pindah Dana" });
+      const tambah = page.getByRole("link", { name: "Tambah Akun" });
+      // Baris judul layout Keuangan selebar kolom isi (skenario HP di atas).
+      const kIsi = await kotak(page.getByRole("heading", { name: "Manajemen Keuangan" }).locator(".."));
+      const kPindah = await kotak(pindah);
+      const kTambah = await kotak(tambah);
+      const kananIsi = kIsi.x + kIsi.width;
+      expect(Math.abs(kPindah.y - kTambah.y), "kedua tombol sebaris").toBeLessThan(2);
+      expect(kTambah.x, "Tambah Akun di kanan Pindah Dana").toBeGreaterThanOrEqual(kPindah.x + kPindah.width);
+      expect(kPindah.x, "Pindah Dana di dalam isi").toBeGreaterThanOrEqual(kIsi.x - 1);
+      expect(
+        Math.abs(kTambah.x + kTambah.width - kananIsi),
+        `Tambah Akun berakhir di ${kTambah.x + kTambah.width} px, isi di ${kananIsi} px`,
+      ).toBeLessThan(2);
+      // Lebar mengikuti teks: isi tautan (ikon, jarak, label) ditambah
+      // padding 24 px kiri dan kanan serta border, bukan selebar baris.
+      for (const [nama, tautan, k] of [
+        ["Pindah Dana", pindah, kPindah],
+        ["Tambah Akun", tambah, kTambah],
+      ] as const) {
+        const lebarIsi = await tautan.evaluate((el) =>
+          [...el.children].reduce((n, c) => n + c.getBoundingClientRect().width, 0),
+        );
+        expect(k.width, `${nama} ${k.width} px, isinya ${lebarIsi} px`).toBeLessThan(lebarIsi + 24 * 2 + 8 + 4);
+        expect(await tidakTerpotong(tautan.locator("span")), `label ${nama} utuh`).toBe(true);
+      }
+      const gulir = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(gulir, "halaman tidak menggulir ke samping").toBeLessThanOrEqual(0);
+    });
+  }
 });
