@@ -1733,6 +1733,176 @@ PW47 selesai 2 Desember 2026 (`4b1ec0f`). PW44 selesai
 spec `roles/level-bukan-owner`, diperbaiki dan dibuktikan dengan
 berkasnya.
 
+## Kronologi tarik backend, dipindah 2 Desember 2026
+
+Dipindah dari `inti/backend.md` (Pemilik modul backend) pada 2 Desember
+2026 (PW52), karena berkas itu melewati sekitar 400 baris. Teksnya tidak
+diubah. Dua aturan yang masih berlaku dari dalamnya (fast-forward tanpa
+pemeriksaan kelengkapan bila satu sisi tidak punya commit di luar sisi
+lain, dan index model dibentuk Mongoose, bukan `db:indeks`) tetap ditulis
+di `inti/backend.md`.
+
+Pada 8 Oktober 2026 `nizar` maju ke `8dc6211`
+tepat di atas `92d4f27`, sehingga `ridho` lokal cukup di-fast-forward;
+bila satu sisi tidak punya commit di luar sisi lain, pemeriksaan
+kelengkapan di bawah tidak diperlukan. `ridho` `8dc6211` di-push pada
+hari yang sama.
+Pada 11 Oktober 2026 `yoga` maju ke `2dd57aa`, 42 commit di atas
+`8dc6211`, dan sudah memuat `nizar` `b0a77d4`, sehingga `ridho` kembali
+cukup di-fast-forward. Gabungan Yoga sendiri (`1d3f2d7`) tetap diperiksa
+kelengkapannya untuk berkas yang diubah kedua induknya.
+Pada 16 Oktober 2026 `yoga` maju sembilan commit dan `nizar` satu commit
+di atas `2dd57aa`, ke arah yang berbeda. `ridho` di-fast-forward ke
+`yoga` `723b12f`, lalu `nizar` `38f523a` digabung menjadi `7d28135` dan
+di-push. Konflik hanya di `docs/pengembangan/klien.md`: B96 (Yoga) serta
+B89 dan B90 (Nizar) ditambahkan di titik yang sama, dan B89 serta B90
+dipakai keduanya. Nomornya tidak diubah; baris Nizar dipindah ke bagian
+Modul Akun Kas, Pembayaran, dan Penjualan, paragraf nomor kembar
+ditambahkan seperti B27 sampai B38, dan nomor baru dimulai dari B97
+(keputusan RG2a). Setelah itu permission diselaraskan
+(`delete-beban-operasional` dibuang dari seed), lalu
+`npm run db:lokasi-penjualan` dan `npm run db:indeks` dijalankan.
+Pada 21 Oktober 2026 `yoga` maju sembilan commit di atas `af5f315`, dan
+`ridho` tidak punya commit di luarnya, sehingga `ridho` di-fast-forward
+ke `b5b367a` dan di-push tanpa pemeriksaan kelengkapan. Seed membuang
+`delete-jurnal-stok` (P24); permission diselaraskan lewat langkah di
+atas, lalu `npm run db:indeks` dijalankan.
+Pada 28 Oktober 2026 `nizar` maju 16 commit dan `yoga` 14 commit di atas
+`b5b367a`, dan `nizar` `877e493` memuat seluruh `yoga` `57841d4`, sehingga
+`ridho` di-fast-forward ke `877e493` dan di-push tanpa pemeriksaan
+kelengkapan. Seed hanya menambah delapan izin pembelian per ruang (B116),
+sehingga penyelarasan permission melewati langkah 2; sesudahnya
+`npm run db:indeks` dijalankan.
+Pada 30 Oktober 2026 `ridho` maju 75 commit di atas `877e493` ke
+`0024eb9`, memuat `yoga` `f102c53`, sedangkan `nizar` tidak maju, sehingga
+tidak ada yang perlu digabung. Dua migrasi backend dijalankan lebih dulu
+(`locationID` shift dan pola roster, indeks lama, dan hari jadwal ganda),
+lalu permission diselaraskan lewat langkah 1, 3, 4, dan 5 (160 nama,
+Owner 157), dan `npm run db:indeks`
+(`referensi/keputusan-penyesuaian-backend.md`).
+Pada 4 November 2026 `nizar` maju 33 commit dan `yoga` 23 commit di atas
+`ridho` `6c665b3`, dan `nizar` `4759208` memuat seluruh `yoga` `a07c0b1`,
+sehingga `ridho` lokal di-fast-forward ke `4759208` tanpa pemeriksaan
+kelengkapan dan tanpa di-push: pemilik proyek menetapkan backend hanya
+diambil (fast-forward, atau merge beserta konflik bila ada), tanpa
+perubahan lain. Langkah sesudah tarik kini tercatat di
+`docs/pengembangan/status.md` backend: kedua seed, `db:indeks`,
+`db:lokasi-penjualan`, `db:data-bawaan` (N6), dan `db:setup-toko-lama`
+(Y2, P48). Seed menambah empat izin (164 nama, Owner 161), tanpa nama
+dibuang.
+Pada 5 November 2026 `nizar` maju 20 commit ke `aa978cc`, memuat seluruh
+`yoga` `e37bf26` (18 commit), sehingga `ridho` lokal di-fast-forward ke
+`aa978cc` tanpa di-push. Langkah sesudah tarik dijalankan kecuali
+`db:setup-toko-lama` (mengulangnya ikut menandai akun pendaftar uji),
+ditambah `db:plan-toko-gudang` yang baru (0 akun dinaikkan); seed tidak
+berubah (164 nama, Owner 161) dan tidak ada data yang diisi.
+Pada 6 November 2026 `nizar` maju 18 commit ke `4d221f5`, memuat seluruh
+`yoga` `cec04de` (7 commit), sehingga `ridho` lokal di-fast-forward.
+Langkah sesudah tarik tidak dijalankan: seed tidak mengubah daftar nama
+izin, dan tidak ada model maupun skrip migrasi baru. Di atasnya
+ditambahkan commit dokumen `c031bde` (paket AR26 untuk temuan audit A-06
+milik Ridho), lalu `ridho` di-push ke `c031bde` atas perintah pemilik
+proyek (`referensi/keputusan-penyesuaian-backend.md`).
+Pada hari yang sama `yoga` maju 12 commit tepat di atas `c031bde` ke
+`1584222`, sehingga `ridho` lokal di-fast-forward tanpa di-push. Seed
+membuang lima izin `*-pengiriman-stok` (P56); permission diselaraskan
+lewat langkah 1, 3, 4, dan 5 (159 nama, Owner 156), lalu
+`npm run db:indeks`. Dua skrip migrasi baru tercatat di RUNBOOK backend
+(`rapikanJamShift.js` dan `hapusFieldUsang.js`), dijalankan mode laporan
+lebih dulu; hanya `hapusFieldUsang.js` yang diterapkan
+(`referensi/keputusan-penyesuaian-backend.md`).
+Pada 7 November 2026 `ridho` remote maju tujuh commit tepat di atas
+`1584222` ke `d267f03` (AR26 sampai AR29, B263 sampai B266), sedangkan
+`nizar` dan `yoga` tidak maju, sehingga `ridho` lokal sama dengan
+remote. Seed tidak berubah; `db:indeks` dijalankan (wajib sejak AR27:
+indeks unik `installationId` perangkat diganti), dan migrasi
+`hapusPajakToko.js` dijalankan mode laporan lebih dulu
+(`referensi/keputusan-penyesuaian-backend.md`).
+Pada 8 November 2026 `yoga` maju 16 commit tepat di atas `d267f03` ke
+`916e7df` (P61 sampai P64, B267 sampai B282), sedangkan `nizar` dan
+`ridho` remote tidak maju, sehingga `ridho` lokal di-fast-forward tanpa
+di-push. Seed dan indeks tidak berubah; migrasi baru `isiLokasiKerja.js`
+mode laporan mengisi 0 pengguna, sehingga tidak diterapkan
+(`referensi/keputusan-penyesuaian-backend.md`).
+Pada hari yang sama `nizar` maju 28 commit ke `e9112a8`, memuat seluruh
+`yoga` `1d3851d` (9 commit), sedangkan `ridho` lokal tidak punya commit
+di luarnya, sehingga `ridho` lokal di-fast-forward tanpa di-push. Seed
+tidak berubah; `db:indeks` membentuk indeks `PemakaianDiskon` per toko,
+dan tidak ada skrip migrasi baru
+(`referensi/keputusan-penyesuaian-backend.md`).
+Pada 10 November 2026 `ridho` remote maju 18 commit di atas `e9112a8`
+ke `0e43a6d`, lalu `yoga` maju delapan commit tepat di atasnya ke
+`0bbd261`, sedangkan `nizar` tidak maju, sehingga `ridho` lokal
+di-fast-forward tanpa di-push. Seed menambah empat izin
+`*-barang-inventory` (163 nama, Owner 160) tanpa nama dibuang, dan
+migrasi baru `izinBarangInventory.js` dijalankan sesudah kedua seed
+(`referensi/keputusan-penyesuaian-backend.md`). Pada hari yang sama, atas
+perintah pemilik proyek, dua catatan web ditambahkan di
+`docs/pengembangan/klien.md` backend (`dd6bc98` omzet per metode
+pembayaran dan `aeb6a52` stok keluar per penjualan), lalu `ridho`
+di-push ke `aeb6a52`; sesudahnya keputusan bisnis Mesin Kasir MK15a
+sampai MK17a dicatat di `f110c04` dan ikut di-push.
+Pada 12 November 2026 `yoga` maju enam commit tepat di atas `f110c04` ke
+`d6709a1` (P78, P79, B319 sampai B323), sedangkan `nizar` dan `ridho`
+remote tidak maju, sehingga `ridho` lokal di-fast-forward tanpa di-push.
+Seed dan skrip migrasi tidak berubah. Index baru jurnal stok
+`{ tenantID, penjualanID }` dibentuk Mongoose saat backend menyala, bukan
+oleh `npm run db:indeks` (skrip itu hanya menyelaraskan pelanggan, posisi,
+kontrak kompensasi, perangkat, dan pemakaian diskon); keberadaannya
+diperiksa lewat `getIndexes()` (`referensi/keputusan-penyesuaian-backend.md`).
+Pada 16 November 2026 `ridho` remote maju 29 commit di atas `d6709a1` ke
+`4a19be8` (Nizar K-08 sampai K-10 dan B324 sampai B329; Ridho P80 sampai
+P82 dan B330 sampai B344), dan `ridho` lokal sudah sama dengannya;
+`yoga` tidak maju, dan `nizar` `a79c087` (satu commit dokumen di
+`docs/pengembangan/status.md`) belum masuk `ridho` dan tidak digabung,
+karena akses backend sesi itu baca saja. Seed tidak berubah. Migrasi
+baru `jamOperasionalToko.js` (P81, wajib sejak `2d2fb90`) dijalankan
+pemilik proyek: mode laporan 7 toko tanpa jam, lalu `--terapkan`
+membersihkan field lama ketujuhnya tanpa ada yang dipindah
+(`referensi/keputusan-penyesuaian-backend.md`).
+Pada 17 November 2026 `ridho` remote maju lima commit di atas `4a19be8`
+ke `3570bd4`, termasuk gabungan `nizar` `a79c087` (`782ccde`): masa
+tenggang rotasi refresh (P83, B345, butir 185) dan perangkat toko per
+lokasi kerja (AR36, B346). `ridho` lokal sudah sama dengannya, dan
+`nizar` serta `yoga` tidak punya commit di luarnya. Seed, indeks, dan
+skrip migrasi tidak berubah; field baru `rotasiRefresh` di model akun
+dan pengguna tanpa indeks, sehingga tidak ada langkah sesudah tarik
+selain menyalakan ulang backend
+(`referensi/keputusan-penyesuaian-backend.md`).
+Pada 22 November 2026 `ridho` remote maju 21 commit di atas `2790fc7` ke
+`1718030` (AR37 sampai AR44, B347 sampai B368), dan `ridho` lokal sudah
+sama dengannya; `nizar` dan `yoga` tidak punya commit di luarnya. Seed
+tidak mengubah daftar nama izin, model hanya menambah field opsional, dan
+tidak ada skrip migrasi wajib, sehingga cukup menyalakan ulang backend.
+Web menyesuaikan diri 23 November 2026
+(`referensi/keputusan-penyesuaian-backend.md`).
+Pada 26 November 2026 `ridho` remote maju 15 commit di atas `1718030`
+ke `6478d29` (AR45 sampai AR51, B369 sampai B384), dan `ridho` lokal
+sudah sama dengannya; `nizar` dan `yoga` tidak punya commit di luarnya.
+Seed tidak berubah (tinjauan langkah 1: 163 nama, Owner 160); migrasi
+baru `hapusPajakAset.js` dijalankan mode laporan, lalu diterapkan untuk
+membuang satu field `assetID` dan dua index lama; index model baru
+dibentuk saat backend menyala. Pekerjaan web dipetakan ke paket PW
+(`referensi/antrean-web.md`, `referensi/keputusan-penyesuaian-backend.md`).
+Pada 28 November 2026 `ridho` remote maju lima commit di atas `6478d29`
+ke `c4aae0d` (AR53 sampai AR55, B385 dan B386), dan `ridho` lokal sudah
+sama dengannya; `nizar` dan `yoga` tidak punya commit di luarnya. Seed
+dan skrip migrasi tidak berubah; satu index parsial baru di sesi kasir
+dibentuk saat backend menyala. Pemetaannya PW25
+(`referensi/keputusan-penyesuaian-backend.md`).
+Pada hari yang sama `ridho` remote maju delapan commit di atas `c4aae0d`
+ke `7ca1e9c` (AR56 sampai AR59, B387), dan `ridho` lokal sudah sama
+dengannya; `nizar` dan `yoga` tidak punya commit di luarnya. Seed,
+model, dan skrip migrasi tidak berubah. Dependensi produksi naik patch
+atau minor (R30), dan `node_modules` lokal sudah memuatnya. Pemetaannya
+PW30, 29 November 2026 (`referensi/keputusan-penyesuaian-backend.md`).
+Pada 30 November 2026 `ridho` remote maju 18 commit di atas `7ca1e9c`
+ke `d4b8967` (AR32 dan AR59 sampai AR64, B388 sampai B390), dan `ridho`
+lokal sudah sama dengannya; `nizar` dan `yoga` tidak punya commit di
+luarnya. Seed tidak berubah; migrasi baru `tenggangAdmin.js` diterapkan
+ke basis data lokal. Pemetaannya PW32
+(`referensi/keputusan-penyesuaian-backend.md`).
+
 ## Utang modul yang selesai, dipindah 24 November 2026
 
 Dipindah dari bagian Utang terbuka dokumen modul tanpa perubahan teks,

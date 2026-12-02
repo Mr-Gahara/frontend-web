@@ -223,6 +223,10 @@ Yang dipindah ke arsip:
 - Lapis inti dijaga ringkas: bila satu dokumen inti melewati sekitar 400
   baris, pindahkan yang sudah selesai ke arsip, atau yang berupa cara kerja
   terperinci ke referensi.
+  Pengecualian: `inti/keputusan-rancangan.md` boleh melewati batas itu,
+  karena seluruh isinya keputusan yang masih mengikat dan aturan beserta
+  pengecualiannya dijaga di satu tempat (pemilik proyek, 2 Desember 2026,
+  PW52). Keputusan yang dibatalkan tetap dipindah ke arsip.
 
 Perintah untuk menyiapkan angka baru:
 

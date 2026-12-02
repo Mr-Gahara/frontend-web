@@ -92,6 +92,7 @@ tetap `AR`, `B`, dan `P`.
 | PW49 | Tombol Pindah Dana dan Tambah Akun di Akun Kas & Bank meluber di lebar 640 px ke atas | Sekarang | Selesai | `76af571` |
 | PW50 | Kirim PW48 dan PW49 ke produksi | Menunggu izin | Selesai | `1962d2e` |
 | PW51 | `inti/status.md` kembali di bawah sekitar 400 baris dan tiga hal tertinggal sinkron | Sekarang | Selesai | `3424d99` |
+| PW52 | `inti/backend.md` ringkas kembali dan pengecualian batas `inti/keputusan-rancangan.md` | Keputusan | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -113,7 +114,8 @@ pemilik proyek 2 Desember 2026) selesai sebelum PW46, agar suite utuh ikut
 membuktikannya. PW49 (temuan pemilik proyek 2 Desember 2026,
 produksi) juga selesai sebelum PW46. PW50 (kirim PW48 dan PW49 ke
 produksi) atas izin pemilik proyek; selesai. PW51 dari laporan sisa
-2 Desember 2026 sesudah PW50, dokumen saja.
+2 Desember 2026 sesudah PW50, dokumen saja; selesai. PW52 dari laporan
+sisa sesudah PW51, dokumen saja lewat dialog keputusan.
 
 ## Rincian paket
 
@@ -698,6 +700,15 @@ perubahan teks ke `arsip/catatan-putaran.md` (Status yang selesai,
 dipindah 2 Desember 2026). Jumlah berkas `tests/` menjadi 319, perintah
 cek backend ikut memeriksa `main`, dan judul kolom metrik menjadi
 `6ea796e`.
+
+### PW52: `inti/backend.md` ringkas kembali
+
+Dari laporan sisa 2 Desember 2026 sesudah PW51, dokumen saja. Dua
+dokumen inti melewati sekitar 400 baris: `inti/backend.md` (422),
+terutama karena kronologi tarik backend 8 Oktober sampai 30 November
+2026, dan `inti/keputusan-rancangan.md` (475), yang seluruh 42 butirnya
+masih mengikat. `inti/backend.md` juga belum menyebut `main` sebagai
+cabang rilis sejak backend AR64.
 
 ## Perubahan backend tanpa pekerjaan web
 
