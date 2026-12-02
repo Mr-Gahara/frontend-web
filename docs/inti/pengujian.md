@@ -12,15 +12,20 @@ riwayat baseline dan utang yang lunas di `arsip/riwayat-pengujian.md`.
 
 ## Baseline
 
-**Suite penuh 30 November 2026 malam** (web `54fa5ba`, backend `ridho`
-lokal `d4b8967`, pukul 18.55 sampai 19.53 WIB, PW31): vitest 1359 lolos
-dari 159 berkas, dan e2e 841 lolos dari 841 dalam 57,3 menit, tanpa
-gagal, flaky, maupun dilewati. Termasuk spec ber-OTP. Membuktikan dari
-sisi web kenaikan dependensi runtime backend (R30), keep-alive server
-(AR60), dan masa tenggang admin null (AR63, migrasi `tenggangAdmin.js`
-sudah diterapkan ke basis data lokal). Tumpukan uji performa
-`tachyon-perf-*` dihentikan selama run. Tidak ada perubahan kode atau
-harapan spec.
+**Suite penuh 2 Desember 2026 siang** (web `6ea796e`, backend `ridho`
+lokal `d4b8967`, pukul 11.47 sampai 12.48 WIB, PW41): vitest 1379 lolos
+dari 161 berkas, dan e2e 878 lolos dan 2 dilewati dari 880 dalam
+60,7 menit, tanpa gagal maupun flaky. Termasuk spec ber-OTP. Membuktikan
+PW35 sampai PW40 dan PW42 bersama seluruh spec lama; skenario bertambah
+39 dari 841, dari spec baru paket-paket itu. Kedua yang dilewati
+bersyarat data. Yang pertama Terima Barang gudang di
+`tampilan/tautan-nomor-daftar`, karena tidak ada pengembalian outlet yang
+sedang dikirim (`referensi/utang-pengujian.md`). Yang kedua tidak
+teridentifikasi, karena suite dijalankan dengan reporter `line` saja,
+bukan `line,json` (`referensi/playwright.md`); berkas
+`label-pembaca-layar`, `mesin-kasir`, `halaman-berikutnya`, dan
+`dashboard-outlet` yang dijalankan ulang sesudahnya lolos tanpa
+dilewati. Tidak ada perubahan kode atau harapan spec.
 
 Baseline 16 dan 17 November 2026, dari penyesuaian backend `4a19be8`
 sampai suite penuh per penyesuaian backend `3570bd4`, dan baseline
@@ -33,7 +38,8 @@ pada 24 November 2026, suite penuh 24 dan 25 November 2026 pada
 26 November 2026, suite penuh 26 November 2026 pada 27 November 2026,
 suite penuh 27 November 2026 pada 28 November 2026, suite penuh
 28 November 2026 pagi dan siang pada hari yang sama, dan suite penuh
-28 November 2026 sore pada 30 November 2026; yang tersisa di
+28 November 2026 sore pada 30 November 2026, dan suite penuh
+30 November 2026 malam pada 2 Desember 2026; yang tersisa di
 atas hanya suite penuh terbaru.
 
 ## Kredensial uji
@@ -55,6 +61,11 @@ env inline, karena `.env` backend tidak diubah dari sisi frontend
 ```bash
 cd ~/Documents/backend-js && EMAIL_TRANSPORT=smtp SMTP_HOST=127.0.0.1 SMTP_PORT=1025 EMAIL_PENGIRIM=noreply@tachyon.test OTP_JEDA_KIRIM_DETIK=0 OTP_MAKS_KIRIM_HARIAN=1000 EMAIL_KUOTA_HARIAN=5000 REGISTER_LIMIT_MAX=1000 npm start
 ```
+
+Suite penuh dijalankan dengan perintah `--reporter=line,json` di
+`referensi/playwright.md` (Perintah verifikasi yang biasa dipakai), bukan `line`
+saja: tanpa laporan JSON skenario yang dilewati tidak dapat disebut
+tanpa run tambahan (PW41, satu dari dua tidak teridentifikasi).
 
 Mailpit menangkap email OTP (UJ1a): `docker start mailpit`, atau pertama
 kali `docker run -d --name mailpit -p 127.0.0.1:1025:1025 -p
@@ -131,7 +142,7 @@ Pola kegagalan yang berulang:
 | Opsi popover terlepas dari DOM sekali lalu tidak kembali, hanya di spec ber-`page.clock` | Radix mengembalikan fokus ke pemicu popover sebelumnya lewat `setTimeout`, yang dipalsukan `page.clock`; bila berjalan setelah popover berikutnya dibuka, popover itu menutup. Tunggu popover lepas dan fokus kembali sebelum membuka popover berikutnya (`tungguPopoverLepas` di `tests/helpers/penjualan-uji.ts`). Dibuktikan dengan `page.clock.pauseAt` lalu `runFor`, bukan dengan angka flaky (suite penuh 12 November 2026) |
 | Alur berhasil tetapi mendarat di dashboard, bukan kembali ke wizard | Parameter `?kembali=/setup` hilang saat jalur login pengguna melewati halaman lain (`/lupa-pin`). Setiap halaman di jalur itu meneruskannya lewat `denganKembali` (`lib/auth/tujuan.ts`); periksa URL setelah tautan dan pengalihan, bukan hanya tujuan akhir (suite penuh 13 November 2026, OA1a). Penunggu glob seperti `waitForURL("**/lupa-pin")` tidak cocok dengan URL ber-query; pakai regex yang menyebut query-nya |
 | Isian PIN terlepas dari DOM saat login ulang sebagai pengguna lain di tab yang sama, lalu halaman sampai di dashboard tanpa `pin-login` | `/login` memulihkan sesi lama lewat cookie (`refreshtoken`, `pin-refresh`) bersamaan dengan login baru, dan halaman login pengguna mengalihkan begitu sesi lama pulih. Buang cookie (`about:blank`, `clearCookies`) sebelum login ulang (`masukSebagai`). Dibuktikan dengan menahan `pin-refresh` sampai URL `/login/pengguna` (suite 12 November 2026, RG4a). Berlaku juga di arah sebaliknya: login ulang sebagai Ridho dari sesi pengguna uji, misalnya di bersih-bersih `finally`, membuang cookie lebih dulu (suite PW26, `roles/level-bukan-owner`); sejak PW27 lewat `masukUlang` di `tests/helpers/masuk-uji.ts`. Mencari titik yang tersisa harus menelusuri setiap helper yang memanggil `masukSebagai` atau `gantiKePenggunaUji`, termasuk pembungkus `const` panah di `terkunci-uji.ts`, sampai tidak ada nama baru; daftar nama tetap melewatkan tiga yang menggagalkan suite PW28 |
-| Tangkapan atau ukuran gaya tidak berubah sesudah token tema baru, atau kelas token tidak berpengaruh | Dev server melayani CSS basi setelah `git stash` bolak-balik atau perubahan `@theme`; `touch app/globals.css` tidak selalu cukup. Periksa `getComputedStyle` atau aturan di `document.styleSheets` lebih dulu; bila kosong, hentikan dev server, hapus `.next/dev`, lalu jalankan ulang (14 November 2026, tipografi CV24a). Setelah `git stash` bolak-balik, hasil e2e juga tidak dapat dipercaya sampai dev server dimulai ulang: label kartu `tabel:hidden` tampil di 1280 px dan tampak seperti regresi spec (17 November 2026, LT1a). Dev server yang baru dinyalakan di atas `.next/dev` lama juga dapat menjawab 404 untuk setiap rute di bawah layout bertingkat (inventaris, pengaturan, keuangan), sedangkan `/dashboard/outlet` 200; bandingkan dengan `curl` beberapa rute yang tidak disentuh sebelum menelusuri kode (lonceng LN1a, 25 November 2026) |
+| Tangkapan atau ukuran gaya tidak berubah sesudah token tema baru, atau kelas token tidak berpengaruh | Dev server melayani CSS basi setelah `git stash` bolak-balik atau perubahan `@theme`; `touch app/globals.css` tidak selalu cukup. Periksa `getComputedStyle` atau aturan di `document.styleSheets` lebih dulu; bila kosong, hentikan dev server, hapus `.next/dev`, lalu jalankan ulang (14 November 2026, tipografi CV24a). Setelah `git stash` bolak-balik, hasil e2e juga tidak dapat dipercaya sampai dev server dimulai ulang: label kartu `tabel:hidden` tampil di 1280 px dan tampak seperti regresi spec (17 November 2026, LT1a). Dev server yang baru dinyalakan di atas `.next/dev` lama juga dapat menjawab 404 untuk setiap rute di bawah layout bertingkat (inventaris, pengaturan, keuangan), sedangkan `/dashboard/outlet` 200; bandingkan dengan `curl` beberapa rute yang tidak disentuh sebelum menelusuri kode (lonceng LN1a, 25 November 2026). Sebelum suite penuh PW41 seluruh rute, termasuk `/` dan `/login`, dijawab 404 begitu dev server menyala; `curl` `/login` sebelum memulai suite, dan bila 404, hapus `.next/dev` lalu jalankan ulang |
 | Kepala kolom tidak ditemukan atau label sel ikut terbaca di 1280 px, padahal tampilan tidak diubah | Sejak LT1a `DataTable` tampil sebagai kartu bila lebar alaminya melebihi wadah, misalnya karena data uji yang panjang. Periksa `[data-kartu]` lebih dulu; perbaiki dengan `meta.lebarBungkus` di kolom terlebar seperti LT2a, bukan dengan mengubah spec |
 | Klik tanggal kalender kena dua elemen (`strict mode violation`) untuk hari 22 sampai 31 | Grid kalender juga menampilkan tanggal bulan sebelumnya; pilih lewat `button[data-day="M/D/YYYY"]`, seperti `pilihTanggalKalender` di `tests/helpers/jadwal-uji.ts` (`2bcb1ce`) |
 | Skenario `skipped` padahal data ujinya ada, sejak daftarnya berhalaman di server | Spec mencari data uji di respons pertama daftar, yang kini hanya satu halaman. Cari lewat query server (isi kotak cari lalu tunggu respons ber-`cari`), dan baca harapan dari `pagination.total` (skenario P18 bahan baku, 16 November 2026, `6ab81aa`) |

@@ -91,7 +91,19 @@ Suite penuh 24 November 2026 dipindah dari `inti/pengujian.md` pada
 siang harinya, digantikan suite penuh 28 November 2026 siang; suite penuh
 28 November 2026 siang dipindah pada sore harinya, digantikan suite penuh
 28 November 2026 sore; suite penuh 28 November 2026 sore dipindah pada
-30 November 2026, digantikan suite penuh 30 November 2026 malam (PW31).
+30 November 2026, digantikan suite penuh 30 November 2026 malam (PW31);
+suite penuh 30 November 2026 malam dipindah pada 2 Desember 2026,
+digantikan suite penuh 2 Desember 2026 siang (PW41).
+
+**Suite penuh 30 November 2026 malam** (web `54fa5ba`, backend `ridho`
+lokal `d4b8967`, pukul 18.55 sampai 19.53 WIB, PW31): vitest 1359 lolos
+dari 159 berkas, dan e2e 841 lolos dari 841 dalam 57,3 menit, tanpa
+gagal, flaky, maupun dilewati. Termasuk spec ber-OTP. Membuktikan dari
+sisi web kenaikan dependensi runtime backend (R30), keep-alive server
+(AR60), dan masa tenggang admin null (AR63, migrasi `tenggangAdmin.js`
+sudah diterapkan ke basis data lokal). Tumpukan uji performa
+`tachyon-perf-*` dihentikan selama run. Tidak ada perubahan kode atau
+harapan spec.
 
 **Suite penuh 28 November 2026 sore** (web `fd7a60d`, backend `ridho`
 lokal `c4aae0d`, pukul 16.06 sampai 17.20 WIB, penutup PW27, PW28):
