@@ -864,6 +864,13 @@ catatan awal.
   dijangkau Tab. Sebelumnya hanya klik yang tertahan; Tab ke tautan lalu
   Enter tetap berpindah halaman.
 
+Koreksi PW49 (`76af571`, temuan pemilik proyek di produksi 2 Desember
+2026): kelas `w-full` yang ikut digabung ke tautan Pindah Dana dan Tambah
+Akun membuat keduanya selebar baris `sm:w-auto` mulai 640 px, sehingga
+Tambah Akun keluar dari halaman. `w-full` dibuang; TK2a dan TK4a berlaku
+kembali tanpa perubahan. Saat menggabung kelas tata letak tautan ke
+Button, kelas lebar diperiksa di setiap lebar layar, bukan hanya di HP.
+
 ### Nomor dokumen sebagai tautan ke detail (PW39, `0add122`)
 
 Diputuskan pemilik proyek pada 1 Desember 2026, dari uji produksi

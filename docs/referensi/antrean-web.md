@@ -89,7 +89,7 @@ tetap `AR`, `B`, dan `P`.
 | PW46 | Suite e2e penuh utuh sebagai baseline baru sesudah PW43 | Menunggu izin | Belum | |
 | PW47 | Kirim PW35 sampai PW43 ke produksi | Menunggu izin | Selesai | `4b1ec0f` |
 | PW48 | Kartu kosong dan memuat `DataTable` selebar wadah di HP | Sekarang | Selesai | `4f7f508` |
-| PW49 | Tombol Pindah Dana dan Tambah Akun di Akun Kas & Bank meluber di lebar 640 px ke atas | Sekarang | Belum | |
+| PW49 | Tombol Pindah Dana dan Tambah Akun di Akun Kas & Bank meluber di lebar 640 px ke atas | Sekarang | Selesai | `76af571` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -108,7 +108,7 @@ sisa 2 Desember 2026 sesudah PW44: PW45 selesai; PW47 selesai atas
 izin pemilik proyek sebelum PW46; PW46 tetap menunggu izin. PW48 (temuan
 pemilik proyek 2 Desember 2026) selesai sebelum PW46, agar suite utuh ikut
 membuktikannya. PW49 (temuan pemilik proyek 2 Desember 2026,
-produksi) juga sebelum PW46.
+produksi) juga selesai sebelum PW46.
 
 ## Rincian paket
 
@@ -660,31 +660,15 @@ Vitest 1388 lolos dari 162 berkas; spec baru `tampilan/kartu-pesan-tabel`
 
 ### PW49: tombol Akun Kas & Bank meluber di lebar meja
 
-Temuan pemilik proyek 2 Desember 2026 (tangkapan layar produksi
-`app.tachyonpos.com/dashboard/outlet/keuangan/akunkas`, layar sekitar
-1900 px): tombol Tambah Akun keluar dari halaman dan terpotong
-("Tamb"), dan Pindah Dana tidak sejajar tepi kanan. Penyebabnya di
-`app/dashboard/outlet/keuangan/akunkas/page.tsx` baris tombol aksi: kedua
-tautan `Button asChild` berkelas `w-full` tanpa `sm:w-auto`, di dalam
-baris `sm:w-auto`. Mulai 640 px lebar baris dihitung dari isinya, lalu
-setiap tautan selebar 100 % baris itu, sehingga tautan kedua jatuh di
-luar baris. Terukur di web lokal `7696a7c` (spec sekali pakai): baris
-348 px, kedua tautan masing-masing 348 px, dan Tambah Akun berada di
-1710 sampai 2058 px pada layar 1900 px (wadah halaman berakhir di
-1698 px), 1220 sampai 1568 px pada 1280 px (wadah 1208 px), dan 708
-sampai 1056 px pada 768 px (wadah 696 px). Di 390 px tidak terjadi,
-karena keduanya berbagi baris selebar wadah. Pola `w-full` tanpa
-`sm:w-auto` di tombol `sm:flex-none` hanya ada di halaman ini (grep
-`app features components`); kemungkinan masuk sejak BT1a (`3494bdd`),
-saat tombol menjadi tautan.
-
-Arah perbaikan: tautan memakai `sm:w-auto` (atau `w-full` dibuang
-seperti tombol nonaktif di sebelahnya), sehingga mulai 640 px lebarnya
-mengikuti teks dan rata kanan seperti keputusan 19 November 2026 di
-komentar kode, tanpa mengubah susunan HP. Bukti: spec e2e yang mengukur
-kedua tombol berada di dalam wadah halaman di 768, 1280, dan 1900 px dan
-berbagi lebar sama di 390 px (gagal terhadap kode lama), lalu tangkapan
-pembanding.
+Selesai 2 Desember 2026 (`76af571`, temuan pemilik proyek di produksi):
+`w-full` dibuang dari tautan Pindah Dana dan Tambah Akun, karena di dalam
+baris `sm:w-auto` setiap tautan menjadi selebar baris sehingga Tambah
+Akun keluar dari halaman mulai 640 px (berakhir di 2058 px, isi di
+1698 px, pada layar 1900 px). Kini lebarnya mengikuti teks dan rata
+kanan sesuai TK2a, dan susunan HP tetap TK4a. Pola itu hanya ada di
+halaman ini. `keuangan/tampilan-hp` ditambah tiga skenario lebar meja
+(768, 1280, 1900 px), gagal terhadap kode lama; vitest 1388 lolos dari
+162 berkas; spec terdampak 44 lolos dari 44.
 
 ## Perubahan backend tanpa pekerjaan web
 

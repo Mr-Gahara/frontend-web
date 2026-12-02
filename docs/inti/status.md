@@ -41,15 +41,22 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW48)
+### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW49)
+
+PW49 selesai (`76af571`): tombol Pindah Dana dan Tambah Akun di Akun Kas
+& Bank tidak lagi meluber mulai 640 px (temuan pemilik proyek di
+produksi); lebarnya mengikuti teks dan rata kanan (TK2a,
+`modul/ui-ux.md`). Vitest 1388 lolos dari 162 berkas, tiga skenario baru
+`keuangan/tampilan-hp` gagal terhadap kode lama, spec terdampak 44 lolos
+dari 44. PW48 dan PW49 belum dikirim ke produksi. Berikutnya PW46 (suite
+penuh utuh) atas izin, lalu kirim ke produksi atas izin.
 
 PW48 selesai (`4f7f508`): kartu pesan kosong dan "Memuat data..."
 `DataTable` di mode kartu selebar wadah, di seluruh 41 pemakainya
 (temuan pemilik proyek 2 Desember 2026; KP1a, `modul/ui-ux.md`). Vitest
 1388 lolos dari 162 berkas, spec baru `tampilan/kartu-pesan-tabel` 3
 lolos dan gagal terhadap kode lama, spec terdampak 116 lolos dari 116.
-Belum dikirim ke produksi. Berikutnya PW49 (tombol Akun Kas & Bank
-meluber mulai 640 px), lalu PW46 atas izin.
+Belum dikirim ke produksi.
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026; image web `25069f8` sejak 2 Desember 2026 (PW47,
@@ -208,11 +215,11 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 `PW01` sampai `PW49`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** PW49, tombol Pindah Dana dan Tambah Akun di Akun Kas &
-   Bank meluber mulai 640 px (temuan pemilik proyek di produksi,
-   2 Desember 2026), sebaiknya sebelum PW46. PW48 (`4f7f508`): kartu
-   pesan kosong dan Memuat data `DataTable` selebar wadah di HP (KP1a).
-   PW01 sampai PW45, PW47, dan PW48 selesai. PW47 (`4b1ec0f`): PW35 sampai PW43
+1. **Sekarang:** tidak ada; paket berikutnya menunggu izin (butir 3).
+   PW49 (`76af571`): tombol Pindah Dana dan Tambah Akun di Akun Kas &
+   Bank tidak meluber mulai 640 px. PW48 (`4f7f508`): kartu pesan kosong
+   dan Memuat data `DataTable` selebar wadah di HP (KP1a).
+   PW01 sampai PW45 dan PW47 sampai PW49 selesai. PW47 (`4b1ec0f`): PW35 sampai PW43
    dikirim ke produksi, image web `25069f8`. PW45 (`4b27b2a`):
    ringkasan antrean dan angka vitest di berkas ini sinkron sesudah
    PW44. PW44 (`8d07d5f`): suite penuh

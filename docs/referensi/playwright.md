@@ -1195,7 +1195,7 @@ bersyarat).
   dibaca dari permintaan yang dijawab gagal, sehingga tidak ada data
   tersimpan.
 - `tests/e2e/keuangan/tampilan-hp.spec.ts`: pemeriksaan tampilan
-  responsif di lebar 390 dan 1280 px. Elemen diperiksa berada di dalam
+  responsif di lebar 390, 768, 1280, dan 1900 px. Elemen diperiksa berada di dalam
   layar (`boundingBox`), label tidak terpotong (`scrollWidth` terhadap
   `clientWidth`), halaman tidak menggulir ke samping, dan lebar isi
   dibandingkan dengan elemen pembanding di halaman, bukan dengan lebar
