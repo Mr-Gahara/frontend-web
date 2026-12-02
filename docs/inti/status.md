@@ -43,9 +43,10 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW50)
 
-PW50 selesai: PW48 dan PW49 dikirim ke produksi atas izin pemilik
-proyek, image web `405efbe` (kode sama dengan `76af571`); container
-frontend sehat, keempat URL verifikasi `deploy/README.md` sesuai, dan
+PW50 selesai (`1962d2e`): PW48 dan PW49 dikirim ke produksi atas izin
+pemilik proyek, image web `405efbe` (kode sama dengan `76af571`);
+container frontend sehat, keempat URL verifikasi `deploy/README.md`
+sesuai, dan
 CSS produksi memuat kelas kartu PW48. Rollback lewat
 `pos-frontend:sebelum-202612021836` (`25069f8`). Antrean tidak punya
 paket Belum.

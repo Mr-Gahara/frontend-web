@@ -90,7 +90,7 @@ tetap `AR`, `B`, dan `P`.
 | PW47 | Kirim PW35 sampai PW43 ke produksi | Menunggu izin | Selesai | `4b1ec0f` |
 | PW48 | Kartu kosong dan memuat `DataTable` selebar wadah di HP | Sekarang | Selesai | `4f7f508` |
 | PW49 | Tombol Pindah Dana dan Tambah Akun di Akun Kas & Bank meluber di lebar 640 px ke atas | Sekarang | Selesai | `76af571` |
-| PW50 | Kirim PW48 dan PW49 ke produksi | Menunggu izin | Belum | |
+| PW50 | Kirim PW48 dan PW49 ke produksi | Menunggu izin | Selesai | `1962d2e` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
