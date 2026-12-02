@@ -964,3 +964,8 @@ Kesalahan yang pernah terjadi dan cara menghindarinya:
   menangkapnya, dan baru terlihat di laporan sisa (PW45). Sebelum commit
   penutup, cari kode paket dan angka lamanya di seluruh dokumen:
   `grep -rnE 'PW<nn>|<angka lama>' docs --include='*.md' | grep -v arsip/`.
+- **Gerbang dirangkai dengan `&&` langsung ke commit, tanpa pipa.**
+  `npm run --silent docs:periksa 2>&1 | tail -3; git commit ...` tetap
+  membuat commit walau ada temuan, karena status keluar diambil dari
+  `tail` dan `;` tidak berhenti (PW47, diperbaiki dengan amend sebelum
+  push). Pakai `npm run --silent docs:periksa && git add ... && git commit ...`.

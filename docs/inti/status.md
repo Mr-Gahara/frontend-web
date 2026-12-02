@@ -41,11 +41,14 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW45)
+### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW47)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026; image web `25069f8` sejak 2 Desember 2026 (PW47,
 Produksi di VPS, di bawah), memuat PW35 sampai PW45.
+PW47 selesai (`4b1ec0f`): PW35 sampai PW43 dikirim ke produksi atas izin
+pemilik proyek; container frontend sehat dan keempat URL verifikasi
+`deploy/README.md` sesuai. Tersisa PW46 (suite penuh utuh), atas izin.
 PW43 selesai (`578ead3`): gerbang rute menahan halaman yang wajib setup
 fitur (peta reservasi, Buat Reservasi, Pengajuan, Terima, dan Kirim
 Barang outlet, ruang gudang) sebelum ada permintaan, dengan status setup
@@ -57,7 +60,8 @@ dari 128 (penunggu timeline yang menangkap permintaan lonceng,
 diperbaiki dan lolos ulang).
 PW45 selesai (`4b27b2a`, dokumen saja): ringkasan antrean dan angka vitest
 di berkas ini sinkron sesudah PW44. Berikutnya PW46 (suite penuh utuh)
-dan PW47 (kirim PW35 sampai PW43 ke produksi), keduanya atas izin.
+dan PW47 (kirim PW35 sampai PW43 ke produksi), keduanya atas izin;
+PW47 kemudian selesai.
 PW44 selesai (`8d07d5f`): suite penuh penutup PW43 terputus di skenario
 ke-865 dari 874 karena memori sistem nyaris habis; 1 gagal karena spec
 popup sidebar PU2a login ulang saat sesi masih hidup (balapan spec,
@@ -197,8 +201,10 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada; paket berikutnya menunggu izin (butir 3).
-   PW01 sampai PW45 selesai. PW45 (`4b27b2a`): ringkasan antrean dan angka vitest
-   di berkas ini sinkron sesudah PW44. PW44 (`8d07d5f`): suite penuh
+   PW01 sampai PW45 dan PW47 selesai. PW47 (`4b1ec0f`): PW35 sampai PW43
+   dikirim ke produksi, image web `25069f8`. PW45 (`4b27b2a`):
+   ringkasan antrean dan angka vitest di berkas ini sinkron sesudah
+   PW44. PW44 (`8d07d5f`): suite penuh
    penutup PW43 terputus di skenario ke-865 dari 874, 1 gagal spec
    diperbaiki dan sisanya lolos terpisah. PW43 (`578ead3`): penahan setup fitur dan
    satu jalan setup gudang (PH1a sampai PH3a). PW41 (`067d058`): suite penuh
@@ -228,9 +234,9 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 2. **Diawali dialog keputusan:** tidak ada.
 3. **Menunggu izin pemilik proyek:** PW46, suite penuh utuh sebagai
    baseline baru (PW44 terputus, sehingga baseline utuh terakhir tetap
-   PW41), dan PW47, mengirim PW35 sampai PW43 ke produksi (image web
-   masih `7fb0371`). PW44 selesai 2 Desember 2026 (`8d07d5f`). PW41 selesai
-   2 Desember 2026 (`067d058`). PW26 selesai
+   PW41). PW47 selesai 2 Desember 2026 (`4b1ec0f`). PW44 selesai
+   2 Desember 2026 (`8d07d5f`). PW41 selesai 2 Desember 2026
+   (`067d058`). PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend
    `c4aae0d`, 840 lolos dan 1 gagal dari 841; yang gagal bersih-bersih
    spec `roles/level-bukan-owner`, diperbaiki dan dibuktikan dengan

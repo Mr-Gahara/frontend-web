@@ -87,7 +87,7 @@ tetap `AR`, `B`, dan `P`.
 | PW44 | Suite e2e penuh penutup PW43 | Menunggu izin | Selesai | `8d07d5f` |
 | PW45 | Ringkasan antrean dan angka vitest di `inti/status.md` sinkron sesudah PW44 | Sekarang | Selesai | `4b27b2a` |
 | PW46 | Suite e2e penuh utuh sebagai baseline baru sesudah PW43 | Menunggu izin | Belum | |
-| PW47 | Kirim PW35 sampai PW43 ke produksi | Menunggu izin | Belum | |
+| PW47 | Kirim PW35 sampai PW43 ke produksi | Menunggu izin | Selesai | `4b1ec0f` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -102,8 +102,8 @@ PW40 lewat dialog keputusan, lalu PW41 atas izin pemilik proyek. PW42
 (dari PW36) dikerjakan sebelum PW41; selesai. PW41 selesai
 2 Desember 2026. PW43 (dari laporan sisa 2 Desember 2026) selesai lewat
 dialog keputusan; PW44 atas izin pemilik proyek; selesai. Dari laporan
-sisa 2 Desember 2026 sesudah PW44: PW45 selesai; PW46 dan PW47 atas
-izin pemilik proyek.
+sisa 2 Desember 2026 sesudah PW44: PW45 selesai; PW47 selesai atas
+izin pemilik proyek sebelum PW46; PW46 tetap menunggu izin.
 
 ## Rincian paket
 
@@ -633,11 +633,13 @@ cukup; opsional bila PW47 tidak menunggu baseline baru.
 
 ### PW47: kirim PW35 sampai PW43 ke produksi
 
-Atas izin pemilik proyek. Produksi masih memakai image web `7fb0371`
-(PW32, `inti/status.md` Produksi di VPS); PW35 sampai PW43 sudah
-dibuktikan. Image dibangun di laptop dan dikirim lewat
-`deploy/kirimFrontend.sh` repo backend, yang hanya dijalankan, tidak
-diubah.
+Selesai 2 Desember 2026 (`4b1ec0f`), atas izin pemilik proyek sebelum PW46:
+image `pos-frontend:25069f8` dibangun di laptop, dikirim lewat
+`deploy/kirimFrontend.sh` repo backend (tidak diubah), dan container
+frontend dinyalakan ulang; backend produksi tetap `d4b8967`. Keempat URL
+verifikasi `deploy/README.md` sesuai, judul dan `lang="id"` (PW35) tampil,
+dan `/dashboard/gudang/setup` 404 (PW43). Rollback lewat tag
+`pos-frontend:sebelum-202612021634` (`7fb0371`).
 
 ## Perubahan backend tanpa pekerjaan web
 
