@@ -44,8 +44,8 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 ### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW45)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
-30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah);
-PW35 sampai PW40, PW42, dan PW43 belum ikut terkirim ke produksi.
+30 November 2026; image web `25069f8` sejak 2 Desember 2026 (PW47,
+Produksi di VPS, di bawah), memuat PW35 sampai PW45.
 PW43 selesai (`578ead3`): gerbang rute menahan halaman yang wajib setup
 fitur (peta reservasi, Buat Reservasi, Pengajuan, Terima, dan Kirim
 Barang outlet, ruang gudang) sebelum ada permintaan, dengan status setup
@@ -333,7 +333,9 @@ B390), API aplikasi di `https://api.tachyonpos.com`. Frontend berjalan
 sebagai container di VPS yang sama, di belakang Caddy backend, dengan
 image yang dibangun di laptop dan dikirim lewat `deploy/kirimFrontend.sh`
 repo backend; VPS tidak pernah membangunnya. Commit web di produksi:
-`7fb0371` (PW32). Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
+`25069f8` (PW47, 2 Desember 2026; sebelumnya `7fb0371` dari PW32,
+tersimpan sebagai `pos-frontend:sebelum-202612021634` untuk rollback).
+Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
 backend (`deploy/RUNBOOK.md`).
 
 Yang menjadi dasarnya (7 November 2026): `output: "standalone"` di
