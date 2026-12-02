@@ -84,7 +84,7 @@ tetap `AR`, `B`, dan `P`.
 | PW41 | Suite e2e penuh penutup PW35 sampai PW40 dan PW42 | Menunggu izin | Selesai | `067d058` |
 | PW42 | Pil periode daftar penjualan pada tanggal 1: Bulan ini sama dengan Hari ini | Keputusan | Selesai | `270a654` |
 | PW43 | Halaman operasional saat setup toko belum selesai (sisa uji produksi butir 4) | Keputusan | Selesai | `578ead3` |
-| PW44 | Suite e2e penuh penutup PW43 | Menunggu izin | Belum | |
+| PW44 | Suite e2e penuh penutup PW43 | Menunggu izin | Selesai | `8d07d5f` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -98,7 +98,7 @@ PW36 dan PW37 lebih dulu (tanpa keputusan), lalu PW35, PW38, PW39, dan
 PW40 lewat dialog keputusan, lalu PW41 atas izin pemilik proyek. PW42
 (dari PW36) dikerjakan sebelum PW41; selesai. PW41 selesai
 2 Desember 2026. PW43 (dari laporan sisa 2 Desember 2026) selesai lewat
-dialog keputusan; PW44 atas izin pemilik proyek.
+dialog keputusan; PW44 atas izin pemilik proyek; selesai.
 
 ## Rincian paket
 
@@ -605,9 +605,12 @@ lalu lolos bersama spec tambahan dan `--repeat-each 2`.
 
 ### PW44: suite e2e penuh penutup PW43
 
-Atas izin pemilik proyek. PW43 mengubah gerbang rute yang membungkus
-seluruh halaman dashboard, dan pola penunggu yang kalah balapan dari
-lonceng dapat muncul di spec yang tidak dijalankan per berkas.
+Selesai 2 Desember 2026 (`8d07d5f`): suite penuh terhadap web `98cf0da`
+terputus di skenario ke-865 dari 874 karena memori sistem nyaris habis;
+1 gagal (spec PU2a `auth/sidebar-pengguna` login ulang saat sesi masih
+hidup, balapan spec, bukan kode PW43), diperbaiki dan lolos 8 dari 8
+ulangan; 10 skenario sisanya dijalankan terpisah dan lolos (Baseline
+`inti/pengujian.md`). Baseline utuh terakhir tetap PW41.
 
 ## Perubahan backend tanpa pekerjaan web
 

@@ -12,6 +12,23 @@ riwayat baseline dan utang yang lunas di `arsip/riwayat-pengujian.md`.
 
 ## Baseline
 
+**Suite penuh 2 Desember 2026 sore, terputus** (web `98cf0da`, backend
+`ridho` lokal `d4b8967`, mulai 14.07 WIB, PW44): vitest 1387 lolos dari
+162 berkas. Suite e2e 874 skenario dihentikan Claude Code karena memori
+sistem nyaris habis saat skenario ke-865 berjalan, bersama backend dan
+dev server, sehingga laporan JSON tidak tertulis. Dari 864 yang selesai,
+1 gagal: popup sidebar PU2a di `auth/sidebar-pengguna`, yang login ulang
+di setiap lebar layar saat sesi masih hidup sehingga /login dipulihkan
+ke /dashboard sebelum form pengguna terisi (gagal 1 dari 4 ulangan juga
+sendirian). Spec kini login sekali lalu membuka /dashboard per lebar;
+lolos 8 dari 8 ulangan dan berkasnya 9 lolos. Sepuluh skenario sisanya
+(6 di `unduh/ekspor-daftar` dan 4 di `penjualan/waktu-penjualan`, yang
+dijadwalkan terakhir karena `test.use` trace-nya membentuk grup worker
+sendiri) dijalankan terpisah atas pilihan pemilik proyek dan lolos
+semua. Jumlah yang dilewati tidak diketahui karena reporter `line` tidak
+mencetaknya. Ini bukan run utuh, jadi baseline utuh terakhir tetap suite
+penuh 2 Desember 2026 siang di bawah.
+
 **Suite penuh 2 Desember 2026 siang** (web `6ea796e`, backend `ridho`
 lokal `d4b8967`, pukul 11.47 sampai 12.48 WIB, PW41): vitest 1379 lolos
 dari 161 berkas, dan e2e 878 lolos dan 2 dilewati dari 880 dalam
@@ -40,7 +57,7 @@ suite penuh 27 November 2026 pada 28 November 2026, suite penuh
 28 November 2026 pagi dan siang pada hari yang sama, dan suite penuh
 28 November 2026 sore pada 30 November 2026, dan suite penuh
 30 November 2026 malam pada 2 Desember 2026; yang tersisa di
-atas hanya suite penuh terbaru.
+atas hanya suite penuh terbaru dan run utuh terakhir.
 
 ## Kredensial uji
 
@@ -102,6 +119,13 @@ sebuah test dicari lewat judulnya di isi berkas, bukan lewat pola nama
 folder: `grep -l '<judul test>' $(find test-results -name error-context.md)`.
 Potongan kode sumber spec ikut tercetak di berkas itu; saring baris berpola
 `nomor |` bila hanya isi snapshot yang dibutuhkan.
+
+Setiap run Playwright mengosongkan `test-results`, jadi salin folder test
+yang gagal ke scratchpad sebelum menjalankan spec lain; pada PW44 bukti
+kegagalan suite penuh hilang karena run berikutnya. Kegagalan di log
+reporter `line` dicari sesudah kode ANSI dibuang
+(`sed 's/\x1b\[[0-9;]*[A-Za-z]//g'`), karena baris `1) tests/...`
+diawali kode penghapus baris.
 
 ## Urutan debug kegagalan e2e
 

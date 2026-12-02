@@ -41,7 +41,7 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW43)
+### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW44)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah);
@@ -54,8 +54,13 @@ dan gudang didaftarkan hanya lewat wizard, Setup Gudang dibuang (PH1a
 sampai PH3a, `modul/setup-akun.md`; keputusan rancangan butir 42).
 Vitest 1387 lolos dari 162 berkas; spec terdampak 127 lolos dan 1 gagal
 dari 128 (penunggu timeline yang menangkap permintaan lonceng,
-diperbaiki dan lolos ulang). PW44, suite penuh penutupnya, menunggu
-izin.
+diperbaiki dan lolos ulang).
+PW44 selesai (`8d07d5f`): suite penuh penutup PW43 terputus di skenario
+ke-865 dari 874 karena memori sistem nyaris habis; 1 gagal karena spec
+popup sidebar PU2a login ulang saat sesi masih hidup (balapan spec,
+diperbaiki, lolos 8 dari 8 ulangan), dan 10 skenario sisanya lolos
+terpisah (Baseline `inti/pengujian.md`). Baseline utuh terakhir tetap
+PW41; PW43 siap dikirim ke produksi bersama PW35 sampai PW42.
 PW41 selesai (`067d058`): suite penuh 2 Desember 2026 siang terhadap
 backend `d4b8967`, e2e 878 lolos dan 2 dilewati bersyarat data dari 880
 dalam 60,7 menit, tanpa gagal maupun flaky, dan vitest 1379 lolos dari
