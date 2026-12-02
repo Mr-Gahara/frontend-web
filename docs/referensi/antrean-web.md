@@ -85,6 +85,9 @@ tetap `AR`, `B`, dan `P`.
 | PW42 | Pil periode daftar penjualan pada tanggal 1: Bulan ini sama dengan Hari ini | Keputusan | Selesai | `270a654` |
 | PW43 | Halaman operasional saat setup toko belum selesai (sisa uji produksi butir 4) | Keputusan | Selesai | `578ead3` |
 | PW44 | Suite e2e penuh penutup PW43 | Menunggu izin | Selesai | `8d07d5f` |
+| PW45 | Ringkasan antrean dan angka vitest di `inti/status.md` sinkron sesudah PW44 | Sekarang | Belum | |
+| PW46 | Suite e2e penuh utuh sebagai baseline baru sesudah PW43 | Menunggu izin | Belum | |
+| PW47 | Kirim PW35 sampai PW43 ke produksi | Menunggu izin | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -98,7 +101,9 @@ PW36 dan PW37 lebih dulu (tanpa keputusan), lalu PW35, PW38, PW39, dan
 PW40 lewat dialog keputusan, lalu PW41 atas izin pemilik proyek. PW42
 (dari PW36) dikerjakan sebelum PW41; selesai. PW41 selesai
 2 Desember 2026. PW43 (dari laporan sisa 2 Desember 2026) selesai lewat
-dialog keputusan; PW44 atas izin pemilik proyek; selesai.
+dialog keputusan; PW44 atas izin pemilik proyek; selesai. Dari laporan
+sisa 2 Desember 2026 sesudah PW44: PW45 lebih dulu, lalu PW46 dan PW47
+atas izin pemilik proyek.
 
 ## Rincian paket
 
@@ -611,6 +616,30 @@ terputus di skenario ke-865 dari 874 karena memori sistem nyaris habis;
 hidup, balapan spec, bukan kode PW43), diperbaiki dan lolos 8 dari 8
 ulangan; 10 skenario sisanya dijalankan terpisah dan lolos (Baseline
 `inti/pengujian.md`). Baseline utuh terakhir tetap PW41.
+
+### PW45: dokumen status sinkron sesudah PW44
+
+Laporan sisa 2 Desember 2026 menemukan tiga bagian `inti/status.md` yang
+tertinggal karena penutup PW44 hanya memperbarui Mulai di sini: butir 1
+ringkasan antrean masih menyebut PW01 sampai PW43 selesai, butir 3 masih
+menyebut PW44 menunggu izin, dan ringkasan vitest masih 1379 dari 161
+berkas (kini 1387 dari 162 sejak PW43). Dokumen saja.
+
+### PW46: suite e2e penuh utuh sesudah PW43
+
+Atas izin pemilik proyek. Suite PW44 terputus di skenario ke-865 dari
+874 dan laporan JSON-nya tidak tertulis, sehingga jumlah yang dilewati
+tidak diketahui dan baseline utuh terakhir tetap PW41 (880 skenario,
+sebelum PW43). Dijalankan dengan reporter `line,json` dan memori yang
+cukup; opsional bila PW47 tidak menunggu baseline baru.
+
+### PW47: kirim PW35 sampai PW43 ke produksi
+
+Atas izin pemilik proyek. Produksi masih memakai image web `7fb0371`
+(PW32, `inti/status.md` Produksi di VPS); PW35 sampai PW43 sudah
+dibuktikan. Image dibangun di laptop dan dikirim lewat
+`deploy/kirimFrontend.sh` repo backend, yang hanya dijalankan, tidak
+diubah.
 
 ## Perubahan backend tanpa pekerjaan web
 

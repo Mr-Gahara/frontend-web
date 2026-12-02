@@ -179,7 +179,8 @@ sampai KS13a). PW20 selesai (`3198f5d`): bidang ruang gudang dan staf
 per ruang di kartu itu (KS14a sampai KS16a). PW21 selesai (`7553126`):
 staf akses aplikasi tampil di daftar ruang (RS1a, butir 197). Vitest
 1359 lolos dari 159 berkas sesudah PW15, 1361 sesudah PW36, 1365 sesudah PW37,
-1370 sesudah PW38, kini 1379 lolos dari 161 berkas (PW42).
+1370 sesudah PW38, 1379 sesudah PW42, kini 1387 lolos dari 162 berkas
+(PW43).
 PW22 selesai (`0d124c7`): suite e2e
 penuh 28 November 2026 (`fb2a39f`, backend `6478d29`) 839 lolos dan
 1 gagal dari 840, termasuk spec ber-OTP; yang gagal adalah harapan spec
@@ -189,11 +190,14 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW44`, satu paket per sesi lewat
+`PW01` sampai `PW47`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada; paket berikutnya menunggu izin (butir 3).
-   PW01 sampai PW43 selesai. PW43 (`578ead3`): penahan setup fitur dan
+   PW01 sampai PW45 selesai. PW45: ringkasan antrean dan angka vitest
+   di berkas ini sinkron sesudah PW44. PW44 (`8d07d5f`): suite penuh
+   penutup PW43 terputus di skenario ke-865 dari 874, 1 gagal spec
+   diperbaiki dan sisanya lolos terpisah. PW43 (`578ead3`): penahan setup fitur dan
    satu jalan setup gudang (PH1a sampai PH3a). PW41 (`067d058`): suite penuh
    878 lolos dan 2 dilewati dari 880. PW42 (`270a654`): periode cepat
    mengikuti pilihan pengguna (FL21a). PW40 (`0f474d6`): label
@@ -219,8 +223,10 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
 2. **Diawali dialog keputusan:** tidak ada.
-3. **Menunggu izin pemilik proyek:** PW44, suite penuh penutup PW43.
-   PW41 selesai
+3. **Menunggu izin pemilik proyek:** PW46, suite penuh utuh sebagai
+   baseline baru (PW44 terputus, sehingga baseline utuh terakhir tetap
+   PW41), dan PW47, mengirim PW35 sampai PW43 ke produksi (image web
+   masih `7fb0371`). PW44 selesai 2 Desember 2026 (`8d07d5f`). PW41 selesai
    2 Desember 2026 (`067d058`). PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend
    `c4aae0d`, 840 lolos dan 1 gagal dari 841; yang gagal bersih-bersih
