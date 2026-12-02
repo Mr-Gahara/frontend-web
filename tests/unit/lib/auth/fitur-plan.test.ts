@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bacaPlanToken, bolehMenurutPlan, fiturRute, planMencakup } from "@/lib/auth/fitur-plan";
-import { fiturPerluSetup, type StatusSetup } from "@/features/setup/status";
+import { bacaPlanToken, bolehMenurutPlan, fiturRute, fiturWajibSetupRute, planMencakup } from "@/lib/auth/fitur-plan";
+import { bolehLengkapiSetup, fiturPerluSetup, keputusanPenahan, type StatusSetup } from "@/features/setup/status";
 
 describe("fitur per plan (butir 5)", () => {
   it("plan token: nilai tidak dikenal atau kosong dibaca Basic", () => {
@@ -51,5 +51,64 @@ describe("fiturPerluSetup", () => {
     const s = status({ termasukPlan: true, selesai: false }, { termasukPlan: true, selesai: false });
     expect(fiturPerluSetup(s, ["create-location"])).toEqual(["wms"]);
     expect(fiturPerluSetup(s, ["create-aset", "create-tarif"])).toEqual([]);
+  });
+});
+
+describe("fiturWajibSetupRute (PW43)", () => {
+  it("peta reservasi dan Buat Reservasi menunggu setup sesi booking, aset, tipe aset, dan tarif tidak", () => {
+    expect(fiturWajibSetupRute("/dashboard/outlet/reservasi")).toBe("sesi-booking");
+    expect(fiturWajibSetupRute("/dashboard/outlet/reservasi/buatReservasi")).toBe("sesi-booking");
+    expect(fiturWajibSetupRute("/dashboard/outlet/reservasi/aset")).toBeNull();
+    expect(fiturWajibSetupRute("/dashboard/outlet/reservasi/tipeAset/buatTipeAset")).toBeNull();
+    expect(fiturWajibSetupRute("/dashboard/outlet/reservasi/tarif/abc/edit")).toBeNull();
+  });
+
+  it("ruang gudang dan ketiga halaman Suplai Gudang outlet menunggu setup gudang", () => {
+    expect(fiturWajibSetupRute("/dashboard/gudang")).toBe("wms");
+    expect(fiturWajibSetupRute("/dashboard/gudang/pengguna")).toBe("wms");
+    expect(fiturWajibSetupRute("/dashboard/outlet/inventaris/pengajuanStok/abc")).toBe("wms");
+    expect(fiturWajibSetupRute("/dashboard/outlet/inventaris/penerimaanBarang")).toBe("wms");
+    expect(fiturWajibSetupRute("/dashboard/outlet/inventaris/pengirimanBarang")).toBe("wms");
+  });
+
+  it("rute lain dan awalan mirip tidak ditahan", () => {
+    expect(fiturWajibSetupRute("/dashboard/outlet")).toBeNull();
+    expect(fiturWajibSetupRute("/dashboard/outlet/inventaris/pembelianStok")).toBeNull();
+    expect(fiturWajibSetupRute("/dashboard/gudangLain")).toBeNull();
+  });
+});
+
+describe("bolehLengkapiSetup (PW43)", () => {
+  it("menuntut seluruh izin buat data setup fitur itu", () => {
+    expect(bolehLengkapiSetup("sesi-booking", ["create-tipe-aset", "create-aset", "create-tarif"])).toBe(true);
+    expect(bolehLengkapiSetup("sesi-booking", ["create-aset", "create-tarif"])).toBe(false);
+    expect(bolehLengkapiSetup("wms", ["create-location"])).toBe(true);
+    expect(bolehLengkapiSetup("wms", [])).toBe(false);
+  });
+});
+
+describe("keputusanPenahan (PW43)", () => {
+  const status = (selesai: boolean) =>
+    ({ fitur: { "sesi-booking": { selesai }, wms: { selesai } } }) as unknown as StatusSetup;
+  const dasar = { fitur: "wms" as const, aktif: true, diperbarui: true, gagal: false };
+
+  it("rute bebas atau tanpa sesi akun dibuka", () => {
+    expect(keputusanPenahan({ ...dasar, fitur: null, status: status(false) })).toBe("buka");
+    expect(keputusanPenahan({ ...dasar, aktif: false, status: status(false) })).toBe("buka");
+  });
+
+  it("setup selesai langsung dibuka, juga dari cache yang belum dimuat ulang", () => {
+    expect(keputusanPenahan({ ...dasar, diperbarui: false, status: status(true) })).toBe("buka");
+  });
+
+  it("status belum dari cache menunggu status terbaru, lalu menahan", () => {
+    expect(keputusanPenahan({ ...dasar, diperbarui: false, status: status(false) })).toBe("tunggu");
+    expect(keputusanPenahan({ ...dasar, diperbarui: false, status: undefined })).toBe("tunggu");
+    expect(keputusanPenahan({ ...dasar, status: status(false) })).toBe("tahan");
+  });
+
+  it("status gagal dimuat tetap membuka isi, agar halaman kembali ke ajakan dari 403", () => {
+    expect(keputusanPenahan({ ...dasar, gagal: true, status: undefined })).toBe("buka");
+    expect(keputusanPenahan({ ...dasar, gagal: true, status: status(false) })).toBe("buka");
   });
 });

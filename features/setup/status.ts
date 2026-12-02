@@ -114,6 +114,11 @@ const IZIN_SETUP_FITUR: Record<"sesi-booking" | "wms", readonly string[]> = {
   wms: ["create-location"],
 };
 
+/** Pengguna memegang seluruh izin untuk melengkapi setup fitur itu (PF6a; ajakan staf PW43). */
+export function bolehLengkapiSetup(fitur: "sesi-booking" | "wms", permissions: readonly string[]): boolean {
+  return IZIN_SETUP_FITUR[fitur].every((i) => permissions.includes(i));
+}
+
 /**
  * Fitur termasuk plan yang setup-nya belum pernah selesai dan dapat
  * dilengkapi pengguna ini, untuk banner "Lengkapi setup" di dashboard.
@@ -133,6 +138,32 @@ export function fiturSetupPengguna(
   permissions: readonly string[],
 ): { fitur: "sesi-booking" | "wms"; selesai: boolean }[] {
   return (["sesi-booking", "wms"] as const)
-    .filter((f) => status.fitur[f].termasukPlan && IZIN_SETUP_FITUR[f].every((i) => permissions.includes(i)))
+    .filter((f) => status.fitur[f].termasukPlan && bolehLengkapiSetup(f, permissions))
     .map((f) => ({ fitur: f, selesai: status.fitur[f].selesai }));
+}
+
+/** Keputusan penahan rute fitur (PW43): buka isi, tunggu status terbaru, atau tahan dengan ajakan. */
+export type KeputusanPenahan = "buka" | "tunggu" | "tahan";
+
+/**
+ * Penahan rute yang wajib setup fitur. Status "selesai" langsung membuka
+ * isi, karena backend tidak membalik setup yang sudah selesai; status "belum"
+ * baru menahan sesudah status dimuat ulang sejak penahan aktif
+ * (`diperbarui`), agar setup yang diselesaikan di tab atau perangkat lain
+ * tidak ikut tertahan. Tanpa sesi akun, atau bila pemuatan terakhir gagal,
+ * isi tetap dibuka, sehingga halaman kembali ke ajakan dari 403
+ * SETUP_FITUR_BELUM_SELESAI seperti sebelum PW43.
+ */
+export function keputusanPenahan(m: {
+  fitur: "sesi-booking" | "wms" | null;
+  aktif: boolean;
+  status: StatusSetup | undefined;
+  diperbarui: boolean;
+  gagal: boolean;
+}): KeputusanPenahan {
+  if (!m.fitur || !m.aktif) return "buka";
+  if (m.status?.fitur[m.fitur].selesai) return "buka";
+  if (!m.diperbarui) return "tunggu";
+  if (m.gagal || !m.status) return "buka";
+  return "tahan";
 }

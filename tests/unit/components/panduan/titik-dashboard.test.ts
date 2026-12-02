@@ -64,25 +64,22 @@ describe("titik tur dashboard ruang gudang (TG1a)", () => {
 });
 
 describe("kunci tur dashboard", () => {
-  const dasar = { penggunaId: "p1", diSetupGudang: false, gudangDiizinkan: false };
+  const dasar = { penggunaId: "p1", gudangDiizinkan: false };
 
   it("ruang outlet tidak menunggu penjaga gudang; tanpa pengguna tidak ada tur", () => {
     expect(kunciPanduanDashboard({ ...dasar, ruang: "outlet" })).toBe("dashboard.p1");
     expect(kunciPanduanDashboard({ ...dasar, penggunaId: null, ruang: "outlet" })).toBeNull();
   });
 
-  it("ruang gudang menunggu penjaga mengizinkan, dan tidak tampil di Setup Gudang (TG2a)", () => {
+  it("ruang gudang menunggu penjaga mengizinkan (TG2a)", () => {
     expect(kunciPanduanDashboard({ ...dasar, ruang: "gudang" })).toBeNull();
     expect(kunciPanduanDashboard({ ...dasar, ruang: "gudang", gudangDiizinkan: true })).toBe("dashboard-gudang.p1");
-    expect(
-      kunciPanduanDashboard({ ...dasar, ruang: "gudang", gudangDiizinkan: true, diSetupGudang: true }),
-    ).toBeNull();
   });
 });
 
 describe("tombolPanduanGudangTampil", () => {
   it("tidak dipasang bila gudang di luar plan atau akses gudang ditolak", () => {
-    expect(tombolPanduanGudangTampil({ planMencakupGudang: false, aksesGudang: "setup" })).toBe(false);
+    expect(tombolPanduanGudangTampil({ planMencakupGudang: false, aksesGudang: "belum-ada" })).toBe(false);
     expect(tombolPanduanGudangTampil({ planMencakupGudang: true, aksesGudang: "ditolak" })).toBe(false);
   });
 

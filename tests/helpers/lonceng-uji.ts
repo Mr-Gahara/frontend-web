@@ -28,5 +28,7 @@ export function dariLonceng(url: string): boolean {
   if (jalur === "/izincuti" && q.get("status") === "diajukan" && !q.has("dari")) return true;
   if (jalur === "/penjualan" && q.get("limit") === "1") return true;
   if ((jalur === "/membership" || jalur === "/diskon") && q.get("status") === "Aktif" && !q.has("page")) return true;
+  // Booking hari ini milik lonceng (bookingHari) tanpa tampilan; milik timeline reservasi tampilan=timeline (PW43).
+  if (jalur === "/sesibooking" && q.has("tanggal") && !q.has("tampilan")) return true;
   return false;
 }

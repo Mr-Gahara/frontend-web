@@ -6,6 +6,7 @@ import { isApiError } from "@/lib/api/error";
 import { IZIN } from "@/lib/auth/permissions";
 import { NAMA_FITUR, PLAN_MINIMAL, type FiturPlan } from "@/lib/auth/fitur-plan";
 import { useSession } from "@/lib/auth/useSession";
+import { bolehLengkapiSetup } from "@/features/setup/status";
 import { namaPlan } from "./data";
 
 /**
@@ -58,8 +59,13 @@ export function AjakanNaikPlan({ fitur }: { fitur: FiturPlan }) {
   );
 }
 
-/** Plan mencakup fitur, tetapi setup-nya belum selesai (misalnya dilewati di wizard). */
+/**
+ * Plan mencakup fitur, tetapi setup-nya belum selesai (misalnya dilewati di
+ * wizard). Tombol ke /setup hanya bagi pemegang izin melengkapinya (PF6a);
+ * pengguna lain diminta menghubungi pemilik toko (PW43).
+ */
 export function AjakanLengkapiSetup({ fitur }: { fitur: FiturPlan }) {
+  const { permissions } = useSession();
   return (
     <Bingkai ikon={<Wrench className="h-5 w-5" aria-hidden="true" />} judul={`Setup ${NAMA_FITUR[fitur]} belum selesai`}>
       <p className="max-w-md text-isi text-navy/70">
@@ -67,9 +73,13 @@ export function AjakanLengkapiSetup({ fitur }: { fitur: FiturPlan }) {
           ? "Tambahkan kategori aset, aset, dan tarif lebih dulu agar sesi booking dapat dipakai."
           : "Tambahkan gudang lebih dulu agar alur gudang dapat dipakai."}
       </p>
-      <Link href="/setup" className={KELAS_TOMBOL}>
-        Lengkapi setup
-      </Link>
+      {bolehLengkapiSetup(fitur, permissions) ? (
+        <Link href="/setup" className={KELAS_TOMBOL}>
+          Lengkapi setup
+        </Link>
+      ) : (
+        <p className="text-isi font-medium text-navy/60">Hubungi pemilik toko untuk melengkapi setup.</p>
+      )}
     </Bingkai>
   );
 }

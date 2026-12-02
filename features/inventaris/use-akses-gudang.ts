@@ -12,7 +12,7 @@ import { tentukanAksesGudang } from "./akses-gudang";
  * cache yang sama dengan sidebar (GD5a); `aktif` false mematikan
  * permintaannya bagi pemakai di luar ruang gudang.
  */
-export function useAksesGudang(pathname: string, aktif = true) {
+export function useAksesGudang(aktif = true) {
   const { status, permissions, sudahMasuk } = useSession();
   const lokasi = useDaftarLokasi({
     aktif: aktif && sudahMasuk && permissions.includes(IZIN.location),
@@ -21,7 +21,6 @@ export function useAksesGudang(pathname: string, aktif = true) {
     sesiMemuat: status === "memuat",
     sudahMasuk,
     permissions,
-    diSetup: pathname.includes("/gudang/setup"),
     lokasi: { memuat: lokasi.isLoading, gagal: lokasi.isError, daftar: lokasi.data },
   });
   return { akses, lokasi };

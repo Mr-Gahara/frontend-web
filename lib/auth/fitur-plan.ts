@@ -54,3 +54,27 @@ export function bolehMenurutPlan(pathname: string, plan: KunciPlan): boolean {
   const fitur = fiturRute(pathname);
   return fitur === null || planMencakup(plan, fitur);
 }
+
+/**
+ * Rute yang memanggil endpoint terkunci setup fitur (`wajibSetup` backend:
+ * sesi booking, pengajuan dan transfer stok, dashboard gudang), sehingga
+ * ditahan gerbang rute selama setup fiturnya belum selesai (PW43). Aset,
+ * tipe aset, dan tarif tidak termasuk, karena di sanalah setup sesi booking
+ * diselesaikan; peta reservasi dicocokkan persis, bukan sebagai awalan.
+ */
+const RUTE_WAJIB_SETUP: readonly { rute: string; persis?: boolean; fitur: FiturPlan }[] = [
+  { rute: "/dashboard/outlet/reservasi", persis: true, fitur: "sesi-booking" },
+  { rute: "/dashboard/outlet/reservasi/buatReservasi", fitur: "sesi-booking" },
+  { rute: "/dashboard/gudang", fitur: "wms" },
+  { rute: "/dashboard/outlet/inventaris/pengajuanStok", fitur: "wms" },
+  { rute: "/dashboard/outlet/inventaris/penerimaanBarang", fitur: "wms" },
+  { rute: "/dashboard/outlet/inventaris/pengirimanBarang", fitur: "wms" },
+];
+
+/** Fitur yang setup-nya wajib selesai sebelum rute ini dibuka; null bila tidak ada. */
+export function fiturWajibSetupRute(pathname: string): FiturPlan | null {
+  const cocok = RUTE_WAJIB_SETUP.find(
+    ({ rute, persis }) => pathname === rute || (!persis && pathname.startsWith(rute + "/")),
+  );
+  return cocok ? cocok.fitur : null;
+}

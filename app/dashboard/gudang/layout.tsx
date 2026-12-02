@@ -1,26 +1,26 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { tujuanAksesGudang } from "@/features/inventaris/akses-gudang";
 import { useAksesGudang } from "@/features/inventaris/use-akses-gudang";
 import PesanLokasi from "@/features/inventaris/pesan-lokasi";
+import { AjakanLengkapiSetup } from "@/features/langganan/ajakan-fitur";
 
 /**
  * Penjaga ruang gudang (keputusan GD4a). Keputusannya ada di
  * tentukanAksesGudang: pengalihan hanya ke tujuan yang tidak mengirim
- * balik ke ruang gudang, sedangkan galat memuat lokasi, gudang yang belum
- * ada bagi pengguna tanpa create-location, dan setup tanpa read-location
- * tampil sebagai pesan di tempat. Lokasi dimuat lewat useDaftarLokasi,
+ * balik ke ruang gudang, sedangkan galat memuat lokasi tampil sebagai pesan
+ * di tempat, dan gudang yang belum ada sebagai ajakan melengkapi setup lewat
+ * wizard (PW43). Lokasi dimuat lewat useDaftarLokasi,
  * sehingga tidak diminta ulang di setiap perpindahan halaman dan berbagi
  * cache dengan sidebar (keputusan GD5a). Nama role tidak diperiksa:
  * Owner memegang seluruh permission (keputusan rancangan butir 2).
  */
 export default function GudangLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const { akses, lokasi } = useAksesGudang(pathname);
+  const { akses, lokasi } = useAksesGudang();
   const tujuan = tujuanAksesGudang(akses);
 
   useEffect(() => {
@@ -45,27 +45,7 @@ export default function GudangLayout({ children }: { children: React.ReactNode }
     );
   }
 
-  if (akses === "belum-ada") {
-    return (
-      <div className="p-6">
-        <PesanLokasi
-          judul="Gudang Belum Didaftarkan"
-          isi="Tenant ini belum memiliki Gudang. Hubungi pemilik toko untuk mendaftarkan Gudang sebelum memakai ruang gudang."
-        />
-      </div>
-    );
-  }
-
-  if (akses === "tanpa-izin-lokasi") {
-    return (
-      <div className="p-6">
-        <PesanLokasi
-          judul="Izin Lokasi Dibutuhkan"
-          isi="Setup Gudang membutuhkan izin melihat lokasi, agar Gudang tidak terdaftar ganda. Hubungi pemilik toko."
-        />
-      </div>
-    );
-  }
+  if (akses === "belum-ada") return <AjakanLengkapiSetup fitur="wms" />;
 
   return (
     <div className="flex h-screen w-full items-center justify-center">

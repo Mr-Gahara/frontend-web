@@ -21,7 +21,6 @@ import {
   GalleryVerticalEnd,
   Building2,
   Warehouse,
-  PlusCircle,
 } from "lucide-react";
 
 import {
@@ -51,7 +50,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
@@ -125,19 +123,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Ruang di luar lokasi kerja tidak ditawarkan (LK3a).
   const { ruang: ruangKerja } = useRuangLokasiKerja();
   const { outlet: canAccessOutlet, gudang: canAccessGudang } = aksesRuang(permissions, ruangKerja);
-  const canCreateLocation =
-    permissions.includes(IZIN.buatLocation);
   // Ruang Gudang tetap ditawarkan saat lokasi tidak dapat dibaca (tanpa
   // read-location) atau gagal dimuat; layout gudang yang menampilkan
-  // pesannya (keputusan GD4a dan GD5a). Setup hanya ditawarkan bila daftar
-  // lokasi terbukti tidak memuat gudang.
+  // pesannya (keputusan GD4a dan GD5a). Gudang didaftarkan lewat wizard
+  // /setup, bukan dari menu ruang (PW43).
   const tawarkanRuangGudang =
     adaWms &&
     canAccessGudang &&
     !isLoadingLokasi &&
     (hasGudang || !bacaLokasi || daftarLokasi.isError);
-  const tawarkanSetupGudang =
-    adaWms && canCreateLocation && ruangKerja !== "outlet" && daftarLokasi.isSuccess && !hasGudang;
 
   return (
     <Sidebar
@@ -217,20 +211,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   </DropdownMenuItem>
                 )}
 
-                {tawarkanSetupGudang && (
-                  <>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      onClick={() =>
-                        handleNavigation("/dashboard/gudang/setup")
-                      }
-                      className="cursor-pointer text-amber-600 focus:bg-amber-50 focus:text-amber-700"
-                    >
-                      <PlusCircle className="mr-2 size-4" />
-                      <span className="font-medium">Setup Gudang Baru</span>
-                    </DropdownMenuItem>
-                  </>
-                )}
               </DropdownMenuContent>
             </DropdownMenu>
           </SidebarMenuItem>

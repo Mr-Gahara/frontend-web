@@ -88,7 +88,7 @@ test.describe("Panduan dashboard", () => {
     });
   });
 
-  test("Setup Gudang tanpa tombol panduan dan tanpa tur, sehingga tur gudang menunggu sampai Gudang terdaftar (TG2a)", async ({
+  test("ruang gudang tanpa Gudang tanpa tur otomatis, sehingga tur gudang menunggu sampai Gudang terdaftar (TG2a, PW43)", async ({
     page,
   }) => {
     await masukKeOutlet(page);
@@ -103,10 +103,10 @@ test.describe("Panduan dashboard", () => {
     });
     try {
       await page.goto("/dashboard/gudang");
-      await page.waitForURL("**/dashboard/gudang/setup", { timeout: 15_000 });
-      await expect(page.getByRole("button", { name: /^Pemberitahuan/ })).toBeVisible({ timeout: 15_000 });
+      // Sejak PW43 tidak ada Setup Gudang: ruang menampilkan ajakan ke wizard di tempat.
+      await expect(page.getByText("Setup Gudang belum selesai")).toBeVisible({ timeout: 15_000 });
+      await expect(page).toHaveURL(/\/dashboard\/gudang$/);
       await page.waitForTimeout(1_500);
-      await expect(tombolPanduan(page)).toHaveCount(0);
       await expect(balon(page)).toHaveCount(0);
     } finally {
       await page.unroute(polaLokasi);

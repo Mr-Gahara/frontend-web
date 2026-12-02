@@ -353,8 +353,6 @@ export const IZIN_HALAMAN: Record<string, readonly SyaratIzin[]> = {
 
   // Gudang
   "/dashboard/gudang": [],
-  // Layout gudang sudah memutuskan siapa yang boleh setup (keputusan GD4a).
-  "/dashboard/gudang/setup": [],
   "/dashboard/gudang/inventaris": [IZIN.location, [IZIN.inventory, IZIN.inventoryGudang], IZIN.bahan],
   "/dashboard/gudang/jurnalStok": [IZIN.jurnalStok, IZIN.location],
   "/dashboard/gudang/stockOpname": [IZIN.stockOpname],

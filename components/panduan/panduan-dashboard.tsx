@@ -29,15 +29,11 @@ export function TombolPanduanDashboard() {
   const { pengguna, plan, permissions } = useSession();
   const { isMobile, setOpenMobile } = useSidebar();
   const ruang = pathname.startsWith("/dashboard/gudang") ? "gudang" : "outlet";
-  // Di Setup Gudang menu gudang mengalihkan kembali ke setup, sehingga tur
-  // tidak tampil di sana dan baru tampil setelah Gudang terdaftar (TG2a).
-  const diSetupGudang = pathname.startsWith("/dashboard/gudang/setup");
-  const { akses: aksesGudang } = useAksesGudang(pathname, ruang === "gudang");
+  const { akses: aksesGudang } = useAksesGudang(ruang === "gudang");
   const { buka, mulai, tutup } = usePanduan(
     kunciPanduanDashboard({
       penggunaId: pengguna?.id ?? null,
       ruang,
-      diSetupGudang,
       gudangDiizinkan: aksesGudang === "izinkan",
     }),
   );
@@ -50,7 +46,6 @@ export function TombolPanduanDashboard() {
     ruang,
   );
 
-  if (diSetupGudang) return null;
   if (ruang === "gudang" && !tombolPanduanGudangTampil({ planMencakupGudang: planMencakup(plan, "wms"), aksesGudang })) {
     return null;
   }

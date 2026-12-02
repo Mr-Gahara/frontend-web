@@ -42,6 +42,8 @@ function useInvalidasiTipeAset() {
       queryClient.invalidateQueries({ queryKey: queryKeys.tipeAset.semua }),
       queryClient.invalidateQueries({ queryKey: queryKeys.tarif.semua }),
       queryClient.invalidateQueries({ queryKey: queryKeys.aset.semua }),
+      // Status setup sesi booking ikut segar (penahan halaman PW43).
+      queryClient.invalidateQueries({ queryKey: queryKeys.setup.semua }),
     ]);
 }
 

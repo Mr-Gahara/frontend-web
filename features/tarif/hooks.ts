@@ -43,6 +43,8 @@ function useInvalidasiTarif() {
     Promise.all([
       queryClient.invalidateQueries({ queryKey: queryKeys.tarif.semua }),
       queryClient.invalidateQueries({ queryKey: queryKeys.tipeAset.semua }),
+      // Status setup sesi booking ikut segar (penahan halaman PW43).
+      queryClient.invalidateQueries({ queryKey: queryKeys.setup.semua }),
     ]);
 }
 

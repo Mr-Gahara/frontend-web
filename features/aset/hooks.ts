@@ -41,6 +41,8 @@ function useInvalidasiAset() {
     Promise.all([
       queryClient.invalidateQueries({ queryKey: queryKeys.aset.semua }),
       queryClient.invalidateQueries({ queryKey: queryKeys.sesiBooking.semua }),
+      // Status setup sesi booking ikut segar, agar penahan halaman (PW43) dan banner terbuka.
+      queryClient.invalidateQueries({ queryKey: queryKeys.setup.semua }),
     ]);
 }
 

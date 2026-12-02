@@ -21,7 +21,6 @@ const masukan = (ubah: Partial<MasukanAksesGudang> = {}): MasukanAksesGudang => 
   sesiMemuat: false,
   sudahMasuk: true,
   permissions: IZIN_PENUH,
-  diSetup: false,
   lokasi: { memuat: false, gagal: false, daftar: [OUTLET, GUDANG] },
   ...ubah,
 });
@@ -56,14 +55,6 @@ describe("tentukanAksesGudang", () => {
     expect(tujuanAksesGudang(akses)).toBeNull();
   });
 
-  it("menampilkan pesan di setup bagi pengguna tanpa read-location", () => {
-    const akses = tentukanAksesGudang(
-      masukan({ permissions: ["read-dashboard-gudang", "create-location"], diSetup: true }),
-    );
-    expect(akses).toBe("tanpa-izin-lokasi");
-    expect(tujuanAksesGudang(akses)).toBeNull();
-  });
-
   it("menampilkan pesan galat tanpa pengalihan saat lokasi gagal dimuat", () => {
     const akses = tentukanAksesGudang(
       masukan({ lokasi: { memuat: false, gagal: true, daftar: undefined } }),
@@ -78,28 +69,18 @@ describe("tentukanAksesGudang", () => {
     ).toBe("memuat");
   });
 
-  it("mengizinkan ruang gudang dan mengalihkan setup ke dashboard bila gudang ada", () => {
-    expect(tentukanAksesGudang(masukan())).toBe("izinkan");
-    const akses = tentukanAksesGudang(masukan({ diSetup: true }));
-    expect(akses).toBe("ke-dashboard");
-    expect(tujuanAksesGudang(akses)).toBe("/dashboard/gudang");
+  it("mengizinkan ruang gudang bila gudang ada", () => {
+    const akses = tentukanAksesGudang(masukan());
+    expect(akses).toBe("izinkan");
+    expect(tujuanAksesGudang(akses)).toBeNull();
   });
 
-  it("mengarahkan pemegang create-location ke setup bila gudang belum ada", () => {
+  it("menampilkan ajakan di tempat tanpa pengalihan bila gudang belum ada, pemegang create-location maupun bukan (PW43)", () => {
     const tanpaGudang = { memuat: false, gagal: false, daftar: [OUTLET] };
-    const akses = tentukanAksesGudang(masukan({ lokasi: tanpaGudang }));
-    expect(akses).toBe("setup");
-    expect(tujuanAksesGudang(akses)).toBe("/dashboard/gudang/setup");
-    expect(tentukanAksesGudang(masukan({ lokasi: tanpaGudang, diSetup: true }))).toBe("izinkan");
-  });
-
-  it("menampilkan pesan di mana pun bila gudang belum ada dan pengguna tanpa create-location", () => {
-    const m = {
-      permissions: ["read-dashboard-gudang", "read-location"],
-      lokasi: { memuat: false, gagal: false, daftar: [OUTLET] },
-    };
-    expect(tentukanAksesGudang(masukan(m))).toBe("belum-ada");
-    expect(tentukanAksesGudang(masukan({ ...m, diSetup: true }))).toBe("belum-ada");
+    expect(tentukanAksesGudang(masukan({ lokasi: tanpaGudang }))).toBe("belum-ada");
+    expect(
+      tentukanAksesGudang(masukan({ permissions: ["read-dashboard-gudang", "read-location"], lokasi: tanpaGudang })),
+    ).toBe("belum-ada");
     expect(tujuanAksesGudang("belum-ada")).toBeNull();
   });
 });

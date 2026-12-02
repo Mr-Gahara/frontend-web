@@ -152,17 +152,20 @@ export function useTambahInventory(opsi: OpsiMutasi<TambahInventoryPayload> = {}
 }
 
 /**
- * Membuat lokasi baru (setup gudang). Invalidasi ditunggu sebelum callback
- * halaman, agar layout gudang membaca daftar lokasi yang sudah memuat gudang
- * baru saat halaman berpindah, alih-alih mengalihkan kembali ke setup, dan
- * menu Ruang Gudang di sidebar muncul tanpa muat ulang (keputusan GD5a).
+ * Membuat lokasi baru (langkah outlet dan gudang wizard setup). Invalidasi
+ * ditunggu sebelum callback halaman, agar menu Ruang Gudang di sidebar muncul
+ * tanpa muat ulang (keputusan GD5a), dan status setup ikut segar, agar
+ * penahan halaman fitur gudang terbuka begitu gudang ada (PW43).
  */
 export function useBuatLokasi(opsi: OpsiMutasi<BuatLokasiPayload> = {}) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (payload: BuatLokasiPayload) => lokasiApi.buat(payload),
     onSuccess: async (...args) => {
-      await queryClient.invalidateQueries({ queryKey: queryKeys.lokasi.semua });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.lokasi.semua }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.setup.semua }),
+      ]);
       opsi.onSuccess?.(...args);
     },
     onError: opsi.onError,

@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { format } from "date-fns";
 import { normalizeId } from "@/lib/api/normalize";
 import { JAWAB_GAGAL, api, bukaDenganAuth, login } from "../../../helpers/transfer-uji";
+import { dariLonceng } from "../../../helpers/lonceng-uji";
 import {
   NAMA_ASET_BOOKING,
   NAMA_PELANGGAN_BOOKING,
@@ -58,7 +59,9 @@ async function buka(page: Page) {
   await page.goto(URL_DAFTAR, { waitUntil: "commit" });
   const [resAset, resSesi] = await Promise.all([
     page.waitForResponse(cocok("GET", POLA_ASET)),
-    page.waitForResponse(cocok("GET", POLA_SESI)),
+    // Lonceng meminta booking hari ini juga; sejak PW43 permintaan timeline
+    // menunggu penahan setup, sehingga milik lonceng dapat tiba lebih dulu.
+    page.waitForResponse((r) => cocok("GET", POLA_SESI)(r) && !dariLonceng(r.url())),
   ]);
   const aset = normalizeId((await resAset.json()).data ?? []) as unknown as AsetMentah[];
   const sesi = normalizeId((await resSesi.json()).data ?? []) as unknown as SesiBookingMentah[];
@@ -267,7 +270,7 @@ test.describe("E2E — Reservasi › Daftar (timeline aset)", () => {
       penjualanId = undefined;
       expect(await statusBooking(page, auth, b.id), "detail booking setelah void").toBe("VOID");
       await page.reload({ waitUntil: "commit" });
-      const res = await page.waitForResponse(cocok("GET", POLA_SESI));
+      const res = await page.waitForResponse((r) => cocok("GET", POLA_SESI)(r) && !dariLonceng(r.url()));
       const sesi = normalizeId((await res.json()).data ?? []) as unknown as SesiBookingMentah[];
       expect(sesi.find((x) => x.id === b.id)?.status, "daftar yang dimuat ulang membawa status VOID").toBe(
         "VOID",

@@ -6,7 +6,8 @@
  * Dipasang sekali di app/dashboard/layout.tsx. Rute yang syaratnya di
  * IZIN_HALAMAN tidak dipenuhi pengguna tidak dipasang isinya, sehingga
  * tidak ada permintaan yang pasti dijawab 403; yang tampil pesan di tempat,
- * tanpa pengalihan. Selama sesi belum pulih, children diteruskan apa adanya:
+ * tanpa pengalihan. Rute yang wajib setup fitur ditahan PenahanSetup sampai
+ * setup-nya selesai (PW43). Selama sesi belum pulih, children diteruskan apa adanya:
  * guard sesi yang menentukan pengalihan, dan pesan tanpa izin tidak boleh
  * tampil sebelum daftar izin diketahui.
  */
@@ -22,6 +23,7 @@ import { AjakanNaikPlan } from "@/features/langganan/ajakan-fitur";
 import { useRuangLokasiKerja } from "@/features/pengguna/hooks-profil";
 import { ruangDitolak } from "@/features/pengguna/lokasi-kerja";
 import { HalamanGalat } from "@/components/galat/halaman-galat";
+import { PenahanSetup } from "@/features/setup/penahan-setup";
 
 export function GerbangRute({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -38,8 +40,10 @@ export function GerbangRute({ children }: { children: React.ReactNode }) {
   if (status === "masuk" && !lokasiKerja.siap) return null;
   if (status === "masuk" && ruangDitolak(pathname, lokasiKerja.ruang)) return <PesanLuarLokasiKerja />;
 
+  // Rute yang wajib setup fitur ditahan sampai setup-nya selesai (PW43);
+  // pembungkusnya dipasang di setiap rute agar isi tidak dipasang ulang.
   if (status !== "masuk" || bolehBukaRute(pathname, permissions)) {
-    return <>{children}</>;
+    return <PenahanSetup pathname={pathname}>{children}</PenahanSetup>;
   }
 
   return <PesanTanpaIzin pathname={pathname} permissions={permissions} />;

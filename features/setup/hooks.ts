@@ -20,6 +20,20 @@ export function useStatusSetup(aktif: boolean) {
   });
 }
 
+/**
+ * Status setup untuk penahan rute fitur (PW43). Selalu basi (`staleTime` 0),
+ * sehingga dimuat ulang begitu penahan aktif di rute yang wajib setup dan
+ * saat tab kembali terlihat.
+ */
+export function useStatusSetupPenahan(aktif: boolean) {
+  return useQuery({
+    queryKey: queryKeys.setup.status(),
+    queryFn: setupApi.status,
+    enabled: aktif,
+    staleTime: 0,
+  });
+}
+
 function useMutasiSetup<H, V>(jalankan: (v: V) => Promise<H>, simpanSesi: (h: H) => void, opsi: OpsiMutasi<H, V>) {
   const queryClient = useQueryClient();
   return useMutation({
