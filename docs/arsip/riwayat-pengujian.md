@@ -93,7 +93,41 @@ siang harinya, digantikan suite penuh 28 November 2026 siang; suite penuh
 28 November 2026 sore; suite penuh 28 November 2026 sore dipindah pada
 30 November 2026, digantikan suite penuh 30 November 2026 malam (PW31);
 suite penuh 30 November 2026 malam dipindah pada 2 Desember 2026,
-digantikan suite penuh 2 Desember 2026 siang (PW41).
+digantikan suite penuh 2 Desember 2026 siang (PW41); suite penuh
+2 Desember 2026 siang (PW41) dan sore (PW44, terputus) dipindah pada
+malam harinya, digantikan suite penuh utuh 2 Desember 2026 malam (PW46).
+
+**Suite penuh 2 Desember 2026 sore, terputus** (web `98cf0da`, backend
+`ridho` lokal `d4b8967`, mulai 14.07 WIB, PW44): vitest 1387 lolos dari
+162 berkas. Suite e2e 874 skenario dihentikan Claude Code karena memori
+sistem nyaris habis saat skenario ke-865 berjalan, bersama backend dan
+dev server, sehingga laporan JSON tidak tertulis. Dari 864 yang selesai,
+1 gagal: popup sidebar PU2a di `auth/sidebar-pengguna`, yang login ulang
+di setiap lebar layar saat sesi masih hidup sehingga /login dipulihkan
+ke /dashboard sebelum form pengguna terisi (gagal 1 dari 4 ulangan juga
+sendirian). Spec kini login sekali lalu membuka /dashboard per lebar;
+lolos 8 dari 8 ulangan dan berkasnya 9 lolos. Sepuluh skenario sisanya
+(6 di `unduh/ekspor-daftar` dan 4 di `penjualan/waktu-penjualan`, yang
+dijadwalkan terakhir karena `test.use` trace-nya membentuk grup worker
+sendiri) dijalankan terpisah atas pilihan pemilik proyek dan lolos
+semua. Jumlah yang dilewati tidak diketahui karena reporter `line` tidak
+mencetaknya. Ini bukan run utuh, jadi baseline utuh terakhir tetap suite
+penuh 2 Desember 2026 siang di bawah.
+
+**Suite penuh 2 Desember 2026 siang** (web `6ea796e`, backend `ridho`
+lokal `d4b8967`, pukul 11.47 sampai 12.48 WIB, PW41): vitest 1379 lolos
+dari 161 berkas, dan e2e 878 lolos dan 2 dilewati dari 880 dalam
+60,7 menit, tanpa gagal maupun flaky. Termasuk spec ber-OTP. Membuktikan
+PW35 sampai PW40 dan PW42 bersama seluruh spec lama; skenario bertambah
+39 dari 841, dari spec baru paket-paket itu. Kedua yang dilewati
+bersyarat data. Yang pertama Terima Barang gudang di
+`tampilan/tautan-nomor-daftar`, karena tidak ada pengembalian outlet yang
+sedang dikirim (`referensi/utang-pengujian.md`). Yang kedua tidak
+teridentifikasi, karena suite dijalankan dengan reporter `line` saja,
+bukan `line,json` (`referensi/playwright.md`); berkas
+`label-pembaca-layar`, `mesin-kasir`, `halaman-berikutnya`, dan
+`dashboard-outlet` yang dijalankan ulang sesudahnya lolos tanpa
+dilewati. Tidak ada perubahan kode atau harapan spec.
 
 **Suite penuh 30 November 2026 malam** (web `54fa5ba`, backend `ridho`
 lokal `d4b8967`, pukul 18.55 sampai 19.53 WIB, PW31): vitest 1359 lolos
@@ -2357,6 +2391,20 @@ ada.
   bersamaan, dan keadaan yang tidak dapat dibuat lewat UI.
 
 ## Kejadian sesekali yang tidak berulang
+
+- **Kelola akun admin habis waktu di langkah BT2a, sekali** (suite penuh
+  utuh 2 Desember 2026 malam, PW46, skenario ke-9 suite):
+  `admin/kelola-akun` "ubah: hanya field yang berubah terkirim" habis
+  waktu 120 detik, 117 detik di antaranya di langkah "username diisi:
+  payload hanya username, Batal terkunci selama menyimpan". Snapshot saat
+  habis waktu menampilkan form Ubah Akun masih terkunci menyimpan, dan log
+  backend mencatat PUT dijawab 200 dalam 6 ms tanpa permintaan detail
+  sesudahnya, sehingga PUT baru dilepas saat test ditutup: yang tertahan
+  salah satu langkah sebelum `lepas()`. Diulang sendirian 1 dari 1,
+  `--repeat-each 4` 16 dari 16, dan sebagai run pertama dev server yang
+  baru dinyalakan 4 dari 4: seluruhnya lolos. Penyebab tidak terbukti;
+  bila terulang, ambil trace suite (`--trace retain-on-failure`) sebelum
+  menjalankan spec lain.
 
 - **Master Shift tampil sebagai kartu di 1280 px, sekali** (20 November
   2026, spec terdampak sesudah pembersihan data uji, 127 lolos dan 1 gagal
