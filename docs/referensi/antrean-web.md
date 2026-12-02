@@ -678,14 +678,14 @@ halaman ini. `keuangan/tampilan-hp` ditambah tiga skenario lebar meja
 
 ### PW50: kirim PW48 dan PW49 ke produksi
 
-Atas izin pemilik proyek. Produksi memakai image web `25069f8` (PW47),
-sehingga kartu pesan `DataTable` selebar wadah (PW48, `4f7f508`) dan
-tombol Akun Kas & Bank (PW49, `76af571`, temuan di produksi) belum
-tampil di `app.tachyonpos.com`. Langkahnya sama dengan PW47: image
-dibangun di laptop, dikirim lewat `deploy/kirimFrontend.sh` repo
-backend, container frontend dinyalakan ulang, keempat URL verifikasi
-`deploy/README.md` diperiksa, dan image lama ditandai untuk rollback.
-Baseline utuh PW46 sudah memuat keduanya.
+Selesai 2 Desember 2026, atas izin pemilik proyek: image
+`pos-frontend:405efbe` (kode sama dengan `76af571`, yang dibuktikan
+baseline utuh PW46) dibangun di laptop, dikirim lewat
+`deploy/kirimFrontend.sh` repo backend (tidak diubah), dan container
+frontend dinyalakan ulang dalam keadaan sehat; backend produksi tetap
+`d4b8967`. Keempat URL verifikasi `deploy/README.md` sesuai, dan CSS
+produksi memuat kelas mode kartu baru PW48 (`kartu:justify-center`).
+Rollback lewat tag `pos-frontend:sebelum-202612021836` (`25069f8`).
 
 ## Perubahan backend tanpa pekerjaan web
 

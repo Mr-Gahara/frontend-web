@@ -41,33 +41,39 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW46)
+### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW50)
+
+PW50 selesai: PW48 dan PW49 dikirim ke produksi atas izin pemilik
+proyek, image web `405efbe` (kode sama dengan `76af571`); container
+frontend sehat, keempat URL verifikasi `deploy/README.md` sesuai, dan
+CSS produksi memuat kelas kartu PW48. Rollback lewat
+`pos-frontend:sebelum-202612021836` (`25069f8`). Antrean tidak punya
+paket Belum.
 
 PW46 selesai (`51859ee`): suite penuh utuh 2 Desember 2026 malam
 terhadap web `9db9796` dan backend `d4b8967`, 877 lolos, 2 dilewati
 bersyarat data, dan 1 gagal dari 880 dalam 61,2 menit; yang gagal
 (`admin/kelola-akun`, habis waktu di langkah BT2a) tidak tereproduksi
 dan dicatat sebagai kejadian sesekali (Baseline `inti/pengujian.md`).
-Baseline utuh baru, memuat PW43, PW48, dan PW49. Berikutnya PW50 (kirim
-PW48 dan PW49 ke produksi) atas izin.
+Baseline utuh baru, memuat PW43, PW48, dan PW49.
 
 PW49 selesai (`76af571`): tombol Pindah Dana dan Tambah Akun di Akun Kas
 & Bank tidak lagi meluber mulai 640 px (temuan pemilik proyek di
 produksi); lebarnya mengikuti teks dan rata kanan (TK2a,
 `modul/ui-ux.md`). Vitest 1388 lolos dari 162 berkas, tiga skenario baru
 `keuangan/tampilan-hp` gagal terhadap kode lama, spec terdampak 44 lolos
-dari 44. PW48 dan PW49 belum dikirim ke produksi.
+dari 44. PW48 dan PW49 dikirim ke produksi di PW50.
 
 PW48 selesai (`4f7f508`): kartu pesan kosong dan "Memuat data..."
 `DataTable` di mode kartu selebar wadah, di seluruh 41 pemakainya
 (temuan pemilik proyek 2 Desember 2026; KP1a, `modul/ui-ux.md`). Vitest
 1388 lolos dari 162 berkas, spec baru `tampilan/kartu-pesan-tabel` 3
 lolos dan gagal terhadap kode lama, spec terdampak 116 lolos dari 116.
-Belum dikirim ke produksi.
+Dikirim ke produksi di PW50.
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
-30 November 2026; image web `25069f8` sejak 2 Desember 2026 (PW47,
-Produksi di VPS, di bawah), memuat PW35 sampai PW45.
+30 November 2026; image web `405efbe` sejak 2 Desember 2026 (PW50,
+Produksi di VPS, di bawah), memuat sampai PW49.
 PW47 selesai (`4b1ec0f`): PW35 sampai PW43 dikirim ke produksi atas izin
 pemilik proyek; container frontend sehat dan keempat URL verifikasi
 `deploy/README.md` sesuai. Tersisa PW46 (suite penuh utuh), atas izin.
@@ -226,7 +232,7 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    PW49 (`76af571`): tombol Pindah Dana dan Tambah Akun di Akun Kas &
    Bank tidak meluber mulai 640 px. PW48 (`4f7f508`): kartu pesan kosong
    dan Memuat data `DataTable` selebar wadah di HP (KP1a).
-   PW01 sampai PW49 selesai. PW47 (`4b1ec0f`): PW35 sampai PW43
+   PW01 sampai PW50 selesai. PW47 (`4b1ec0f`): PW35 sampai PW43
    dikirim ke produksi, image web `25069f8`. PW45 (`4b27b2a`):
    ringkasan antrean dan angka vitest di berkas ini sinkron sesudah
    PW44. PW44 (`8d07d5f`): suite penuh
@@ -257,8 +263,9 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
 2. **Diawali dialog keputusan:** tidak ada.
-3. **Menunggu izin pemilik proyek:** PW50, kirim PW48 dan PW49 ke
-   produksi. PW46 selesai 2 Desember 2026 (`51859ee`): suite penuh utuh,
+3. **Menunggu izin pemilik proyek:** tidak ada. PW50 selesai
+   2 Desember 2026: PW48 dan PW49 di produksi, image web `405efbe`.
+   PW46 selesai 2 Desember 2026 (`51859ee`): suite penuh utuh,
    877 lolos, 2 dilewati, dan 1 gagal tidak tereproduksi dari 880.
    PW47 selesai 2 Desember 2026 (`4b1ec0f`). PW44 selesai
    2 Desember 2026 (`8d07d5f`). PW41 selesai 2 Desember 2026
@@ -365,8 +372,8 @@ B390), API aplikasi di `https://api.tachyonpos.com`. Frontend berjalan
 sebagai container di VPS yang sama, di belakang Caddy backend, dengan
 image yang dibangun di laptop dan dikirim lewat `deploy/kirimFrontend.sh`
 repo backend; VPS tidak pernah membangunnya. Commit web di produksi:
-`25069f8` (PW47, 2 Desember 2026; sebelumnya `7fb0371` dari PW32,
-tersimpan sebagai `pos-frontend:sebelum-202612021634` untuk rollback).
+`405efbe` (PW50, 2 Desember 2026; sebelumnya `25069f8` dari PW47,
+tersimpan sebagai `pos-frontend:sebelum-202612021836` untuk rollback).
 Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
 backend (`deploy/RUNBOOK.md`).
 
