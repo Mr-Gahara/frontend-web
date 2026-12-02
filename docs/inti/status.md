@@ -41,15 +41,22 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW49)
+### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW46)
+
+PW46 selesai (`51859ee`): suite penuh utuh 2 Desember 2026 malam
+terhadap web `9db9796` dan backend `d4b8967`, 877 lolos, 2 dilewati
+bersyarat data, dan 1 gagal dari 880 dalam 61,2 menit; yang gagal
+(`admin/kelola-akun`, habis waktu di langkah BT2a) tidak tereproduksi
+dan dicatat sebagai kejadian sesekali (Baseline `inti/pengujian.md`).
+Baseline utuh baru, memuat PW43, PW48, dan PW49. Berikutnya PW50 (kirim
+PW48 dan PW49 ke produksi) atas izin.
 
 PW49 selesai (`76af571`): tombol Pindah Dana dan Tambah Akun di Akun Kas
 & Bank tidak lagi meluber mulai 640 px (temuan pemilik proyek di
 produksi); lebarnya mengikuti teks dan rata kanan (TK2a,
 `modul/ui-ux.md`). Vitest 1388 lolos dari 162 berkas, tiga skenario baru
 `keuangan/tampilan-hp` gagal terhadap kode lama, spec terdampak 44 lolos
-dari 44. PW48 dan PW49 belum dikirim ke produksi. Berikutnya PW46 (suite
-penuh utuh) atas izin, lalu kirim ke produksi atas izin.
+dari 44. PW48 dan PW49 belum dikirim ke produksi.
 
 PW48 selesai (`4f7f508`): kartu pesan kosong dan "Memuat data..."
 `DataTable` di mode kartu selebar wadah, di seluruh 41 pemakainya
@@ -81,8 +88,8 @@ PW44 selesai (`8d07d5f`): suite penuh penutup PW43 terputus di skenario
 ke-865 dari 874 karena memori sistem nyaris habis; 1 gagal karena spec
 popup sidebar PU2a login ulang saat sesi masih hidup (balapan spec,
 diperbaiki, lolos 8 dari 8 ulangan), dan 10 skenario sisanya lolos
-terpisah (Baseline `inti/pengujian.md`). Baseline utuh terakhir tetap
-PW41; PW43 siap dikirim ke produksi bersama PW35 sampai PW42.
+terpisah (Baseline `inti/pengujian.md`). Baseline utuh terakhir sesudahnya
+PW46; PW43 dikirim ke produksi bersama PW35 sampai PW42 (PW47).
 PW41 selesai (`067d058`): suite penuh 2 Desember 2026 siang terhadap
 backend `d4b8967`, e2e 878 lolos dan 2 dilewati bersyarat data dari 880
 dalam 60,7 menit, tanpa gagal maupun flaky, dan vitest 1379 lolos dari
@@ -212,14 +219,14 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW49`, satu paket per sesi lewat
+`PW01` sampai `PW50`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada; paket berikutnya menunggu izin (butir 3).
    PW49 (`76af571`): tombol Pindah Dana dan Tambah Akun di Akun Kas &
    Bank tidak meluber mulai 640 px. PW48 (`4f7f508`): kartu pesan kosong
    dan Memuat data `DataTable` selebar wadah di HP (KP1a).
-   PW01 sampai PW45 dan PW47 sampai PW49 selesai. PW47 (`4b1ec0f`): PW35 sampai PW43
+   PW01 sampai PW49 selesai. PW47 (`4b1ec0f`): PW35 sampai PW43
    dikirim ke produksi, image web `25069f8`. PW45 (`4b27b2a`):
    ringkasan antrean dan angka vitest di berkas ini sinkron sesudah
    PW44. PW44 (`8d07d5f`): suite penuh
@@ -250,9 +257,10 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
 2. **Diawali dialog keputusan:** tidak ada.
-3. **Menunggu izin pemilik proyek:** PW46, suite penuh utuh sebagai
-   baseline baru (PW44 terputus, sehingga baseline utuh terakhir tetap
-   PW41). PW47 selesai 2 Desember 2026 (`4b1ec0f`). PW44 selesai
+3. **Menunggu izin pemilik proyek:** PW50, kirim PW48 dan PW49 ke
+   produksi. PW46 selesai 2 Desember 2026 (`51859ee`): suite penuh utuh,
+   877 lolos, 2 dilewati, dan 1 gagal tidak tereproduksi dari 880.
+   PW47 selesai 2 Desember 2026 (`4b1ec0f`). PW44 selesai
    2 Desember 2026 (`8d07d5f`). PW41 selesai 2 Desember 2026
    (`067d058`). PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend

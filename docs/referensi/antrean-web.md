@@ -86,10 +86,11 @@ tetap `AR`, `B`, dan `P`.
 | PW43 | Halaman operasional saat setup toko belum selesai (sisa uji produksi butir 4) | Keputusan | Selesai | `578ead3` |
 | PW44 | Suite e2e penuh penutup PW43 | Menunggu izin | Selesai | `8d07d5f` |
 | PW45 | Ringkasan antrean dan angka vitest di `inti/status.md` sinkron sesudah PW44 | Sekarang | Selesai | `4b27b2a` |
-| PW46 | Suite e2e penuh utuh sebagai baseline baru sesudah PW43 | Menunggu izin | Belum | |
+| PW46 | Suite e2e penuh utuh sebagai baseline baru sesudah PW43 | Menunggu izin | Selesai | `51859ee` |
 | PW47 | Kirim PW35 sampai PW43 ke produksi | Menunggu izin | Selesai | `4b1ec0f` |
 | PW48 | Kartu kosong dan memuat `DataTable` selebar wadah di HP | Sekarang | Selesai | `4f7f508` |
 | PW49 | Tombol Pindah Dana dan Tambah Akun di Akun Kas & Bank meluber di lebar 640 px ke atas | Sekarang | Selesai | `76af571` |
+| PW50 | Kirim PW48 dan PW49 ke produksi | Menunggu izin | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -105,10 +106,12 @@ PW40 lewat dialog keputusan, lalu PW41 atas izin pemilik proyek. PW42
 2 Desember 2026. PW43 (dari laporan sisa 2 Desember 2026) selesai lewat
 dialog keputusan; PW44 atas izin pemilik proyek; selesai. Dari laporan
 sisa 2 Desember 2026 sesudah PW44: PW45 selesai; PW47 selesai atas
-izin pemilik proyek sebelum PW46; PW46 tetap menunggu izin. PW48 (temuan
+izin pemilik proyek sebelum PW46; PW46 selesai atas izin pemilik proyek
+sesudah PW48 dan PW49. PW48 (temuan
 pemilik proyek 2 Desember 2026) selesai sebelum PW46, agar suite utuh ikut
 membuktikannya. PW49 (temuan pemilik proyek 2 Desember 2026,
-produksi) juga selesai sebelum PW46.
+produksi) juga selesai sebelum PW46. PW50 (kirim PW48 dan PW49 ke
+produksi) atas izin pemilik proyek.
 
 ## Rincian paket
 
@@ -630,11 +633,14 @@ sinkron sesudah PW44; PW46 dan PW47 masuk antrean sebagai Menunggu izin.
 
 ### PW46: suite e2e penuh utuh sesudah PW43
 
-Atas izin pemilik proyek. Suite PW44 terputus di skenario ke-865 dari
-874 dan laporan JSON-nya tidak tertulis, sehingga jumlah yang dilewati
-tidak diketahui dan baseline utuh terakhir tetap PW41 (880 skenario,
-sebelum PW43). Dijalankan dengan reporter `line,json` dan memori yang
-cukup; opsional bila PW47 tidak menunggu baseline baru.
+Selesai 2 Desember 2026 (`51859ee`, atas izin pemilik proyek): suite
+penuh utuh terhadap web `9db9796` (memuat PW43, PW48, dan PW49) dan
+backend `d4b8967`, 877 lolos, 2 dilewati bersyarat data, dan 1 gagal dari
+880 dalam 61,2 menit dengan laporan JSON, menjadi baseline utuh baru
+(Baseline `inti/pengujian.md`). Yang gagal `admin/kelola-akun` habis
+waktu di langkah BT2a, tidak tereproduksi dalam 21 ulangan, dan dicatat
+sebagai kejadian sesekali; tidak ada perubahan kode atau harapan spec.
+Charger disambungkan lebih dulu atas pilihan pemilik proyek.
 
 ### PW47: kirim PW35 sampai PW43 ke produksi
 
@@ -669,6 +675,17 @@ kanan sesuai TK2a, dan susunan HP tetap TK4a. Pola itu hanya ada di
 halaman ini. `keuangan/tampilan-hp` ditambah tiga skenario lebar meja
 (768, 1280, 1900 px), gagal terhadap kode lama; vitest 1388 lolos dari
 162 berkas; spec terdampak 44 lolos dari 44.
+
+### PW50: kirim PW48 dan PW49 ke produksi
+
+Atas izin pemilik proyek. Produksi memakai image web `25069f8` (PW47),
+sehingga kartu pesan `DataTable` selebar wadah (PW48, `4f7f508`) dan
+tombol Akun Kas & Bank (PW49, `76af571`, temuan di produksi) belum
+tampil di `app.tachyonpos.com`. Langkahnya sama dengan PW47: image
+dibangun di laptop, dikirim lewat `deploy/kirimFrontend.sh` repo
+backend, container frontend dinyalakan ulang, keempat URL verifikasi
+`deploy/README.md` diperiksa, dan image lama ditandai untuk rollback.
+Baseline utuh PW46 sudah memuat keduanya.
 
 ## Perubahan backend tanpa pekerjaan web
 
