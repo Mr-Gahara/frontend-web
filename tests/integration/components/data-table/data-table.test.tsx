@@ -139,6 +139,19 @@ describe("DataTable, teks kaki dan tombol halaman", () => {
     expect(screen.queryByText("Belum ada pajak.")).not.toBeInTheDocument();
   });
 
+  it("pesan kosong dan Memuat data menjadi blok selebar wadah di mode kartu (PW48)", () => {
+    // jsdom tidak menghitung varian kartu:, sehingga yang diperiksa kelasnya;
+    // lebar sebenarnya diukur e2e tampilan/kartu-pesan-tabel.
+    const { rerender } = render(<DataTable columns={kolom} data={[]} emptyMessage="Belum ada pajak." />);
+    for (const teks of ["Belum ada pajak.", "Memuat data..."]) {
+      if (teks === "Memuat data...") rerender(<DataTable columns={kolom} data={[]} loading emptyMessage="Belum ada pajak." />);
+      const sel = screen.getByText(teks).closest("td")!;
+      expect(sel).toHaveAttribute("colspan", String(kolom.length));
+      expect(sel.className).toMatch(/(^| )kartu:flex( |$)/);
+      expect(sel.closest("tr")!.className).toMatch(/(^| )kartu:block( |$)/);
+    }
+  });
+
   it("pencarian: total data dan jumlah halaman mengikuti baris yang tersaring", async () => {
     const user = userEvent.setup();
     render(<DataTable columns={kolom} data={data} searchKey="nama" searchPlaceholder="Cari nama..." />);

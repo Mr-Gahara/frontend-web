@@ -36,6 +36,14 @@ const KELAS_BARIS_HP =
 const KELAS_SEL_HP =
   "kartu:block kartu:border-0 kartu:shadow-none kartu:bg-transparent kartu:p-0 kartu:whitespace-normal kartu:first:border-l-0 kartu:first:rounded-none kartu:first:pr-10 kartu:first:text-besar kartu:first:font-bold kartu:last:border-r-0 kartu:last:rounded-none";
 const KELAS_AKSI_HP = "kartu:absolute kartu:right-2 kartu:top-2";
+/**
+ * Baris pesan (kosong dan Memuat data...) di mode kartu: baris dan selnya
+ * menjadi blok selebar wadah, dengan teks di tengah kartu. Tanpa ini sel
+ * tetap table-cell di dalam tbody yang sudah blok, sehingga browser
+ * membungkusnya dengan tabel anonim selebar teksnya (PW48).
+ */
+const KELAS_BARIS_PESAN_HP = "kartu:block";
+const KELAS_SEL_PESAN_HP = "kartu:flex kartu:items-center kartu:justify-center";
 /** kartuLega: jarak antar-field, padding, dan jarak antarkartu lebih longgar; bawaan sejak KL1b (20 November 2026). */
 const KELAS_BARIS_HP_LEGA = "kartu:mb-3 kartu:gap-3 kartu:p-4";
 
@@ -216,14 +224,14 @@ export function DataTable<TData, TValue>({
         </TableHeader>
         <TableBody className="kartu:block">
           {loading ? (
-            <TableRow>
-              <TableCell colSpan={columns.length} className="h-32 text-center text-isi text-navy/60 whitespace-normal">
+            <TableRow className={KELAS_BARIS_PESAN_HP}>
+              <TableCell colSpan={columns.length} className={cn("h-32 text-center text-isi text-navy/60 whitespace-normal", KELAS_SEL_PESAN_HP)}>
                 Memuat data...
               </TableCell>
             </TableRow>
           ) : table.getRowModel().rows.length === 0 ? (
-            <TableRow>
-              <TableCell colSpan={columns.length} className="h-32 text-center text-isi text-navy/60 whitespace-normal">
+            <TableRow className={KELAS_BARIS_PESAN_HP}>
+              <TableCell colSpan={columns.length} className={cn("h-32 text-center text-isi text-navy/60 whitespace-normal", KELAS_SEL_PESAN_HP)}>
                 {emptyMessage}
               </TableCell>
             </TableRow>
