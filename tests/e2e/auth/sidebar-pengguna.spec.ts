@@ -83,9 +83,12 @@ test.describe("Kaki sidebar", () => {
   test("popup desain C: identitas, selebar pemicunya, tiga pilihan, dan teks pemicu tetap terang (PU2a)", async ({
     page,
   }) => {
+    // Login sekali: login ulang saat sesi masih hidup membuat /login dipulihkan
+    // ke /dashboard sebelum form pengguna sempat diisi (balapan, PW44).
+    await login(page);
     for (const lebar of [1280, 768, 390]) {
       await page.setViewportSize({ width: lebar, height: 844 });
-      await login(page);
+      await page.goto("/dashboard");
       if (lebar < 1025) await page.locator('[data-sidebar="trigger"]').first().click();
       const pemicu = page.getByRole("button", { name: /Ridho/ });
       await expect(pemicu).toBeVisible({ timeout: 15_000 });
