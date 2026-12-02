@@ -394,8 +394,9 @@ sama (submodul pengajuan stok, di bawah).
     padding area gulir dashboard (KH2b); layout yang membungkus halaman
     (Inventaris, Reservasi, Keuangan) memakai kelas yang sama. Kartu
     `p-4 sm:p-6 rounded-2xl`. Dikecualikan: dashboard ruang outlet dan
-    gudang, kalender jadwal dan generate, serta kartu tengah Setup Gudang
-    dan Pengaturan Gudang yang hanya membuang padding HP (`sm:p-4`).
+    gudang, kalender jadwal dan generate, serta kartu tengah Pengaturan
+    Gudang (dan Setup Gudang sampai dibuang PW43) yang hanya membuang
+    padding HP (`sm:p-4`).
     Seluruh pembungkus diseragamkan 18 November 2026; aturan "saat
     disentuh" dari 14 November 2026 berakhir (pemilik proyek, 14 dan
     18 November 2026; `modul/ui-ux.md`, CV27b, SP1a, dan SP2a).
@@ -460,3 +461,15 @@ sama (submodul pengajuan stok, di bawah).
     `tests/e2e/tampilan/label-pembaca-layar.spec.ts`; halaman atau dialog
     baru ditambahkan ke spec itu (uji produksi 30 November 2026 butir 6;
     PW40; `modul/ui-ux.md`, NA1a sampai NA6a).
+42. **Rute yang memanggil endpoint terkunci setup fitur ditahan gerbang
+    rute, bukan dideteksi dari 403.** Daftarnya `RUTE_WAJIB_SETUP` di
+    `lib/auth/fitur-plan.ts`, sejalan dengan `wajibSetup` backend;
+    `PenahanSetup` (`features/setup/penahan-setup.tsx`) membaca
+    `GET /setup/status` dan selalu membungkus isi dashboard agar isi tidak
+    dipasang ulang saat berpindah rute. Status "selesai" langsung
+    membuka, status "belum" menunggu status terbaru, dan status yang gagal
+    dimuat membuka isi, sehingga ajakan dari 403 tetap menjadi jaring
+    pengaman. Hook yang membuat data penentu setup (tipe aset, aset, tarif,
+    lokasi) ikut menginvalidasi `setup.semua`; endpoint baru yang
+    berpengaruh pada `GET /setup/status` wajib menyusul (pemilik proyek,
+    2 Desember 2026; PW43, `578ead3`; `modul/setup-akun.md`, PH1a).

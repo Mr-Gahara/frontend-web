@@ -581,8 +581,8 @@ Yang masih berlaku:
   Barang inventory non-bahan (`barangInventoryID`, `/baranginventory`)
   belum dipakai web sama sekali; master data tetap bersumber dari outlet
   (`inti/keputusan-rancangan.md`, Model bisnis MVP). Dirapikan di modul gudang.
-- Di ruang gudang, `gudang/layout.tsx` dan `gudang/setup` memakai
-  `features/inventaris` sejak `9ce288b` (modul Gudang). Jadwal gudang
+- Di ruang gudang, `gudang/layout.tsx` memakai `features/inventaris`
+  sejak `9ce288b` (modul Gudang); `gudang/setup` dibuang di PW43. Jadwal gudang
   sudah beralih ke `features/jadwal` di `19227f8`.
 - Backend lokal: branch `ridho` `9cd1439`, yang menggabungkan origin/yoga
   `f0b7157` (21 September 2026, belum di-push). Berkas transfer stok tidak

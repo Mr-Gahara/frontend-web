@@ -456,8 +456,9 @@ dari 78, dengan 18 variasi lain.
   (Inventaris, Reservasi, Keuangan) tetap, karena mulai `sm` sengaja
   tidak berubah.
 - **SP2a: kartu tengah Setup Gudang dan Pengaturan Gudang hanya membuang
-  padding HP** (`p-4` menjadi `sm:p-4`); kartunya tetap di tengah layar
-  (opsi pertama dari tiga; lainnya pembungkus standar rata atas, atau
+  padding HP** (Setup Gudang dibuang PW43, `modul/setup-akun.md` PH3a)
+  (`p-4` menjadi `sm:p-4`); kartunya tetap di tengah layar (opsi
+  pertama dari tiga; lainnya pembungkus standar rata atas, atau
   dibiarkan).
 
 Sesudahnya 69 dari 78 rute berjarak 16 px di HP; sisanya rute yang

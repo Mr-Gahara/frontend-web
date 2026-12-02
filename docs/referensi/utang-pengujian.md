@@ -234,6 +234,16 @@ skip bersyarat data, dan catatan proses.
   kotak Master Shift gudang. Staf berizin dua ruang hanya teruji di unit
   test.
 
+- **Penyegaran status setup saat data setup dibuat lewat halaman Aset,
+  Tipe Aset, Tarif, atau langkah lokasi wizard (PW43, PH1a) hanya
+  terbukti dari kode** (invalidasi `setup.semua` di keempat hook). E2E
+  `setup/plan-fitur` membuktikan jalur lain yang menutup risiko yang sama:
+  status "belum" dari cache dimuat ulang saat penahan aktif, sehingga peta
+  reservasi terbuka sendiri sesudah data setup dibuat lewat API tanpa muat
+  ulang. Skenario lewat form akan membuat tipe aset, aset, dan tarif di
+  akun Advanced sekali pakai lewat tiga form, menambah sekitar satu menit
+  pada spec yang sudah bergantung `.env.e2e`.
+
 ## Data uji yang menetap dan data per run
 
 Pembersihan terakhir 26 November 2026 lewat `bersih-data-uji.js`
@@ -387,10 +397,10 @@ tanggal di butir di bawah adalah pembersihan sebelumnya.
   APPROVED dan satu surat jalan DITERIMA, dengan satu satuan bahan pindah
   dari gudang ke outlet (`transferStok/setujui-kirim-berhasil.spec.ts`);
   satu bahan master "E2E Tarik Gudang ..." beserta entri inventory
-  gudangnya (`stok/tambah-barang-gudang.spec.ts`). Setup gudang yang
-  berhasil (`gudang/ruang-gudang.spec.ts`) membuat gudang kedua lalu
-  menghapusnya lewat API, sehingga tidak menumpuk selama penghapusannya
-  berhasil.
+  gudangnya (`stok/tambah-barang-gudang.spec.ts`). Skenario setup gudang
+  berhasil di `gudang/ruang-gudang.spec.ts`, yang membuat gudang kedua
+  lalu menghapusnya lewat API, dibuang bersama halaman Setup Gudang
+  (PW43, PH3a).
 - **Diskon uji "E2E Diskon Member ..." menumpuk sebagai Non-Aktif**, satu
   per run skenario khusus member di `diskon/pilihan-kasir.spec.ts`.
 - **Peran dan pengguna uji "E2E Tanpa Baca Sebagian", "E2E Petugas

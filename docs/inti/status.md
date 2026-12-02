@@ -41,11 +41,21 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW41)
+### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW43)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah);
-PW35 sampai PW40 dan PW42 belum ikut terkirim ke produksi.
+PW35 sampai PW40, PW42, dan PW43 belum ikut terkirim ke produksi.
+PW43 selesai (`578ead3`): gerbang rute menahan halaman yang wajib setup
+fitur (peta reservasi, Buat Reservasi, Pengajuan, Terima, dan Kirim
+Barang outlet, ruang gudang) sebelum ada permintaan, dengan status setup
+yang segar sendiri; staf tanpa izin setup diminta menghubungi pemilik;
+dan gudang didaftarkan hanya lewat wizard, Setup Gudang dibuang (PH1a
+sampai PH3a, `modul/setup-akun.md`; keputusan rancangan butir 42).
+Vitest 1387 lolos dari 162 berkas; spec terdampak 127 lolos dan 1 gagal
+dari 128 (penunggu timeline yang menangkap permintaan lonceng,
+diperbaiki dan lolos ulang). PW44, suite penuh penutupnya, menunggu
+izin.
 PW41 selesai (`067d058`): suite penuh 2 Desember 2026 siang terhadap
 backend `d4b8967`, e2e 878 lolos dan 2 dilewati bersyarat data dari 880
 dalam 60,7 menit, tanpa gagal maupun flaky, dan vitest 1379 lolos dari
@@ -174,11 +184,12 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW43`, satu paket per sesi lewat
+`PW01` sampai `PW44`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada; paket berikutnya diawali dialog keputusan
-   (butir 2). PW01 sampai PW42 selesai. PW41 (`067d058`): suite penuh
+1. **Sekarang:** tidak ada; paket berikutnya menunggu izin (butir 3).
+   PW01 sampai PW43 selesai. PW43 (`578ead3`): penahan setup fitur dan
+   satu jalan setup gudang (PH1a sampai PH3a). PW41 (`067d058`): suite penuh
    878 lolos dan 2 dilewati dari 880. PW42 (`270a654`): periode cepat
    mengikuti pilihan pengguna (FL21a). PW40 (`0f474d6`): label
    pembaca layar (NA1a sampai NA6a). PW39 (`0add122`): nomor dokumen
@@ -202,10 +213,9 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    dibuktikan per berkas. PW27 (`cb9b8bd`):
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
-2. **Diawali dialog keputusan:** PW43, halaman operasional saat setup
-   toko belum selesai (sisa uji produksi butir 4, dari laporan sisa
-   2 Desember 2026).
-3. **Menunggu izin pemilik proyek:** tidak ada. PW41 selesai
+2. **Diawali dialog keputusan:** tidak ada.
+3. **Menunggu izin pemilik proyek:** PW44, suite penuh penutup PW43.
+   PW41 selesai
    2 Desember 2026 (`067d058`). PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend
    `c4aae0d`, 840 lolos dan 1 gagal dari 841; yang gagal bersih-bersih

@@ -118,7 +118,6 @@ Ditambahkan 6 Oktober 2026 (`bc388c6`). Gate diturunkan dari hook data yang dipa
 | `/dashboard` | - | - | Tanpa data berizin |
 | `/dashboard/profil` | - | `/pengguna/:id`, `/tenant/:id` | Diri sendiri diloloskan backend tanpa izin |
 | `/dashboard/outlet/pengaturan/akun` | `update-akun` | `/akun/me` (token akun), `/role` untuk level pengguna | Akun Toko: ubah email, password, dan hapus akun dengan OTP (OA1a sampai OA12a) (ditambahkan 20 November 2026, KT1a) |
-| `/dashboard/gudang/setup` | - | - | Layout gudang yang memutuskan (GD4a); simpan lewat `POST /location` |
 | `/dashboard/gudang/pengajuanStok/[id]` | `read-pengajuan-stok` | `/pengajuanstok/:id` | Detail; aksi mengikuti izin tombolnya |
 | `/dashboard/gudang/stockAdjustment/[id]` | `read-stock-adjustment` atau `read-stock-adjustment-gudang` | `/stockopname/adjustments/:id` | Detail |
 | `/dashboard/gudang/stockOpname/[id]` | `read-stock-opname` | `/stockopname/:id` | Detail; aksi mengikuti izin tombolnya |

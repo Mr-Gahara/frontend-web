@@ -83,7 +83,8 @@ tetap `AR`, `B`, dan `P`.
 | PW40 | Label pembaca layar untuk tombol ikon dan pilihan form (uji produksi butir 6) | Keputusan | Selesai | `0f474d6` |
 | PW41 | Suite e2e penuh penutup PW35 sampai PW40 dan PW42 | Menunggu izin | Selesai | `067d058` |
 | PW42 | Pil periode daftar penjualan pada tanggal 1: Bulan ini sama dengan Hari ini | Keputusan | Selesai | `270a654` |
-| PW43 | Halaman operasional saat setup toko belum selesai (sisa uji produksi butir 4) | Keputusan | Belum | |
+| PW43 | Halaman operasional saat setup toko belum selesai (sisa uji produksi butir 4) | Keputusan | Selesai | `578ead3` |
+| PW44 | Suite e2e penuh penutup PW43 | Menunggu izin | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -96,8 +97,8 @@ atas izin pemilik proyek; selesai. Dari uji produksi 30 November 2026:
 PW36 dan PW37 lebih dulu (tanpa keputusan), lalu PW35, PW38, PW39, dan
 PW40 lewat dialog keputusan, lalu PW41 atas izin pemilik proyek. PW42
 (dari PW36) dikerjakan sebelum PW41; selesai. PW41 selesai
-2 Desember 2026. PW43 (dari laporan sisa 2 Desember 2026) dimulai dengan
-dialog keputusan.
+2 Desember 2026. PW43 (dari laporan sisa 2 Desember 2026) selesai lewat
+dialog keputusan; PW44 atas izin pemilik proyek.
 
 ## Rincian paket
 
@@ -591,16 +592,22 @@ skenario pemicu gagal terhadap kode lama dan lolos sekarang.
 
 ### PW43: halaman operasional saat setup toko belum selesai
 
-Dari laporan sisa 2 Desember 2026. PW37 menghentikan pengulangan galat
-4xx (uji produksi butir 4), tetapi catatannya menyisakan "halaman yang
-seharusnya menahan pengguna sebelum setup selesai": toko uji produksi
-belum selesai setup dan halaman yang dibukanya dijawab 403. Perilaku
-halaman operasional bagi toko yang setup intinya belum selesai belum
-diperiksa dari kode. Langkah pertama: petakan penjaga setup
-(`requireSetup`, layout dashboard, kartu kesiapan toko KS1a) dan halaman
-yang dapat dibuka sebelum setup selesai, lalu ajukan dialog: halaman
-menahan pengguna dengan ajakan menyelesaikan setup, atau keadaan galat
-sekarang dianggap cukup.
+Selesai 2 Desember 2026 (`578ead3`, keputusan PH1a sampai PH3a di
+`modul/setup-akun.md`, keputusan rancangan butir 42): gerbang rute
+menahan peta reservasi, Buat Reservasi, Pengajuan, Terima, dan Kirim
+Barang outlet, dan ruang gudang sebelum ada permintaan selama setup
+fiturnya belum selesai, dengan status setup yang segar sendiri; staf
+tanpa izin setup diminta menghubungi pemilik; gudang didaftarkan hanya
+lewat wizard (Setup Gudang dibuang, membalik PF5a). Vitest 1387 lolos
+dari 162 berkas; spec terdampak 127 lolos dan 1 gagal dari 128, yaitu
+penunggu timeline reservasi yang menangkap permintaan lonceng, diperbaiki
+lalu lolos bersama spec tambahan dan `--repeat-each 2`.
+
+### PW44: suite e2e penuh penutup PW43
+
+Atas izin pemilik proyek. PW43 mengubah gerbang rute yang membungkus
+seluruh halaman dashboard, dan pola penunggu yang kalah balapan dari
+lonceng dapat muncul di spec yang tidak dijalankan per berkas.
 
 ## Perubahan backend tanpa pekerjaan web
 

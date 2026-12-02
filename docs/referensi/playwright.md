@@ -963,7 +963,9 @@ bersyarat).
   label dipilih lewat placeholder, atau lewat teks saudaranya beserta
   induknya. Sejak `9ce288b`, galat layout disimulasikan dengan
   `JAWAB_GAGAL` untuk GET saja, lalu pencegatnya dilepas sebelum tombol
-  coba lagi ditekan dan respons muat ulangnya ditunggu.
+  coba lagi ditekan dan respons muat ulangnya ditunggu. Sejak PW43
+  skenario halaman Setup Gudang dibuang bersama halamannya; simulasi
+  tanpa gudang membuktikan ajakan Lengkapi setup di tempat.
 - `tests/e2e/gudang/pengaturan-gudang.spec.ts` (sejak `319bd99`): data
   uji tetap ("Gudang A") diubah lewat UI lalu dikembalikan lewat API di
   `finally`; keberhasilan dibuktikan dari payload, respons `PUT`, dan

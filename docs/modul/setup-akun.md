@@ -245,7 +245,9 @@ Mesinnya mengikuti keputusan rancangan butir 32.
   (`components/panduan/titik-dashboard.ts`). Titik menu yang tidak tampil
   menurut izin tidak dimasukkan, dan di HP sidebar dibuka untuk titik
   menu. Pengiriman, Penerimaan, dan jadwal sengaja tidak masuk tur.
-- **TG2a: tur gudang tidak tampil di Setup Gudang**: di
+- **TG2a: tur gudang tidak tampil di Setup Gudang** (halaman itu dibuang
+  PH3a; sejak itu tur otomatis tidak tampil selama ruang gudang
+  menampilkan ajakan, karena penjaganya tidak mengizinkan): di
   `/dashboard/gudang/setup` tombol dan tur otomatis tidak tampil, karena
   menu gudang mengalihkan kembali ke setup selama Gudang belum
   terdaftar; tur pertama kali tampil setelah Gudang terdaftar.
@@ -467,9 +469,9 @@ dan token warna yang sudah ada.
 - **PF1a: menu fitur di luar plan disembunyikan** (sesi booking untuk
   Basic; gudang untuk Basic dan Advanced): Sesi Booking & Reservasi,
   Pengajuan, Terima, dan Kirim Barang, ruang gudang, dan Setup Gudang
-  Baru. Pembelian Stok outlet ada di semua plan. URL langsung menampilkan
-  ajakan naik plan dari gerbang rute tanpa memasang isinya (pemilik
-  proyek, 5 November 2026, `8d0f1dd`).
+  Baru (menu itu dibuang PH3a). Pembelian Stok outlet ada di semua
+  plan. URL langsung menampilkan ajakan naik plan dari gerbang rute
+  tanpa memasang isinya (pemilik proyek, 5 November 2026, `8d0f1dd`).
 - **PF2a: ajakan naik plan menuju halaman Langganan** bagi pemegang
   `read-langganan`; pengguna lain diminta menghubungi pemilik toko.
 - **PF3a: setup fitur yang belum selesai tampil sebagai ajakan Lengkapi
@@ -480,10 +482,32 @@ dan token warna yang sudah ada.
   disembunyikan** untuk plan tanpa sesi booking; panel venue mengajak
   melengkapi setup bila setupnya belum selesai.
 - **PF5a: ruang gudang Pro tanpa gudang tetap ke Setup Gudang**
-  (`/dashboard/gudang/setup`), bukan ajakan ke `/setup`.
+  (`/dashboard/gudang/setup`), bukan ajakan ke `/setup`. Dibalik PH3a
+  (2 Desember 2026).
 - **PF6a: banner Lengkapi setup hanya bagi pemegang izin buat data setup
   fitur itu**: tipe aset, aset, dan tarif untuk sesi booking, dan
   `create-location` untuk gudang.
+- **PH1a: rute yang wajib setup fitur ditahan sebelum ada permintaan**
+  (pemilik proyek, 2 Desember 2026, PW43, `578ead3`): peta reservasi, Buat
+  Reservasi, Pengajuan, Terima, dan Kirim Barang outlet, dan seluruh ruang
+  gudang menampilkan ajakan Lengkapi setup dari gerbang rute menurut
+  `GET /setup/status`, tanpa memasang isinya, sehingga tidak ada 403
+  `SETUP_FITUR_BELUM_SELESAI` (sisa uji produksi 30 November 2026 butir
+  4). Aset, tipe aset, dan tarif tetap terbuka. Statusnya disegarkan
+  otomatis: setiap tipe aset, aset, tarif, atau lokasi dibuat, setiap
+  penahan aktif (status "belum" dari cache menunggu status terbaru;
+  "selesai" langsung membuka), dan saat tab kembali terlihat. Status yang
+  gagal dimuat tetap membuka halaman, sehingga kembali ke ajakan dari
+  403. Panel Status Venue dashboard outlet tidak ditahan (PF4a tetap).
+- **PH2a: ajakan Lengkapi setup di halaman mengikuti izin PF6a**: pengguna
+  tanpa izin buat data setup fitur itu membaca "Hubungi pemilik toko
+  untuk melengkapi setup." tanpa tombol (pemilik proyek, 2 Desember 2026).
+- **PH3a: gudang didaftarkan hanya lewat wizard `/setup`** (pemilik
+  proyek, 2 Desember 2026, membalik PF5a): halaman Setup Gudang
+  (`/dashboard/gudang/setup`) dan menu Setup Gudang Baru dibuang; ruang
+  gudang tanpa gudang menampilkan ajakan Lengkapi setup di tempat, dan
+  tautan Buat Stock Opname gudang mengarah ke `/setup`. Sebelumnya dua
+  jalan membuat lokasi Gudang yang sama.
 - **TP6a: verifikasi email dan lupa password** (`6db571d`).
   `/daftar/verifikasi?email=` berisi isian kode enam kotak (pindah
   otomatis, hapus mundur, dan tempel) dan kirim ulang berhitung mundur;

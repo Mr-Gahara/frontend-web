@@ -38,7 +38,11 @@ keputusan rancangan butir 17 dan 21.
   pengguna tanpa `create-location` tampil sebagai pesan agar menghubungi
   pemilik. Pengalihan berputar antara `/dashboard` dan `/dashboard/gudang`
   hilang. Gerbang ruang tetap `read-dashboard-gudang`, sejalan dengan
-  backend, sidebar, dan layout outlet.
+  backend, sidebar, dan layout outlet. Sejak PW43 gudang yang belum ada
+  tampil sebagai ajakan Lengkapi setup bagi semua pengguna (tombol hanya
+  bagi pemegang `create-location`, PH2a), tanpa pengalihan ke Setup
+  Gudang, dan gerbang rute sudah menahan ruang ini selama setup gudang
+  belum selesai (`modul/setup-akun.md`, PH1a dan PH3a).
 - **GD5a: hanya pemuatan lokasi di sidebar yang ikut dimigrasikan**, ke
   `useDaftarLokasi` yang berbagi cache dengan layout (keputusan rancangan
   butir 12), sehingga menu Ruang Gudang muncul setelah setup tanpa muat
@@ -49,12 +53,15 @@ keputusan rancangan butir 17 dan 21.
   respons nyata** (`// simulasi:`), karena tenant uji sudah punya gudang
   yang menyimpan stok, dan `POST /location` dijawab gagal agar tidak ada
   lokasi yang tersimpan (`2d7225b`). Setup yang berhasil tidak diuji e2e
-  (`referensi/utang-pengujian.md`).
+  (`referensi/utang-pengujian.md`). Skenario halaman setup dibuang
+  bersama halamannya di PW43 (PH3a); simulasi yang sama kini membuktikan
+  ajakan di tempat bagi ruang tanpa gudang.
 - Diputuskan tanpa ditanyakan, diterapkan di `9ce288b`: pemeriksaan
   nama role Owner di layout dibuang (keputusan rancangan butir 2), dan
   `urlSetup` form buat stock opname gudang diarahkan ke
   `/dashboard/gudang/setup`, karena gudang yang belum didaftarkan adalah
-  urusan setup, bukan pengaturan.
+  urusan setup, bukan pengaturan. Sejak PW43 ke `/setup`, karena Setup
+  Gudang dibuang (`modul/setup-akun.md`, PH3a).
 - Diterapkan tanpa ditanyakan di `319bd99`: pengaturan mengubah lokasi
   Gudang pertama dari `GET /location` (MVP satu gudang); isian form
   dipakai bersama setup lewat `IsianLokasi`; tombol simpan nonaktif selama
