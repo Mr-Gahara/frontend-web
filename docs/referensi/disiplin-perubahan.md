@@ -957,3 +957,10 @@ Kesalahan yang pernah terjadi dan cara menghindarinya:
   ... 704 sampai 739 ms", padahal keluaran yang terbaca baru empat tautan;
   run lengkap sesudahnya 702 sampai 724 ms (PW32). Sebelum menulis angka,
   periksa bahwa jumlah baris keluaran sama dengan jumlah yang diklaim.
+- **Penutup paket memperbarui seluruh ringkasan di `inti/status.md`,
+  bukan hanya Mulai di sini.** Penutup PW44 (`aa01231`) meninggalkan
+  butir 1 dan 3 ringkasan antrean ("PW01 sampai PW43 selesai", "PW44
+  menunggu izin") dan angka vitest lama; `docs:periksa` tidak
+  menangkapnya, dan baru terlihat di laporan sisa (PW45). Sebelum commit
+  penutup, cari kode paket dan angka lamanya di seluruh dokumen:
+  `grep -rnE 'PW<nn>|<angka lama>' docs --include='*.md' | grep -v arsip/`.

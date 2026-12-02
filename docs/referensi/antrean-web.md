@@ -85,7 +85,7 @@ tetap `AR`, `B`, dan `P`.
 | PW42 | Pil periode daftar penjualan pada tanggal 1: Bulan ini sama dengan Hari ini | Keputusan | Selesai | `270a654` |
 | PW43 | Halaman operasional saat setup toko belum selesai (sisa uji produksi butir 4) | Keputusan | Selesai | `578ead3` |
 | PW44 | Suite e2e penuh penutup PW43 | Menunggu izin | Selesai | `8d07d5f` |
-| PW45 | Ringkasan antrean dan angka vitest di `inti/status.md` sinkron sesudah PW44 | Sekarang | Belum | |
+| PW45 | Ringkasan antrean dan angka vitest di `inti/status.md` sinkron sesudah PW44 | Sekarang | Selesai | `4b27b2a` |
 | PW46 | Suite e2e penuh utuh sebagai baseline baru sesudah PW43 | Menunggu izin | Belum | |
 | PW47 | Kirim PW35 sampai PW43 ke produksi | Menunggu izin | Belum | |
 
@@ -102,8 +102,8 @@ PW40 lewat dialog keputusan, lalu PW41 atas izin pemilik proyek. PW42
 (dari PW36) dikerjakan sebelum PW41; selesai. PW41 selesai
 2 Desember 2026. PW43 (dari laporan sisa 2 Desember 2026) selesai lewat
 dialog keputusan; PW44 atas izin pemilik proyek; selesai. Dari laporan
-sisa 2 Desember 2026 sesudah PW44: PW45 lebih dulu, lalu PW46 dan PW47
-atas izin pemilik proyek.
+sisa 2 Desember 2026 sesudah PW44: PW45 selesai; PW46 dan PW47 atas
+izin pemilik proyek.
 
 ## Rincian paket
 
@@ -619,11 +619,9 @@ ulangan; 10 skenario sisanya dijalankan terpisah dan lolos (Baseline
 
 ### PW45: dokumen status sinkron sesudah PW44
 
-Laporan sisa 2 Desember 2026 menemukan tiga bagian `inti/status.md` yang
-tertinggal karena penutup PW44 hanya memperbarui Mulai di sini: butir 1
-ringkasan antrean masih menyebut PW01 sampai PW43 selesai, butir 3 masih
-menyebut PW44 menunggu izin, dan ringkasan vitest masih 1379 dari 161
-berkas (kini 1387 dari 162 sejak PW43). Dokumen saja.
+Selesai 2 Desember 2026 (`4b27b2a`, dokumen saja): ringkasan antrean butir 1
+dan 3 serta ringkasan vitest (1387 dari 162 berkas) di `inti/status.md`
+sinkron sesudah PW44; PW46 dan PW47 masuk antrean sebagai Menunggu izin.
 
 ### PW46: suite e2e penuh utuh sesudah PW43
 

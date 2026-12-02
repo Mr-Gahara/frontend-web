@@ -41,7 +41,7 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW44)
+### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW45)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah);
@@ -55,6 +55,9 @@ sampai PH3a, `modul/setup-akun.md`; keputusan rancangan butir 42).
 Vitest 1387 lolos dari 162 berkas; spec terdampak 127 lolos dan 1 gagal
 dari 128 (penunggu timeline yang menangkap permintaan lonceng,
 diperbaiki dan lolos ulang).
+PW45 selesai (`4b27b2a`, dokumen saja): ringkasan antrean dan angka vitest
+di berkas ini sinkron sesudah PW44. Berikutnya PW46 (suite penuh utuh)
+dan PW47 (kirim PW35 sampai PW43 ke produksi), keduanya atas izin.
 PW44 selesai (`8d07d5f`): suite penuh penutup PW43 terputus di skenario
 ke-865 dari 874 karena memori sistem nyaris habis; 1 gagal karena spec
 popup sidebar PU2a login ulang saat sesi masih hidup (balapan spec,
@@ -194,7 +197,7 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada; paket berikutnya menunggu izin (butir 3).
-   PW01 sampai PW45 selesai. PW45: ringkasan antrean dan angka vitest
+   PW01 sampai PW45 selesai. PW45 (`4b27b2a`): ringkasan antrean dan angka vitest
    di berkas ini sinkron sesudah PW44. PW44 (`8d07d5f`): suite penuh
    penutup PW43 terputus di skenario ke-865 dari 874, 1 gagal spec
    diperbaiki dan sisanya lolos terpisah. PW43 (`578ead3`): penahan setup fitur dan
