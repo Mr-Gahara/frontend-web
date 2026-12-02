@@ -92,7 +92,7 @@ tetap `AR`, `B`, dan `P`.
 | PW49 | Tombol Pindah Dana dan Tambah Akun di Akun Kas & Bank meluber di lebar 640 px ke atas | Sekarang | Selesai | `76af571` |
 | PW50 | Kirim PW48 dan PW49 ke produksi | Menunggu izin | Selesai | `1962d2e` |
 | PW51 | `inti/status.md` kembali di bawah sekitar 400 baris dan tiga hal tertinggal sinkron | Sekarang | Selesai | `3424d99` |
-| PW52 | `inti/backend.md` ringkas kembali dan pengecualian batas `inti/keputusan-rancangan.md` | Keputusan | Belum | |
+| PW52 | `inti/backend.md` ringkas kembali dan pengecualian batas `inti/keputusan-rancangan.md` | Keputusan | Selesai | `d38d6eb` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -703,12 +703,14 @@ cek backend ikut memeriksa `main`, dan judul kolom metrik menjadi
 
 ### PW52: `inti/backend.md` ringkas kembali
 
-Dari laporan sisa 2 Desember 2026 sesudah PW51, dokumen saja. Dua
-dokumen inti melewati sekitar 400 baris: `inti/backend.md` (422),
-terutama karena kronologi tarik backend 8 Oktober sampai 30 November
-2026, dan `inti/keputusan-rancangan.md` (475), yang seluruh 42 butirnya
-masih mengikat. `inti/backend.md` juga belum menyebut `main` sebagai
-cabang rilis sejak backend AR64.
+Selesai 2 Desember 2026 (`d38d6eb`, dokumen saja): `inti/backend.md` dari
+422 menjadi 277 baris. Kronologi tarik backend 8 Oktober sampai
+30 November 2026 (160 baris) dipindah tanpa perubahan teks ke
+`arsip/catatan-putaran.md`, dua aturannya yang masih berlaku tetap di
+inti, dan `main` sebagai cabang rilis (backend AR64) dicatat.
+`inti/keputusan-rancangan.md` tetap utuh; atas pilihan pemilik proyek
+("Utuh, catat pengecualian"), README mencatat berkas itu boleh melewati
+batas sekitar 400 baris.
 
 ## Perubahan backend tanpa pekerjaan web
 

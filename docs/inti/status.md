@@ -41,11 +41,16 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW51)
+### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW52)
+
+PW52 selesai (`d38d6eb`, dokumen saja): kronologi tarik backend dipindah
+dari `inti/backend.md` ke `arsip/catatan-putaran.md`, dan
+`inti/keputusan-rancangan.md` dikecualikan dari batas sekitar 400 baris
+(README, pilihan pemilik proyek). Antrean tidak punya paket Belum.
 
 PW51 selesai (`3424d99`, dokumen saja): berkas ini kembali di bawah
 sekitar 400 baris; ringkasan PW15 sampai PW47 dan rantai antrean
-dipindah ke `arsip/catatan-putaran.md`. Antrean tidak punya paket Belum.
+dipindah ke `arsip/catatan-putaran.md`.
 
 PW50 selesai (`1962d2e`): PW48 dan PW49 dikirim ke produksi atas izin
 pemilik proyek, image web `405efbe` (kode sama dengan `76af571`);
@@ -84,11 +89,11 @@ Backend `ridho` lokal `d4b8967` sejak 30 November 2026, sama dengan
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW51`, satu paket per sesi lewat
+`PW01` sampai `PW52`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada.
-   PW01 sampai PW51 selesai; hasil setiap paket di
+   PW01 sampai PW52 selesai; hasil setiap paket di
    `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
 3. **Menunggu izin pemilik proyek:** tidak ada.
