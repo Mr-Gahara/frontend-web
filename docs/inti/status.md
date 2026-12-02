@@ -21,14 +21,16 @@ per `4dc08e2`. Diukur ulang 23 November 2026 sesudah penyesuaian backend
 bersih-bersih dokumentasi: kelima angka sama dengan 23 November 2026.
 Diukur ulang 27 November 2026 per `0d30692` (PW16): warna heksadesimal
 34 karena blok komentar mati `app/globals.css` dibuang, empat angka lain
-sama.
+sama. Diukur ulang 2 Desember 2026 per `6ea796e` (PW41): warna
+heksadesimal 36 karena dua warna di `app/icon.svg` (PW35, `1c13233`),
+empat angka lain sama.
 
 | Hal | Awal | Per `4dc08e2` | Catatan |
 |---|---|---|---|
 | Pemakaian `any` | 302 | 0 | Dihitung di `app`, `components`, `lib`, dan `features` (perintah di `docs/README.md`). Berkurang tiap modul yang dimigrasikan; dari 25 per `845c2cf` menjadi 16, lewat penyesuaian `465b438` dan halaman metode pembayaran, lalu 12 setelah halaman pajak (`e0aaeca`), 9 setelah halaman pelanggan (`d9365d3`), 7 setelah halaman diskon (`1e05df6`), 4 setelah halaman profil, login, dan sidebar (`57a7084`), dan 0 setelah error ESLint warisan (`4f19e77`) |
 | Kemunculan `_id` | - | 7 | Dihitung di `app`, `components`, dan `features` (perintah di `docs/README.md`), tidak termasuk `types/`. Tersisa di modul yang belum dimigrasikan; angka awal 90 dihitung khusus pola `id \|\| _id`. Perintahnya ikut menghitung komentar: naik 1 di `eef371a` dari komentar normalisasi di `features/sesi-booking/api.ts`. Turun 13 di `45187b6`: 12 dari data tiruan mutasi arus kas dan 1 dari daftar akun kas. Turun 3 di `f99b7cf`: 4 dari halaman dan tabel shift, dikurangi 1 dari komentar normalisasi di `features/shift/api.ts`. Turun 7 di `dcc22e0` dari halaman, tabel, dan form pola roster. Turun 7 di `19227f8` dari halaman jadwal outlet, jadwal gudang, dan generate. Turun 9 lagi sampai `3359497`, dari penyesuaian `465b438` dan halaman metode pembayaran. Turun 7 di `e0aaeca` dari halaman pajak. Turun 2 di `d9365d3` dari halaman pelanggan. Turun 2 di `1e05df6` dari halaman diskon. Turun 1 di `091be4e` dari komentar halaman profil. Naik 1 di `10c7efb` dari komentar normalisasi di `features/admin-akun/api.ts`. Turun 1 di `4f19e77` dari cadangan `_id` di dialog pengguna. Per 18 November 2026 ketujuhnya komentar normalisasi (`id`, bukan `_id`), tidak ada di kode |
 | `useAuthGuard()` berulang di halaman | 49 | 2 | Dihitung di `app/` saja. Yang tersisa `app/dashboard/layout.tsx`, satu-satunya pemanggil, dan berkas hook-nya sendiri; ke-24 pemanggilan berulang di `app/` dan ke-13 di `features/` dibuang di `628f52e` (26 sebelum itu). Turun saat halaman menjadi tipis atau pemanggilannya dibuang (stock opname, penerimaan barang, stock adjustment, keempat halaman penjualan, buat reservasi, shift outlet, pola roster outlet, ketiga halaman metode pembayaran, halaman pelanggan, halaman diskon, dan halaman profil) |
-| Warna heksadesimal hardcoded | 4.544 (28 nilai unik) | 34 | Lima warna utama menjadi token di `app/globals.css` (`584a2d8`, `ba28f25`; keputusan WR1a sampai WR4a). Tepat sebelum penggantian terukur 3.764 di `app`, `components`, `features`, dan `lib`. Per `9cd22e1` tersisa 68. Sejak `c437d68` (CV21a) tidak ada lagi pemakaian di halaman: ke-41 itu 36 definisi token di `app/globals.css` dan 5 selektor bawaan shadcn di `components/ui/chart.tsx`. Menjadi 42 pada 23 November 2026 karena token `--rose-redup` (RK1a). Menjadi 34 pada 27 November 2026 (`0d30692`, PW16): delapan di antaranya berada di blok lama `app/globals.css` yang seluruhnya dikomentari dan kini dibuang, sehingga yang tersisa 29 di `app/globals.css` dan 5 di `components/ui/chart.tsx` |
+| Warna heksadesimal hardcoded | 4.544 (28 nilai unik) | 36 | Lima warna utama menjadi token di `app/globals.css` (`584a2d8`, `ba28f25`; keputusan WR1a sampai WR4a). Tepat sebelum penggantian terukur 3.764 di `app`, `components`, `features`, dan `lib`. Per `9cd22e1` tersisa 68. Sejak `c437d68` (CV21a) tidak ada lagi pemakaian di halaman: ke-41 itu 36 definisi token di `app/globals.css` dan 5 selektor bawaan shadcn di `components/ui/chart.tsx`. Menjadi 42 pada 23 November 2026 karena token `--rose-redup` (RK1a). Menjadi 34 pada 27 November 2026 (`0d30692`, PW16): delapan di antaranya berada di blok lama `app/globals.css` yang seluruhnya dikomentari dan kini dibuang, sehingga yang tersisa 29 di `app/globals.css` dan 5 di `components/ui/chart.tsx`. Menjadi 36 pada 2 Desember 2026: dua warna isi dan latar ikon `app/icon.svg` (PW35, JT2a), bukan pemakaian di halaman |
 | Berkas di atas 700 baris | 7 | 1 | `components/app-sidebar.tsx` melewati 700 (701 baris) karena menu stock adjustment gudang. Daftar penjualan (701) kini tipis, sedangkan buat penjualan pindah ke `features/penjualan/halaman-buat-penjualan.tsx` dengan 1.127 baris saat itu, kini 1.087 (Utang kecil dari modul penjualan dan pembayaran). Buat dan edit tarif (774 dan 807 baris) turun di bawah 700 setelah skema dan logikanya pindah ke `features/tarif` (`365553f`). Berkurang saat modulnya dimigrasikan atau dipecah. Buat reservasi (1.165 baris) dipecah menjadi tiga berkas di `477f258` (keputusan R9b). Per `e0aaeca`, sama dengan `3359497`: buat penjualan (1.089), `features/produk/form-produk.tsx` (794), `components/app-sidebar.tsx` (704), dan `components/ui/sidebar.tsx` (702). Per `a4304ce` jumlahnya tetap 4; `features/produk/form-produk.tsx` menjadi 803 baris karena lokasi aktif dan petunjuk resep. Per `fcf2dd2` jumlahnya tetap 4; `components/app-sidebar.tsx` menjadi 713 baris. Per `52c550e` tetap 4; buat penjualan 1.090 baris. Per `57a7084` menjadi 3: `components/app-sidebar.tsx` dipecah menjadi 325 baris (keputusan PF4a), dan tersisa buat penjualan (1.090), `features/produk/form-produk.tsx` (803), serta `components/ui/sidebar.tsx` (702). Per `9195472` menjadi 4: `features/stock-opname/halaman-detail-stock-opname.tsx` melewati 700 (714 baris) karena penjaga ruang (`eb0181f`), dan buat penjualan menjadi 1.087 baris setelah kode mati dibuang (`6b5e1cc`). Per `b887278` form produk menjadi 809 baris (pemeriksaan satuan resep). Per `628f52e` tetap 4; detail stock opname menjadi 712 baris setelah pemanggilan guard dibuang. Per `7d4c234` form produk 835 baris (isian stok minimal, B237). Per `5b8cbd9` tetap 4: buat penjualan 1.098 baris (`waktuTransaksi` dan jam berjalan, `7a08b63`), form produk 809, detail stock opname 702, dan `components/ui/sidebar.tsx` 702. Per `a611b59` menjadi 3: dialog aksi detail stock opname dipisah, sehingga halamannya 612 baris. Per `11ed2d4` menjadi 1: buat penjualan dipecah menjadi 693 baris (`584d6ae`) dan form produk 673 baris; tersisa `components/ui/sidebar.tsx` (702, berkas shadcn) |
 
 Tahap desain token sengaja tidak dicampur dengan refactor arsitektur, agar
@@ -39,11 +41,16 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 1 Desember 2026, sesudah PW42)
+### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW41)
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026 dengan image web `7fb0371` (Produksi di VPS, di bawah);
 PW35 sampai PW40 dan PW42 belum ikut terkirim ke produksi.
+PW41 selesai (`067d058`): suite penuh 2 Desember 2026 siang terhadap
+backend `d4b8967`, e2e 878 lolos dan 2 dilewati bersyarat data dari 880
+dalam 60,7 menit, tanpa gagal maupun flaky, dan vitest 1379 lolos dari
+161 berkas (Baseline `inti/pengujian.md`); PW35 sampai PW40 dan PW42
+siap dikirim ke produksi.
 PW42 selesai (`270a654`): periode cepat yang diklik disimpan bersama
 rentangnya, sehingga pada tanggal 1 (Bulan ini = Hari ini) dan tanggal 7
 (Bulan ini = 7 hari) tombol dan pil menyebut pilihan pengguna, di kedua
@@ -167,11 +174,12 @@ dibuktikan dengan berkasnya, 15 lolos dari 15 (Baseline
 T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW42`, satu paket per sesi lewat
+`PW01` sampai `PW43`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada; paket berikutnya menunggu izin (butir 3).
-   PW01 sampai PW40 dan PW42 selesai. PW42 (`270a654`): periode cepat
+1. **Sekarang:** tidak ada; paket berikutnya diawali dialog keputusan
+   (butir 2). PW01 sampai PW42 selesai. PW41 (`067d058`): suite penuh
+   878 lolos dan 2 dilewati dari 880. PW42 (`270a654`): periode cepat
    mengikuti pilihan pengguna (FL21a). PW40 (`0f474d6`): label
    pembaca layar (NA1a sampai NA6a). PW39 (`0add122`): nomor dokumen
    sebagai tautan ke detail (TD1a sampai TD3a). PW38 (`cbfbbd2`): uang diterima
@@ -194,9 +202,11 @@ T6, dan T7 dari backend AR31 dan skenario 409 PW15 di utang pengujian.
    dibuktikan per berkas. PW27 (`cb9b8bd`):
    helper `masukUlang` untuk login ulang tanpa sesi lama di tujuh titik
    spec, dan butir 180 Tertutup.
-2. **Diawali dialog keputusan:** tidak ada.
-3. **Menunggu izin pemilik proyek:** PW41, suite penuh sesudah PW35
-   sampai PW40 dan PW42. PW26 selesai
+2. **Diawali dialog keputusan:** PW43, halaman operasional saat setup
+   toko belum selesai (sisa uji produksi butir 4, dari laporan sisa
+   2 Desember 2026).
+3. **Menunggu izin pemilik proyek:** tidak ada. PW41 selesai
+   2 Desember 2026 (`067d058`). PW26 selesai
    (`c20184a`): suite penuh 28 November 2026 siang terhadap backend
    `c4aae0d`, 840 lolos dan 1 gagal dari 841; yang gagal bersih-bersih
    spec `roles/level-bukan-owner`, diperbaiki dan dibuktikan dengan
