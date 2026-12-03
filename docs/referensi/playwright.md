@@ -1106,7 +1106,11 @@ bersyarat).
   bernama unik ditambah, diganti nama, dan dihapus lewat UI di run yang
   sama, lalu daftar backend dibaca ulang; penolakan diuji pada fixture
   tetap (nama kembar, dan hapus kategori yang dipakai beban, 409).
-  Helper fixture-nya di `tests/helpers/beban-uji.ts`.
+  Helper fixture-nya di `tests/helpers/beban-uji.ts`. Sejak PW53
+  (`8cee9b6`) batas panjang isian dibuktikan berpasangan dengan
+  backend: penolakan server untuk 51 karakter dibaca lewat API lebih
+  dulu, lalu form menahan 51 tanpa `POST` (pencatat `page.on("request")`)
+  dan tepat 50 tersimpan.
 - `tests/e2e/keuangan/tutup-akun-bersaldo.spec.ts` (`f7805ca`): alur
   lintas halaman ber-`test.step` yang membuat datanya sendiri lewat UI,
   sehingga halaman baca-saja (mutasi) diperiksa dengan jumlah dan urutan

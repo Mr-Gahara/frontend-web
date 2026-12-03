@@ -363,9 +363,9 @@ Setiap operasi POST, PUT, dan PATCH yang dipanggil frontend. "Aturan" menunjukka
 #### `POST /kategoribeban`
 
 - Aturan: `validateKategoriPayload` (validators/kategoriBebanValidator.js), dipanggil `kategoriBebanService.create` setelah `checkPermission("create-kategori-beban")`
-- Wajib dari klien: `namaKategori` (tidak kosong)
+- Wajib dari klien: `namaKategori` (tidak kosong, paling panjang 50 karakter sesudah trim sejak backend `3c4d500`, B393; lebih panjang ditolak 400 "namaKategori maksimal 50 karakter" dengan `message` "Data yang dikirim tidak valid.")
 - Nama kembar di toko yang sama dijawab 400 "Nama kategori sudah ada di tenant ini.", bukan 409 (`temuan.md` butir 148, permintaan nyata 18 Oktober 2026)
-- Web mengirim `{ namaKategori }` yang dipangkas dan paling panjang 100 (`skemaKategoriBeban`, `b2d84a6`)
+- Web mengirim `{ namaKategori }` yang dipangkas dan paling panjang 50 (`skemaKategoriBeban`, `8cee9b6`, PW53; sebelumnya 100 sejak `b2d84a6`)
 - Respons 201 dengan `data` berupa dokumen tanpa mapper (`_id`, `tenantID`) dan `message` "Kategori beban berhasil dibuat"
 - Diisi server: `tenantID`
 
@@ -750,7 +750,7 @@ Setiap operasi POST, PUT, dan PATCH yang dipanggil frontend. "Aturan" menunjukka
 #### `PUT /kategoribeban/:id`
 
 - Aturan: `validateKategoriPayload` dengan `isUpdate`, setelah `checkPermission("update-kategori-beban")`; `tenantID` dari body dibuang, dan field di luar skema diabaikan tanpa allowlist
-- Field yang dikenali: `namaKategori` (tidak kosong bila dikirim, unik per toko; nama kembar 400 "Nama kategori sudah digunakan.")
+- Field yang dikenali: `namaKategori` (tidak kosong bila dikirim, paling panjang 50 karakter sesudah trim sejak B393, unik per toko; nama kembar 400 "Nama kategori sudah digunakan.")
 - Aturan service: cache kategori dan cache detail beban yang memakainya dibuang, sehingga nama baru langsung tampil di beban (`temuan.md` butir 135)
 - `DELETE /kategoribeban/:id` (`delete-kategori-beban`) ditolak 409 bila kategori masih dipakai beban, termasuk beban VOID, dengan pesan yang menyebut jumlah bebannya; berhasil 200 `{ message }`
 - Web mengirim `{ namaKategori }` dari dialog ganti nama, yang hanya dapat disimpan bila nama berubah (`87fbf7a`)

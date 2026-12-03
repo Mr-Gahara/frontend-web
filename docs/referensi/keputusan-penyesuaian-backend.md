@@ -1285,3 +1285,32 @@ AR64, B388 sampai B390); `nizar` dan `yoga` tidak punya commit di luarnya.
   produksi lewat `deploy/kirimFrontend.sh` backend; sesudahnya
   `https://tachyonpos.com/` 200, `/login` di sana 308 ke app, dan
   `https://app.tachyonpos.com/login` 200.
+
+## Penyesuaian backend `ridho` `4b9e5f4`
+
+Langkah sesudah tarik dikerjakan 3 Desember 2026 (PW53,
+`referensi/antrean-web.md`). Backend `ridho` dan `main` maju 15 commit di
+atas `d4b8967` ke `4b9e5f4` (3 Desember 2026, AR65 sampai AR73, B391
+sampai B394); `nizar` dan `yoga` tidak punya commit di luarnya. Backend
+lokal sudah berada di `4b9e5f4` saat PW53 dimulai.
+
+- **Permission, migrasi, dan index**: `seeds/` dan `migrations/` tidak
+  disentuh. Kode sumber yang berubah: controller dan route absensi, izin
+  cuti, dan jurnal stok, `middleware/validasiBody.js` dan
+  `middleware/authPengguna.js` (komentar cache sesi, AR70),
+  `mappers/jurnalStokMapper.js` baru, `services/akunService.js`,
+  `services/dashboardGudangService.js`, `services/langgananService.js`,
+  serta validator dan model kategori beban (`maxlength` 50, tanpa index
+  baru). Backend lokal menyala dengan kode `4b9e5f4` (`/healthz` 200).
+- **B391** (AR66, butir 198): galat 400 absensi dan izin cuti lewat
+  `errorHandler`; tanpa pekerjaan web, butir 198 `Selesai`.
+- **B392** (AR68, sisa butir 74): mapper jurnal stok dan ringkasan gudang
+  hanya lokasi Gudang. Field yang dibaca web (`bahanBakuID.namaBahan`,
+  `bahanBakuID.satuan`, `locationID.nama`, `locationID.tipe`,
+  `dicatatOleh.nama`) tetap ada; tanpa pekerjaan web, butir 74 `Selesai`.
+- **B393** (AR69): nama kategori beban paling panjang 50 karakter.
+  `skemaKategoriBeban` turun dari 100 ke 50 tanpa dialog keputusan,
+  karena mengikuti kontrak backend apa adanya; kategori lama yang lebih
+  panjang ditahan form saat namanya diganti, sama dengan penolakan
+  backend (`8cee9b6`, `modul/keuangan.md`).
+- **B394** (AR73): `daftarTenant` di profil akun; tanpa pekerjaan web.

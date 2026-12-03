@@ -229,7 +229,8 @@ dibangun setelah RG4a (`61275ac` sampai `1d7fa7b`). Melanjutkan label BO.
   (GR5a, GR7a); filter akun dan kategori hanya bagi pemegang izin
   bacanya; mutasi beban menginvalidasi akar beban, akunKas, dan laporan;
   form menahan jumlah di atas saldo; keterangan dan nama kategori
-  dibatasi 500 dan 100 karakter, karena backend belum membatasinya; dan
+  dibatasi 500 dan 100 karakter, karena backend belum membatasinya
+  (nama kategori turun ke 50 di PW53 mengikuti backend B393); dan
   nama kategori uji unik per run dan dihapus di run yang sama.
   Penundaan BO1a, NZ11a, dan RG6a berakhir.
 
@@ -924,6 +925,17 @@ dan migrasi (`45187b6`). Tidak ada lagi halaman keuangan yang memakai
   backend tidak dapat dipicu lewat UI dan dibuktikan dari kode.
 - B97 (Nizar): tanggal lampau jurnal transfer hanya untuk Owner; Pindah
   Dana tidak mengirim tanggal, sehingga tidak berubah.
+
+### Catatan dari penyesuaian backend `4b9e5f4` (PW53)
+
+- B393 (AR69): backend membatasi `namaKategori` kategori beban paling
+  panjang 50 karakter sesudah trim. `skemaKategoriBeban` turun dari 100
+  ke 50 lewat `MAKS_NAMA_KATEGORI_BEBAN` dengan pesan "Nama kategori
+  maksimal 50 karakter." (`8cee9b6`). Kategori lama yang lebih panjang
+  tetap tampil; saat namanya diganti, form menahannya seperti backend
+  menolaknya. Spec `pengaturan/kategori-beban` membuktikan backend
+  menolak 51 karakter (400), form menahan 51 tanpa `POST`, dan tepat 50
+  tersimpan.
 
 ## Utang terbuka
 

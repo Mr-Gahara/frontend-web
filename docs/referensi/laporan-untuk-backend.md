@@ -67,42 +67,24 @@ tertutup sebagai keputusan gateway (butir 78), 97 lewat B143, dan 98
 lewat B151. Butir 74 baru sebagian tertutup oleh P77 (B317); sisanya
 tidak dipakai web, sehingga tidak ditulis ulang di sini. Butir 42
 tertutup untuk penjualan dan pembayaran, dan sisanya di dua route lain
-menjadi butir baru 198 di bawah. Satu catatan dokumentasi backend lagi:
+menjadi butir baru 198 (kini di `arsip/laporan-backend.md`). Satu
+catatan dokumentasi backend lagi:
 baris Utang "Role ber-`permissions` null di produksi belum diperiksa" di
 `docs/pengembangan/status/ridho.md` masih terbuka, padahal baris AR32
 menyatakan pemeriksaan RUNBOOK 7.2 sudah dijalankan di produksi
 30 November 2026 tanpa role `permissions` rusak; barisnya dapat ditutup.
 
-### Butir 198 (laporan 1 Desember 2026): galat validator absensi dan izin cuti tanpa `status` dan `message`
-
-Modul absensi dan izin cuti (Ridho).
-
-- **Bukti:** `routes/absensiRoute.js` baris 33 (`validateData`, dipakai
-  `POST /absensi` dan `PUT /absensi/:id`) dan `routes/izinCutiRoute.js`
-  baris 32 membalas `res.status(400).json({ errors: validation.errors })`.
-  Pemindaian seluruh `routes/` backend `ridho` `d4b8967`: hanya kedua
-  berkas ini yang membalas 400 tanpa `status` dan `message`; route lain,
-  termasuk penjualan dan pembayaran (butir 42), membalas
-  `{ status: "error", message, errors }`.
-- **Penyebab:** kedua middleware validasi membalas sendiri, tidak
-  meneruskan galat ke `errorHandler` seperti R12 (`next(createError(400,
-  pesan))` dengan `err.errors`). Absensi terakhir diubah di `6dcdc70`
-  (AR40) tanpa menyentuh bentuk galat ini.
-- **Kenapa penting:** absen dan pengajuan izin cuti dikirim aplikasi,
-  sehingga klien yang membaca `message` (bentuk umum seluruh endpoint)
-  tidak mendapat pesan apa pun saat isian ditolak, dan harus menangani
-  dua bentuk galat. Web tidak terdampak, karena hanya membaca izin cuti
-  dan absensi.
-- **Saran:** ikuti R12: middleware memanggil
-  `next(createError(400, validation.errors.join("; ")))` dengan
-  `errors` terlampir, seperti `routes/penjualanRoute.js`.
-- **Penanganan sementara di frontend:** tidak ada. `ApiError` web
-  (`lib/api/error.ts`) menampilkan daftar `errors` bila ada, selain itu
-  `message`.
+**Keadaan 3 Desember 2026 (PW53):** backend `4b9e5f4` (AR65 sampai AR73,
+B391 sampai B394) memperbaiki kedua laporan terbuka, dicocokkan dengan
+kodenya: butir 198 lewat B391 (AR66) dan sisa butir 74 lewat B392 (AR68).
+Keduanya `Selesai` di `kontrak/temuan.md`, dan bagian butir 198 dipindah
+ke `arsip/laporan-backend.md` beserta buktinya. Di
+`docs/pengembangan/klien.md` backend keduanya masih `Menunggu verifikasi`
+dan dapat ditutup `Selesai`. Kedua catatan dokumentasi di atas (Utang
+AR19 dan role ber-`permissions` null) sudah ditutup backend di AR67. B393
+(batas 50 karakter nama kategori beban) disesuaikan web di `8cee9b6`.
+Tidak ada temuan baru.
 
 ## Prioritas seluruh laporan terbuka
 
-| Prioritas | Butir | Pemilik | Dampak |
-|---|---|---|---|
-| Rendah | 198 | Ridho | Aplikasi tidak menerima `message` saat absen atau izin cuti ditolak validator; web tidak terdampak |
-| Rendah | 74 (sisa) | Yoga, dikerjakan Ridho | Dashboard gudang tanpa lokasi kerja mencampur stok kritis dan jurnal Outlet; web tidak memakai kedua field itu |
+Tidak ada laporan terbuka sejak 3 Desember 2026 (PW53).

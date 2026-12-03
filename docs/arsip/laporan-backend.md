@@ -584,6 +584,39 @@ Modul akun kas dan jurnal transfer (Nizar), dikerjakan Ridho.
   Batalkan; rincian transfer bertaut ke sesi kasirnya
   (`keuangan/mesin-kasir`, MK20a).
 
+### Butir 198 (laporan 1 Desember 2026): galat validator absensi dan izin cuti tanpa `status` dan `message`
+
+Modul absensi dan izin cuti (Ridho).
+
+- **Bukti:** `routes/absensiRoute.js` baris 33 (`validateData`, dipakai
+  `POST /absensi` dan `PUT /absensi/:id`) dan `routes/izinCutiRoute.js`
+  baris 32 membalas `res.status(400).json({ errors: validation.errors })`.
+  Pemindaian seluruh `routes/` backend `ridho` `d4b8967`: hanya kedua
+  berkas ini yang membalas 400 tanpa `status` dan `message`; route lain,
+  termasuk penjualan dan pembayaran (butir 42), membalas
+  `{ status: "error", message, errors }`.
+- **Penyebab:** kedua middleware validasi membalas sendiri, tidak
+  meneruskan galat ke `errorHandler` seperti R12 (`next(createError(400,
+  pesan))` dengan `err.errors`). Absensi terakhir diubah di `6dcdc70`
+  (AR40) tanpa menyentuh bentuk galat ini.
+- **Kenapa penting:** absen dan pengajuan izin cuti dikirim aplikasi,
+  sehingga klien yang membaca `message` (bentuk umum seluruh endpoint)
+  tidak mendapat pesan apa pun saat isian ditolak, dan harus menangani
+  dua bentuk galat. Web tidak terdampak, karena hanya membaca izin cuti
+  dan absensi.
+- **Saran:** ikuti R12: middleware memanggil
+  `next(createError(400, validation.errors.join("; ")))` dengan
+  `errors` terlampir, seperti `routes/penjualanRoute.js`.
+- **Penanganan sementara di frontend:** tidak ada. `ApiError` web
+  (`lib/api/error.ts`) menampilkan daftar `errors` bila ada, selain itu
+  `message`.
+- **Dibuktikan:** 3 Desember 2026 (PW53) dari kode backend `4b9e5f4`
+  (B391, AR66, `849dd2a`): kedua middleware dan lima titik controller
+  memanggil `next(galatValidasi(errors))` (`middleware/validasiBody.js`),
+  sehingga 400 berbentuk `{ status: "error", message, errors }` dengan
+  `message` pelanggaran pertama. Web hanya membaca kedua modul, sehingga
+  tidak ada perubahan web.
+
 ### Kebutuhan: surat jalan dikirim per arah di ringkasan gudang (laporan 25 November 2026)
 
 Modul dashboard dan transfer stok (Yoga).

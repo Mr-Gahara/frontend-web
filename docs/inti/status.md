@@ -41,7 +41,16 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 2 Desember 2026, sesudah PW52)
+### Mulai di sini (keadaan akhir 3 Desember 2026, sesudah PW53)
+
+PW53 selesai (`8cee9b6`): backend `ridho` dan `main` maju dari `d4b8967`
+ke `4b9e5f4` (AR65 sampai AR73, B391 sampai B394). Nama kategori beban
+paling panjang 50 karakter mengikuti B393 (`modul/keuangan.md`); B391,
+B392, dan B394 tanpa pekerjaan web. Butir 198 dan sisa butir 74
+`Selesai`, sehingga tidak ada laporan backend terbuka. Vitest 1389 lolos
+dari 162 berkas, spec `pengaturan/kategori-beban` 4 lolos dari 4.
+Berikutnya PW54 (suite penuh) dan PW55 (kirim ke produksi), keduanya
+menunggu izin pemilik proyek.
 
 PW52 selesai (`d38d6eb`, dokumen saja): kronologi tarik backend dipindah
 dari `inti/backend.md` ke `arsip/catatan-putaran.md`, dan
@@ -82,21 +91,24 @@ Dikirim ke produksi di PW50.
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026; image web `405efbe` sejak 2 Desember 2026 (PW50,
 Produksi di VPS, di bawah), memuat sampai PW49.
-Backend `ridho` lokal `d4b8967` sejak 30 November 2026, sama dengan
+Backend `ridho` lokal `4b9e5f4` sejak 3 Desember 2026, sama dengan
 `origin/ridho` dan `origin/main` (cabang rilis, backend AR64). Vitest
-1388 lolos dari 162 berkas (PW48). Ringkasan PW15 sampai PW47 dipindah ke
+1389 lolos dari 162 berkas (PW53). Produksi web belum memuat PW53
+(PW55). Ringkasan PW15 sampai PW47 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW52`, satu paket per sesi lewat
+`PW01` sampai `PW55`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada.
-   PW01 sampai PW52 selesai; hasil setiap paket di
+   PW01 sampai PW53 selesai; hasil setiap paket di
    `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
-3. **Menunggu izin pemilik proyek:** tidak ada.
+3. **Menunggu izin pemilik proyek:** PW54 (suite e2e penuh terhadap
+   backend `4b9e5f4`) dan PW55 (kirim PW53 ke produksi, sebaiknya
+   sesudah PW54).
 4. **Menunggu backend:** tidak ada. Langkah pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, petakan paket baru
    di `referensi/antrean-web.md`. Backend dijalankan dengan env inline

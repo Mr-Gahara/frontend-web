@@ -16,7 +16,9 @@ dan B386), dicocokkan dengan kode web `ffd3e38` (PW25), dan
 (AR56 sampai AR59, B387), dicocokkan dengan kode web `cc34fcb` (PW30),
 dan 30 November 2026 sesudah `ridho` maju dari `7ca1e9c` ke `d4b8967`
 (AR32 dan AR59 sampai AR64, B388 sampai B390), dicocokkan dengan kode
-web `4ec5ffb` (PW32).
+web `4ec5ffb` (PW32), dan 3 Desember 2026 sesudah `ridho` dan `main` maju
+dari `d4b8967` ke `4b9e5f4` (AR65 sampai AR73, B391 sampai B394),
+dicocokkan dengan kode web `31f99fb` (PW53).
 
 Kode `PWnn` hanya penanda paket. Keputusan yang lahir di dalam paket
 tetap memakai kode keputusan modulnya (misalnya LN22a), dan kode backend
@@ -34,8 +36,8 @@ tetap `AR`, `B`, dan `P`.
   rincinya diringkas menjadi satu kalimat hasil. Paket yang memunculkan
   pekerjaan baru menambah baris di akhir kelompoknya.
 - PW01 (selesai) menyiapkan backend lokal: kode dan basis data `6478d29`;
-  PW25 (selesai) untuk `c4aae0d`, PW30 untuk `7ca1e9c`, dan PW32 untuk
-  `d4b8967`.
+  PW25 (selesai) untuk `c4aae0d`, PW30 untuk `7ca1e9c`, PW32 untuk
+  `d4b8967`, dan PW53 untuk `4b9e5f4`.
 
 ## Antrean
 
@@ -93,6 +95,9 @@ tetap `AR`, `B`, dan `P`.
 | PW50 | Kirim PW48 dan PW49 ke produksi | Menunggu izin | Selesai | `1962d2e` |
 | PW51 | `inti/status.md` kembali di bawah sekitar 400 baris dan tiga hal tertinggal sinkron | Sekarang | Selesai | `3424d99` |
 | PW52 | `inti/backend.md` ringkas kembali dan pengecualian batas `inti/keputusan-rancangan.md` | Keputusan | Selesai | `d38d6eb` |
+| PW53 | Langkah sesudah tarik backend `4b9e5f4` dan pemetaan B391 sampai B394 | Sekarang | Selesai | `8cee9b6` |
+| PW54 | Suite e2e penuh terhadap backend `4b9e5f4` | Menunggu izin | Belum | - |
+| PW55 | Kirim PW53 ke produksi | Menunggu izin | Belum | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -712,6 +717,37 @@ inti, dan `main` sebagai cabang rilis (backend AR64) dicatat.
 ("Utuh, catat pengecualian"), README mencatat berkas itu boleh melewati
 batas sekitar 400 baris.
 
+### PW53: langkah sesudah tarik backend `4b9e5f4`
+
+Selesai 3 Desember 2026 (`8cee9b6`). Backend `ridho` dan `main` maju
+15 commit dari `d4b8967` ke `4b9e5f4` (AR65 sampai AR73); `nizar` dan
+`yoga` tidak punya commit di luarnya, dan tidak ada seed, migrasi, atau
+index baru. B393 lewat batas 50 karakter nama kategori beban
+(`skemaKategoriBeban`, `modul/keuangan.md`), sedangkan B391, B392, dan
+B394 tanpa pekerjaan web (tabel di bawah). Butir 198 dan sisa butir 74
+ditutup `Selesai` dari kode backend, dan bagian butir 198 dipindah ke
+`arsip/laporan-backend.md`. Vitest 1389 lolos dari 162 berkas; spec
+`pengaturan/kategori-beban` 4 lolos dari 4, dan skenario barunya gagal
+terhadap kode lama. Rincian di
+`referensi/keputusan-penyesuaian-backend.md` (`4b9e5f4`).
+
+### PW54: suite e2e penuh terhadap backend `4b9e5f4`
+
+Menunggu izin pemilik proyek. Suite penuh web sesudah PW53 terhadap
+backend lokal `4b9e5f4`, dengan perintah `--reporter=line,json`
+(`inti/pengujian.md`, Menjalankan layanan uji), termasuk spec ber-OTP.
+Yang dibuktikan: batas kategori beban (PW53), bentuk mapper jurnal stok
+di Jurnal Stok dan dashboard gudang (B392), dan galat 400 absensi
+serta izin cuti (B391) tanpa perubahan kode atau harapan spec.
+
+### PW55: kirim PW53 ke produksi
+
+Menunggu izin pemilik proyek. Backend produksi (`main` `4b9e5f4`) sudah
+menolak nama kategori beban 51 sampai 100 karakter, sedangkan web
+produksi `405efbe` masih menerimanya di form. Image web dibangun di
+laptop dan dikirim lewat `deploy/kirimFrontend.sh` repo backend, seperti
+PW50 (`deploy/README.md`); sebaiknya sesudah PW54.
+
 ## Perubahan backend tanpa pekerjaan web
 
 Diperiksa 26 November 2026 terhadap kode web `82b24c1`:
@@ -746,6 +782,16 @@ Diperiksa 30 November 2026 terhadap kode web `4ec5ffb` (PW32):
 
 B388 (README deploy, `4ec5ffb`) dan B390 (LU7a, `7fb0371`) punya pekerjaan
 web di PW32.
+
+Diperiksa 3 Desember 2026 terhadap kode web `31f99fb` (PW53):
+
+| Label | Isi | Alasan tidak ada pekerjaan web |
+|---|---|---|
+| B391 | Galat 400 absensi dan izin cuti berbentuk `{ status, message, errors }` (AR66, butir 198) | Web hanya membaca kedua modul dan tidak mengirim tulisannya; `errors` tetap sama |
+| B392 | Jurnal stok lewat `mappers/jurnalStokMapper.js`; stok kritis dan jurnal dashboard gudang tanpa lokasi kerja hanya Gudang (AR68, butir 74) | Bentuk mapper sama dengan `JurnalStok` web sesudah normalisasi (`types/jurnalStok.ts`); dashboard gudang web sudah menyaring jurnal Gudang (`jurnalTerbaruGudang`) dan stok kritisnya dari daftar inventory (GD1a) |
+| B394 | `daftarTenant` terisi di `GET` dan `PUT /akun/profil`, profil tanpa cache (AR73) | Web tidak membaca respons `PUT /akun/profil/update/:id` dan tidak memanggil `GET /akun/profil`; `EP.akun.profil` hanya dipakai `DELETE` hapus akun (`features/akun-toko/api.ts`) |
+
+B393 punya pekerjaan web di PW53.
 
 ## Ditunda
 
