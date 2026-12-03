@@ -41,7 +41,12 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 3 Desember 2026, sesudah PW56)
+### Mulai di sini (keadaan akhir 3 Desember 2026, sesudah PW54)
+
+PW54 selesai (`8a04bc6`, dokumen saja): suite penuh utuh terhadap backend
+`4b9e5f4`, web `9b26a9e`, 879 lolos dan 2 dilewati bersyarat data dari
+881 dalam 59,0 menit, tanpa gagal maupun flaky (Baseline
+`inti/pengujian.md`). Berikutnya PW55 (kirim PW53 dan PW56 ke produksi).
 
 PW56 selesai (`dec65e5`): nomor WhatsApp admin halaman Langganan diisi
 (LG1a, nomornya sengaja tidak ditulis di dokumentasi), dan tombol
@@ -107,12 +112,11 @@ PW56 (PW55). Ringkasan PW15 sampai PW47 dipindah ke
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada.
-   PW01 sampai PW53 dan PW56 selesai; hasil setiap paket di
+   PW01 sampai PW54 dan PW56 selesai; hasil setiap paket di
    `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
-3. **Menunggu izin pemilik proyek:** PW54 (suite e2e penuh terhadap
-   backend `4b9e5f4`) dan PW55 (kirim PW53 dan PW56 ke produksi, sebaiknya
-   sesudah PW54).
+3. **Menunggu izin pemilik proyek:** PW55 (kirim PW53 dan PW56 ke
+   produksi).
 4. **Menunggu backend:** tidak ada. Langkah pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, petakan paket baru
    di `referensi/antrean-web.md`. Backend dijalankan dengan env inline

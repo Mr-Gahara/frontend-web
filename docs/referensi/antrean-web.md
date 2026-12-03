@@ -96,7 +96,7 @@ tetap `AR`, `B`, dan `P`.
 | PW51 | `inti/status.md` kembali di bawah sekitar 400 baris dan tiga hal tertinggal sinkron | Sekarang | Selesai | `3424d99` |
 | PW52 | `inti/backend.md` ringkas kembali dan pengecualian batas `inti/keputusan-rancangan.md` | Keputusan | Selesai | `d38d6eb` |
 | PW53 | Langkah sesudah tarik backend `4b9e5f4` dan pemetaan B391 sampai B394 | Sekarang | Selesai | `8cee9b6` |
-| PW54 | Suite e2e penuh terhadap backend `4b9e5f4` | Menunggu izin | Belum | - |
+| PW54 | Suite e2e penuh terhadap backend `4b9e5f4` | Menunggu izin | Selesai | `8a04bc6` |
 | PW55 | Kirim PW53 dan PW56 ke produksi | Menunggu izin | Belum | - |
 | PW56 | Nomor WhatsApp admin halaman Langganan (LG1a) | Keputusan | Selesai | `dec65e5` |
 
@@ -734,12 +734,14 @@ terhadap kode lama. Rincian di
 
 ### PW54: suite e2e penuh terhadap backend `4b9e5f4`
 
-Menunggu izin pemilik proyek. Suite penuh web sesudah PW53 terhadap
-backend lokal `4b9e5f4`, dengan perintah `--reporter=line,json`
-(`inti/pengujian.md`, Menjalankan layanan uji), termasuk spec ber-OTP.
-Yang dibuktikan: batas kategori beban (PW53), bentuk mapper jurnal stok
-di Jurnal Stok dan dashboard gudang (B392), dan galat 400 absensi
-serta izin cuti (B391) tanpa perubahan kode atau harapan spec.
+Selesai 3 Desember 2026 (`8a04bc6`, dokumen saja), atas izin pemilik
+proyek. Suite penuh web `9b26a9e` terhadap backend lokal `4b9e5f4`:
+e2e 879 lolos dan 2 dilewati bersyarat data dari 881 dalam 59,0 menit,
+tanpa gagal maupun flaky, termasuk spec ber-OTP; vitest 1391 lolos dari
+162 berkas. Batas kategori beban (PW53), tautan WhatsApp admin (PW56),
+mapper jurnal stok (B392), dan galat 400 absensi serta izin cuti (B391)
+terbukti tanpa perubahan kode atau harapan spec. Baseline utuh baru di
+`inti/pengujian.md`.
 
 ### PW55: kirim PW53 dan PW56 ke produksi
 
