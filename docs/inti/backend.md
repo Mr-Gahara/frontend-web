@@ -185,7 +185,12 @@ keberadaannya diperiksa lewat `getIndexes()`. Sejak 30 November 2026
 (backend AR64, R32) `main` adalah cabang rilis dan produksi: di-fast-forward
 ke `ridho` setelah CI hijau, dan VPS memakai `main`. Pemeriksaan maju-mundur
 cabang ikut memeriksa `origin/main` (`inti/status.md`, Antrean pekerjaan
-butir 4). Backend lokal `ridho` `4b9e5f4`, sama dengan `origin/main`, dipetakan
+butir 4). `main` yang maju belum berarti VPS sudah dirilis:
+sebelum menulis "backend produksi" di dokumen, baca commit yang berjalan
+lewat `ssh deploy@<host> 'cd /opt/pos-backend && git log --oneline -1'`
+(`deploy/README.md`). PW53 menulis produksi sudah `4b9e5f4`, padahal VPS
+masih `d4b8967`; terungkap saat PW55.
+Backend lokal `ridho` `4b9e5f4`, sama dengan `origin/main`, dipetakan
 3 Desember 2026 (PW53).
 Kronologi tarik 8 Oktober sampai 30 November 2026 ada di
 `arsip/catatan-putaran.md` (Kronologi tarik backend, dipindah 2 Desember
