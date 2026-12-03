@@ -97,7 +97,8 @@ tetap `AR`, `B`, dan `P`.
 | PW52 | `inti/backend.md` ringkas kembali dan pengecualian batas `inti/keputusan-rancangan.md` | Keputusan | Selesai | `d38d6eb` |
 | PW53 | Langkah sesudah tarik backend `4b9e5f4` dan pemetaan B391 sampai B394 | Sekarang | Selesai | `8cee9b6` |
 | PW54 | Suite e2e penuh terhadap backend `4b9e5f4` | Menunggu izin | Belum | - |
-| PW55 | Kirim PW53 ke produksi | Menunggu izin | Belum | - |
+| PW55 | Kirim PW53 dan PW56 ke produksi | Menunggu izin | Belum | - |
+| PW56 | Nomor WhatsApp admin halaman Langganan (LG1a) | Keputusan | Selesai | `dec65e5` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -740,13 +741,26 @@ Yang dibuktikan: batas kategori beban (PW53), bentuk mapper jurnal stok
 di Jurnal Stok dan dashboard gudang (B392), dan galat 400 absensi
 serta izin cuti (B391) tanpa perubahan kode atau harapan spec.
 
-### PW55: kirim PW53 ke produksi
+### PW55: kirim PW53 dan PW56 ke produksi
 
 Menunggu izin pemilik proyek. Backend produksi (`main` `4b9e5f4`) sudah
 menolak nama kategori beban 51 sampai 100 karakter, sedangkan web
-produksi `405efbe` masih menerimanya di form. Image web dibangun di
+produksi `405efbe` masih menerimanya di form; tombol Hubungi admin
+WhatsApp (PW56) juga belum ada di produksi. Image web dibangun di
 laptop dan dikirim lewat `deploy/kirimFrontend.sh` repo backend, seperti
 PW50 (`deploy/README.md`); sebaiknya sesudah PW54.
+
+### PW56: nomor WhatsApp admin halaman Langganan
+
+Selesai 3 Desember 2026 (`dec65e5`). Pemilik proyek memberikan nomor
+WhatsApp admin, sehingga penundaan LG1a berakhir: `NOMOR_WA_ADMIN` di
+`features/langganan/data.ts` terisi, dan tombol Hubungi admin membuka
+chat wa.me di tab baru. Nomornya sengaja tidak ditulis di dokumentasi
+mana pun (pemilik proyek). `tautanWhatsapp` mengganti awalan 0 menjadi
+62, sehingga nomor bertulis 0, 62, atau +62 mengarah ke chat yang sama
+(`modul/setup-akun.md`). Vitest 1391 lolos dari 162 berkas; spec
+`pengaturan/langganan` 6 lolos dari 6, dan skenario tautannya gagal
+terhadap kode lama.
 
 ## Perubahan backend tanpa pekerjaan web
 
@@ -803,7 +817,6 @@ Tidak masuk antrean sampai keadaannya berubah:
 - **Aplikasi kasir rilis**: tombol Buka aplikasi (`modul/setup-akun.md`).
 - **Struk dapur** (pasca-MVP): backend AR52 `Perlu diputuskan`, tujuh
   keputusan terbuka di `referensi/rencana-struk-dapur.md`.
-- **Nomor WhatsApp admin Langganan** (LG1a).
 - **Folder `tests/` ke repo privat**, dan `kontrak/route-backend.md`
   (Tetap) dibangkitkan ulang untuk route baru: keduanya hanya atas
   perintah pemilik proyek.

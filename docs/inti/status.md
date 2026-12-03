@@ -41,7 +41,12 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 3 Desember 2026, sesudah PW53)
+### Mulai di sini (keadaan akhir 3 Desember 2026, sesudah PW56)
+
+PW56 selesai (`dec65e5`): nomor WhatsApp admin halaman Langganan diisi
+(LG1a, nomornya sengaja tidak ditulis di dokumentasi), dan tombol
+Hubungi admin membuka chat wa.me. Vitest 1391 lolos dari 162 berkas,
+spec `pengaturan/langganan` 6 lolos dari 6.
 
 PW53 selesai (`8cee9b6`): backend `ridho` dan `main` maju dari `d4b8967`
 ke `4b9e5f4` (AR65 sampai AR73, B391 sampai B394). Nama kategori beban
@@ -49,8 +54,7 @@ paling panjang 50 karakter mengikuti B393 (`modul/keuangan.md`); B391,
 B392, dan B394 tanpa pekerjaan web. Butir 198 dan sisa butir 74
 `Selesai`, sehingga tidak ada laporan backend terbuka. Vitest 1389 lolos
 dari 162 berkas, spec `pengaturan/kategori-beban` 4 lolos dari 4.
-Berikutnya PW54 (suite penuh) dan PW55 (kirim ke produksi), keduanya
-menunggu izin pemilik proyek.
+Berikutnya PW54 (suite penuh) dan PW55 (kirim ke produksi).
 
 PW52 selesai (`d38d6eb`, dokumen saja): kronologi tarik backend dipindah
 dari `inti/backend.md` ke `arsip/catatan-putaran.md`, dan
@@ -93,21 +97,21 @@ Dikirim ke produksi di PW50.
 Produksi di VPS, di bawah), memuat sampai PW49.
 Backend `ridho` lokal `4b9e5f4` sejak 3 Desember 2026, sama dengan
 `origin/ridho` dan `origin/main` (cabang rilis, backend AR64). Vitest
-1389 lolos dari 162 berkas (PW53). Produksi web belum memuat PW53
-(PW55). Ringkasan PW15 sampai PW47 dipindah ke
+1391 lolos dari 162 berkas (PW56). Produksi web belum memuat PW53 dan
+PW56 (PW55). Ringkasan PW15 sampai PW47 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW55`, satu paket per sesi lewat
+`PW01` sampai `PW56`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada.
-   PW01 sampai PW53 selesai; hasil setiap paket di
+   PW01 sampai PW53 dan PW56 selesai; hasil setiap paket di
    `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
 3. **Menunggu izin pemilik proyek:** PW54 (suite e2e penuh terhadap
-   backend `4b9e5f4`) dan PW55 (kirim PW53 ke produksi, sebaiknya
+   backend `4b9e5f4`) dan PW55 (kirim PW53 dan PW56 ke produksi, sebaiknya
    sesudah PW54).
 4. **Menunggu backend:** tidak ada. Langkah pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, petakan paket baru
@@ -121,9 +125,7 @@ Backend `ridho` lokal `4b9e5f4` sejak 3 Desember 2026, sama dengan
 5. **Ditunda sampai keadaan tertentu:** multi-outlet (jurnal stok,
    Kirim Barang, beban per lokasi, cakupan penjualan; bagian Utang kecil
    di bawah), aplikasi kasir rilis (tombol Buka aplikasi,
-   `modul/setup-akun.md`), dan pasca-MVP (struk dapur). Nomor WhatsApp
-   admin halaman Langganan ditunda (LG1a, 26 November 2026;
-   `NOMOR_WA_ADMIN` kosong di `features/langganan/data.ts`). Foto profil
+   `modul/setup-akun.md`), dan pasca-MVP (struk dapur). Foto profil
    tidak dipakai (PF9a, 26 November 2026).
 
 Riwayat keadaan sebelum 24 November 2026 ada di

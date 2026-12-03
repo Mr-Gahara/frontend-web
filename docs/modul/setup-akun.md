@@ -82,10 +82,12 @@ Basic, Advanced, dan Full.
 
 Diputuskan pemilik proyek pada 3 November 2026.
 
-- **LG1a: kontak admin lewat WhatsApp.** Nomornya belum ditetapkan;
-  selama `NOMOR_WA_ADMIN` kosong, halaman menampilkan teks tanpa tautan,
-  bukan tautan palsu. Penetapan nomornya ditunda (pemilik proyek,
-  26 November 2026).
+- **LG1a: kontak admin lewat WhatsApp.** Selama `NOMOR_WA_ADMIN`
+  kosong, halaman menampilkan teks tanpa tautan, bukan tautan palsu.
+  Penetapan nomornya sempat ditunda (pemilik proyek, 26 November 2026);
+  nomornya diisi 3 Desember 2026 (PW56, `dec65e5`) dan sengaja tidak
+  ditulis di dokumentasi (pemilik proyek). Tombol Hubungi admin membuka
+  wa.me di tab baru; awalan 0 nomor diganti 62 oleh `tautanWhatsapp`.
 - **LG2a: hanya Owner, di menu Pengaturan.** Backend belum punya
   permission langganan, sehingga kartu dan halamannya dibatasi lewat role
   (`bolehLihatLangganan`), sebagai pengecualian dari gerbang berbasis
@@ -634,9 +636,6 @@ Diperbarui dari `nizar` `4759208` pada 4 November 2026:
 
 ## Utang terbuka
 
-- Nomor WhatsApp admin ditunda (LG1a; pemilik proyek, 26 November 2026);
-  `NOMOR_WA_ADMIN` di `features/langganan/data.ts` tetap kosong sampai
-  nomornya diberikan.
 - Ajis diminta mendaftar layar aplikasi yang menyentuh pembuatan toko,
   pendaftaran Owner, dan `requireSetup`.
 - Tombol "Buka aplikasi" di halaman setup selesai belum ada, karena
