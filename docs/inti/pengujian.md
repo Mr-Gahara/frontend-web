@@ -12,23 +12,19 @@ riwayat baseline dan utang yang lunas di `arsip/riwayat-pengujian.md`.
 
 ## Baseline
 
-**Suite penuh 2 Desember 2026 malam, utuh** (web `9db9796`, backend
-`ridho` lokal `d4b8967`, pukul 17.19 sampai 18.21 WIB, PW46, dengan
-charger tersambung dan `systemd-inhibit`): e2e 877 lolos, 2 dilewati,
-dan 1 gagal dari 880 dalam 61,2 menit, tanpa flaky; termasuk spec
-ber-OTP. Vitest 1388 lolos dari 162 berkas pada kode yang sama (PW49,
-`76af571`; `9db9796` hanya dokumen). Baseline utuh baru sesudah PW43,
-PW48, dan PW49, menggantikan PW41. Kedua yang dilewati bersyarat data,
+**Suite penuh 3 Desember 2026 pagi, utuh** (web `9b26a9e`, backend
+`ridho` lokal `4b9e5f4`, pukul 10.42 sampai 11.41 WIB, PW54, dengan
+charger tersambung dan `systemd-inhibit`): e2e 879 lolos dan 2 dilewati
+dari 881 dalam 59,0 menit, tanpa gagal maupun flaky; termasuk spec
+ber-OTP. Vitest 1391 lolos dari 162 berkas pada kode yang sama (PW56,
+`dec65e5`; `9b26a9e` hanya dokumen). Baseline utuh baru sesudah PW53
+dan PW56, menggantikan PW46, dan yang pertama terhadap backend
+`4b9e5f4` (B391 sampai B394). Kedua yang dilewati bersyarat data,
 teridentifikasi dari laporan JSON: periode jurnal stok
 (`inventaris/jurnalStok/lihat-jurnal-stok`, sebelum tanggal 8) dan
 Terima Barang gudang di `tampilan/tautan-nomor-daftar`
-(`referensi/utang-pengujian.md`). Yang gagal `admin/kelola-akun` "ubah:
-hanya field yang berubah terkirim", habis waktu 120 detik di langkah
-BT2a sebagai skenario ke-9 suite; tidak tereproduksi (sendirian 1 dari 1,
-`--repeat-each 4` 16 dari 16, dev server dingin 4 dari 4), dicatat di
-`arsip/riwayat-pengujian.md` (Kejadian sesekali yang tidak berulang).
-Memori tersedia turun ke sekitar 2,6 GB di akhir run (dev server sekitar
-8,5 GB), tanpa terputus. Tidak ada perubahan kode atau harapan spec.
+(`referensi/utang-pengujian.md`). Tidak ada perubahan kode atau harapan
+spec.
 
 Baseline 16 dan 17 November 2026, dari penyesuaian backend `4a19be8`
 sampai suite penuh per penyesuaian backend `3570bd4`, dan baseline
@@ -44,8 +40,9 @@ suite penuh 27 November 2026 pada 28 November 2026, suite penuh
 28 November 2026 sore pada 30 November 2026, dan suite penuh
 30 November 2026 malam pada 2 Desember 2026, dan suite penuh
 2 Desember 2026 siang (PW41) serta sore (PW44, terputus) pada hari yang
-sama; yang tersisa di atas hanya suite penuh terbaru, yang juga run
-utuh terakhir.
+sama, dan suite penuh utuh 2 Desember 2026 malam (PW46) pada
+3 Desember 2026; yang tersisa di atas hanya suite penuh terbaru, yang
+juga run utuh terakhir.
 
 ## Kredensial uji
 
