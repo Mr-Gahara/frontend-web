@@ -85,10 +85,15 @@ test.describe("Langganan", () => {
     await expect(kartuPlan(page, "Pro").getByRole("img", { name: "Tidak termasuk" })).toHaveCount(0);
   });
 
-  test("tanpa nomor WhatsApp admin, kontak tampil sebagai teks tanpa tautan", async ({ page }) => {
+  test("Hubungi admin membuka chat WhatsApp admin di tab baru (LG1a)", async ({ page }) => {
     await page.goto(URL_LANGGANAN);
-    await expect(page.getByText("Hubungi admin Tachyon untuk naik plan atau perpanjang.")).toBeVisible();
-    await expect(page.locator('a[href^="https://wa.me"]')).toHaveCount(0);
+    const tautan = page.getByRole("link", { name: "Hubungi admin" });
+    await expect(tautan).toBeVisible();
+    const href = (await tautan.getAttribute("href")) ?? "";
+    expect(href).toMatch(/^https:\/\/wa\.me\/62895383394352\?text=/);
+    expect(decodeURIComponent(href.split("text=")[1])).toContain("Halo admin Tachyon");
+    await expect(tautan).toHaveAttribute("target", "_blank");
+    await expect(page.getByText("Hubungi admin Tachyon untuk naik plan atau perpanjang.")).toHaveCount(0);
   });
 
   test("di layar HP halaman tidak melebar; riwayat tampil sebagai kartu berlabel (CV22a)", async ({ page }) => {

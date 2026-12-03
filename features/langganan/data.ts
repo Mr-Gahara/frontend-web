@@ -48,16 +48,21 @@ export const DAFTAR_PLAN: readonly InfoPlan[] = [
 ];
 
 /**
- * Nomor WhatsApp admin, format internasional tanpa tanda plus. Kosong sampai
- * ditetapkan pemilik proyek; selama kosong, halaman menampilkan teks tanpa
- * tautan, bukan tautan palsu.
+ * Nomor WhatsApp admin (LG1a, diisi pemilik proyek 3 Desember 2026),
+ * ditulis format internasional tanpa tanda plus seperti yang diminta wa.me.
+ * Bila dikosongkan, halaman menampilkan teks tanpa tautan, bukan tautan palsu.
  */
-export const NOMOR_WA_ADMIN = "";
+export const NOMOR_WA_ADMIN = "62895383394352";
 
-/** Tautan wa.me dengan pesan pembuka, atau null bila nomor belum diisi. */
+/**
+ * Tautan wa.me dengan pesan pembuka, atau null bila nomor belum diisi. Nomor
+ * boleh ditulis +62, 62, atau 0 di depan; awalan 0 nomor Indonesia diganti
+ * 62, karena wa.me hanya menerima nomor berkode negara.
+ */
 export function tautanWhatsapp(nomor: string, namaToko: string, namaPlan: string): string | null {
-  const angka = nomor.replace(/\D/g, "");
-  if (!angka) return null;
+  const digit = nomor.replace(/\D/g, "");
+  if (!digit) return null;
+  const angka = digit.startsWith("0") ? "62" + digit.slice(1) : digit;
   const pesan = `Halo admin Tachyon, saya ingin naik plan atau memperpanjang langganan toko ${
     namaToko || "saya"
   } (plan ${namaPlan}).`;

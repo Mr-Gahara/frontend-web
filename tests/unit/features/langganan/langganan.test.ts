@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   DAFTAR_PLAN,
+  NOMOR_WA_ADMIN,
   persenTerpakai,
   ringkasLangganan,
   sisaHari,
@@ -42,6 +43,15 @@ describe("tautanWhatsapp", () => {
     const t = tautanWhatsapp("+62 812-3456", "Kopi Senja", "Basic");
     expect(t).toMatch(/^https:\/\/wa\.me\/628123456\?text=/);
     expect(decodeURIComponent(t!.split("text=")[1])).toContain("toko Kopi Senja (plan Basic)");
+  });
+  it("awalan 0, 62, dan +62 mengarah ke nomor yang sama (LG1a)", () => {
+    for (const nomor of ["0895383394352", "62895383394352", "+62 895-3833-94352"]) {
+      expect(tautanWhatsapp(nomor, "Kopi Senja", "Basic")).toMatch(/^https:\/\/wa\.me\/62895383394352\?text=/);
+    }
+  });
+  it("nomor admin terisi, sehingga halaman memakai tautan, bukan teks", () => {
+    expect(NOMOR_WA_ADMIN).toBe("62895383394352");
+    expect(tautanWhatsapp(NOMOR_WA_ADMIN, "", "Pro")).toMatch(/^https:\/\/wa\.me\/62895383394352\?text=/);
   });
 });
 
