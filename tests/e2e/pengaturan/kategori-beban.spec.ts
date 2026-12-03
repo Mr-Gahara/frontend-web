@@ -124,6 +124,49 @@ test.describe("kategori beban", () => {
     await expect(dialog.getByRole("alert")).toHaveText(pesan);
   });
 
+  test("nama lebih dari 50 karakter ditahan form, dan tepat 50 tersimpan (B393)", async ({ page }) => {
+    const auth = await bukaDenganAuth(page, URL_KATEGORI);
+    const nama50 = ("E2E KB Uji " + unik() + " ").padEnd(50, "x");
+    const nama51 = nama50 + "x";
+    expect(nama50).toHaveLength(50);
+    let id: string | undefined;
+
+    try {
+      // Batas form harus sama dengan backend: nama 51 karakter ditolak server
+      // sendiri, sehingga form yang menahannya tidak lebih ketat dari kontrak.
+      const server = await api(page, auth, "POST", "/kategoribeban", { namaKategori: nama51 });
+      expect(server.status, "backend menolak 51 karakter: " + server.pesan).toBe(400);
+
+      let kirimPost = 0;
+      page.on("request", (r) => {
+        if (r.method() === "POST" && POLA_DAFTAR.test(r.url())) kirimPost += 1;
+      });
+      await page.getByRole("button", { name: "Tambah Kategori" }).click();
+      const dialog = page.getByRole("dialog");
+      const isian = dialog.getByLabel("Nama Kategori");
+      await isian.fill(nama51);
+      await dialog.getByRole("button", { name: "Simpan" }).click();
+      await expect(dialog.getByText("Nama kategori maksimal 50 karakter.")).toBeVisible();
+      expect(kirimPost, "form tidak mengirim nama 51 karakter").toBe(0);
+
+      await isian.fill(nama50);
+      const tBuat = page.waitForResponse(
+        (r) => r.request().method() === "POST" && POLA_DAFTAR.test(r.url()),
+      );
+      await dialog.getByRole("button", { name: "Simpan" }).click();
+      const buat = await tBuat;
+      expect(buat.status(), "POST /kategoribeban 50 karakter").toBe(201);
+      id = idDari(((await buat.json()) as { data: Kategori }).data);
+      await expect(dialog).toBeHidden();
+      await expect(await cariBaris(page, nama50)).toHaveCount(1);
+    } finally {
+      if (id) {
+        const hapus = await api(page, auth, "DELETE", "/kategoribeban/" + id);
+        expect.soft(hapus.status, "hapus kategori uji: " + hapus.pesan).toBe(200);
+      }
+    }
+  });
+
   test("kategori yang dipakai beban ditolak dihapus (409), dan dialog bertahan", async ({ page }) => {
     const auth = await bukaDenganAuth(page, URL_KATEGORI);
     const idFixture = await pastikanFixture(page, auth);

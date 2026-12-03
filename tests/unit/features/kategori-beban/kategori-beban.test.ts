@@ -9,9 +9,18 @@ describe("skemaKategoriBeban", () => {
     expect(hasil.data?.namaKategori).toBe("Listrik");
   });
 
-  it("menolak nama kosong dan lebih dari 100 karakter", () => {
+  it("menolak nama kosong dan lebih dari 50 karakter (B393)", () => {
     expect(skemaKategoriBeban.safeParse({ namaKategori: "   " }).success).toBe(false);
-    expect(skemaKategoriBeban.safeParse({ namaKategori: "a".repeat(101) }).success).toBe(false);
+    const lebih = skemaKategoriBeban.safeParse({ namaKategori: "a".repeat(51) });
+    expect(lebih.success).toBe(false);
+    expect(lebih.error?.issues[0]?.message).toBe("Nama kategori maksimal 50 karakter.");
+  });
+
+  it("menerima tepat 50 karakter, dihitung sesudah dipangkas seperti backend", () => {
+    expect(skemaKategoriBeban.safeParse({ namaKategori: "a".repeat(50) }).success).toBe(true);
+    const berspasi = skemaKategoriBeban.safeParse({ namaKategori: "  " + "a".repeat(50) + "  " });
+    expect(berspasi.success).toBe(true);
+    expect(berspasi.data?.namaKategori).toHaveLength(50);
   });
 });
 
