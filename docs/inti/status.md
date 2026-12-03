@@ -41,12 +41,20 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 3 Desember 2026, sesudah PW54)
+### Mulai di sini (keadaan akhir 3 Desember 2026, sesudah PW55)
+
+PW55 selesai (`7089d2d`): PW53 dan PW56 dikirim ke produksi atas izin
+pemilik proyek, image web `3d06c8f` (kode sama dengan `dec65e5`, yang
+dibuktikan suite penuh PW54); container frontend sehat, keempat URL
+verifikasi `deploy/README.md` sesuai, dan bundel produksi memuat batas
+50 karakter kategori beban dan tautan WhatsApp admin. Backend di VPS
+masih `d4b8967` (Produksi di VPS, di bawah). Antrean tidak punya paket
+Belum.
 
 PW54 selesai (`8a04bc6`, dokumen saja): suite penuh utuh terhadap backend
 `4b9e5f4`, web `9b26a9e`, 879 lolos dan 2 dilewati bersyarat data dari
 881 dalam 59,0 menit, tanpa gagal maupun flaky (Baseline
-`inti/pengujian.md`). Berikutnya PW55 (kirim PW53 dan PW56 ke produksi).
+`inti/pengujian.md`).
 
 PW56 selesai (`dec65e5`): nomor WhatsApp admin halaman Langganan diisi
 (LG1a, nomornya sengaja tidak ditulis di dokumentasi), dan tombol
@@ -98,12 +106,11 @@ lolos dan gagal terhadap kode lama, spec terdampak 116 lolos dari 116.
 Dikirim ke produksi di PW50.
 
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
-30 November 2026; image web `405efbe` sejak 2 Desember 2026 (PW50,
-Produksi di VPS, di bawah), memuat sampai PW49.
+30 November 2026; image web `3d06c8f` sejak 3 Desember 2026 (PW55,
+Produksi di VPS, di bawah), memuat sampai PW56.
 Backend `ridho` lokal `4b9e5f4` sejak 3 Desember 2026, sama dengan
 `origin/ridho` dan `origin/main` (cabang rilis, backend AR64). Vitest
-1391 lolos dari 162 berkas (PW56). Produksi web belum memuat PW53 dan
-PW56 (PW55). Ringkasan PW15 sampai PW47 dipindah ke
+1391 lolos dari 162 berkas (PW56). Ringkasan PW15 sampai PW47 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
@@ -112,11 +119,10 @@ PW56 (PW55). Ringkasan PW15 sampai PW47 dipindah ke
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada.
-   PW01 sampai PW54 dan PW56 selesai; hasil setiap paket di
+   PW01 sampai PW56 selesai; hasil setiap paket di
    `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
-3. **Menunggu izin pemilik proyek:** PW55 (kirim PW53 dan PW56 ke
-   produksi).
+3. **Menunggu izin pemilik proyek:** tidak ada.
 4. **Menunggu backend:** tidak ada. Langkah pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, petakan paket baru
    di `referensi/antrean-web.md`. Backend dijalankan dengan env inline
@@ -213,8 +219,11 @@ B390), API aplikasi di `https://api.tachyonpos.com`. Frontend berjalan
 sebagai container di VPS yang sama, di belakang Caddy backend, dengan
 image yang dibangun di laptop dan dikirim lewat `deploy/kirimFrontend.sh`
 repo backend; VPS tidak pernah membangunnya. Commit web di produksi:
-`405efbe` (PW50, 2 Desember 2026; sebelumnya `25069f8` dari PW47,
-tersimpan sebagai `pos-frontend:sebelum-202612021836` untuk rollback).
+`3d06c8f` (PW55, 3 Desember 2026, kode sama dengan `dec65e5`;
+sebelumnya `405efbe` dari PW50, tersimpan sebagai
+`pos-frontend:sebelum-202612031144` untuk rollback). Backend di VPS
+per 3 Desember 2026 masih `d4b8967`, walau `main` sudah `4b9e5f4`;
+rilis backend dikerjakan dari repo backend.
 Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
 backend (`deploy/RUNBOOK.md`).
 

@@ -97,7 +97,7 @@ tetap `AR`, `B`, dan `P`.
 | PW52 | `inti/backend.md` ringkas kembali dan pengecualian batas `inti/keputusan-rancangan.md` | Keputusan | Selesai | `d38d6eb` |
 | PW53 | Langkah sesudah tarik backend `4b9e5f4` dan pemetaan B391 sampai B394 | Sekarang | Selesai | `8cee9b6` |
 | PW54 | Suite e2e penuh terhadap backend `4b9e5f4` | Menunggu izin | Selesai | `8a04bc6` |
-| PW55 | Kirim PW53 dan PW56 ke produksi | Menunggu izin | Belum | - |
+| PW55 | Kirim PW53 dan PW56 ke produksi | Menunggu izin | Selesai | `7089d2d` |
 | PW56 | Nomor WhatsApp admin halaman Langganan (LG1a) | Keputusan | Selesai | `dec65e5` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
@@ -745,12 +745,19 @@ terbukti tanpa perubahan kode atau harapan spec. Baseline utuh baru di
 
 ### PW55: kirim PW53 dan PW56 ke produksi
 
-Menunggu izin pemilik proyek. Backend produksi (`main` `4b9e5f4`) sudah
-menolak nama kategori beban 51 sampai 100 karakter, sedangkan web
-produksi `405efbe` masih menerimanya di form; tombol Hubungi admin
-WhatsApp (PW56) juga belum ada di produksi. Image web dibangun di
-laptop dan dikirim lewat `deploy/kirimFrontend.sh` repo backend, seperti
-PW50 (`deploy/README.md`); sebaiknya sesudah PW54.
+Selesai 3 Desember 2026, atas izin pemilik proyek: image
+`pos-frontend:3d06c8f` (kode sama dengan `dec65e5`, yang dibuktikan
+suite penuh PW54) dibangun di laptop, dikirim lewat
+`deploy/kirimFrontend.sh` repo backend (tidak diubah), dan container
+frontend dinyalakan ulang dalam keadaan sehat. Keempat URL verifikasi
+`deploy/README.md` sesuai, dan bundel produksi memuat "Nama kategori
+maksimal 50 karakter." serta tautan wa.me admin. Rollback lewat tag
+`pos-frontend:sebelum-202612031144` (`405efbe`). Koreksi atas rincian
+sebelumnya: backend di VPS masih `d4b8967`, bukan `4b9e5f4`; `main`
+sudah `4b9e5f4` tetapi belum dirilis ke VPS, sehingga B391 sampai B394
+belum berlaku di produksi. Web `3d06c8f` cocok dengan keduanya: batas 50
+hanya lebih ketat, dan normalisasi `_id` tetap menangani jurnal stok
+tanpa mapper.
 
 ### PW56: nomor WhatsApp admin halaman Langganan
 
