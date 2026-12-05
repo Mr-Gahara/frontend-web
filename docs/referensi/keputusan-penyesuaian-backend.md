@@ -1343,7 +1343,8 @@ lokal sudah berada di `ad0379a` saat PW57 dimulai.
   pemanggil (`req.sesiKasir`, `pembayaranService.update`), bukan sesi
   yang tersimpan di pembayaran, sehingga pembatalan dari web tidak pernah
   dijawab 409 ini. `ApiError` sudah membawa `code` (`lib/apiClient.ts`).
-- **Produksi**: menurut W1 backend, VPS menjalankan `d96b005` sejak
-  4 Desember 2026 (AR74, AR78, AR79, AR80, AR87). Tidak dicek langsung
-  dari VPS di PW57, karena SSH ditolak izin sesi; diperiksa saat paket
-  kirim berikutnya (`inti/backend.md`, Pemilik modul backend).
+- **Produksi**: VPS menjalankan `d96b005` sejak 4 Desember 2026 (AR74,
+  AR78, AR79, AR80, AR87), sesuai W1 backend. Dicek 5 Desember 2026 lewat
+  `git log --oneline -1` di `/opt/pos-backend`, dijalankan pemilik proyek
+  karena SSH dari sesi Claude Code ditolak izin (`inti/backend.md`,
+  Pemilik modul backend).

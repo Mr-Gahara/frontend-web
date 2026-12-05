@@ -232,9 +232,9 @@ repo backend; VPS tidak pernah membangunnya. Commit web di produksi:
 `3d06c8f` (PW55, 3 Desember 2026, kode sama dengan `dec65e5`;
 sebelumnya `405efbe` dari PW50, tersimpan sebagai
 `pos-frontend:sebelum-202612031144` untuk rollback). Backend di VPS
-per 3 Desember 2026 masih `d4b8967` (dicek PW55); menurut catatan
-backend `docs/klien/web.md` W1, sejak 4 Desember 2026 `d96b005` (belum
-dicek langsung dari VPS, PW57). `main` kini `ad0379a`; commit sesudah
+per 3 Desember 2026 masih `d4b8967` (dicek PW55), dan sejak 4 Desember
+2026 `d96b005` (catatan backend `docs/klien/web.md` W1, dicek dari VPS
+5 Desember 2026, PW57). `main` kini `ad0379a`; commit sesudah
 `d96b005` hanya dokumen. Rilis backend dikerjakan dari repo backend.
 Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
 backend (`deploy/RUNBOOK.md`).

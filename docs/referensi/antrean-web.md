@@ -787,10 +787,10 @@ atau index baru. B395 dan B396 tanpa pekerjaan web (tabel di bawah);
 AR76 hanya refactor jadwal shift tanpa perubahan API. Backend kini
 menulis catatan khusus web di `docs/klien/web.md` (AR86): W1 dan W2
 dicatat di dokumen, W3 dan W4 (komentar basi detail stock adjustment
-dan spec hapus tarif) dibetulkan di `005b06e`. Menurut W1, backend
-produksi `d96b005`; tidak dicek langsung dari VPS karena SSH ditolak
-izin di sesi ini. Vitest 1391 lolos dari 162 berkas; e2e tidak
-dijalankan karena kode hanya berubah komentar. Rincian di
+dan spec hapus tarif) dibetulkan di `005b06e`. Backend produksi
+`d96b005` sesuai W1, dicek dari VPS lewat SSH yang dijalankan pemilik
+proyek (SSH dari sesi Claude Code ditolak izin). Vitest 1391 lolos dari
+162 berkas; e2e tidak dijalankan karena kode hanya berubah komentar. Rincian di
 `referensi/keputusan-penyesuaian-backend.md` (`ad0379a`).
 
 ### PW58: suite e2e penuh terhadap backend `ad0379a`
