@@ -103,7 +103,7 @@ tetap `AR`, `B`, dan `P`.
 | PW55 | Kirim PW53 dan PW56 ke produksi | Menunggu izin | Selesai | `7089d2d` |
 | PW56 | Nomor WhatsApp admin halaman Langganan (LG1a) | Keputusan | Selesai | `dec65e5` |
 | PW57 | Langkah sesudah tarik backend `ad0379a`, pemetaan B395 dan B396, komentar basi W3 dan W4 | Sekarang | Selesai | `005b06e` |
-| PW58 | Suite e2e penuh terhadap backend `ad0379a` | Menunggu izin | Belum | |
+| PW58 | Suite e2e penuh terhadap backend `ad0379a` | Menunggu izin | Selesai | `8674c30` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -128,7 +128,7 @@ produksi) atas izin pemilik proyek; selesai. PW51 dari laporan sisa
 2 Desember 2026 sesudah PW50, dokumen saja; selesai. PW52 dari laporan
 sisa sesudah PW51, dokumen saja lewat dialog keputusan. PW57 dari
 laporan sisa 5 Desember 2026 (backend maju ke `ad0379a`); selesai.
-PW58 hanya atas izin pemilik proyek.
+PW58 atas izin pemilik proyek; selesai.
 
 ## Rincian paket
 
@@ -795,9 +795,14 @@ proyek (SSH dari sesi Claude Code ditolak izin). Vitest 1391 lolos dari
 
 ### PW58: suite e2e penuh terhadap backend `ad0379a`
 
-Menunggu izin pemilik proyek. Perubahan backend yang diuji sedikit:
-`code` di galat 409 sesi kasir lewat `errorHandler` dan refactor
-`jadwalShiftService`. Baseline terakhir PW54 terhadap `4b9e5f4`.
+Selesai 5 Desember 2026 (`8674c30`, dokumen saja), atas izin pemilik
+proyek. Suite penuh web `dcd8cf6` (kode sama dengan `005b06e`) terhadap
+backend lokal `ad0379a`: e2e 879 lolos dan 2 dilewati bersyarat data dari
+881 dalam 60,2 menit, tanpa gagal maupun flaky, termasuk spec ber-OTP;
+vitest 1391 lolos dari 162 berkas. Kode 409 `SESI_KASIR_DITUTUP` (B396)
+dan refactor `jadwalShiftService` (AR76) tidak mengubah hasil, tanpa
+perubahan kode atau harapan spec. Baseline utuh baru di
+`inti/pengujian.md`.
 
 ## Perubahan backend tanpa pekerjaan web
 

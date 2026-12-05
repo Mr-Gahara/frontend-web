@@ -41,7 +41,12 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 5 Desember 2026, sesudah PW57)
+### Mulai di sini (keadaan akhir 5 Desember 2026, sesudah PW58)
+
+PW58 selesai (`8674c30`, dokumen saja): suite penuh utuh terhadap backend
+`ad0379a`, web `dcd8cf6`, 879 lolos dan 2 dilewati bersyarat data dari
+881 dalam 60,2 menit, tanpa gagal maupun flaky (Baseline
+`inti/pengujian.md`). Antrean tidak punya paket Belum.
 
 PW57 selesai (`005b06e`): backend `ridho` dan `main` maju 16 commit dari
 `4b9e5f4` ke `ad0379a` (AR74 sampai AR94). B395 (Caddy mengulang
@@ -49,8 +54,7 @@ sambungan sampai 10 detik) dan B396 (`code: "SESI_KASIR_DITUTUP"` di 409
 sesi kasir) tanpa pekerjaan web; tidak ada seed, migrasi, atau index
 baru. Backend kini menulis catatan khusus web di `docs/klien/web.md`
 (AR86); W3 dan W4 di sana, dua komentar basi di kode web, dibetulkan.
-Vitest 1391 lolos dari 162 berkas. Berikutnya PW58 (suite penuh terhadap
-`ad0379a`), hanya atas izin pemilik proyek.
+Vitest 1391 lolos dari 162 berkas. PW58 (suite penuh) menyusul.
 
 PW55 selesai (`7089d2d`): PW53 dan PW56 dikirim ke produksi atas izin
 pemilik proyek, image web `3d06c8f` (kode sama dengan `dec65e5`, yang
@@ -61,8 +65,8 @@ saat itu masih `d4b8967` (Produksi di VPS, di bawah).
 
 PW54 selesai (`8a04bc6`, dokumen saja): suite penuh utuh terhadap backend
 `4b9e5f4`, web `9b26a9e`, 879 lolos dan 2 dilewati bersyarat data dari
-881 dalam 59,0 menit, tanpa gagal maupun flaky (Baseline
-`inti/pengujian.md`).
+881 dalam 59,0 menit, tanpa gagal maupun flaky (kini di
+`arsip/riwayat-pengujian.md`, Riwayat baseline).
 
 PW56 selesai (`dec65e5`): nomor WhatsApp admin halaman Langganan diisi
 (LG1a, nomornya sengaja tidak ditulis di dokumentasi), dan tombol
@@ -96,8 +100,9 @@ PW46 selesai (`51859ee`): suite penuh utuh 2 Desember 2026 malam
 terhadap web `9db9796` dan backend `d4b8967`, 877 lolos, 2 dilewati
 bersyarat data, dan 1 gagal dari 880 dalam 61,2 menit; yang gagal
 (`admin/kelola-akun`, habis waktu di langkah BT2a) tidak tereproduksi
-dan dicatat sebagai kejadian sesekali (Baseline `inti/pengujian.md`).
-Baseline utuh baru, memuat PW43, PW48, dan PW49.
+dan dicatat sebagai kejadian sesekali (kini di
+`arsip/riwayat-pengujian.md`, Riwayat baseline). Baseline utuh saat itu,
+memuat PW43, PW48, dan PW49.
 
 PW49 selesai (`76af571`): tombol Pindah Dana dan Tambah Akun di Akun Kas
 & Bank tidak lagi meluber mulai 640 px (temuan pemilik proyek di
@@ -118,8 +123,8 @@ Dikirim ke produksi di PW50.
 Produksi di VPS, di bawah), memuat sampai PW56.
 Backend `ridho` lokal `ad0379a` sejak 5 Desember 2026, sama dengan
 `origin/ridho` dan `origin/main` (cabang rilis, backend AR64). Vitest
-1391 lolos dari 162 berkas (PW57). Ringkasan PW15 sampai PW47 dipindah ke
-`arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
+1391 lolos dari 162 berkas (PW57, diulang PW58). Ringkasan PW15 sampai
+PW47 dipindah ke `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
@@ -127,11 +132,11 @@ Backend `ridho` lokal `ad0379a` sejak 5 Desember 2026, sama dengan
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada.
-   PW01 sampai PW57 selesai; hasil setiap paket di
+   PW01 sampai PW58 selesai; hasil setiap paket di
    `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
-3. **Menunggu izin pemilik proyek:** PW58, suite e2e penuh terhadap
-   backend `ad0379a`.
+3. **Menunggu izin pemilik proyek:** tidak ada. Suite penuh berikutnya
+   menyusul perubahan kode atau backend berikutnya.
 4. **Menunggu backend:** tidak ada. Langkah pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu
