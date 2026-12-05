@@ -71,8 +71,10 @@ export default function HalamanDetailStockAdjustment({ ruang }: Props) {
   // Stok outlet dan gudang tidak dicampur di tampilan mana pun (keputusan
   // pemilik proyek, 22 September 2026). Detail diambil per id tanpa melihat
   // tipe lokasi, sehingga id milik ruang lain yang dibuka lewat URL ditolak di
-  // sini. Ini penjaga tampilan, bukan pengaman akses: backend belum membatasi
-  // stock adjustment per ruang (dilaporkan ke tim backend). Lokasi yang
+  // sini. Ini penjaga tampilan, bukan pengaman akses: backend menjawab 403
+  // detail ruang lain hanya bagi pemegang izin satu ruang
+  // (`read-stock-adjustment-outlet` atau `-gudang`, B81, R17), sedangkan
+  // pemegang `read-stock-adjustment` dan Owner menerima keduanya. Lokasi yang
   // tipenya tidak diketahui tetap ditampilkan.
   const tipeLokasi = adjustment.lokasi?.tipe;
   if (tipeLokasi && tipeLokasi !== TIPE_LOKASI_RUANG[ruang]) {

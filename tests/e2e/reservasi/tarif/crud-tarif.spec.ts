@@ -268,7 +268,7 @@ test.describe("E2E — Tarif › Halaman Daftar", () => {
       await tHapus;
       await page.unroute(POLA_SATU);
       // Tarif terhapus di backend apa pun status DELETE-nya; status yang benar
-      // diuji di skenario "hapus berhasil" (fixme, menunggu backend).
+      // diuji di skenario "hapus berhasil" di bawah.
       expect((await bacaTarif(page, auth, t.id)).status).toBe(404);
     } finally {
       await hapusLewatApi(page, auth, "/tarif", t?.id);
