@@ -1314,3 +1314,36 @@ lokal sudah berada di `4b9e5f4` saat PW53 dimulai.
   panjang ditahan form saat namanya diganti, sama dengan penolakan
   backend (`8cee9b6`, `modul/keuangan.md`).
 - **B394** (AR73): `daftarTenant` di profil akun; tanpa pekerjaan web.
+
+## Penyesuaian backend `ridho` `ad0379a`
+
+Langkah sesudah tarik dikerjakan 5 Desember 2026 (PW57,
+`referensi/antrean-web.md`). Backend `ridho` dan `main` maju 16 commit di
+atas `4b9e5f4` ke `ad0379a` (3 sampai 5 Desember 2026, AR74 sampai AR94,
+B395 dan B396); `nizar` dan `yoga` tidak punya commit di luarnya. Backend
+lokal sudah berada di `ad0379a` saat PW57 dimulai.
+
+- **Permission, migrasi, dan index**: `seeds/`, `migrations/`, dan
+  `models/` tidak disentuh, sehingga basis data lokal tidak disiapkan
+  ulang. Kode sumber yang berubah: `config/constants.js`
+  (`KODE_GALAT_KLIEN`), `middleware/errorHandler.js`,
+  `services/penjualanService.js`, `services/pembayaranService.js`,
+  `services/jadwalShiftService.js` (AR76, `require` izin cuti tanpa
+  cadangan mati; query sama), dan `deploy/Caddyfile`.
+- **Catatan backend untuk web** kini di `docs/klien/web.md` backend
+  (AR86), dibaca setiap kali backend maju (`inti/backend.md`). W1 dan W2
+  dicatat di sini, W3 dan W4 berupa komentar basi di kode web yang
+  dibetulkan di `005b06e`.
+- **B395** (AR79, AR80, R34): Caddy mengulang sambungan yang gagal sampai
+  10 detik, lalu 502. Tanpa pekerjaan web; `deploy/README.md` menyebut
+  tertahannya permintaan saat image diganti.
+- **B396** (AR87, R35): 409 "Sesi kasir sudah ditutup" membawa
+  `code: "SESI_KASIR_DITUTUP"`. Tanpa pekerjaan web: web tidak punya sesi
+  kasir, dan pembatalan pembayaran memakai sesi terbuka perangkat
+  pemanggil (`req.sesiKasir`, `pembayaranService.update`), bukan sesi
+  yang tersimpan di pembayaran, sehingga pembatalan dari web tidak pernah
+  dijawab 409 ini. `ApiError` sudah membawa `code` (`lib/apiClient.ts`).
+- **Produksi**: menurut W1 backend, VPS menjalankan `d96b005` sejak
+  4 Desember 2026 (AR74, AR78, AR79, AR80, AR87). Tidak dicek langsung
+  dari VPS di PW57, karena SSH ditolak izin sesi; diperiksa saat paket
+  kirim berikutnya (`inti/backend.md`, Pemilik modul backend).

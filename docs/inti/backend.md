@@ -189,9 +189,12 @@ butir 4). `main` yang maju belum berarti VPS sudah dirilis:
 sebelum menulis "backend produksi" di dokumen, baca commit yang berjalan
 lewat `ssh deploy@<host> 'cd /opt/pos-backend && git log --oneline -1'`
 (`deploy/README.md`). PW53 menulis produksi sudah `4b9e5f4`, padahal VPS
-masih `d4b8967`; terungkap saat PW55.
-Backend lokal `ridho` `4b9e5f4`, sama dengan `origin/main`, dipetakan
-3 Desember 2026 (PW53).
+masih `d4b8967`; terungkap saat PW55. Perintah SSH itu dapat ditolak izin
+sesi Claude Code (PW57); bila ditolak, minta pemilik proyek menjalankannya
+lewat awalan `!`, atau tulis commit produksi sebagai klaim backend
+(`docs/klien/web.md` W1) beserta keterangan belum dicek.
+Backend lokal `ridho` `ad0379a`, sama dengan `origin/main`, dipetakan
+5 Desember 2026 (PW57).
 Kronologi tarik 8 Oktober sampai 30 November 2026 ada di
 `arsip/catatan-putaran.md` (Kronologi tarik backend, dipindah 2 Desember
 2026), dan pemetaan setiap tarikan di
@@ -244,6 +247,10 @@ dicocokkan atau laporan disusun:
   (`Perlu diperbaiki`, `Perlu diputuskan`, `Menunggu verifikasi`,
   `Selesai`, `Bukan backend`, `Dicatat`) dan label B untuk perubahan yang
   perlu diteruskan ke klien.
+- `docs/klien/web.md` (sejak AR86, 4 Desember 2026): catatan backend yang
+  masih aktif untuk web, termasuk penanganan sementara di kode web yang
+  dapat dibersihkan (W3 dan W4 dibereskan PW57). Butir yang sudah
+  ditindaklanjuti web dihapus backend dari sana.
 
 ```bash
 BE=~/Documents/backend-js; git -C "$BE" fetch --all --quiet; for b in ridho nizar yoga; do echo "== $b $(git -C "$BE" rev-parse --short origin/$b)"; git -C "$BE" show origin/$b:docs/pengembangan/status/$b.md | cut -c1-200; done; git -C "$BE" show origin/yoga:docs/pemilik.md

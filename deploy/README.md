@@ -62,6 +62,11 @@ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://tachyonpos.com/
 backend. Ketersediaan `app/login` dipantau UptimeRobot tiap 5 menit
 (RUNBOOK backend bagian 10).
 
+Sejak 4 Desember 2026 (backend B395, R34) Caddy mengulang sambungan yang
+gagal sampai 10 detik. Saat container frontend atau backend diganti,
+permintaan tertahan sekitar 1 detik (frontend) atau 4 detik (backend),
+bukan dijawab 502; 502 berarti container mati lebih dari 10 detik.
+
 ## Menjalankan build produksi di lokal
 
 ```bash

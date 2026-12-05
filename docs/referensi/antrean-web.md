@@ -18,7 +18,9 @@ dan 30 November 2026 sesudah `ridho` maju dari `7ca1e9c` ke `d4b8967`
 (AR32 dan AR59 sampai AR64, B388 sampai B390), dicocokkan dengan kode
 web `4ec5ffb` (PW32), dan 3 Desember 2026 sesudah `ridho` dan `main` maju
 dari `d4b8967` ke `4b9e5f4` (AR65 sampai AR73, B391 sampai B394),
-dicocokkan dengan kode web `31f99fb` (PW53).
+dicocokkan dengan kode web `31f99fb` (PW53), dan 5 Desember 2026 sesudah
+`ridho` dan `main` maju dari `4b9e5f4` ke `ad0379a` (AR74 sampai AR94,
+B395 dan B396), dicocokkan dengan kode web `eba3b7a` (PW57).
 
 Kode `PWnn` hanya penanda paket. Keputusan yang lahir di dalam paket
 tetap memakai kode keputusan modulnya (misalnya LN22a), dan kode backend
@@ -37,7 +39,8 @@ tetap `AR`, `B`, dan `P`.
   pekerjaan baru menambah baris di akhir kelompoknya.
 - PW01 (selesai) menyiapkan backend lokal: kode dan basis data `6478d29`;
   PW25 (selesai) untuk `c4aae0d`, PW30 untuk `7ca1e9c`, PW32 untuk
-  `d4b8967`, dan PW53 untuk `4b9e5f4`.
+  `d4b8967`, dan PW53 untuk `4b9e5f4`. PW57 (`ad0379a`) tidak menyiapkan
+  basis data, karena tidak ada seed, migrasi, atau index baru.
 
 ## Antrean
 
@@ -99,6 +102,8 @@ tetap `AR`, `B`, dan `P`.
 | PW54 | Suite e2e penuh terhadap backend `4b9e5f4` | Menunggu izin | Selesai | `8a04bc6` |
 | PW55 | Kirim PW53 dan PW56 ke produksi | Menunggu izin | Selesai | `7089d2d` |
 | PW56 | Nomor WhatsApp admin halaman Langganan (LG1a) | Keputusan | Selesai | `dec65e5` |
+| PW57 | Langkah sesudah tarik backend `ad0379a`, pemetaan B395 dan B396, komentar basi W3 dan W4 | Sekarang | Selesai | `005b06e` |
+| PW58 | Suite e2e penuh terhadap backend `ad0379a` | Menunggu izin | Belum | |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -121,7 +126,9 @@ membuktikannya. PW49 (temuan pemilik proyek 2 Desember 2026,
 produksi) juga selesai sebelum PW46. PW50 (kirim PW48 dan PW49 ke
 produksi) atas izin pemilik proyek; selesai. PW51 dari laporan sisa
 2 Desember 2026 sesudah PW50, dokumen saja; selesai. PW52 dari laporan
-sisa sesudah PW51, dokumen saja lewat dialog keputusan.
+sisa sesudah PW51, dokumen saja lewat dialog keputusan. PW57 dari
+laporan sisa 5 Desember 2026 (backend maju ke `ad0379a`); selesai.
+PW58 hanya atas izin pemilik proyek.
 
 ## Rincian paket
 
@@ -771,6 +778,27 @@ mana pun (pemilik proyek). `tautanWhatsapp` mengganti awalan 0 menjadi
 `pengaturan/langganan` 6 lolos dari 6, dan skenario tautannya gagal
 terhadap kode lama.
 
+### PW57: langkah sesudah tarik backend `ad0379a`
+
+Selesai 5 Desember 2026 (`005b06e`). Backend `ridho` dan `main` maju
+16 commit dari `4b9e5f4` ke `ad0379a` (AR74 sampai AR94); `nizar` dan
+`yoga` tidak punya commit di luarnya, dan tidak ada seed, migrasi, model,
+atau index baru. B395 dan B396 tanpa pekerjaan web (tabel di bawah);
+AR76 hanya refactor jadwal shift tanpa perubahan API. Backend kini
+menulis catatan khusus web di `docs/klien/web.md` (AR86): W1 dan W2
+dicatat di dokumen, W3 dan W4 (komentar basi detail stock adjustment
+dan spec hapus tarif) dibetulkan di `005b06e`. Menurut W1, backend
+produksi `d96b005`; tidak dicek langsung dari VPS karena SSH ditolak
+izin di sesi ini. Vitest 1391 lolos dari 162 berkas; e2e tidak
+dijalankan karena kode hanya berubah komentar. Rincian di
+`referensi/keputusan-penyesuaian-backend.md` (`ad0379a`).
+
+### PW58: suite e2e penuh terhadap backend `ad0379a`
+
+Menunggu izin pemilik proyek. Perubahan backend yang diuji sedikit:
+`code` di galat 409 sesi kasir lewat `errorHandler` dan refactor
+`jadwalShiftService`. Baseline terakhir PW54 terhadap `4b9e5f4`.
+
 ## Perubahan backend tanpa pekerjaan web
 
 Diperiksa 26 November 2026 terhadap kode web `82b24c1`:
@@ -815,6 +843,16 @@ Diperiksa 3 Desember 2026 terhadap kode web `31f99fb` (PW53):
 | B394 | `daftarTenant` terisi di `GET` dan `PUT /akun/profil`, profil tanpa cache (AR73) | Web tidak membaca respons `PUT /akun/profil/update/:id` dan tidak memanggil `GET /akun/profil`; `EP.akun.profil` hanya dipakai `DELETE` hapus akun (`features/akun-toko/api.ts`) |
 
 B393 punya pekerjaan web di PW53.
+
+Diperiksa 5 Desember 2026 terhadap kode web `eba3b7a` (PW57):
+
+| Label | Isi | Alasan tidak ada pekerjaan web |
+|---|---|---|
+| B395 | Caddy tanpa health check aktif; setiap `reverse_proxy` mengulang sambungan yang gagal sampai 10 detik, lalu 502 (R34, AR79, AR80) | Saat backend atau image web diganti, permintaan tertahan sebentar, tidak gagal; web tidak mengubah apa pun (`deploy/README.md`, Verifikasi) |
+| B396 | 409 "Sesi kasir sudah ditutup" di penjualan, pembayaran, dan pembatalan pembayaran tunai membawa `code: "SESI_KASIR_DITUTUP"` (R35, AR87) | Web tidak punya sesi kasir: penjualan dan pembayaran web `sesiKasirID` null, dan pembatalan memeriksa sesi milik peminta, bukan sesi yang tersimpan di pembayaran (`pembayaranService.js` baris 465). `lib/apiClient.ts` sudah membaca `code` |
+
+W3 dan W4 di `docs/klien/web.md` backend (komentar basi) dibereskan di
+PW57.
 
 ## Ditunda
 
