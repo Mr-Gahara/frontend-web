@@ -108,7 +108,7 @@ tetap `AR`, `B`, dan `P`.
 | PW58 | Suite e2e penuh terhadap backend `ad0379a` | Menunggu izin | Selesai | `8674c30` |
 | PW59 | Dua kalimat basi: filter lokasi daftar penjualan dan ringkasan PW57 | Sekarang | Selesai | `d2b85b4` |
 | PW60 | Langkah sesudah tarik backend `ec32023` (B397): ruang outlet tanpa `read-location`, template sesuai peran, Guest tidak terpental | Keputusan | Selesai | `9a45e39` |
-| PW61 | Peta uji per peran template bawaan: rute dan skenario per rute | Keputusan | Selesai | (hash commit ini) |
+| PW61 | Peta uji per peran template bawaan: rute dan skenario per rute | Keputusan | Selesai | `57a3f1d` |
 | PW62 | Suite e2e penuh terhadap backend `ec32023` sesudah PW60 | Menunggu izin | Belum | - |
 | PW63 | Kirim PW60 ke produksi | Menunggu izin | Belum | - |
 | PW64 | Kelompok pengujian per peran menurut peta PW61, terpisah dari suite penuh | Keputusan | Belum | - |
