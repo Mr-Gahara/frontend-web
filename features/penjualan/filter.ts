@@ -19,21 +19,20 @@ export type LingkupPenjualan = { jenis: "semua" } | { jenis: "lokasi"; locationI
 
 export interface MasukanLingkupPenjualan {
   sesiMemuat: boolean;
-  bolehCakupan: boolean;
   cakupan: CakupanLokasiOutlet;
   pilihan: string;
 }
 
 /**
- * Pengguna tanpa read-location melihat seluruh penjualan tenant (keputusan
- * K11b). Pemegang izin lintas outlet yang memilih "Semua Outlet" juga,
- * karena penjualan hanya terjadi di outlet. Selain itu lingkupnya satu
- * lokasi. Null berarti belum siap: sesi atau lokasi masih dimuat, gagal,
+ * Pemegang izin lintas outlet yang memilih "Semua Outlet" melihat seluruh
+ * penjualan tenant, karena penjualan hanya terjadi di outlet. Selain itu
+ * lingkupnya satu lokasi, termasuk bagi pengguna tanpa read-location, yang
+ * terkunci ke outlet tenant lewat /location/current sejak backend B397
+ * (PW60; jalan pintas K11b dibuang). Null berarti belum siap: sesi atau lokasi masih dimuat, gagal,
  * atau tenant belum punya outlet.
  */
 export function tentukanLingkupPenjualan(m: MasukanLingkupPenjualan): LingkupPenjualan | null {
   if (m.sesiMemuat) return null;
-  if (!m.bolehCakupan) return { jenis: "semua" };
   const lingkup = lingkupOutlet(m.cakupan, m.pilihan);
   if (!lingkup) return null;
   if (!lingkup.locationID) return { jenis: "semua" };

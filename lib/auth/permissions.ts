@@ -104,6 +104,9 @@ export const IZIN = {
   ubahProduk: "update-produk",
   buatBahan: "create-bahan",
   ubahBahan: "update-bahan",
+  hapusBahan: "delete-bahan",
+  ubahStokMinimum: "update-inventory-minimum",
+  opnameInventory: "opname-inventory",
   buatStockOpname: "create-stock-opname",
   buatPengajuanStok: "create-pengajuan-stok",
   ubahPengajuanStok: "update-pengajuan-stok",
@@ -207,16 +210,19 @@ export type SyaratIzin = Izin | readonly Izin[];
  * read-laporan sejak backend 465b438, dan pelanggan memeriksa read-pelanggan
  * sejak backend nizar 8dc6211; gate keduanya sudah dipasang lebih dulu
  * memakai permission yang ada di seed. Untuk data referensi yang memang
- * dibutuhkan kasir saat transaksi (aset, diskon, metode pembayaran, tarif,
- * tipe aset), gate tidak dipasang.
+ * dibutuhkan kasir saat transaksi (aset, metode pembayaran, tarif, tipe
+ * aset), gate tidak dipasang. Laman Promo & Diskon dikecualikan: hanya bagi
+ * pengelola diskon (PW60).
  */
 export const IZIN_HALAMAN: Record<string, readonly SyaratIzin[]> = {
   // Akar dan profil: tanpa data berizin.
   "/dashboard": [],
   "/dashboard/profil": [],
 
-  // Outlet
-  "/dashboard/outlet": [],
+  // Outlet. Layout ruang outlet tidak menuntut izin dashboard; laman
+  // Dashboard sendiri yang menuntutnya, sehingga pengguna tanpa izin itu
+  // (template Guest) tetap dapat membuka laman lain ruang outlet (PW60).
+  "/dashboard/outlet": [IZIN.dashboardOutlet],
   "/dashboard/outlet/penjualan": [IZIN.penjualan],
   // Pajak transaksi menentukan total (GET /pajak menerima read-pajak atau
   // akses-pos); dibuktikan trace akses/syarat-rute (25 November 2026).
@@ -272,7 +278,10 @@ export const IZIN_HALAMAN: Record<string, readonly SyaratIzin[]> = {
   "/dashboard/outlet/reservasi/tipeAset": [],
   "/dashboard/outlet/reservasi/tipeAset/buatTipeAset": [IZIN.buatTipeAset],
   "/dashboard/outlet/reservasi/tipeAset/[id]/edit": [IZIN.ubahTipeAset],
-  "/dashboard/outlet/diskon": [],
+  // GET /diskon tanpa izin di backend dan seed tidak punya read-diskon; laman
+  // pengelolaan hanya bagi pengelola diskon (PW60). Layar kasir tetap membaca
+  // daftar diskon lewat useDaftarDiskon.
+  "/dashboard/outlet/diskon": [[IZIN.buatDiskon, IZIN.ubahDiskon]],
   "/dashboard/outlet/pengaturan": [],
   // Bukan menu sidebar: dibaca halaman pajak dan kartu indeks pengaturan.
   // GET /pajak menerima read-pajak atau akses-pos sejak backend fc29433.
@@ -301,17 +310,20 @@ export const IZIN_HALAMAN: Record<string, readonly SyaratIzin[]> = {
   "/dashboard/outlet/inventaris/produk/buatProduk": [IZIN.kategori, IZIN.buatProduk],
   "/dashboard/outlet/inventaris/produk/[id]/edit": [IZIN.produk, IZIN.kategori, IZIN.ubahProduk],
   "/dashboard/outlet/inventaris/kategori": [IZIN.kategori],
-  "/dashboard/outlet/inventaris/bahanBaku": [IZIN.location, [IZIN.inventory, IZIN.inventoryOutlet]],
+  // Rute stok dan bahan baku outlet membaca outlet tenant lewat
+  // /location/current, yang tidak menuntut read-location sejak backend B397
+  // (P91); daftar lokasi hanya diminta pemegang lintas outlet (PW60).
+  "/dashboard/outlet/inventaris/bahanBaku": [[IZIN.inventory, IZIN.inventoryOutlet]],
   // Lokasi outlet menentukan lokasi stok awal (trace akses/syarat-rute).
   "/dashboard/outlet/inventaris/bahanBaku/buatBahanBaku": [IZIN.location, IZIN.buatBahan],
   "/dashboard/outlet/inventaris/bahanBaku/[id]/edit": [IZIN.bahan, IZIN.ubahBahan],
-  "/dashboard/outlet/inventaris/stok": [IZIN.location, [IZIN.inventory, IZIN.inventoryOutlet]],
-  "/dashboard/outlet/inventaris/stockOpname": [IZIN.stockOpname, IZIN.location],
-  "/dashboard/outlet/inventaris/stockOpname/buatStockOpname": [IZIN.location, IZIN.buatStockOpname],
+  "/dashboard/outlet/inventaris/stok": [[IZIN.inventory, IZIN.inventoryOutlet]],
+  "/dashboard/outlet/inventaris/stockOpname": [IZIN.stockOpname],
+  "/dashboard/outlet/inventaris/stockOpname/buatStockOpname": [IZIN.buatStockOpname],
   "/dashboard/outlet/inventaris/stockOpname/[id]": [IZIN.stockOpname],
-  "/dashboard/outlet/inventaris/stockAdjustment": [[IZIN.stockAdjustment, IZIN.stockAdjustmentOutlet], IZIN.location],
+  "/dashboard/outlet/inventaris/stockAdjustment": [[IZIN.stockAdjustment, IZIN.stockAdjustmentOutlet]],
   "/dashboard/outlet/inventaris/stockAdjustment/[id]": [[IZIN.stockAdjustment, IZIN.stockAdjustmentOutlet]],
-  "/dashboard/outlet/inventaris/jurnalStok": [IZIN.jurnalStok, IZIN.location],
+  "/dashboard/outlet/inventaris/jurnalStok": [IZIN.jurnalStok],
   "/dashboard/outlet/inventaris/pengajuanStok": [IZIN.pengajuanStok, IZIN.location],
   "/dashboard/outlet/inventaris/pengajuanStok/buatPengajuan": [IZIN.bahan, IZIN.location, IZIN.buatPengajuanStok],
   "/dashboard/outlet/inventaris/pengajuanStok/[id]": [IZIN.pengajuanStok],

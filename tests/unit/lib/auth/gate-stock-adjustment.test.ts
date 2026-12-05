@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { bolehBukaHalaman, bolehBukaRute, IZIN } from "@/lib/auth/permissions";
 
 describe("gate stock adjustment", () => {
-  it("butuh read-location karena cakupan outlet memanggil /location dan /location/current", () => {
+  it("ruang outlet tanpa read-location sejak backend B397: cakupan membaca /location/current (PW60)", () => {
     const href = "/dashboard/outlet/inventaris/stockAdjustment";
-    expect(bolehBukaHalaman(href, [IZIN.stockAdjustment])).toBe(false);
-    expect(bolehBukaHalaman(href, [IZIN.stockAdjustment, IZIN.location])).toBe(true);
+    expect(bolehBukaHalaman(href, [])).toBe(false);
+    expect(bolehBukaHalaman(href, [IZIN.stockAdjustment])).toBe(true);
   });
 
   it("ruang gudang cukup read-stock-adjustment karena tidak memanggil /location", () => {
@@ -17,8 +17,7 @@ describe("gate stock adjustment", () => {
   it("izin per ruang diterima di daftar ruangnya saja (keputusan RH3a)", () => {
     const outlet = "/dashboard/outlet/inventaris/stockAdjustment";
     const gudang = "/dashboard/gudang/stockAdjustment";
-    expect(bolehBukaHalaman(outlet, [IZIN.stockAdjustmentOutlet, IZIN.location])).toBe(true);
-    expect(bolehBukaHalaman(outlet, [IZIN.stockAdjustmentOutlet])).toBe(false);
+    expect(bolehBukaHalaman(outlet, [IZIN.stockAdjustmentOutlet])).toBe(true);
     expect(bolehBukaHalaman(outlet, [IZIN.stockAdjustmentGudang, IZIN.location])).toBe(false);
     expect(bolehBukaHalaman(gudang, [IZIN.stockAdjustmentGudang])).toBe(true);
     expect(bolehBukaHalaman(gudang, [IZIN.stockAdjustmentOutlet])).toBe(false);

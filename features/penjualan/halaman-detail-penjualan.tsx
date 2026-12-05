@@ -9,7 +9,7 @@ import { useLokasiAktif } from "@/features/inventaris/hooks";
 import { useBatalkanPembayaran } from "@/features/pembayaran/hooks";
 import { useFinalisasiPenjualan, usePenjualan, useVoidPenjualan } from "./hooks";
 import { lokasiFinalisasi } from "./payload";
-import { aksiPenjualan, bolehBatalkanPembayaran, bolehCakupanPenjualan } from "./izin";
+import { aksiPenjualan, bolehBatalkanPembayaran } from "./izin";
 import { DialogVoidPenjualan } from "./dialog-void-penjualan";
 import { KartuStokKeluar } from "./kartu-stok-keluar";
 import { kalimatFinalisasi } from "./stok-keluar";
@@ -81,10 +81,10 @@ export default function HalamanDetailPenjualan({ id: idPenjualan }: PropsHalaman
   const [showVoidConfirm, setShowVoidConfirm] = useState(false);
 
   const { permissions, plan } = useSession();
-  // Outlet tenant hanya dapat dibaca pemegang read-location (keputusan K11b);
-  // tanpa izin itu locationID finalisasi tidak dikirim dan backend memakai
-  // lokasi Outlet pertama tenant.
-  const outletTenant = useLokasiAktif({ aktif: bolehCakupanPenjualan(permissions) });
+  // Outlet tenant untuk locationID finalisasi dan nama outlet Stok Keluar,
+  // dibaca setiap pengguna lewat /location/current tanpa read-location sejak
+  // backend B397 (PW60).
+  const outletTenant = useLokasiAktif();
 
   const {
     data: penjualan,
@@ -348,7 +348,6 @@ export default function HalamanDetailPenjualan({ id: idPenjualan }: PropsHalaman
         <DataTable rincian columns={KOLOM_ITEM_PENJUALAN} data={penjualan.itemPenjualan ?? []} emptyMessage="Tidak ada item." />
       </section>
 
-      {/* Nama outlet hanya terbaca pemegang read-location (outletTenant di atas). */}
       <KartuStokKeluar penjualan={penjualan} outlet={outletTenant.lokasi} />
 
       {/* RINGKASAN BIAYA & PEMBAYARAN */}

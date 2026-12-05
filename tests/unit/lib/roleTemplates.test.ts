@@ -18,8 +18,17 @@ const ABSENSI = ["read-absensi", "create-absensi", "update-absensi"];
 const TAMBAHAN = [...STOCK_OPNAME, ...ADJUSTMENT_RUANG, ...ABSENSI];
 
 describe("ROLE_TEMPLATES: stock opname, stock adjustment per ruang, dan absensi", () => {
-  it.each(["guest", "staff", "kasir"])("%s tidak memegang izin tambahan", (id) => {
-    expect(izinTemplate(id).filter((nama) => TAMBAHAN.includes(nama))).toEqual([]);
+  it("guest tidak memegang izin tambahan", () => {
+    expect(izinTemplate("guest").filter((nama) => TAMBAHAN.includes(nama))).toEqual([]);
+  });
+
+  // Sejak PW60 (pemilik proyek, 5 Desember 2026) Staff dan Kasir membuat dan
+  // menghitung opname serta membaca adjustment outlet; meninjau opname,
+  // adjustment gudang, dan absensi tetap tidak.
+  it.each(["staff", "kasir"])("%s hanya memegang izin opname dan adjustment outlet", (id) => {
+    expect(izinTemplate(id).filter((nama) => TAMBAHAN.includes(nama)).sort()).toEqual(
+      ["create-stock-opname", "read-stock-adjustment-outlet", "read-stock-opname", "submit-stock-opname"],
+    );
   });
 
   it("supervisor membuat, membaca, dan menghitung opname tanpa meninjau, serta hanya memantau absensi", () => {

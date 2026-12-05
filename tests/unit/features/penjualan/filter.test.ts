@@ -7,15 +7,13 @@ import {
   tentukanLingkupPenjualan,
   type MasukanLingkupPenjualan,
 } from "@/features/penjualan/filter";
-import { bolehCakupanPenjualan } from "@/features/penjualan/izin";
-import type { CakupanLokasiOutlet } from "@/features/inventaris/cakupan";
+import { modeLintasCakupan, type CakupanLokasiOutlet } from "@/features/inventaris/cakupan";
 
 const terkunci: CakupanLokasiOutlet = { status: "terkunci", lokasi: null, lokasiId: "outlet-a" };
 const lintas: CakupanLokasiOutlet = { status: "lintas", lokasiOutlet: [] };
 
 const dasar: MasukanLingkupPenjualan = {
   sesiMemuat: false,
-  bolehCakupan: true,
   cakupan: terkunci,
   pilihan: "SEMUA",
 };
@@ -39,10 +37,8 @@ describe("tentukanLingkupPenjualan", () => {
     expect(tentukanLingkupPenjualan({ ...dasar, sesiMemuat: true })).toBeNull();
   });
 
-  it("tanpa read-location: seluruh penjualan tenant (K11b)", () => {
-    expect(
-      tentukanLingkupPenjualan({ ...dasar, bolehCakupan: false, cakupan: { status: "memuat" } }),
-    ).toEqual({ jenis: "semua" });
+  it("cakupan masih dimuat: belum siap, juga bagi pengguna tanpa read-location (PW60, K11b dibuang)", () => {
+    expect(tentukanLingkupPenjualan({ ...dasar, cakupan: { status: "memuat" } })).toBeNull();
   });
 
   it("terkunci: satu lokasi, yaitu outlet tenant", () => {
@@ -81,10 +77,12 @@ describe("paramLingkupPenjualan", () => {
   });
 });
 
-describe("bolehCakupanPenjualan", () => {
-  it("hanya pemegang read-location", () => {
-    expect(bolehCakupanPenjualan(["read-penjualan", "read-location"])).toBe(true);
-    expect(bolehCakupanPenjualan(["read-penjualan"])).toBe(false);
+describe("modeLintasCakupan", () => {
+  it("lintas hanya bagi pemegang akses-lintas-outlet dan read-location (PW60)", () => {
+    expect(modeLintasCakupan(["akses-lintas-outlet", "read-location"])).toBe(true);
+    expect(modeLintasCakupan(["akses-lintas-outlet"])).toBe(false);
+    expect(modeLintasCakupan(["read-location"])).toBe(false);
+    expect(modeLintasCakupan(["read-penjualan"])).toBe(false);
   });
 });
 describe("pilihan ukuran halaman", () => {

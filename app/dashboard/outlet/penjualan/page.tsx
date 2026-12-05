@@ -6,35 +6,32 @@ import { useCakupanLokasiOutlet } from "@/features/inventaris/hooks";
 import { SEMUA_OUTLET } from "@/features/inventaris/cakupan";
 import PemilihLokasiOutlet from "@/features/inventaris/pemilih-lokasi-outlet";
 import PesanLokasi from "@/features/inventaris/pesan-lokasi";
-import { bolehCakupanPenjualan } from "@/features/penjualan/izin";
 import { tentukanLingkupPenjualan } from "@/features/penjualan/filter";
 import { useSession } from "@/lib/auth/useSession";
 
 export default function PenjualanPage() {
-  // Cakupan outlet (keputusan K5b) hanya bagi pemegang read-location (K11b):
-  // lokasi tidak dapat dibaca tanpa izin itu, sehingga pengguna lain melihat
-  // penjualan seluruh tenant, yang pada MVP satu outlet sama dengan outlet
-  // tenant. Lingkup satu lokasi disaring server (keputusan RG4a).
-  const { sedangMemuat, permissions } = useSession();
-  const boleh = bolehCakupanPenjualan(permissions);
-  const cakupan = useCakupanLokasiOutlet({ aktif: boleh });
+  // Cakupan outlet (keputusan K5b) berlaku bagi setiap pengguna: outlet
+  // tenant dibaca lewat /location/current tanpa read-location sejak backend
+  // B397 (PW60; jalan pintas K11b dibuang). Lingkup satu lokasi disaring
+  // server (keputusan RG4a).
+  const { sedangMemuat } = useSession();
+  const cakupan = useCakupanLokasiOutlet();
   const [pilihanLokasi, setPilihanLokasi] = useState<string>(SEMUA_OUTLET);
   const lingkup = tentukanLingkupPenjualan({
     sesiMemuat: sedangMemuat,
-    bolehCakupan: boleh,
     cakupan,
     pilihan: pilihanLokasi,
   });
 
   let penghalang: ReactNode = null;
-  if (boleh && cakupan.status === "gagal") {
+  if (cakupan.status === "gagal") {
     penghalang = (
       <PesanLokasi
         judul="Gagal Memuat Lokasi Outlet"
         isi="Lokasi kerja Anda tidak dapat dimuat. Periksa koneksi, lalu muat ulang halaman."
       />
     );
-  } else if (boleh && cakupan.status === "terkunci" && !cakupan.lokasiId) {
+  } else if (cakupan.status === "terkunci" && !cakupan.lokasiId) {
     penghalang = (
       <PesanLokasi
         judul="Identitas Outlet Tidak Ditemukan"
@@ -48,7 +45,7 @@ export default function PenjualanPage() {
       lingkup={lingkup}
       penghalang={penghalang}
       pemilihLokasi={
-        boleh && cakupan.status === "lintas" ? (
+        cakupan.status === "lintas" ? (
           <PemilihLokasiOutlet
             lokasiOutlet={cakupan.lokasiOutlet}
             nilai={pilihanLokasi}

@@ -117,20 +117,30 @@ for (const kasus of KASUS) {
   });
 }
 
-test("template Kasir tidak dapat membuka stock opname, adjustment, pembelian stok, dan rekap absensi", async ({
+test("template Kasir membuka opname dan adjustment outlet, tetapi tidak ruang gudang, pembelian stok, dan rekap absensi", async ({
   page,
 }) => {
-  // GerbangRute (app/dashboard/layout.tsx) membungkus layout ruang, sehingga
-  // rute yang izinnya tidak dipegang ditolak sebelum layout mengalihkan.
+  // Sejak PW60 (pemilik proyek, 5 Desember 2026) Kasir mengelola stok outlet:
+  // opname dan adjustment outlet terbuka; ruang gudang, pembelian stok, dan
+  // rekap absensi tetap ditolak GerbangRute tanpa permintaan data.
   await masukSebagai(page, peranDariTemplate("kasir", "864234"));
-  for (const h of HALAMAN_STOK) {
+  const outletTerbuka = ["/dashboard/outlet/inventaris/stockOpname", "/dashboard/outlet/inventaris/stockAdjustment"];
+  for (const h of HALAMAN_STOK.filter((h) => outletTerbuka.includes(h.url))) await bukaHalaman(page, h);
+  for (const h of HALAMAN_STOK.filter((h) => !outletTerbuka.includes(h.url))) {
     let diminta = false;
     const catat = (r: { method(): string; url(): string }) => {
       if (r.method() === "GET" && h.api.test(r.url())) diminta = true;
     };
     page.on("request", catat);
     await page.goto(h.url);
-    await expect(ditolak(page), h.url).toBeVisible({ timeout: 20_000 });
+    if (h.url === "/dashboard/gudang/stockOpname") {
+      // Ruang gudang tertutup tanpa read-dashboard-gudang: rute yang izinnya
+      // dipegang (read-stock-opname, PW60) lolos gerbang rute lalu
+      // dialihkan layout gudang (GD4a).
+      await page.waitForURL((u) => !u.pathname.startsWith("/dashboard/gudang"), { timeout: 20_000 });
+    } else {
+      await expect(ditolak(page), h.url).toBeVisible({ timeout: 20_000 });
+    }
     await expect(page.getByRole("heading", { level: 1, name: h.judul, exact: true })).toHaveCount(0);
     page.off("request", catat);
     expect(diminta, `${h.url}: daftar tidak diminta`).toBe(false);

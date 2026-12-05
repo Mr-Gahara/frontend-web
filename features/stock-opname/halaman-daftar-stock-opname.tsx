@@ -10,6 +10,8 @@ import { EP } from "@/lib/api/endpoints";
 import { labelFilterEkspor, paramEkspor, unduhDaftar } from "@/lib/unduh";
 import { usePanelFilter } from "@/hooks/use-panel-filter";
 import { useRouter } from "next/navigation";
+import { useSession } from "@/lib/auth/useSession";
+import { bolehBukaHalaman } from "@/lib/auth/permissions";
 import { StockOpname, StatusOpname } from "@/types/stockOpname";
 import type { LingkupLokasi } from "@/features/inventaris/cakupan";
 import { useDebounce } from "@/hooks/use-debounce";
@@ -104,6 +106,10 @@ export default function HalamanDaftarStockOpname({
 }: Props) {
   const router = useRouter();
   const teks = TEKS[ruang];
+  const { permissions } = useSession();
+  // Tombol buat mengikuti gerbang rute buat (create-stock-opname beserta
+  // syarat rutenya), keputusan rancangan butir 14 (PW60).
+  const bolehBuat = bolehBukaHalaman(`${teks.urlDaftar}/buatStockOpname`, permissions);
 
   // --- STATE FILTER ---
   const [statusFilter, setStatusFilter] = useState<StatusOpname | "ALL">("ALL");
@@ -257,16 +263,16 @@ export default function HalamanDaftarStockOpname({
               }
             />
           )}
-          <Button
-            onClick={() =>
-              router.push(`${teks.urlDaftar}/buatStockOpname`)
-            }
-            size="aksi"
-            className="cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm w-full sm:w-auto"
-          >
-            <Plus className="h-4 w-4" />
-            <span>{teks.tombolBuat}</span>
-          </Button>
+          {bolehBuat && (
+            <Button
+              onClick={() => router.push(`${teks.urlDaftar}/buatStockOpname`)}
+              size="aksi"
+              className="cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm w-full sm:w-auto"
+            >
+              <Plus className="h-4 w-4" />
+              <span>{teks.tombolBuat}</span>
+            </Button>
+          )}
         </div>
       </div>
 

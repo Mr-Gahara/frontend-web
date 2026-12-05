@@ -4,11 +4,12 @@ import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth/useSession";
 import { IZIN } from "@/lib/auth/permissions";
 import { useRuangLokasiKerja } from "@/features/pengguna/hooks-profil";
+import { halamanOutletPertama } from "@/components/sidebar-menu";
 
 const DashboardPage = () => {
   const router = useRouter();
   
-  const { permissions, sudahMasuk } = useSession();
+  const { permissions, sudahMasuk, plan } = useSession();
   const { ruang, siap } = useRuangLokasiKerja();
 
   useEffect(() => {
@@ -23,9 +24,12 @@ const DashboardPage = () => {
     } else if (permissions.includes(IZIN.dashboardGudang) && ruang !== "outlet") {
       router.replace("/dashboard/gudang");
     } else {
-      router.replace("/dashboard/profil");
+      // Tanpa izin dashboard ruang mana pun (template Guest): laman ruang
+      // outlet pertama yang boleh dibuka, bukan Profil (PW60).
+      const outlet = ruang !== "gudang" ? halamanOutletPertama(plan, permissions) : null;
+      router.replace(outlet ?? "/dashboard/profil");
     }
-  }, [sudahMasuk, siap, ruang, permissions, router]);
+  }, [sudahMasuk, siap, ruang, permissions, plan, router]);
 
   // Kembalikan UI kosong dengan indikator loading yang elegan
   // karena user hanya akan melihat halaman ini selama beberapa milidetik

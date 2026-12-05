@@ -2,7 +2,6 @@
 
 import { PesanStokProduk } from "@/features/notifikasi/pesan-stok-produk";
 import { useState, useCallback, useMemo, useRef } from "react";
-import { useSession } from "@/lib/auth/useSession";
 import { useRouter } from "next/navigation";
 import { pesanError } from "@/lib/api/error";
 import { useLokasiAktif } from "@/features/inventaris/hooks";
@@ -23,7 +22,6 @@ import { susunPayloadPenjualan, validasiPenjualan, waktuTransaksi, type WaktuTra
 import { InputWaktu } from "@/components/input-waktu";
 import { PilihTanggal } from "@/components/pilih-tanggal";
 import { waktuLengkap, type NilaiWaktu } from "@/lib/waktu";
-import { bolehCakupanPenjualan } from "./izin";
 import { JenisPenjualan, PenjualanRequest } from "@/types/penjualan";
 import { useDaftarProduk } from "@/features/produk/hooks";
 import { useJamBerjalan } from "@/hooks/use-jam-berjalan";
@@ -44,11 +42,9 @@ export default function HalamanBuatPenjualan() {
   const router = useRouter();
 
   // Kasir dicatat backend dari token (backend 465b438), sehingga id pengguna
-  // tidak dikirim; sesi hanya dibutuhkan untuk izin lokasi.
-  const { permissions } = useSession();
-  // Outlet tenant hanya dapat dibaca pemegang read-location (keputusan K11b
-  // dan K13a); tanpa izin itu locationID tidak dikirim.
-  const outletTenant = useLokasiAktif({ aktif: bolehCakupanPenjualan(permissions) });
+  // tidak dikirim. Outlet tenant (keputusan K13a) dibaca setiap pengguna
+  // lewat /location/current, tanpa read-location sejak backend B397 (PW60).
+  const outletTenant = useLokasiAktif();
   // Satu kunci idempotensi per pengisian form (keputusan K3a): dibuat saat form
   // pertama kali lolos validasi dan dipakai ulang bila permintaan diulang.
   const kunciIdempotensi = useRef<string | null>(null);

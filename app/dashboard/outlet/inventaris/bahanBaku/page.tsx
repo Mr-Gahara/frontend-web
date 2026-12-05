@@ -4,7 +4,9 @@ import { useState } from "react";
 import { KotakCari } from "@/components/filter/bilah-filter";
 import type { ColumnDef } from "@tanstack/react-table";
 import { useHapusBahanBaku } from "@/features/bahan-baku/hooks";
-import { useHalamanInventory, useLokasiBertipe } from "@/features/inventaris/hooks";
+import { useHalamanInventory, useLokasiAktif } from "@/features/inventaris/hooks";
+import { aksiBahanBaku, URL_BUAT_BAHAN_OUTLET } from "@/features/bahan-baku/izin";
+import { useSession } from "@/lib/auth/useSession";
 import { PANJANG_CARI_SERVER, PILIHAN_UKURAN_STOK, paramHalamanInventory } from "@/features/inventaris/cakupan";
 import { pesanError } from "@/lib/api/error";
 import { useRouter } from "next/navigation";
@@ -57,8 +59,11 @@ export default function DaftarBahanBakuPage() {
     setHalaman(1);
   }
 
-  // Halaman ini menampilkan stok bahan baku pada satu lokasi outlet.
-  const { lokasiId: outletId, isLoading: isLoadingLokasi } = useLokasiBertipe("Outlet");
+  // Halaman ini menampilkan stok bahan baku outlet tenant, dibaca lewat
+  // /location/current tanpa read-location sejak backend B397 (PW60).
+  const { lokasiId: outletId, isLoading: isLoadingLokasi } = useLokasiAktif();
+  const { permissions } = useSession();
+  const aksi = aksiBahanBaku(permissions);
 
   // Satu halaman inventory outlet; pencarian disaring server bersama
   // paginasinya (P79, B342; keputusan rancangan butir 27, PV1a, PV2a).
@@ -162,7 +167,7 @@ export default function DaftarBahanBakuPage() {
       header: () => <div className="text-right">Aksi</div>,
       cell: ({ row }) => {
         const masterId = row.original.item?.id;
-        if (!masterId) return null;
+        if (!masterId || (!aksi.ubah && !aksi.hapus)) return null;
         return (
           <div className="flex justify-end">
             <DropdownMenu>
@@ -177,19 +182,23 @@ export default function DaftarBahanBakuPage() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="bg-gading border-navy/10">
-                <DropdownMenuItem
-                  className="cursor-pointer font-bold text-navy/80"
-                  onClick={() => router.push(`/dashboard/outlet/inventaris/bahanBaku/${masterId}/edit`)}
-                >
-                  Edit
-                </DropdownMenuItem>
-                <DropdownMenuSeparator className="bg-navy/10" />
-                <DropdownMenuItem
-                  className="cursor-pointer font-bold text-red-600/80 focus:text-red-700 focus:bg-red-500/10"
-                  onClick={() => handleDeleteClick(masterId)}
-                >
-                  Hapus
-                </DropdownMenuItem>
+                {aksi.ubah && (
+                  <DropdownMenuItem
+                    className="cursor-pointer font-bold text-navy/80"
+                    onClick={() => router.push(`/dashboard/outlet/inventaris/bahanBaku/${masterId}/edit`)}
+                  >
+                    Edit
+                  </DropdownMenuItem>
+                )}
+                {aksi.ubah && aksi.hapus && <DropdownMenuSeparator className="bg-navy/10" />}
+                {aksi.hapus && (
+                  <DropdownMenuItem
+                    className="cursor-pointer font-bold text-red-600/80 focus:text-red-700 focus:bg-red-500/10"
+                    onClick={() => handleDeleteClick(masterId)}
+                  >
+                    Hapus
+                  </DropdownMenuItem>
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -216,15 +225,15 @@ export default function DaftarBahanBakuPage() {
           </div>
         </div>
 
-        <Button
-          onClick={() =>
-            router.push("/dashboard/outlet/inventaris/bahanBaku/buatBahanBaku")
-          }
-          size="aksi"
-          className="cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm w-full sm:w-auto"
-        >
-          <Plus className="h-4 w-4 text-karamel" /> Tambah Bahan Baru
-        </Button>
+        {aksi.tambah && (
+          <Button
+            onClick={() => router.push(URL_BUAT_BAHAN_OUTLET)}
+            size="aksi"
+            className="cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm w-full sm:w-auto"
+          >
+            <Plus className="h-4 w-4 text-karamel" /> Tambah Bahan Baru
+          </Button>
+        )}
       </div>
 
       {/* PENCARIAN: dijalankan server lewat useHalamanInventory */}

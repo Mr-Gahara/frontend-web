@@ -1,4 +1,5 @@
 import type { Lokasi } from "@/types/location";
+import { IZIN, bolehLintasOutlet } from "@/lib/auth/permissions";
 
 /** Nilai pemilih lokasi untuk seluruh outlet. */
 export const SEMUA_OUTLET = "SEMUA";
@@ -13,6 +14,17 @@ export type CakupanLokasiOutlet =
   | { status: "gagal" }
   | { status: "lintas"; lokasiOutlet: Lokasi[] }
   | { status: "terkunci"; lokasi: Lokasi | null; lokasiId: string };
+
+/**
+ * Mode lintas outlet (pemilih seluruh outlet lewat GET /location) hanya bagi
+ * pemegang izin lintas outlet yang juga memegang read-location, karena daftar
+ * lokasi tetap berizin di backend. Tanpa read-location pengguna terkunci ke
+ * outlet tenant dari /location/current, yang terbuka sejak backend B397
+ * (pemilik proyek, 5 Desember 2026, PW60).
+ */
+export function modeLintasCakupan(permissions: readonly string[]): boolean {
+  return bolehLintasOutlet(permissions) && permissions.includes(IZIN.location);
+}
 
 export interface MasukanCakupan {
   sesiMemuat: boolean;

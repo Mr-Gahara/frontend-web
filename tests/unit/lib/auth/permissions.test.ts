@@ -6,7 +6,7 @@ const IZIN_OWNER = Object.values(IZIN);
 
 describe("bolehBukaHalaman", () => {
   it("mengizinkan halaman tanpa kebutuhan izin", () => {
-    expect(bolehBukaHalaman("/dashboard/outlet", [])).toBe(true);
+    expect(bolehBukaHalaman("/dashboard/profil", [])).toBe(true);
   });
 
   it("mengizinkan href yang tidak terdaftar di peta", () => {
@@ -63,9 +63,9 @@ describe("bolehBukaGrup", () => {
     expect(bolehBukaGrup(anakInventaris, [IZIN.penjualan])).toBe(false);
   });
 
-  it("membuka grup lewat bahan baku bila read-inventory-outlet disertai read-location", () => {
-    expect(bolehBukaGrup(anakInventaris, [IZIN.inventoryOutlet])).toBe(false);
-    expect(bolehBukaGrup(anakInventaris, [IZIN.location, IZIN.inventoryOutlet])).toBe(true);
+  it("membuka grup lewat bahan baku dengan read-inventory-outlet saja, tanpa read-location (PW60)", () => {
+    expect(bolehBukaGrup(anakInventaris, [])).toBe(false);
+    expect(bolehBukaGrup(anakInventaris, [IZIN.inventoryOutlet])).toBe(true);
   });
 });
 
@@ -84,6 +84,9 @@ describe("gate stok dengan izin alternatif", () => {
   });
 
   it("tetap mensyaratkan izin di luar kelompok alternatif", () => {
-    expect(bolehBukaHalaman("/dashboard/outlet/inventaris/stok", [IZIN.inventoryOutlet])).toBe(false);
+    // Rute stok outlet tidak lagi menuntut read-location (PW60); pembelian
+    // stok outlet masih menuntutnya di luar kelompok alternatif.
+    expect(bolehBukaHalaman("/dashboard/outlet/inventaris/pembelianStok", [IZIN.pembelianStokOutlet])).toBe(false);
+    expect(bolehBukaHalaman("/dashboard/outlet/inventaris/pembelianStok", [IZIN.pembelianStokOutlet, IZIN.location])).toBe(true);
   });
 });

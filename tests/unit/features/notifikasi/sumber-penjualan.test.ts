@@ -71,12 +71,15 @@ describe("pemberitahuanDiskonBerakhir", () => {
     const p = pemberitahuanDiskonBerakhir(
       [d("Promo A", hariLagi(2)), d("Promo B", hariLagi(-1)), d("Promo C", hariLagi(5)), d("Promo D", null), d("Promo E", hariLagi(1), "Non-Aktif")],
       kini,
-      akses(),
+      akses(["read-penjualan", "create-diskon"]),
     );
     expect(p?.isi).toBe(
       "1 diskon berakhir dalam 3 hari (Promo A); 1 diskon sudah lewat masa berlakunya tetapi masih Aktif (Promo B).",
     );
     expect(p?.tautan).toEqual([{ href: URL_DISKON, label: "Lihat diskon" }]);
     expect(pemberitahuanDiskonBerakhir([d("Promo C", hariLagi(5))], kini, akses())).toBeNull();
+    // Laman Promo & Diskon hanya bagi pengelola diskon (PW60): tanpa izin itu
+    // pemberitahuan tetap tampil, tanpa tautan.
+    expect(pemberitahuanDiskonBerakhir([d("Promo A", hariLagi(2))], kini, akses())?.tautan).toEqual([]);
   });
 });

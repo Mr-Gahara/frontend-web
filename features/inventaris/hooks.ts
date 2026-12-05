@@ -16,8 +16,7 @@ import { lokasiTunggal } from "./lokasi";
 import type { TambahInventoryPayload } from "@/types/inventory";
 import { useMemo } from "react";
 import { useSession } from "@/lib/auth/useSession";
-import { bolehLintasOutlet } from "@/lib/auth/permissions";
-import { tentukanCakupan, type CakupanLokasiOutlet } from "./cakupan";
+import { modeLintasCakupan, tentukanCakupan, type CakupanLokasiOutlet } from "./cakupan";
 import { queryKeys } from "@/lib/queryKeys";
 import type { BuatLokasiPayload, PerbaruiLokasiPayload, TipeLokasi } from "@/types/location";
 
@@ -195,9 +194,11 @@ export function usePerbaruiLokasi(opsi: OpsiMutasi<PerbaruiLokasiVars> = {}) {
 }
 
 /**
- * Cakupan lokasi halaman di ruang outlet: pemegang izin lintas outlet
- * (bolehLintasOutlet) melihat seluruh outlet dengan pemilih, pengguna lain
- * terkunci ke lokasi aktif. Lokasi aktif adalah outlet milik tenant
+ * Cakupan lokasi halaman di ruang outlet: pemegang izin lintas outlet yang
+ * juga memegang read-location (modeLintasCakupan) melihat seluruh outlet
+ * dengan pemilih, pengguna lain terkunci ke lokasi aktif. Daftar lokasi
+ * hanya diminta dalam mode lintas, sehingga pengguna tanpa read-location
+ * tidak memicu 403 (PW60). Lokasi aktif adalah outlet milik tenant
  * (GET /location/current selalu mencari lokasi bertipe Outlet), karena
  * pengguna hanya terikat ke tenant. Akses ditentukan permission, bukan nama
  * role maupun lokasi pengguna. Pembatasan ini hanya di tampilan; backend
@@ -205,8 +206,8 @@ export function usePerbaruiLokasi(opsi: OpsiMutasi<PerbaruiLokasiVars> = {}) {
  */
 export function useCakupanLokasiOutlet(opsi: OpsiKueri = {}): CakupanLokasiOutlet {
   const { sedangMemuat, permissions } = useSession();
-  const lintasOutlet = bolehLintasOutlet(permissions);
-  const daftar = useDaftarLokasi(opsi);
+  const lintasOutlet = modeLintasCakupan(permissions);
+  const daftar = useDaftarLokasi({ aktif: (opsi.aktif ?? true) && lintasOutlet });
   const aktif = useLokasiAktif(opsi);
 
   return useMemo(

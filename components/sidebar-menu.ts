@@ -84,6 +84,29 @@ export function bolehLihatMenu(
     : bolehMenurutPlan(item.href, plan) && bolehBukaHalaman(item.href, permissions);
 }
 
+/**
+ * Laman ruang outlet pertama, menurut urutan sidebar, yang boleh dibuka
+ * pengguna; null bila tidak ada. Tujuan /dashboard bagi pengguna tanpa
+ * read-dashboard-outlet (template Guest), agar tidak berakhir di Profil
+ * (PW60).
+ */
+export function halamanOutletPertama(
+  plan: Parameters<typeof bolehMenurutPlan>[1],
+  permissions: string[],
+): string | null {
+  for (const grup of outletMenus) {
+    for (const item of grup.items) {
+      if (!item.subItems?.length) {
+        if (bolehLihatMenu(item, plan, permissions)) return item.href;
+        continue;
+      }
+      const sub = item.subItems.find((s) => bolehMenurutPlan(s.href, plan) && bolehBukaHalaman(s.href, permissions));
+      if (sub) return sub.href;
+    }
+  }
+  return null;
+}
+
 // --- 1. DEFINISI MENU OUTLET (TELAH DIRESTUKTURISASI) ---
 export const outletMenus: MenuGroup[] = [
   {

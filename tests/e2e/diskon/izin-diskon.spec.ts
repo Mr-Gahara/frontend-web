@@ -103,17 +103,22 @@ test("tanpa read-produk: pemilih produk diganti keterangan, daftar produk tidak 
   expect(tersimpan?.produkIDs.map(String), "produk terpilih tetap").toEqual([idProduk]);
 });
 
-test("baca-saja (aksiDiskon): daftar tampil tanpa Tambah Diskon dan tanpa menu aksi baris", async ({ page }) => {
+test("baca-saja tanpa create-diskon dan update-diskon: laman Promo & Diskon ditolak dan menunya tidak tampil (PW60)", async ({
+  page,
+}) => {
+  // Laman dan menu hanya bagi pengelola diskon (pemilik proyek, 5 Desember
+  // 2026); Buat Penjualan tetap membaca diskon lewat GET /diskon.
   await login(page);
   await masukBacaSaja(page);
-  const tDaftar = page.waitForResponse(
-    (r) => r.request().method() === "GET" && /\/api\/diskon(\?|$)/i.test(r.url()) && !dariLonceng(r.url()),
-  );
-  await bukaHalaman(page);
-  expect((await tDaftar).status()).toBe(200);
-  await expect(page.locator("tbody tr").first()).toBeVisible({ timeout: 15_000 });
+  let mintaDaftar = 0;
+  page.on("request", (r) => {
+    if (r.method() === "GET" && /\/api\/diskon(\?|$)/i.test(r.url()) && !dariLonceng(r.url())) mintaDaftar++;
+  });
+  await page.goto(URL_DISKON);
+  await expect(page.getByRole("heading", { name: "Akses ditolak" })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole("button", { name: "Tambah Diskon" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Buka menu" })).toHaveCount(0);
+  await expect(page.locator('[data-sidebar="sidebar"]').getByText("Promo & Diskon", { exact: true })).toHaveCount(0);
+  expect(mintaDaftar, "daftar diskon tidak diminta laman").toBe(0);
 });
 
 test("hanya create-diskon (aksiDiskon): Tambah Diskon tampil, menu aksi baris tidak", async ({ page }) => {

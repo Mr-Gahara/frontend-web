@@ -226,7 +226,9 @@ function useKaryawanAbsensiKesiapan() {
   const punya = (i: string) => permissions.includes(i);
   const ruangOutlet = sudahMasuk && muat("outlet");
   const ruangGudang = sudahMasuk && muat("gudang");
-  const outlet = useLokasiRuang("outlet", { aktif: ruangOutlet && punya(IZIN.location) });
+  // Outlet tenant lewat /location/current tanpa read-location sejak backend
+  // B397 (PW60); lokasi gudang tetap dari daftar lokasi yang berizin.
+  const outlet = useLokasiRuang("outlet", { aktif: ruangOutlet });
   const gudang = useLokasiRuang("gudang", { aktif: ruangGudang && punya(IZIN.location) });
   const idOutlet = outlet.lokasiId ?? "";
   const idGudang = gudang.lokasiId ?? "";
@@ -372,9 +374,10 @@ function useStafLonceng(akses: AksesTautan) {
   const ruangOutlet = sudahMasuk && muat("outlet");
   const bolehKehadiran = ruangOutlet && punya(IZIN.absensi) && punya(IZIN.jadwalShift);
   const bolehJadwalDepan = ruangOutlet && waktunyaCekJadwal(kini) && bolehBukaHalaman(URL_GENERATE_JADWAL, [...permissions]);
-  // Lokasi outlet (/location/current) menuntut read-location; tanpa izin itu
-  // kedua sumber yang menyaring per outlet tidak dimuat.
-  const outlet = useLokasiRuang("outlet", { aktif: (bolehKehadiran || bolehJadwalDepan) && punya(IZIN.location) });
+  // Lokasi outlet (/location/current) terbuka tanpa read-location sejak
+  // backend B397, sehingga kedua sumber per outlet dimuat bagi setiap
+  // pemegang izinnya (PW60).
+  const outlet = useLokasiRuang("outlet", { aktif: bolehKehadiran || bolehJadwalDepan });
   const idOutlet = outlet.lokasiId ?? "";
 
   const izinCuti = useQuery({
@@ -431,7 +434,7 @@ function useStafLonceng(akses: AksesTautan) {
     ...OPSI_SEGAR,
   });
   const tahan = tahanPengingatAbsensi({
-    berizin: bolehPenahan && punya(IZIN.location),
+    berizin: bolehPenahan,
     gagal: penggunaToko.isError || shiftOutlet.isError || polaOutlet.isError,
     pengguna: penggunaToko.data ?? null,
     shift: shiftOutlet.data ?? null,

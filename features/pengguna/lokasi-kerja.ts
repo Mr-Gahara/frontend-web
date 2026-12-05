@@ -1,4 +1,4 @@
-import { IZIN } from "@/lib/auth/permissions";
+import { IZIN, bolehLintasOutlet } from "@/lib/auth/permissions";
 import type { Lokasi } from "@/types/location";
 import type { Role } from "@/types/role";
 
@@ -29,6 +29,38 @@ export function pilihanLokasiKerja(lokasi: readonly Lokasi[]): Lokasi[] {
 export function roleOwner(roleList: readonly Role[], roleID: string): boolean {
   const role = roleList.find((r) => r.id === roleID);
   return (role?.level ?? 0) >= LEVEL_OWNER;
+}
+
+/** Izin tulis stok yang tidak dibedakan per ruang di backend (PW60). */
+export const IZIN_KELOLA_STOK = [
+  IZIN.buatStockOpname,
+  IZIN.hitungStockOpname,
+  IZIN.opnameInventory,
+  IZIN.ubahStokMinimum,
+] as const;
+
+export const PERINGATAN_LOKASI_KERJA_STOK =
+  "Isi lokasi kerja Outlet agar pengguna ini hanya mengelola stok outlet.";
+
+/**
+ * Peringatan lokasi kerja di dialog pengguna (pemilik proyek, 5 Desember
+ * 2026, PW60): peran terpilih memegang salah satu IZIN_KELOLA_STOK tanpa
+ * akses-lintas-outlet, tetapi lokasi kerja kosong. Batas outlet izin tulis
+ * dijaga backend lewat lokasi kerja (P61), sehingga tanpa lokasi kerja
+ * pengguna itu dapat mengelola stok lokasi mana pun, termasuk Gudang.
+ * Tidak menahan simpan. Izin peran dari GET /role berbentuk { id, nama },
+ * walau tipenya string, sehingga keduanya diterima.
+ */
+export function peringatanLokasiKerjaStok(
+  role: Pick<Role, "permissions"> | undefined,
+  locationID: string | null,
+): boolean {
+  if (!role || locationID) return false;
+  const nama = (role.permissions as readonly unknown[]).map((p) =>
+    typeof p === "string" ? p : ((p as { nama?: string } | null)?.nama ?? ""),
+  );
+  if (bolehLintasOutlet(nama)) return false;
+  return IZIN_KELOLA_STOK.some((izin) => nama.includes(izin));
 }
 
 /**

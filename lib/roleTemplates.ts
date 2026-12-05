@@ -27,12 +27,13 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
   },
 
   // STAFF — Level 10
-  // Akses baca dasar operasional. Untuk karyawan baru atau magang.
+  // Akses baca dasar operasional dan pengelolaan stok outlet. Untuk karyawan
+  // baru atau magang.
   {
     id: "staff",
     namaRole: "Staff",
     deskripsi:
-      "Akses baca dasar untuk operasional harian. Cocok untuk karyawan baru atau magang yang belum perlu melakukan perubahan data.",
+      "Akses baca dasar untuk operasional harian, ditambah menghitung dan mengoreksi stok outlet. Cocok untuk karyawan baru atau magang. Isi lokasi kerja Outlet agar hanya mengelola stok outlet.",
     level: 10,
     permissions: [
       "read-akun",
@@ -43,20 +44,29 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "read-bahan",
       // Penjualan
       "read-penjualan",
-      // Inventory
+      // Stok outlet (PW60): lihat, hitung opname, dan koreksi langsung;
+      // batas outlet lewat lokasi kerja Outlet (backend P61), dan opname
+      // serta jurnal stok mencatat pelakunya.
       "read-inventory-outlet",
+      "read-jurnal-stok",
+      "read-stock-adjustment-outlet",
+      "read-stock-opname",
+      "create-stock-opname",
+      "submit-stock-opname",
+      "opname-inventory",
+      "update-inventory-minimum",
       // Dashboard
       "read-dashboard-outlet",
     ],
   },
 
   // KASIR — Level 20
-  // Operasional POS penuh. Untuk staf kasir.
+  // Operasional POS penuh dan pengelolaan stok outlet. Untuk staf kasir.
   {
     id: "kasir",
     namaRole: "Kasir",
     deskripsi:
-      "Akses operasional POS — transaksi penjualan, pelanggan, dan pembayaran. Cocok untuk staf kasir front-line.",
+      "Akses operasional POS — transaksi penjualan, pelanggan, dan pembayaran — ditambah melihat, menghitung, dan mengoreksi stok outlet. Cocok untuk staf kasir front-line. Isi lokasi kerja Outlet agar hanya mengelola stok outlet.",
     level: 20,
     permissions: [
       "read-akun",
@@ -64,6 +74,7 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       // Produk
       "read-kategori",
       "read-produk",
+      "read-bahan",
       // POS & Transaksi
       "akses-pos",
       "create-penjualan",
@@ -75,8 +86,19 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       // Pembayaran
       "read-pembayaran",
       "create-pembayaran",
-      // Inventory
+      // Stok outlet (PW60): lihat, hitung opname, dan koreksi langsung;
+      // batas outlet lewat lokasi kerja Outlet (backend P61), dan opname
+      // serta jurnal stok mencatat pelakunya.
       "read-inventory-outlet",
+      "read-jurnal-stok",
+      "read-stock-adjustment-outlet",
+      "read-stock-opname",
+      "create-stock-opname",
+      "submit-stock-opname",
+      "opname-inventory",
+      "update-inventory-minimum",
+      // Dashboard (masuk ruang outlet web)
+      "read-dashboard-outlet",
     ],
   },
 

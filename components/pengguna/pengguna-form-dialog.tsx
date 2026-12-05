@@ -20,7 +20,11 @@ import { Button } from "@/components/ui/button";
 import { PenggunaRequest, PenggunaItem } from "@/types/pengguna";
 import { Role } from "@/types/role";
 import type { Lokasi } from "@/types/location";
-import { TANPA_LOKASI_KERJA } from "@/features/pengguna/lokasi-kerja";
+import {
+  PERINGATAN_LOKASI_KERJA_STOK,
+  TANPA_LOKASI_KERJA,
+  peringatanLokasiKerjaStok,
+} from "@/features/pengguna/lokasi-kerja";
 import { X, UserPlus, UserCog, Smartphone, Monitor, MonitorSmartphone } from "lucide-react";
 
 interface PenggunaFormDialogProps {
@@ -280,6 +284,14 @@ export default function PenggunaFormDialog({
               <p className="text-kecil font-medium text-navy/60">
                 Staf hanya dapat mengelola stok di lokasi ini. Pilih Tidak dibatasi untuk semua lokasi toko.
               </p>
+              {peringatanLokasiKerjaStok(
+                roleList.find((r) => r.id === form.roleID),
+                form.locationID ?? null,
+              ) && (
+                <p role="status" className="text-kecil font-bold text-karamel-tua">
+                  {PERINGATAN_LOKASI_KERJA_STOK}
+                </p>
+              )}
             </div>
           )}
 

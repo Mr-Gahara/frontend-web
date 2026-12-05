@@ -86,7 +86,7 @@ test("pencatat beban bukan Owner: tanggal terkunci hari ini dan payload memakai 
   }
 });
 
-test("tanpa read-location: Status Staf tidak dipasang, absensi dan lokasi Profil Toko menampilkan pesan izin, dan daftar penjualan tanpa cakupan", async ({
+test("tanpa read-location: Status Staf tidak dipasang, absensi dan lokasi Profil Toko menampilkan pesan izin, dan daftar penjualan terkunci ke outlet tenant", async ({
   page,
 }) => {
   await masukTanpaLokasi(page);
@@ -109,7 +109,9 @@ test("tanpa read-location: Status Staf tidak dipasang, absensi dan lokasi Profil
   await page.goto("/dashboard/outlet/penjualan");
   const daftar = await tDaftar;
   expect(daftar.status()).toBe(200);
-  expect(new URL(daftar.url()).searchParams.has("locationID"), "tanpa cakupan lokasi (K11b)").toBe(false);
+  // K11b dibuang di PW60: /location/current tidak lagi menuntut
+  // read-location (backend B397), sehingga daftar terkunci ke outlet tenant.
+  expect(new URL(daftar.url()).searchParams.get("locationID"), "terkunci ke outlet tenant (PW60)").toBeTruthy();
   await expect(page.getByText("Filter Lokasi", { exact: true })).toHaveCount(0);
 });
 
@@ -158,25 +160,25 @@ test("petugas transfer tanpa izin setujui hanya melihat tab yang dapat ia tangan
   await expect(page.getByRole("button", { name: "Ditolak", exact: true })).toHaveCount(0);
 });
 
-test("tanpa read-location: kartu Lokasi Outlet Profil Toko menampilkan keterangan izin tanpa memuat lokasi", async ({ page }) => {
+test("tanpa read-location: kartu Lokasi Outlet Profil Toko menampilkan keterangan izin", async ({ page }) => {
+  // Sejak PW60 lonceng membaca /location/current tanpa read-location
+  // (backend B397) dengan kunci kueri yang sama, sehingga permintaan halaman
+  // tidak lagi dapat dibedakan di jaringan; kartu tetap tidak berubah
+  // (pemilik proyek, 5 Desember 2026).
   await masukTanpaLokasi(page);
-  let mintaLokasi = false;
-  page.on("request", (r) => {
-    if (r.method() === "GET" && /\/api\/location\/current(\?|$)/.test(r.url())) mintaLokasi = true;
-  });
   await page.goto("/dashboard/outlet/pengaturan/toko");
   await expect(page.getByText("Informasi Toko")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText("Anda tidak memiliki izin melihat lokasi outlet.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Simpan Lokasi Outlet" })).toHaveCount(0);
-  expect(mintaLokasi, "GET /location/current tidak diminta halaman").toBe(false);
 });
 
-test("gate stock adjustment: tanpa read-location ruang outlet ditolak; izin per ruang hanya membuka ruangnya (RH3a)", async ({ page }) => {
+test("gate stock adjustment: tanpa read-location ruang outlet terbuka (PW60); izin per ruang hanya membuka ruangnya (RH3a)", async ({ page }) => {
   await masukTanpaLokasi(page);
-  await page.goto("/dashboard/outlet/pengaturan");
-  await expect(page.getByRole("link", { name: /Profil Toko/ })).toBeVisible({ timeout: 15_000 });
   await page.goto("/dashboard/outlet/inventaris/stockAdjustment");
-  await ditolak(page);
+  await expect(page.getByRole("heading", { name: "Jurnal Penyesuaian Stok", exact: true })).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.getByRole("heading", { name: "Akses ditolak" })).toHaveCount(0);
 
   // Peran uji dibuat dan diselaraskan dengan sesi Owner, bukan sesi peran sebelumnya.
   await masukUlang(page);
