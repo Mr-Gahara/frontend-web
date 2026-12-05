@@ -85,6 +85,75 @@ AR19 dan role ber-`permissions` null) sudah ditutup backend di AR67. B393
 (batas 50 karakter nama kategori beban) disesuaikan web di `8cee9b6`.
 Tidak ada temuan baru.
 
+**Keadaan 5 Desember 2026 (PW60):** backend `ec32023` (AR95 sampai
+AR99) menutup butir 48 lewat B397 (AR96, P91): `GET /location/current`
+tidak lagi menuntut `read-location`, dan web memakainya untuk seluruh
+pengguna ruang outlet (PW60). Pemilik proyek memutuskan Kasir dan Staff
+ikut mengelola stok outlet, sehingga pencatatan pelaku setiap perubahan
+stok menjadi penting; dua butir baru di bawah lahir dari pemeriksaan itu.
+
+### Butir 199 (laporan 5 Desember 2026): ubah data induk bahan baku dan stok minimum tanpa pelaku
+
+Modul inventaris dan bahan baku (Ridho).
+
+- **Bukti:** backend `ec32023`. `models/bahanBakuModel.js` tidak punya
+  field pelaku (hanya `tenantID` dan `timestamps`), dan
+  `services/bahanBakuService.js` `update(id, tenantID, payload)` (baris
+  201) serta `delete(id, tenantID)` (baris 295) tidak menerima pengguna.
+  `services/inventoryService.js` `updateMinimumStok(id, payload, user)`
+  (baris 331) memakai `user` hanya untuk tenant dan lokasi kerja
+  (`tolakLuarLokasi`), lalu menyimpan `{ stokMinimum }` tanpa jurnal
+  maupun pelaku. Pembanding: jurnal stok mencatat `dicatatOleh` wajib
+  (`models/jurnalStokModel.js` baris 43), dan opname serta adjustment
+  merujuk Pengguna.
+- **Penyebab:** keduanya hanya mengubah dokumen induk, bukan mutasi
+  stok, sehingga tidak lewat jurnal.
+- **Kenapa penting:** sejak PW60 (pemilik proyek, 5 Desember 2026)
+  template Kasir dan Staff memegang `update-inventory-minimum`, dengan
+  alasan "yang penting nanti tercatat siapa yang ubah stok, opname dan
+  lain lain". Perubahan batas minimum memengaruhi peringatan stok kritis
+  di dashboard dan lonceng, tetapi tidak dapat ditelusuri siapa yang
+  mengubahnya. Data induk bahan (nama, satuan, konversi) dipegang Manajer
+  ke atas, dan perubahannya juga tanpa jejak.
+- **Saran:** catat pelaku dan waktu perubahan, misalnya `diubahOleh` di
+  BahanBaku dan Inventory, atau riwayat perubahan terpisah (nilai lama,
+  nilai baru, pelaku) yang dapat dibaca dengan izin baca modulnya.
+- **Penanganan sementara di frontend:** tidak ada. Tombol Ubah batas
+  minimum, Tambah, Edit, dan Hapus bahan disembunyikan menurut izin
+  endpoint-nya (`features/inventaris/menu-aksi-stok.tsx`,
+  `features/bahan-baku/izin.ts`), dan dialog pengguna mengingatkan
+  pengisian lokasi kerja Outlet bagi peran kelola stok.
+
+### Butir 200 (laporan 5 Desember 2026): tidak ada izin baca diskon
+
+Modul diskon (Nizar).
+
+- **Bukti:** backend `ec32023` `routes/diskonRoute.js` baris 55 sampai
+  68: `GET /diskon` dan `GET /diskon/:id` hanya di belakang
+  `authPengguna`, tanpa `checkPermission`; seed
+  (`seeds/permissionSeed.js`) hanya punya `create-diskon` dan
+  `update-diskon`. Ini disengaja: unit test
+  `__tests__/unit/routes/diskonRoute.test.js` baris 139 ("Membaca cukup
+  login: tidak ada izin read-diskon").
+- **Kenapa penting:** pemilik proyek memutuskan laman Promo & Diskon hanya
+  untuk pengelola diskon (PW60, keputusan PD10a di
+  `modul/pelanggan-diskon.md`). Tanpa izin baca, web menggerbang laman
+  itu dengan `create-diskon` atau `update-diskon`, sedangkan data diskon
+  tetap terbaca setiap pengguna masuk lewat API. Buat Penjualan dan
+  aplikasi kasir memang perlu membaca diskon aktif.
+- **Saran (perlu keputusan backend):** bila daftar diskon lengkap
+  (termasuk yang Non-Aktif dan kedaluwarsa) dianggap data pengelola,
+  pisahkan baca kasir (diskon aktif, cukup `akses-pos` atau
+  `create-penjualan`) dari baca pengelola (`read-diskon`). Bila baca
+  terbuka tetap dikehendaki, cukup dicatat sebagai keputusan, dan butir
+  ini ditutup.
+- **Penanganan sementara di frontend:** gerbang laman Promo & Diskon
+  `[[create-diskon, update-diskon]]` (`lib/auth/permissions.ts`);
+  `useDaftarDiskon` di Buat Penjualan tidak berubah.
+
 ## Prioritas seluruh laporan terbuka
 
-Tidak ada laporan terbuka sejak 3 Desember 2026 (PW53).
+| Prioritas | Butir | Modul | Isi |
+|---|---|---|---|
+| 1 | 199 | Inventaris dan bahan baku (Ridho) | Pelaku perubahan stok minimum dan data induk bahan baku tidak tercatat |
+| 2 | 200 | Diskon (Nizar) | Tidak ada izin baca diskon; perlu keputusan backend |

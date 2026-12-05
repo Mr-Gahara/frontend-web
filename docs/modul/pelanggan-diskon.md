@@ -80,6 +80,14 @@ rancangan butir 17, 21, dan 23. PD1a dan PD5a diterapkan di `d9365d3`
   dan update (butir 14); isian jam diberi keterangan WIB (butir 109);
   syarat yang bergantung pada transaksi tampil di bawah nama diskon pada
   pilihan kasir; dan tampilan serta teks lama dipertahankan.
+- **PD10a: laman dan menu Promo & Diskon hanya untuk pengelola diskon**
+  (pemilik proyek, 5 Desember 2026, PW60): gerbangnya
+  `[[create-diskon, update-diskon]]` di `IZIN_HALAMAN`, sehingga Guest,
+  Staff, Kasir, dan Supervisor tidak melihatnya. Sebelumnya gerbangnya
+  kosong karena backend tidak punya izin baca diskon (`kontrak/temuan.md`
+  butir 200). Buat Penjualan tetap membaca diskon lewat `useDaftarDiskon`,
+  dan pemberitahuan diskon berakhir di lonceng tetap tampil tanpa tautan
+  bagi pengguna yang tidak membuka lamannya.
 
 ### Modul membership
 

@@ -295,7 +295,8 @@ proyek):
 - Penahan KS8a: selama data pengguna, shift, dan pola masih dimuat,
   pengingat ikut ditahan agar tidak muncul lalu hilang; bila salah satu
   permintaannya gagal, penahan tidak berlaku; syarat berizin juga menuntut
-  `read-location`, karena outlet dibaca dari `/location/current`. Staf
+  `read-location`, karena outlet dibaca dari `/location/current`
+  (dilepas di PW60: sejak backend B397 `/location/current` cukup login). Staf
   selain Owner dihitung dari pengguna lebih dari satu, karena backend
   menolak membuat pengguna berrole setingkat pembuatnya.
 - Kotak KS9a: tautan yang menuju halaman itu sendiri tidak ditampilkan;
@@ -375,6 +376,20 @@ Rincian penerapan, bukan bagian teks opsi: bidang gudang hanya bila ruang
 gudang dapat dimasuki dan toko punya lokasi gudang; langkah absensi
 gudang bertingkat Perlu tindakan seperti outlet; jumlah barang dari `GET
 /inventory?locationID=` satu baris (`pagination.total`).
+
+### Lokasi outlet tanpa read-location (PW60, 5 Desember 2026)
+
+Diputuskan pemilik proyek pada 5 Desember 2026, sesudah backend B397
+(`/location/current` cukup login):
+
+- **LN24a: sumber lonceng outlet tidak lagi menuntut `read-location`.**
+  Lokasi outlet sumber stok (`features/notifikasi/hooks.ts`), kehadiran
+  dan jadwal depan, serta penahan KS8a membaca outlet tenant lewat
+  `/location/current` bagi setiap pengguna ruang outlet. Sumber gudang
+  tetap menuntut `read-location`, karena gudang dibaca dari `/location`.
+- Diterapkan tanpa ditanyakan: pemberitahuan diskon berakhir tetap
+  tampil bagi pengguna yang tidak membuka laman Promo & Diskon (PD10a),
+  tanpa tautan Lihat diskon (`bolehTautan`).
 
 ## Catatan
 

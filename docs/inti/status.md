@@ -41,7 +41,19 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 5 Desember 2026, sesudah PW59)
+### Mulai di sini (keadaan akhir 5 Desember 2026, sesudah PW60)
+
+PW60 selesai (`9a45e39`): backend `ridho` maju 5 commit dari `ad0379a`
+ke `ec32023` (AR95 sampai AR99); B397 membuka `/location/current` cukup
+login (butir 48 tertutup). Ruang outlet tidak lagi butuh `read-location`
+untuk penjualan, stok, dan lonceng; template Kasir dan Staff mengelola
+stok outlet dengan peringatan lokasi kerja di dialog pengguna; Guest
+tidak lagi terpental ke Profil; Promo & Diskon hanya bagi pengelola
+diskon (`modul/akses.md` TR2a sampai TR5a dan GR10a, PD10a, LN24a). Dua
+butir backend baru, 199 dan 200 (`referensi/laporan-untuk-backend.md`).
+Vitest 1413 lolos dari 163 berkas. Berikutnya: PW61 (kelompok pengujian
+per peran template, lewat dialog keputusan), lalu PW62 (suite penuh) dan
+PW63 (kirim ke produksi) atas izin pemilik proyek.
 
 PW59 selesai (`d2b85b4`, dokumen saja): dua kalimat basi dari laporan
 sisa dibetulkan, filter lokasi daftar penjualan di `modul/penjualan.md`
@@ -125,10 +137,10 @@ Dikirim ke produksi di PW50.
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026; image web `3d06c8f` sejak 3 Desember 2026 (PW55,
 Produksi di VPS, di bawah), memuat sampai PW56.
-Backend `ridho` lokal `ad0379a` sejak 5 Desember 2026, sama dengan
-`origin/ridho` dan `origin/main` (cabang rilis, backend AR64). Vitest
-1391 lolos dari 162 berkas (PW57, diulang PW58). Ringkasan PW15 sampai
-PW47 dipindah ke `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
+Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
+`origin/ridho` dan `origin/main` (PW60). Vitest 1413 lolos dari 163
+berkas (PW60). Ringkasan PW15 sampai PW47 dipindah ke
+`arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
@@ -243,8 +255,9 @@ sebelumnya `405efbe` dari PW50, tersimpan sebagai
 `pos-frontend:sebelum-202612031144` untuk rollback). Backend di VPS
 per 3 Desember 2026 masih `d4b8967` (dicek PW55), dan sejak 4 Desember
 2026 `d96b005` (catatan backend `docs/klien/web.md` W1, dicek dari VPS
-5 Desember 2026, PW57). `main` kini `ad0379a`; commit sesudah
-`d96b005` hanya dokumen. Rilis backend dikerjakan dari repo backend.
+5 Desember 2026, PW57), lalu `3a307c5` (AR97, B397; klaim backend,
+belum dicek dari VPS). Web produksi belum memuat PW60 (PW63). Rilis
+backend dikerjakan dari repo backend.
 Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
 backend (`deploy/RUNBOOK.md`).
 

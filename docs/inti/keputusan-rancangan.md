@@ -321,7 +321,11 @@ sama (submodul pengajuan stok, di bawah).
     `read-location`. Data yang tidak punya lokasi, seperti libur, tetap
     dibaca dari daftar tanpa `locationID` (dari pilihan pemilik proyek
     untuk B183 dan B184, 31 Oktober 2026; `8b5ad0f`, `44a81d0`,
-    `b5a2578`).
+    `b5a2578`). Sejak backend B397 (`ec32023`) `/location/current` cukup
+    login, sehingga ruang outlet tidak lagi butuh `read-location` untuk
+    lokasinya: stok, penjualan, dan lonceng outlet melepasnya di PW60;
+    rute jadwal, shift, pola roster, dan rekap absensi belum ditinjau
+    ulang.
 30. **Tampilan yang belum disambung ke backend dipratinjau lewat rute
     development, bukan halaman final.** Komponen menerima data lewat
     props. Satu rute pratinjau memakai data contoh dan pemilih keadaan,

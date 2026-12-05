@@ -20,7 +20,9 @@ web `4ec5ffb` (PW32), dan 3 Desember 2026 sesudah `ridho` dan `main` maju
 dari `d4b8967` ke `4b9e5f4` (AR65 sampai AR73, B391 sampai B394),
 dicocokkan dengan kode web `31f99fb` (PW53), dan 5 Desember 2026 sesudah
 `ridho` dan `main` maju dari `4b9e5f4` ke `ad0379a` (AR74 sampai AR94,
-B395 dan B396), dicocokkan dengan kode web `eba3b7a` (PW57).
+B395 dan B396), dicocokkan dengan kode web `eba3b7a` (PW57), dan
+5 Desember 2026 sesudah `ridho` maju dari `ad0379a` ke `ec32023` (AR95
+sampai AR99, B397), dicocokkan dengan kode web `03e1256` (PW60).
 
 Kode `PWnn` hanya penanda paket. Keputusan yang lahir di dalam paket
 tetap memakai kode keputusan modulnya (misalnya LN22a), dan kode backend
@@ -105,6 +107,10 @@ tetap `AR`, `B`, dan `P`.
 | PW57 | Langkah sesudah tarik backend `ad0379a`, pemetaan B395 dan B396, komentar basi W3 dan W4 | Sekarang | Selesai | `005b06e` |
 | PW58 | Suite e2e penuh terhadap backend `ad0379a` | Menunggu izin | Selesai | `8674c30` |
 | PW59 | Dua kalimat basi: filter lokasi daftar penjualan dan ringkasan PW57 | Sekarang | Selesai | `d2b85b4` |
+| PW60 | Langkah sesudah tarik backend `ec32023` (B397): ruang outlet tanpa `read-location`, template sesuai peran, Guest tidak terpental | Keputusan | Selesai | `9a45e39` |
+| PW61 | Kelompok pengujian per peran template bawaan, terpisah dari suite penuh | Keputusan | Belum | - |
+| PW62 | Suite e2e penuh terhadap backend `ec32023` sesudah PW60 | Menunggu izin | Belum | - |
+| PW63 | Kirim PW60 ke produksi | Menunggu izin | Belum | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -130,7 +136,10 @@ produksi) atas izin pemilik proyek; selesai. PW51 dari laporan sisa
 sisa sesudah PW51, dokumen saja lewat dialog keputusan. PW57 dari
 laporan sisa 5 Desember 2026 (backend maju ke `ad0379a`); selesai.
 PW58 atas izin pemilik proyek; selesai. PW59 dari laporan sisa
-5 Desember 2026 sesudah PW58, dokumen saja; selesai.
+5 Desember 2026 sesudah PW58, dokumen saja; selesai. PW60 dari laporan
+sisa 5 Desember 2026 (backend maju ke `ec32023`); selesai. PW61
+(permintaan pemilik proyek 5 Desember 2026) lewat dialog keputusan; PW62
+dan PW63 atas izin pemilik proyek, sebaiknya PW62 sebelum PW63.
 
 ## Rincian paket
 
@@ -815,6 +824,71 @@ Nizar, dan daftar memakainya sejak `20c026b` (RG4a). Daftar keputusan
 K5b dan K11b dibiarkan sebagai riwayat. Ringkasan PW57 di
 `inti/status.md` tidak lagi menyebut PW58 menyusul.
 
+### PW60: langkah sesudah tarik backend `ec32023`
+
+Selesai 5 Desember 2026 (`9a45e39`), lewat dialog keputusan. Backend
+B397 (AR96, P91): `/location/current` cukup login, menutup
+`kontrak/temuan.md` butir 48. Keputusan pemilik proyek:
+
+- Penjualan: K11b dibuang; daftar, buat, dan detail membaca outlet tenant
+  lewat `/location/current` bagi setiap pengguna, dan daftar terkunci ke
+  outlet bagi pengguna tanpa mode lintas (`modul/penjualan.md`).
+- Cakupan outlet: mode lintas hanya bagi pemegang `akses-lintas-outlet`
+  dan `read-location`; `GET /location` hanya diminta dalam mode itu.
+- Lonceng outlet tanpa `read-location` (LN24a).
+- Rute Stok, Bahan Baku, Stock Opname, Buat Stock Opname, Stock
+  Adjustment, dan Jurnal Stok outlet tanpa `read-location` (TR4a).
+- Template Kasir dan Staff mengelola stok outlet (TR2a), dengan
+  peringatan lokasi kerja di dialog pengguna (TR3a); tombol aksi stok
+  dan bahan mengikuti izin endpoint-nya (TR5a).
+- Guest tidak lagi terpental ke Profil: layout ruang outlet tidak
+  menuntut `read-dashboard-outlet`, laman Dashboard outlet menuntutnya,
+  dan `/dashboard` mengarah ke laman outlet pertama yang boleh dibuka
+  (GR10a, `modul/akses.md`). Ditemukan pemilik proyek saat login manual;
+  layar yang dilihat Guest sebelum perbaikan direplikasi di kanvas.
+- Promo & Diskon hanya bagi pengelola diskon (PD10a).
+- Dua butir backend baru: 199 (stok minimum dan data induk bahan tanpa
+  pelaku) dan 200 (tidak ada izin baca diskon),
+  `referensi/laporan-untuk-backend.md`.
+
+Spec terdampak dijalankan per berkas; harapan yang berubah karena
+keputusan dan buktinya tercatat di pesan commit. Spec baru
+`akses/template-bawaan` membuktikan Guest dan Kasir dengan izin persis
+template.
+
+### PW61: kelompok pengujian per peran template bawaan
+
+Permintaan pemilik proyek 5 Desember 2026, sesudah celah Guest di PW60:
+e2e sekarang hampir seluruhnya berjalan sebagai Owner, sehingga celah
+izin, alur, dan tampilan per peran tidak tertangkap. Untuk setiap
+template bawaan (Guest, Staff, Kasir, Supervisor, Manajer, General
+Manajer), dengan pengguna uji berizin persis template:
+
+- Laman yang terbuka dan yang ditolak, termasuk tujuan sesudah login.
+- CRUD yang dijanjikan template berhasil sampai backend menjawab sukses,
+  dan yang tidak dijanjikan tidak tampil maupun tidak dapat dibuka.
+- Menu, tombol, kartu, dan lonceng tampil sesuai izin, juga di layar HP.
+
+Dijalankan sebagai kelompok pengujian terpisah dari suite penuh (perintah
+sendiri), agar suite penuh yang sekitar satu jam tidak bertambah. Temuan
+backend ditulis ke `referensi/laporan-untuk-backend.md`. Rancangan
+(pembagian per peran atau per modul, perintah, data uji, dan jadwal
+menjalankan) diputuskan lewat dialog di awal paket. Temuan awal yang
+dibawa (`modul/akses.md`, Utang terbuka): sidebar menampilkan menu gudang
+di laman tolak `/dashboard/gudang/...` bagi pengguna tanpa akses gudang,
+dan rute jadwal, shift, pola roster, serta rekap absensi outlet masih
+menuntut `read-location`.
+
+### PW62: suite e2e penuh sesudah PW60
+
+Atas izin pemilik proyek. Suite penuh utuh terhadap backend `ec32023`
+dan web sesudah PW60.
+
+### PW63: kirim PW60 ke produksi
+
+Atas izin pemilik proyek. Backend produksi sudah `3a307c5` (B397, AR97),
+sehingga PW60 dapat dikirim tanpa menunggu backend.
+
 ## Perubahan backend tanpa pekerjaan web
 
 Diperiksa 26 November 2026 terhadap kode web `82b24c1`:
@@ -869,6 +943,10 @@ Diperiksa 5 Desember 2026 terhadap kode web `eba3b7a` (PW57):
 
 W3 dan W4 di `docs/klien/web.md` backend (komentar basi) dibereskan di
 PW57.
+
+Diperiksa 5 Desember 2026 terhadap kode web `03e1256` (PW60): AR95 dan
+AR97 sampai AR99 hanya dokumen backend, tanpa pekerjaan web. B397 punya
+pekerjaan web di PW60.
 
 ## Ditunda
 

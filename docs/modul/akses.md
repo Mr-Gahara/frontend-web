@@ -212,6 +212,59 @@ endpoint daftarnya; tiga rute ubah (pengajuan DRAFT, surat jalan PENDING di
 outlet dan gudang) memakai id uji yang tidak ada selama data uji tidak
 punya dokumen berstatus itu.
 
+### Template sesuai peran dan ruang outlet (PW60, 5 Desember 2026)
+
+Diputuskan pemilik proyek pada 5 Desember 2026, sesudah backend B397
+(`/location/current` cukup login) dan temuan pemilik proyek bahwa login
+Guest selalu terpental ke Profil:
+
+- **TR2a: Kasir dan Staff mengelola stok outlet.** Template Kasir
+  ditambah `read-dashboard-outlet`, `read-bahan`, `read-jurnal-stok`,
+  `read-stock-adjustment-outlet`, `read-stock-opname`,
+  `create-stock-opname`, `submit-stock-opname`, `opname-inventory`, dan
+  `update-inventory-minimum`; Staff mendapat izin stok yang sama tanpa
+  izin POS dan pelanggan. Tidak ada `create-bahan`, `update-bahan`,
+  maupun `delete-bahan`. Deskripsi kedua template menyebut lokasi kerja
+  Outlet. Alasan pemilik proyek: Kasir dan Staff ikut mengelola stok
+  dan bahan baku di outlet, dan pelakunya tercatat. Opname dan jurnal
+  stok memang mencatat pelaku; stok minimum dan data induk bahan belum
+  (`kontrak/temuan.md` butir 199).
+- **TR3a: batas outlet lewat lokasi kerja.** Izin tulis stok backend
+  tidak dibedakan per ruang, sehingga batasnya lokasi kerja Outlet (P61).
+  Dialog pengguna memperingatkan "Isi lokasi kerja Outlet agar pengguna
+  ini hanya mengelola stok outlet." bila peran terpilih memegang salah
+  satu dari `create-stock-opname`, `submit-stock-opname`,
+  `opname-inventory`, dan `update-inventory-minimum` tanpa
+  `akses-lintas-outlet` dan lokasi kerja kosong; peringatan tidak
+  menahan simpan (`peringatanLokasiKerjaStok`,
+  `features/pengguna/lokasi-kerja.ts`).
+- **TR4a: rute stok outlet tanpa `read-location`.** Stok, Bahan Baku,
+  Stock Opname, Buat Stock Opname, Stock Adjustment, dan Jurnal Stok
+  outlet membaca outlet tenant lewat `/location/current`; mode lintas
+  (`GET /location` dan pemilih lokasi) hanya bagi pemegang
+  `akses-lintas-outlet` dan `read-location` (`modeLintasCakupan`,
+  `features/inventaris/cakupan.ts`). Rute outlet lain (Buat Bahan Baku,
+  pengajuan, penerimaan, pembelian, jadwal, dan lainnya) tidak berubah.
+- **TR5a: tombol aksi mengikuti izin endpoint-nya** (keputusan rancangan
+  butir 14), di ruang outlet dan gudang: Tambah Bahan Baru, Edit, dan
+  Hapus bahan mengikuti gate rute buat dan ubah (`create-bahan`,
+  `update-bahan` beserta syarat rutenya) serta `delete-bahan`; Buat
+  Opname mengikuti gate rute buatnya (`create-stock-opname`); Ubah batas
+  minimum `update-inventory-minimum`; Sesuaikan stok `opname-inventory`.
+- **GR10a: layout ruang outlet tidak menuntut `read-dashboard-outlet`.**
+  Setiap laman dijaga `IZIN_HALAMAN` lewat `GerbangRute`, dan laman
+  `/dashboard/outlet` sendiri menuntut `read-dashboard-outlet`. Sesudah
+  login, pengguna tanpa izin dashboard diarahkan ke laman outlet pertama
+  yang boleh dibukanya (`halamanOutletPertama`,
+  `components/sidebar-menu.ts`; Guest: Penjualan), dan menu Dashboard
+  tidak tampil. Template Guest tidak berubah. Layout tetap menahan isi
+  sampai sesi masuk, karena `GerbangRute` memasang isi selama sesi
+  dimuat; tanpa penahan itu laman outlet mengirim permintaan sebelum
+  lokasi kerja diketahui (ditemukan spec `auth/ruang-lokasi-kerja` dan
+  `auth/gerbang-rute` saat PW60).
+- Tidak berubah: form produk, kartu lokasi Profil Toko, dan panel Status
+  Staf tetap menuntut `read-location`.
+
 ## Catatan
 
 ### Catatan dari form role
@@ -340,3 +393,17 @@ backend `yoga` `fc29433`; `origin/yoga` tidak maju sejak itu.
 Tidak ada utang terbuka per 26 November 2026. Syarat 44 entri baru
 `IZIN_HALAMAN` dibuktikan lewat trace nyata `akses/syarat-rute` dan
 dilunasi 25 November 2026 (`arsip/riwayat-pengujian.md`).
+
+Dari PW60 (5 Desember 2026), dibawa ke PW61:
+
+- Sidebar mengikuti ruang path: pengguna tanpa akses ruang gudang yang
+  membuka rute `/dashboard/gudang/...` yang ditolak melihat menu gudang
+  (Dashboard WMS, dan Stock Opname bila memegang `read-stock-opname`) di
+  samping pesan Akses ditolak. Terlihat pada peran uji template Kasir
+  (spec `akses/template-role`).
+- Rute jadwal, shift, pola roster, dan rekap absensi outlet masih
+  menuntut `read-location`, padahal sejak B397 lokasinya terbaca tanpa
+  izin itu (keputusan rancangan butir 29).
+- Uji per peran template bawaan: e2e sekarang hampir seluruhnya berjalan
+  sebagai Owner, sehingga celah seperti Guest yang terpental ke Profil
+  baru ditemukan pemilik proyek secara manual.

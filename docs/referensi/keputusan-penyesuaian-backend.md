@@ -1348,3 +1348,25 @@ lokal sudah berada di `ad0379a` saat PW57 dimulai.
   `git log --oneline -1` di `/opt/pos-backend`, dijalankan pemilik proyek
   karena SSH dari sesi Claude Code ditolak izin (`inti/backend.md`,
   Pemilik modul backend).
+
+## Penyesuaian backend `ridho` `ec32023`
+
+Langkah sesudah tarik dikerjakan 5 Desember 2026 bersama PW60
+(`referensi/antrean-web.md`). Backend `ridho` maju 5 commit di atas
+`ad0379a` ke `ec32023` (AR95 sampai AR99, B397); produksi menjalankan
+`3a307c5` (AR97).
+
+- **Permission, migrasi, dan index**: `seeds/`, `migrations/`, dan
+  `models/` tidak disentuh, sehingga basis data lokal tidak disiapkan
+  ulang. Kode sumber yang berubah hanya `routes/locationRoute.js`
+  (`607313f`).
+- **B397** (AR96, P91, W5 di `docs/klien/web.md` backend):
+  `GET /location/current` cukup login; daftar dan detail lokasi tetap
+  menuntut `read-location`. Menutup `kontrak/temuan.md` butir 48.
+  Pekerjaan web di PW60: penjualan (K11b dibuang, K13a untuk setiap
+  pengguna), cakupan outlet (`modeLintasCakupan`), sumber lonceng outlet
+  (LN24a), rute stok outlet (TR4a), dan template Kasir serta Staff
+  (TR2a, `modul/akses.md`).
+- **AR95, AR97 sampai AR99**: dokumen backend saja (catatan web sesudah
+  PW57, rilis `3a307c5`, suite penuh backend, dan laporan akhir); tanpa
+  pekerjaan web.

@@ -193,8 +193,9 @@ masih `d4b8967`; terungkap saat PW55. Perintah SSH itu dapat ditolak izin
 sesi Claude Code (PW57); bila ditolak, minta pemilik proyek menjalankannya
 lewat awalan `!`, atau tulis commit produksi sebagai klaim backend
 (`docs/klien/web.md` W1) beserta keterangan belum dicek.
-Backend lokal `ridho` `ad0379a`, sama dengan `origin/main`, dipetakan
-5 Desember 2026 (PW57).
+Backend lokal `ridho` `ec32023`, sama dengan `origin/ridho` dan
+`origin/main`, dipetakan
+5 Desember 2026 (PW60).
 Kronologi tarik 8 Oktober sampai 30 November 2026 ada di
 `arsip/catatan-putaran.md` (Kronologi tarik backend, dipindah 2 Desember
 2026), dan pemetaan setiap tarikan di

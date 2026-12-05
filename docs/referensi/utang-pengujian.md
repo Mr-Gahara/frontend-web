@@ -17,8 +17,15 @@ kejadian sesekali yang tidak berulang ada di `arsip/riwayat-pengujian.md`.
 Hanya menyentuh frontend dan data uji; tidak menunggu backend maupun
 keputusan baru.
 
-Tidak ada. Butir terakhir dilunasi 28 November 2026
-(`arsip/riwayat-pengujian.md`).
+- **Uji per peran template bawaan** (pemilik proyek, 5 Desember 2026;
+  paket PW61 di `referensi/antrean-web.md`): e2e hampir seluruhnya
+  berjalan sebagai Owner. Celah Guest yang selalu terpental ke Profil
+  baru ditemukan pemilik proyek saat login manual (diperbaiki PW60).
+  Setiap template perlu dibuktikan: laman yang terbuka dan ditolak, CRUD
+  yang dijanjikan berhasil sampai backend, dan tombol serta menu yang
+  tidak dijanjikan tidak tampil. Dikerjakan sebagai kelompok pengujian
+  terpisah dari suite penuh. PW60 baru membuktikan sebagian Guest dan
+  Kasir (`akses/template-bawaan`).
 
 ## Menunggu keputusan pemilik proyek
 
@@ -252,6 +259,9 @@ metode, 61 diskon, 91 shift, dan 65 pelanggan uji yang tidak dirujuk
 dokumen lain (`inti/status.md`, Catatan data development). Angka per
 tanggal di butir di bawah adalah pembersihan sebelumnya.
 
+- **Peran dan pengguna uji template bawaan** (PW60): `akses/template-bawaan`
+  membuat "E2E Bawaan Guest" dan "E2E Bawaan Kasir" sekali, lalu
+  menyelaraskan izinnya dengan template di setiap run.
 - **Terima penerimaan yang berhasil** diuji sungguhan lewat UI sejak
   `6e314ae` (keputusan PB12a), termasuk jumlah 0. Setiap run menambah stok
   outlet secara permanen, dan surat jalan DITERIMA tidak dapat dibatalkan.

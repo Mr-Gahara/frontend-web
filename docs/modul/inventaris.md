@@ -29,7 +29,8 @@ Lapis per modul: kirim hanya saat modul ini dikerjakan. Isinya dipindah dari doc
   sampai ruang gudang punya halaman stock adjustment tidak tampil di mana
   pun di web; sejak `247cf2d` halaman itu ada. Gate halaman
   ditambah `read-location` karena cakupan memanggil `/location/current`
-  (`fe5dd9c`).
+  (`fe5dd9c`); dibuang di PW60, karena sejak backend B397 izin itu tidak
+  dibutuhkan (`modul/akses.md` TR4a).
 - **Ruang gudang menampilkan adjustment seluruh lokasi bertipe Gudang**
   (23 September 2026, `247cf2d`), tanpa cakupan per gudang (Model bisnis
   MVP). Daftar dan detail memakai komponen bersama dengan ruang outlet,
@@ -154,7 +155,9 @@ Diputuskan pemilik proyek pada 12 November 2026 (penyesuaian backend
   beserta isiannya (keputusan Fase 0).
 - **Detail membedakan dokumen yang tidak ditemukan dari kegagalan memuat.**
 - **Gate daftar stock opname outlet ditambah `read-location`**, karena
-  cakupan outlet memanggil `/location` dan `/location/current`.
+  cakupan outlet memanggil `/location` dan `/location/current`. Dibuang
+  di PW60: `/location/current` cukup login sejak B397, dan `/location`
+  hanya diminta dalam mode lintas (`modul/akses.md` TR4a).
 
 - **Detail menolak dokumen dari ruang yang salah** (4 Oktober 2026,
   `eb0181f`), sejalan dengan detail stock adjustment. Id milik ruang lain

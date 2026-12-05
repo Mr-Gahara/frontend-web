@@ -37,7 +37,11 @@ keputusan rancangan butir 17.
   ditutup sebelum multi-outlet (`kontrak/temuan.md` butir 48 dan 49).
   Tetap di klien setelah backend punya filter `locationID` (RH2b).
   Disaring server sejak `20c026b` (RG4a), dan anggapan penjualan tanpa
-  `locationID` milik outlet tenant ikut dibuang.
+  `locationID` milik outlet tenant ikut dibuang. **Dibuang di PW60**
+  (pemilik proyek, 5 Desember 2026): sejak backend B397
+  `/location/current` cukup login, sehingga daftar setiap pengguna
+  terkunci ke outlet tenant ("Terkunci ke outlet"), dan pemilih lokasi
+  hanya bagi pemegang `akses-lintas-outlet` dan `read-location`.
 - **K6b: spec alur membuktikan alur bisnis sampai stok dan pembayaran**,
   dengan stok disiapkan sesuai kebutuhan setiap test, walau meninggalkan
   penjualan FINAL (sejak backend `465b438` berstatus PAID) dan pembayaran
@@ -58,7 +62,9 @@ keputusan rancangan butir 17.
   dibaca dari respons detail (PB4a).
 - **K13a: buat penjualan mengirim outlet tenant sebagai `locationID`** bagi
   pemegang `read-location`. Pemilih outlet bagi pemegang izin lintas outlet
-  ditunda sampai multi-outlet.
+  ditunda sampai multi-outlet. Sejak PW60 (5 Desember 2026) berlaku untuk
+  setiap pengguna, juga detail penjualan, karena outlet tenant dibaca lewat
+  `/location/current` tanpa `read-location` (backend B397).
 - **Detail dan pembayaran yang tidak ditemukan menampilkan pesan** tanpa
   pengalihan otomatis, sejalan dengan detail stock opname.
 - **Dialog void, hapus, finalisasi, konfirmasi pembayaran, dan buat
@@ -292,11 +298,8 @@ dan `3efd05b`), dan cabang lain tidak maju.
 
 ### Utang kecil dari modul penjualan dan pembayaran
 
-- Cakupan outlet daftar penjualan (K11b) dan `locationID` buat penjualan
-  (K13a) hanya berlaku bagi pemegang `read-location`; pengguna lain melihat
-  seluruh penjualan tenant dan tidak mengirim lokasi. Halaman buat belum
-  punya pemilih outlet bagi pemegang izin lintas outlet. Keduanya wajib
-  ditutup sebelum multi-outlet (`kontrak/temuan.md` butir 48 dan 49).
-  Filter `?locationID=` backend dipakai daftar sejak `20c026b` (RG4a),
-  sesudah butir 144 tertutup (B89 Nizar); jalur tanpa `read-location`
-  dan pemilih outlet di halaman buat tetap terbuka.
+- Halaman buat belum punya pemilih outlet bagi pemegang izin lintas
+  outlet; wajib ditutup sebelum multi-outlet (`kontrak/temuan.md` butir
+  49). Jalur tanpa `read-location` (butir 48) tertutup di PW60: daftar,
+  buat, dan detail membaca outlet tenant lewat `/location/current` untuk
+  setiap pengguna.
