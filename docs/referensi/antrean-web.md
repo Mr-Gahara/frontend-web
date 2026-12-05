@@ -104,6 +104,7 @@ tetap `AR`, `B`, dan `P`.
 | PW56 | Nomor WhatsApp admin halaman Langganan (LG1a) | Keputusan | Selesai | `dec65e5` |
 | PW57 | Langkah sesudah tarik backend `ad0379a`, pemetaan B395 dan B396, komentar basi W3 dan W4 | Sekarang | Selesai | `005b06e` |
 | PW58 | Suite e2e penuh terhadap backend `ad0379a` | Menunggu izin | Selesai | `8674c30` |
+| PW59 | Dua kalimat basi: filter lokasi daftar penjualan dan ringkasan PW57 | Sekarang | Selesai | `d2b85b4` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -128,7 +129,8 @@ produksi) atas izin pemilik proyek; selesai. PW51 dari laporan sisa
 2 Desember 2026 sesudah PW50, dokumen saja; selesai. PW52 dari laporan
 sisa sesudah PW51, dokumen saja lewat dialog keputusan. PW57 dari
 laporan sisa 5 Desember 2026 (backend maju ke `ad0379a`); selesai.
-PW58 atas izin pemilik proyek; selesai.
+PW58 atas izin pemilik proyek; selesai. PW59 dari laporan sisa
+5 Desember 2026 sesudah PW58, dokumen saja; selesai.
 
 ## Rincian paket
 
@@ -803,6 +805,15 @@ vitest 1391 lolos dari 162 berkas. Kode 409 `SESI_KASIR_DITUTUP` (B396)
 dan refactor `jadwalShiftService` (AR76) tidak mengubah hasil, tanpa
 perubahan kode atau harapan spec. Baseline utuh baru di
 `inti/pengujian.md`.
+
+### PW59: dua kalimat basi sesudah PW58
+
+Selesai 5 Desember 2026 (`d2b85b4`, dokumen saja), dari laporan sisa
+sesudah PW58. Utang terbuka `modul/penjualan.md` tidak lagi menyebut
+filter `?locationID=` belum dapat dipakai: butir 144 tertutup lewat B89
+Nizar, dan daftar memakainya sejak `20c026b` (RG4a). Daftar keputusan
+K5b dan K11b dibiarkan sebagai riwayat. Ringkasan PW57 di
+`inti/status.md` tidak lagi menyebut PW58 menyusul.
 
 ## Perubahan backend tanpa pekerjaan web
 

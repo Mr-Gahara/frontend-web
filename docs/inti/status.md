@@ -41,12 +41,16 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 5 Desember 2026, sesudah PW58)
+### Mulai di sini (keadaan akhir 5 Desember 2026, sesudah PW59)
+
+PW59 selesai (`d2b85b4`, dokumen saja): dua kalimat basi dari laporan
+sisa dibetulkan, filter lokasi daftar penjualan di `modul/penjualan.md`
+dan ringkasan PW57 di bawah. Antrean tidak punya paket Belum.
 
 PW58 selesai (`8674c30`, dokumen saja): suite penuh utuh terhadap backend
 `ad0379a`, web `dcd8cf6`, 879 lolos dan 2 dilewati bersyarat data dari
 881 dalam 60,2 menit, tanpa gagal maupun flaky (Baseline
-`inti/pengujian.md`). Antrean tidak punya paket Belum.
+`inti/pengujian.md`).
 
 PW57 selesai (`005b06e`): backend `ridho` dan `main` maju 16 commit dari
 `4b9e5f4` ke `ad0379a` (AR74 sampai AR94). B395 (Caddy mengulang
@@ -128,11 +132,11 @@ PW47 dipindah ke `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Des
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW58`, satu paket per sesi lewat
+`PW01` sampai `PW59`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada.
-   PW01 sampai PW58 selesai; hasil setiap paket di
+   PW01 sampai PW59 selesai; hasil setiap paket di
    `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
 3. **Menunggu izin pemilik proyek:** tidak ada. Suite penuh berikutnya
