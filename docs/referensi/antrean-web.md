@@ -112,7 +112,7 @@ tetap `AR`, `B`, dan `P`.
 | PW62 | Suite e2e penuh terhadap backend `ec32023` sesudah PW60 | Menunggu izin | Belum | - |
 | PW63 | Kirim PW60 ke produksi | Menunggu izin | Belum | - |
 | PW64 | Kelompok pengujian per peran menurut peta PW61, terpisah dari suite penuh | Keputusan | Belum | - |
-| PW65 | Template Supervisor membuka Jadwal (`read-pengguna`, TR6a) | Sekarang | Selesai | (hash commit ini) |
+| PW65 | Template Supervisor membuka Jadwal (`read-pengguna`, TR6a) | Sekarang | Selesai | `d29e839` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
