@@ -394,7 +394,8 @@ Tidak ada utang terbuka per 26 November 2026. Syarat 44 entri baru
 `IZIN_HALAMAN` dibuktikan lewat trace nyata `akses/syarat-rute` dan
 dilunasi 25 November 2026 (`arsip/riwayat-pengujian.md`).
 
-Dari PW60 (5 Desember 2026), dibawa ke PW61:
+Dari PW60 (5 Desember 2026), dibawa ke PW64 (dipetakan di PW61,
+`referensi/peta-uji-peran.md`):
 
 - Sidebar mengikuti ruang path: pengguna tanpa akses ruang gudang yang
   membuka rute `/dashboard/gudang/...` yang ditolak melihat menu gudang

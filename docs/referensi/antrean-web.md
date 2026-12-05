@@ -108,9 +108,10 @@ tetap `AR`, `B`, dan `P`.
 | PW58 | Suite e2e penuh terhadap backend `ad0379a` | Menunggu izin | Selesai | `8674c30` |
 | PW59 | Dua kalimat basi: filter lokasi daftar penjualan dan ringkasan PW57 | Sekarang | Selesai | `d2b85b4` |
 | PW60 | Langkah sesudah tarik backend `ec32023` (B397): ruang outlet tanpa `read-location`, template sesuai peran, Guest tidak terpental | Keputusan | Selesai | `9a45e39` |
-| PW61 | Kelompok pengujian per peran template bawaan, terpisah dari suite penuh | Keputusan | Belum | - |
+| PW61 | Peta uji per peran template bawaan: rute dan skenario per rute | Keputusan | Selesai | (hash commit ini) |
 | PW62 | Suite e2e penuh terhadap backend `ec32023` sesudah PW60 | Menunggu izin | Belum | - |
 | PW63 | Kirim PW60 ke produksi | Menunggu izin | Belum | - |
+| PW64 | Kelompok pengujian per peran menurut peta PW61, terpisah dari suite penuh | Keputusan | Belum | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -138,8 +139,9 @@ laporan sisa 5 Desember 2026 (backend maju ke `ad0379a`); selesai.
 PW58 atas izin pemilik proyek; selesai. PW59 dari laporan sisa
 5 Desember 2026 sesudah PW58, dokumen saja; selesai. PW60 dari laporan
 sisa 5 Desember 2026 (backend maju ke `ec32023`); selesai. PW61
-(permintaan pemilik proyek 5 Desember 2026) lewat dialog keputusan; PW62
-dan PW63 atas izin pemilik proyek, sebaiknya PW62 sebelum PW63.
+(permintaan pemilik proyek 5 Desember 2026) hanya memetakan; selesai.
+PW64 menulis dan menjalankan ujinya lewat dialog keputusan. PW62 dan
+PW63 atas izin pemilik proyek, sebaiknya PW62 sebelum PW63.
 
 ## Rincian paket
 
@@ -856,11 +858,22 @@ keputusan dan buktinya tercatat di pesan commit. Spec baru
 `akses/template-bawaan` membuktikan Guest dan Kasir dengan izin persis
 template.
 
-### PW61: kelompok pengujian per peran template bawaan
+### PW61: peta uji per peran template bawaan
+
+Selesai 5 Desember 2026, dokumen saja. Atas arahan pemilik proyek,
+PW61 hanya memetakan dan belum menguji: `referensi/peta-uji-peran.md`
+mencatat, untuk setiap template bawaan, rute yang diuji terbuka dan
+ditolak (dihitung dari `IZIN_HALAMAN` dan `bolehBukaRute`), skenario
+umum setiap rute, dan skenario khusus per rute sesuai izin template.
+Rute terbuka: Guest 16, Staff 22, Kasir 26, Supervisor 53, Manajer 96,
+General Manajer 99, dari 106 rute.
+
+### PW64: kelompok pengujian per peran menurut peta PW61
 
 Permintaan pemilik proyek 5 Desember 2026, sesudah celah Guest di PW60:
 e2e sekarang hampir seluruhnya berjalan sebagai Owner, sehingga celah
-izin, alur, dan tampilan per peran tidak tertangkap. Untuk setiap
+izin, alur, dan tampilan per peran tidak tertangkap. Menulis dan
+menjalankan uji menurut `referensi/peta-uji-peran.md`. Untuk setiap
 template bawaan (Guest, Staff, Kasir, Supervisor, Manajer, General
 Manajer), dengan pengguna uji berizin persis template:
 

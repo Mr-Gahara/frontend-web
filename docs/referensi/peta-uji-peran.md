@@ -1,0 +1,428 @@
+# Peta Uji per Peran Template Bawaan
+
+Sifat perubahan: **Jarang**: diperbarui bila template bawaan, `IZIN_HALAMAN`, atau aturan tombol berubah.
+
+Lapis referensi: kirim saat mengerjakan atau menjalankan kelompok pengujian per peran (PW61).
+
+Pemetaan PW61, dibuat 5 Desember 2026 terhadap web `fc23726` dan backend
+`ec32023`. Belum diuji: dokumen ini hanya mencatat, untuk setiap template
+bawaan di `lib/roleTemplates.ts`, rute mana yang diuji terbuka atau
+ditolak dan skenario apa yang diuji di setiap rute. Daftar rute dihitung
+dari `IZIN_HALAMAN` dan `bolehBukaRute` (`lib/auth/permissions.ts`),
+bukan ditulis tangan. Skenario aksi mengikuti aturan tombol di
+`features/*/izin.ts` dan catatan `kontrak/izin-halaman.md`.
+
+Singkatan rute: `D` untuk `/dashboard`, `O` untuk `/dashboard/outlet`,
+dan `G` untuk `/dashboard/gudang`.
+
+## Skenario umum
+
+Berlaku untuk setiap rute terbuka, di samping skenario khusus rutenya:
+
+- Laman tampil tanpa Akses ditolak dan tanpa pengalihan.
+- Tidak ada respons 401 atau 403 dari backend selama laman dimuat.
+- Menu sidebar menuju rute itu tampil, juga di layar HP (390 px).
+- Tombol, kartu, dan tab yang izinnya tidak dipegang tidak tampil.
+
+Berlaku untuk setiap rute ditolak:
+
+- Laman menampilkan Akses ditolak atau dialihkan ke laman yang boleh.
+- Tidak ada permintaan data laman itu ke backend.
+- Menu sidebar menuju rute itu tidak tampil, juga di layar HP.
+
+Berlaku sekali per peran: tujuan sesudah login (`D`), lonceng hanya
+berisi pemberitahuan yang tindakannya boleh dibuka, dan Ganti pengguna.
+
+## Ringkasan
+
+| Template | Level | Izin | Rute terbuka | Rute ditolak | Skenario khusus |
+|---|---|---|---|---|---|
+| Guest | 5 | 6 | 16 | 90 | 25 |
+| Staff | 10 | 15 | 22 | 84 | 36 |
+| Kasir | 20 | 22 | 26 | 80 | 48 |
+| Supervisor | 40 | 41 | 53 | 53 | 95 |
+| Manajer | 60 | 116 | 96 | 10 | 224 |
+| General Manajer | 80 | 133 | 99 | 7 | 243 |
+
+Jumlah rute 106: entri `IZIN_HALAMAN` ditambah `/dashboard`.
+
+## Guest
+
+Rute terbuka (16) dan skenario khususnya:
+
+| Rute | Skenario khusus |
+|---|---|
+| `D` | Mengarah ke laman pertama yang boleh dibuka (Dashboard outlet bila memegang read-dashboard-outlet, selain itu laman outlet pertama di sidebar, ruang gudang bagi lokasi kerja Gudang, atau Profil) |
+| `D/profil` | Nama, peran, dan toko diri sendiri tampil; Ubah PIN diri sendiri berhasil |
+| `O/penjualan` | Daftar terkunci ke outlet tenant (locationID dari /location/current); Filter, cari nomor referensi, dan paginasi server; Unduh daftar per bulan; Klik baris membuka detail |
+| `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil |
+| `O/keuangan/akunkas` | Daftar akun kas dan saldo |
+| `O/keuangan/akunkas/pindahDana` | Tanpa izin bagian: keterangan izin per bagian, tanpa permintaan yang pasti 403 (DN1a) |
+| `O/keuangan/mutasiArusKas` | Mutasi per akun berhalaman dengan filter dan ringkasan; Unduh mutasi |
+| `O/keuangan/ringkasanLabaRugi` | Laba rugi periode berjalan dan pembanding; Kartu saldo menampilkan - tanpa read-akunkas; Unduh laporan |
+| `O/keuangan/arusKas` | Laporan arus kas per periode; Pilihan akun di panel filter |
+| `O/keuangan/pembayaranMetode` | Pembayaran per metode per periode; Unduh laporan |
+| `O/reservasi/aset` | Daftar aset |
+| `O/reservasi/tarif` | Daftar tarif |
+| `O/reservasi/tipeAset` | Daftar tipe aset |
+| `O/pengaturan` | Kartu sub-laman hanya menuju laman yang boleh dibuka |
+| `O/pengaturan/metodePembayaran` | Daftar metode pembayaran |
+| `O/pengaturan/toko` | Informasi toko tampil |
+
+Rute ditolak (90): seluruh rute lain di luar tabel di atas.
+
+Rute gudang yang lolos `IZIN_HALAMAN` tetapi ditolak layout gudang karena template tidak memegang `read-dashboard-gudang`: `G`. Di rute ini juga diuji sidebar tidak menampilkan menu gudang (`modul/akses.md`, Utang terbuka).
+
+## Staff
+
+Rute terbuka (22) dan skenario khususnya:
+
+| Rute | Skenario khusus |
+|---|---|
+| `D` | Mengarah ke laman pertama yang boleh dibuka (Dashboard outlet bila memegang read-dashboard-outlet, selain itu laman outlet pertama di sidebar, ruang gudang bagi lokasi kerja Gudang, atau Profil) |
+| `D/profil` | Nama, peran, dan toko diri sendiri tampil; Ubah PIN diri sendiri berhasil |
+| `O` | Kartu transaksi hari ini tampil; Status Venue tampil; Panel yang izinnya tidak dipegang tidak dipasang dan tidak meminta data |
+| `O/penjualan` | Daftar terkunci ke outlet tenant (locationID dari /location/current); Filter, cari nomor referensi, dan paginasi server; Unduh daftar per bulan; Klik baris membuka detail |
+| `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil |
+| `O/keuangan/akunkas/pindahDana` | Tanpa izin bagian: keterangan izin per bagian, tanpa permintaan yang pasti 403 (DN1a) |
+| `O/reservasi/aset` | Daftar aset |
+| `O/reservasi/tarif` | Daftar tarif |
+| `O/reservasi/tipeAset` | Daftar tipe aset |
+| `O/pengaturan` | Kartu sub-laman hanya menuju laman yang boleh dibuka |
+| `O/pengaturan/metodePembayaran` | Daftar metode pembayaran |
+| `O/pengaturan/toko` | Informasi toko tampil |
+| `O/inventaris/produk` | Daftar produk dengan tab Stok Kritis |
+| `O/inventaris/kategori` | Daftar kategori |
+| `O/inventaris/bahanBaku` | Daftar bahan baku outlet tenant |
+| `O/inventaris/stok` | Stok outlet tenant dengan tab Stok Kritis; Ubah batas minimum sampai tersimpan; Sesuaikan stok sampai jurnal stok tercatat |
+| `O/inventaris/stockOpname` | Daftar opname outlet tenant; Tombol Buat Opname tampil; Unduh daftar |
+| `O/inventaris/stockOpname/buatStockOpname` | Buat opname outlet sampai DRAFT tersimpan |
+| `O/inventaris/stockOpname/[id]` | Rincian opname; Simpan hitungan dan ajukan (SUBMITTED); Dokumen ruang gudang ditolak di ruang outlet |
+| `O/inventaris/stockAdjustment` | Daftar adjustment lokasi Outlet saja |
+| `O/inventaris/stockAdjustment/[id]` | Rincian adjustment, sumber dokumen; Dokumen ruang gudang ditolak |
+| `O/inventaris/jurnalStok` | Jurnal outlet tenant dengan cari dan periode; Unduh jurnal |
+
+Rute ditolak (84): seluruh rute lain di luar tabel di atas.
+
+Rute gudang yang lolos `IZIN_HALAMAN` tetapi ditolak layout gudang karena template tidak memegang `read-dashboard-gudang`: `G`, `G/stockOpname`, `G/stockOpname/[id]`. Di rute ini juga diuji sidebar tidak menampilkan menu gudang (`modul/akses.md`, Utang terbuka).
+
+## Kasir
+
+Rute terbuka (26) dan skenario khususnya:
+
+| Rute | Skenario khusus |
+|---|---|
+| `D` | Mengarah ke laman pertama yang boleh dibuka (Dashboard outlet bila memegang read-dashboard-outlet, selain itu laman outlet pertama di sidebar, ruang gudang bagi lokasi kerja Gudang, atau Profil) |
+| `D/profil` | Nama, peran, dan toko diri sendiri tampil; Ubah PIN diri sendiri berhasil |
+| `O` | Kartu transaksi hari ini tampil; Status Venue tampil; Panel yang izinnya tidak dipegang tidak dipasang dan tidak meminta data |
+| `O/penjualan` | Daftar terkunci ke outlet tenant (locationID dari /location/current); Filter, cari nomor referensi, dan paginasi server; Tombol Buat Penjualan tampil; Unduh daftar per bulan; Klik baris membuka detail |
+| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif; Tambah pelanggan baru dari form |
+| `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil; Bayar penjualan UNPAID atau PARTIAL |
+| `O/penjualan/[id]/pembayaran` | Terima pembayaran tunai dengan uang diterima dan kembalian, status berubah; Pembayaran non-tunai memilih metode |
+| `O/keuangan/akunkas/pindahDana` | Tanpa izin bagian: keterangan izin per bagian, tanpa permintaan yang pasti 403 (DN1a) |
+| `O/pelanggan` | Daftar pelanggan dengan cari; Tambah pelanggan; Ubah pelanggan |
+| `O/reservasi/aset` | Daftar aset |
+| `O/reservasi/tarif` | Daftar tarif |
+| `O/reservasi/tipeAset` | Daftar tipe aset |
+| `O/pengaturan` | Kartu sub-laman hanya menuju laman yang boleh dibuka |
+| `O/pengaturan/pajak` | Daftar pajak |
+| `O/pengaturan/metodePembayaran` | Daftar metode pembayaran |
+| `O/pengaturan/toko` | Informasi toko tampil |
+| `O/inventaris/produk` | Daftar produk dengan tab Stok Kritis |
+| `O/inventaris/kategori` | Daftar kategori |
+| `O/inventaris/bahanBaku` | Daftar bahan baku outlet tenant |
+| `O/inventaris/stok` | Stok outlet tenant dengan tab Stok Kritis; Ubah batas minimum sampai tersimpan; Sesuaikan stok sampai jurnal stok tercatat |
+| `O/inventaris/stockOpname` | Daftar opname outlet tenant; Tombol Buat Opname tampil; Unduh daftar |
+| `O/inventaris/stockOpname/buatStockOpname` | Buat opname outlet sampai DRAFT tersimpan |
+| `O/inventaris/stockOpname/[id]` | Rincian opname; Simpan hitungan dan ajukan (SUBMITTED); Dokumen ruang gudang ditolak di ruang outlet |
+| `O/inventaris/stockAdjustment` | Daftar adjustment lokasi Outlet saja |
+| `O/inventaris/stockAdjustment/[id]` | Rincian adjustment, sumber dokumen; Dokumen ruang gudang ditolak |
+| `O/inventaris/jurnalStok` | Jurnal outlet tenant dengan cari dan periode; Unduh jurnal |
+
+Rute ditolak (80): seluruh rute lain di luar tabel di atas.
+
+Rute gudang yang lolos `IZIN_HALAMAN` tetapi ditolak layout gudang karena template tidak memegang `read-dashboard-gudang`: `G`, `G/stockOpname`, `G/stockOpname/[id]`. Di rute ini juga diuji sidebar tidak menampilkan menu gudang (`modul/akses.md`, Utang terbuka).
+
+## Supervisor
+
+Rute terbuka (53) dan skenario khususnya:
+
+| Rute | Skenario khusus |
+|---|---|
+| `D` | Mengarah ke laman pertama yang boleh dibuka (Dashboard outlet bila memegang read-dashboard-outlet, selain itu laman outlet pertama di sidebar, ruang gudang bagi lokasi kerja Gudang, atau Profil) |
+| `D/profil` | Nama, peran, dan toko diri sendiri tampil; Ubah PIN diri sendiri berhasil |
+| `O` | Kartu Omzet dan laba tampil; Kartu transaksi hari ini tampil; Status Venue tampil; Panel yang izinnya tidak dipegang tidak dipasang dan tidak meminta data |
+| `O/penjualan` | Daftar terkunci ke outlet tenant (locationID dari /location/current); Filter, cari nomor referensi, dan paginasi server; Tombol Buat Penjualan tampil; Unduh daftar per bulan; Klik baris membuka detail |
+| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif; Tambah pelanggan baru dari form |
+| `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil; Bayar penjualan UNPAID atau PARTIAL; Finalisasi invoice DRAFT; Void DRAFT atau UNPAID tanpa bayar; Batalkan pembayaran PAID |
+| `O/penjualan/[id]/pembayaran` | Terima pembayaran tunai dengan uang diterima dan kembalian, status berubah; Pembayaran non-tunai memilih metode |
+| `O/keuangan/akunkas/pindahDana` | Tanpa izin bagian: keterangan izin per bagian, tanpa permintaan yang pasti 403 (DN1a) |
+| `O/keuangan/ringkasanLabaRugi` | Laba rugi periode berjalan dan pembanding; Kartu saldo menampilkan - tanpa read-akunkas; Unduh laporan |
+| `O/keuangan/arusKas` | Laporan arus kas per periode |
+| `O/keuangan/pembayaranMetode` | Pembayaran per metode per periode; Unduh laporan |
+| `O/pelanggan` | Daftar pelanggan dengan cari; Tambah pelanggan; Ubah pelanggan |
+| `O/reservasi/aset` | Daftar aset |
+| `O/reservasi/tarif` | Daftar tarif |
+| `O/reservasi/tipeAset` | Daftar tipe aset |
+| `O/pengaturan` | Kartu sub-laman hanya menuju laman yang boleh dibuka |
+| `O/pengaturan/pajak` | Daftar pajak |
+| `O/pengaturan/metodePembayaran` | Daftar metode pembayaran |
+| `O/pengaturan/toko` | Informasi toko tampil; Kartu lokasi outlet tampil |
+| `O/inventaris/produk` | Daftar produk dengan tab Stok Kritis |
+| `O/inventaris/kategori` | Daftar kategori |
+| `O/inventaris/bahanBaku` | Daftar bahan baku outlet tenant |
+| `O/inventaris/stok` | Stok outlet tenant dengan tab Stok Kritis; Ubah batas minimum sampai tersimpan; Sesuaikan stok sampai jurnal stok tercatat |
+| `O/inventaris/stockOpname` | Daftar opname outlet tenant; Tombol Buat Opname tampil; Unduh daftar |
+| `O/inventaris/stockOpname/buatStockOpname` | Buat opname outlet sampai DRAFT tersimpan |
+| `O/inventaris/stockOpname/[id]` | Rincian opname; Simpan hitungan dan ajukan (SUBMITTED); Dokumen ruang gudang ditolak di ruang outlet |
+| `O/inventaris/stockAdjustment` | Daftar adjustment lokasi Outlet saja |
+| `O/inventaris/stockAdjustment/[id]` | Rincian adjustment, sumber dokumen; Dokumen ruang gudang ditolak |
+| `O/inventaris/jurnalStok` | Jurnal outlet tenant dengan cari dan periode; Unduh jurnal |
+| `O/inventaris/pengajuanStok` | Daftar pengajuan per tab; Tombol Buat Pengajuan tampil |
+| `O/inventaris/pengajuanStok/buatPengajuan` | Buat pengajuan DRAFT lalu submit |
+| `O/inventaris/pengajuanStok/[id]` | Rincian pengajuan; Ubah DRAFT |
+| `O/inventaris/pengajuanStok/[id]/edit` | Ubah pengajuan DRAFT sampai tersimpan |
+| `O/inventaris/pembelianStok` | Daftar pembelian outlet |
+| `O/inventaris/pembelianStok/[id]` | Rincian pembelian |
+| `O/pola-roster` | Daftar pola roster |
+| `O/shift` | Daftar shift |
+| `O/rekap-absensi` | Rekap absensi per bulan; Unduh rekap |
+| `G` | Ruang gudang terbuka hanya dengan read-dashboard-gudang; tanpa itu dialihkan; Kartu pengajuan; Stok kritis gudang; Panel jurnal |
+| `G/inventaris` | Stok gudang dengan tab Stok Kritis; Tambah barang dari master; Ubah batas minimum; Sesuaikan stok |
+| `G/jurnalStok` | Jurnal gudang dengan cari dan periode |
+| `G/stockOpname` | Daftar opname gudang; Tombol Buat Opname Gudang tampil |
+| `G/stockOpname/buatStockOpname` | Buat opname gudang sampai DRAFT tersimpan |
+| `G/stockOpname/[id]` | Rincian opname; Simpan hitungan dan ajukan |
+| `G/stockAdjustment` | Daftar adjustment lokasi Gudang saja |
+| `G/stockAdjustment/[id]` | Rincian adjustment; Dokumen ruang outlet ditolak |
+| `G/pengajuanStok` | Pengajuan masuk per tab sesuai izin (statusTerlihat) |
+| `G/pengajuanStok/[id]` | Rincian pengajuan |
+| `G/pembelianStok` | Daftar pembelian gudang |
+| `G/pembelianStok/[id]` | Rincian pembelian |
+| `G/shift` | Daftar shift gudang |
+| `G/pola-roster` | Daftar pola roster gudang |
+| `G/pengaturan` | Profil gudang |
+
+Rute ditolak (53): seluruh rute lain di luar tabel di atas.
+
+## Manajer
+
+Rute terbuka (96) dan skenario khususnya:
+
+| Rute | Skenario khusus |
+|---|---|
+| `D` | Mengarah ke laman pertama yang boleh dibuka (Dashboard outlet bila memegang read-dashboard-outlet, selain itu laman outlet pertama di sidebar, ruang gudang bagi lokasi kerja Gudang, atau Profil) |
+| `D/profil` | Nama, peran, dan toko diri sendiri tampil; Ubah PIN diri sendiri berhasil |
+| `O` | Kartu Omzet dan laba tampil; Kartu transaksi hari ini tampil; Status Venue tampil; Rincian venue (booking hari ini) tampil; Panel Status Staf tampil; Panel izin cuti tampil; Panel yang izinnya tidak dipegang tidak dipasang dan tidak meminta data |
+| `O/penjualan` | Daftar terkunci ke outlet tenant (locationID dari /location/current); Filter, cari nomor referensi, dan paginasi server; Tombol Buat Penjualan tampil; Unduh daftar per bulan; Klik baris membuka detail |
+| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif; Tambah pelanggan baru dari form |
+| `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil; Bayar penjualan UNPAID atau PARTIAL; Finalisasi invoice DRAFT; Void DRAFT atau UNPAID tanpa bayar; Hapus DRAFT; Batalkan pembayaran PAID; Rincian booking tampil |
+| `O/penjualan/[id]/pembayaran` | Terima pembayaran tunai dengan uang diterima dan kembalian, status berubah; Pembayaran non-tunai memilih metode |
+| `O/pengeluaran` | Daftar beban berhalaman dengan filter; Tombol Catat Beban tampil; Void beban; Nama akun kas dan kategori tampil |
+| `O/pengeluaran/catatBeban` | Catat beban sampai tersimpan dan saldo akun berkurang |
+| `O/keuangan/akunkas` | Daftar akun kas dan saldo; Tombol Tambah Akun tampil; Ubah dan nonaktifkan akun; Tombol Pindah Dana tampil |
+| `O/keuangan/akunkas/buatAkunKas` | Buat akun kas sampai tersimpan |
+| `O/keuangan/akunkas/[id]/ubah` | Ubah nama dan nonaktifkan akun kas |
+| `O/keuangan/akunkas/pindahDana` | Tanpa izin bagian: keterangan izin per bagian, tanpa permintaan yang pasti 403 (DN1a); Pindah dana antar akun sampai saldo kedua akun berubah; Riwayat pindah dana tampil; Batalkan pindah dana |
+| `O/keuangan/mutasiArusKas` | Mutasi per akun berhalaman dengan filter dan ringkasan; Unduh mutasi |
+| `O/keuangan/ringkasanLabaRugi` | Laba rugi periode berjalan dan pembanding; Kartu saldo menampilkan - tanpa read-akunkas; Unduh laporan |
+| `O/keuangan/arusKas` | Laporan arus kas per periode; Pilihan akun di panel filter |
+| `O/keuangan/pembayaranMetode` | Pembayaran per metode per periode; Unduh laporan |
+| `O/keuangan/belanjaStok` | Ringkasan dan daftar belanja stok; Catat pembelian dari Belanja Stok |
+| `O/pelanggan` | Daftar pelanggan dengan cari; Tambah pelanggan; Ubah pelanggan; Hapus pelanggan bukan bawaan |
+| `O/reservasi` | Timeline booking per aset dan tanggal; Tombol Buat Reservasi tampil; Tandai Selesai booking Aktif yang dibayar |
+| `O/reservasi/buatReservasi` | Buat reservasi sampai booking dan penjualannya tersimpan |
+| `O/reservasi/aset` | Daftar aset; Tombol tambah aset tampil; Ubah aset |
+| `O/reservasi/aset/buatAset` | Buat aset sampai tersimpan |
+| `O/reservasi/aset/[id]/edit` | Ubah aset sampai tersimpan |
+| `O/reservasi/tarif` | Daftar tarif; Tombol tambah tarif tampil; Ubah tarif |
+| `O/reservasi/tarif/buatTarif` | Buat tarif sampai tersimpan |
+| `O/reservasi/tarif/[id]/edit` | Ubah tarif sampai tersimpan |
+| `O/reservasi/tipeAset` | Daftar tipe aset; Tombol tambah tipe aset tampil; Ubah tipe aset |
+| `O/reservasi/tipeAset/buatTipeAset` | Buat tipe aset sampai tersimpan |
+| `O/reservasi/tipeAset/[id]/edit` | Ubah tipe aset sampai tersimpan |
+| `O/diskon` | Daftar diskon dengan filter; Tambah diskon; Ubah, aktifkan, dan nonaktifkan diskon |
+| `O/pengaturan` | Kartu sub-laman hanya menuju laman yang boleh dibuka |
+| `O/pengaturan/pajak` | Daftar pajak; Tambah pajak; Ubah pajak; Hapus pajak; Pasang dan lepas pajak produk |
+| `O/pengaturan/metodePembayaran` | Daftar metode pembayaran; Tombol tambah metode tampil; Ubah metode |
+| `O/pengaturan/metodePembayaran/buatMetodePembayaran` | Buat metode pembayaran dengan akun tujuan sampai tersimpan |
+| `O/pengaturan/metodePembayaran/[id]` | Ubah metode pembayaran sampai tersimpan; Pindah akun tujuan |
+| `O/pengaturan/kategoriBeban` | Daftar kategori beban; Tambah kategori; Ganti nama; Hapus kategori |
+| `O/pengaturan/roles` | Daftar posisi dan jumlah izin; Posisi berlevel setara atau lebih tinggi tidak dapat diubah |
+| `O/pengaturan/toko` | Informasi toko tampil; Kartu lokasi outlet tampil; Simpan lokasi outlet |
+| `O/pengguna` | Daftar pengguna ruang outlet; Isian lokasi kerja tampil; Absensi staf tampil |
+| `O/inventaris/produk` | Daftar produk dengan tab Stok Kritis; Tombol Tambah Produk tampil; Ubah produk; Hapus produk |
+| `O/inventaris/produk/buatProduk` | Buat produk sampai tersimpan; Resep bahan baku; Stok awal di outlet |
+| `O/inventaris/produk/[id]/edit` | Ubah produk sampai tersimpan |
+| `O/inventaris/kategori` | Daftar kategori; Tambah kategori; Ubah kategori; Hapus kategori tanpa produk |
+| `O/inventaris/bahanBaku` | Daftar bahan baku outlet tenant; Tambah Bahan Baru tampil; Edit bahan; Hapus bahan tanpa riwayat |
+| `O/inventaris/bahanBaku/buatBahanBaku` | Buat bahan baku dengan stok awal sampai tersimpan |
+| `O/inventaris/bahanBaku/[id]/edit` | Ubah bahan baku sampai tersimpan |
+| `O/inventaris/stok` | Stok outlet tenant dengan tab Stok Kritis; Ubah batas minimum sampai tersimpan; Sesuaikan stok sampai jurnal stok tercatat |
+| `O/inventaris/stockOpname` | Daftar opname outlet tenant; Tombol Buat Opname tampil; Unduh daftar |
+| `O/inventaris/stockOpname/buatStockOpname` | Buat opname outlet sampai DRAFT tersimpan |
+| `O/inventaris/stockOpname/[id]` | Rincian opname; Simpan hitungan dan ajukan (SUBMITTED); Setujui, tolak, dan batalkan; Dokumen ruang gudang ditolak di ruang outlet |
+| `O/inventaris/stockAdjustment` | Daftar adjustment lokasi Outlet saja |
+| `O/inventaris/stockAdjustment/[id]` | Rincian adjustment, sumber dokumen; Dokumen ruang gudang ditolak |
+| `O/inventaris/jurnalStok` | Jurnal outlet tenant dengan cari dan periode; Unduh jurnal |
+| `O/inventaris/pengajuanStok` | Daftar pengajuan per tab; Tombol Buat Pengajuan tampil |
+| `O/inventaris/pengajuanStok/buatPengajuan` | Buat pengajuan DRAFT lalu submit |
+| `O/inventaris/pengajuanStok/[id]` | Rincian pengajuan; Ubah DRAFT; Setujui dan tolak |
+| `O/inventaris/pengajuanStok/[id]/edit` | Ubah pengajuan DRAFT sampai tersimpan |
+| `O/inventaris/penerimaanBarang` | Surat jalan menuju outlet |
+| `O/inventaris/penerimaanBarang/[id]` | Rincian surat jalan; Terima surat jalan DIKIRIM sampai stok outlet bertambah |
+| `O/inventaris/pengirimanBarang` | Surat jalan dari outlet (pengembalian ke gudang); Buat kiriman |
+| `O/inventaris/pengirimanBarang/[id]` | Rincian surat jalan; Kirim PENDING; Revisi PENDING |
+| `O/inventaris/pengirimanBarang/[id]/edit` | Revisi surat jalan sampai tersimpan |
+| `O/inventaris/pembelianStok` | Daftar pembelian outlet; Tombol Catat Pembelian tampil |
+| `O/inventaris/pembelianStok/[id]` | Rincian pembelian; Ubah info; Hapus pembelian |
+| `O/inventaris/pembelianStok/catatPembelian` | Catat pembelian sampai stok outlet bertambah dan saldo berkurang |
+| `O/jadwal` | Kalender jadwal outlet; Isi sel kosong; Ubah sel berisi; Hapus jadwal; Tombol Generate tampil |
+| `O/jadwal/generate` | Generate jadwal dari pola roster sampai tersimpan |
+| `O/pola-roster` | Daftar pola roster; Tambah pola; Ubah pola; Hapus pola |
+| `O/shift` | Daftar shift; Tambah shift; Ubah shift; Nonaktifkan shift |
+| `O/rekap-absensi` | Rekap absensi per bulan; Unduh rekap |
+| `G` | Ruang gudang terbuka hanya dengan read-dashboard-gudang; tanpa itu dialihkan; Kartu pengajuan; Stok kritis gudang; Panel jurnal |
+| `G/inventaris` | Stok gudang dengan tab Stok Kritis; Tambah barang dari master; Ubah batas minimum; Sesuaikan stok; Hapus barang gudang |
+| `G/jurnalStok` | Jurnal gudang dengan cari dan periode |
+| `G/stockOpname` | Daftar opname gudang; Tombol Buat Opname Gudang tampil |
+| `G/stockOpname/buatStockOpname` | Buat opname gudang sampai DRAFT tersimpan |
+| `G/stockOpname/[id]` | Rincian opname; Simpan hitungan dan ajukan; Setujui, tolak, dan batalkan |
+| `G/stockAdjustment` | Daftar adjustment lokasi Gudang saja |
+| `G/stockAdjustment/[id]` | Rincian adjustment; Dokumen ruang outlet ditolak |
+| `G/pengajuanStok` | Pengajuan masuk per tab sesuai izin (statusTerlihat) |
+| `G/pengajuanStok/[id]` | Rincian pengajuan; Setujui dan tolak; Buat surat jalan dari pengajuan disetujui |
+| `G/transferStok` | Daftar surat jalan gudang |
+| `G/transferStok/[id]` | Rincian surat jalan; Kirim PENDING sampai stok gudang berkurang; Revisi PENDING |
+| `G/pembelianStok` | Daftar pembelian gudang; Tombol Catat Pembelian tampil |
+| `G/pembelianStok/[id]` | Rincian pembelian; Ubah info; Hapus pembelian |
+| `G/pembelianStok/catatPembelian` | Catat pembelian gudang sampai stok gudang bertambah |
+| `G/transferStok/[id]/edit` | Revisi surat jalan sampai tersimpan |
+| `G/pengirimanStok` | Surat jalan keluar gudang |
+| `G/penerimaanStok` | Surat jalan masuk gudang (pengembalian outlet) |
+| `G/penerimaanStok/[id]` | Rincian; Terima pengembalian sampai stok gudang bertambah |
+| `G/jadwal` | Kalender jadwal gudang; Isi, ubah, dan hapus jadwal |
+| `G/jadwal/generate` | Generate jadwal gudang sampai tersimpan |
+| `G/shift` | Daftar shift gudang; Tambah, ubah, dan nonaktifkan shift |
+| `G/pola-roster` | Daftar pola roster gudang; Tambah, ubah, dan hapus pola |
+| `G/pengguna` | Daftar pengguna ruang gudang |
+| `G/pengaturan` | Profil gudang; Ubah profil gudang |
+
+Rute ditolak (10): `O/keuangan/mesinKasir`, `O/keuangan/mesinKasir/[id]`, `O/keuangan/laporanTutupKasir`, `O/keuangan/laporanTutupKasir/[id]`, `O/membership`, `O/pengaturan/roles/buatRole`, `O/pengaturan/roles/buatRole/kostum`, `O/pengaturan/roles/[id]/edit`, `O/pengaturan/langganan`, `O/pengaturan/akun`.
+
+## General Manajer
+
+Rute terbuka (99) dan skenario khususnya:
+
+| Rute | Skenario khusus |
+|---|---|
+| `D` | Mengarah ke laman pertama yang boleh dibuka (Dashboard outlet bila memegang read-dashboard-outlet, selain itu laman outlet pertama di sidebar, ruang gudang bagi lokasi kerja Gudang, atau Profil) |
+| `D/profil` | Nama, peran, dan toko diri sendiri tampil; Ubah PIN diri sendiri berhasil |
+| `O` | Kartu Omzet dan laba tampil; Kartu transaksi hari ini tampil; Status Venue tampil; Rincian venue (booking hari ini) tampil; Panel Status Staf tampil; Panel izin cuti tampil; Panel yang izinnya tidak dipegang tidak dipasang dan tidak meminta data |
+| `O/penjualan` | Daftar terkunci ke outlet tenant (locationID dari /location/current); Pemilih lokasi dan Semua Outlet tampil; Filter, cari nomor referensi, dan paginasi server; Tombol Buat Penjualan tampil; Unduh daftar per bulan; Klik baris membuka detail |
+| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif; Tambah pelanggan baru dari form |
+| `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil; Bayar penjualan UNPAID atau PARTIAL; Finalisasi invoice DRAFT; Void DRAFT atau UNPAID tanpa bayar; Hapus DRAFT; Batalkan pembayaran PAID; Rincian booking tampil |
+| `O/penjualan/[id]/pembayaran` | Terima pembayaran tunai dengan uang diterima dan kembalian, status berubah; Pembayaran non-tunai memilih metode |
+| `O/pengeluaran` | Daftar beban berhalaman dengan filter; Tombol Catat Beban tampil; Void beban; Nama akun kas dan kategori tampil |
+| `O/pengeluaran/catatBeban` | Catat beban sampai tersimpan dan saldo akun berkurang |
+| `O/keuangan/akunkas` | Daftar akun kas dan saldo; Tombol Tambah Akun tampil; Ubah dan nonaktifkan akun; Tombol Pindah Dana tampil |
+| `O/keuangan/akunkas/buatAkunKas` | Buat akun kas sampai tersimpan |
+| `O/keuangan/akunkas/[id]/ubah` | Ubah nama dan nonaktifkan akun kas |
+| `O/keuangan/akunkas/pindahDana` | Tanpa izin bagian: keterangan izin per bagian, tanpa permintaan yang pasti 403 (DN1a); Pindah dana antar akun sampai saldo kedua akun berubah; Riwayat pindah dana tampil; Batalkan pindah dana |
+| `O/keuangan/mutasiArusKas` | Mutasi per akun berhalaman dengan filter dan ringkasan; Unduh mutasi |
+| `O/keuangan/ringkasanLabaRugi` | Laba rugi periode berjalan dan pembanding; Kartu saldo menampilkan - tanpa read-akunkas; Unduh laporan |
+| `O/keuangan/arusKas` | Laporan arus kas per periode; Pilihan akun di panel filter |
+| `O/keuangan/pembayaranMetode` | Pembayaran per metode per periode; Unduh laporan |
+| `O/keuangan/belanjaStok` | Ringkasan dan daftar belanja stok; Catat pembelian dari Belanja Stok |
+| `O/pelanggan` | Daftar pelanggan dengan cari; Tambah pelanggan; Ubah pelanggan; Hapus pelanggan bukan bawaan |
+| `O/reservasi` | Timeline booking per aset dan tanggal; Tombol Buat Reservasi tampil; Tandai Selesai booking Aktif yang dibayar |
+| `O/reservasi/buatReservasi` | Buat reservasi sampai booking dan penjualannya tersimpan |
+| `O/reservasi/aset` | Daftar aset; Tombol tambah aset tampil; Ubah aset; Hapus aset |
+| `O/reservasi/aset/buatAset` | Buat aset sampai tersimpan |
+| `O/reservasi/aset/[id]/edit` | Ubah aset sampai tersimpan |
+| `O/reservasi/tarif` | Daftar tarif; Tombol tambah tarif tampil; Ubah tarif; Hapus tarif |
+| `O/reservasi/tarif/buatTarif` | Buat tarif sampai tersimpan |
+| `O/reservasi/tarif/[id]/edit` | Ubah tarif sampai tersimpan |
+| `O/reservasi/tipeAset` | Daftar tipe aset; Tombol tambah tipe aset tampil; Ubah tipe aset; Hapus tipe aset |
+| `O/reservasi/tipeAset/buatTipeAset` | Buat tipe aset sampai tersimpan |
+| `O/reservasi/tipeAset/[id]/edit` | Ubah tipe aset sampai tersimpan |
+| `O/diskon` | Daftar diskon dengan filter; Tambah diskon; Ubah, aktifkan, dan nonaktifkan diskon |
+| `O/pengaturan` | Kartu sub-laman hanya menuju laman yang boleh dibuka |
+| `O/pengaturan/pajak` | Daftar pajak; Tambah pajak; Ubah pajak; Hapus pajak; Pasang dan lepas pajak produk |
+| `O/pengaturan/metodePembayaran` | Daftar metode pembayaran; Tombol tambah metode tampil; Ubah metode |
+| `O/pengaturan/metodePembayaran/buatMetodePembayaran` | Buat metode pembayaran dengan akun tujuan sampai tersimpan |
+| `O/pengaturan/metodePembayaran/[id]` | Ubah metode pembayaran sampai tersimpan; Pindah akun tujuan |
+| `O/pengaturan/kategoriBeban` | Daftar kategori beban; Tambah kategori; Ganti nama; Hapus kategori |
+| `O/pengaturan/roles` | Daftar posisi dan jumlah izin; Tombol Buat posisi tampil; Ubah posisi; Hapus posisi; Posisi berlevel setara atau lebih tinggi tidak dapat diubah |
+| `O/pengaturan/roles/buatRole` | Buat posisi dari template sampai tersimpan |
+| `O/pengaturan/roles/buatRole/kostum` | Buat posisi kostum sampai tersimpan |
+| `O/pengaturan/roles/[id]/edit` | Ubah izin posisi sampai tersimpan |
+| `O/pengaturan/toko` | Informasi toko tampil; Ubah informasi toko; Kartu lokasi outlet tampil; Simpan lokasi outlet |
+| `O/pengguna` | Daftar pengguna ruang outlet; Tambah pengguna; Ubah pengguna berlevel lebih rendah; Hapus pengguna berlevel lebih rendah; Isian lokasi kerja tampil; Peringatan lokasi kerja Outlet untuk peran kelola stok (TR3a); Absensi staf tampil |
+| `O/inventaris/produk` | Daftar produk dengan tab Stok Kritis; Tombol Tambah Produk tampil; Ubah produk; Hapus produk |
+| `O/inventaris/produk/buatProduk` | Buat produk sampai tersimpan; Resep bahan baku; Stok awal di outlet |
+| `O/inventaris/produk/[id]/edit` | Ubah produk sampai tersimpan |
+| `O/inventaris/kategori` | Daftar kategori; Tambah kategori; Ubah kategori; Hapus kategori tanpa produk |
+| `O/inventaris/bahanBaku` | Daftar bahan baku outlet tenant; Tambah Bahan Baru tampil; Edit bahan; Hapus bahan tanpa riwayat |
+| `O/inventaris/bahanBaku/buatBahanBaku` | Buat bahan baku dengan stok awal sampai tersimpan |
+| `O/inventaris/bahanBaku/[id]/edit` | Ubah bahan baku sampai tersimpan |
+| `O/inventaris/stok` | Stok outlet tenant dengan tab Stok Kritis; Pemilih lokasi; Ubah batas minimum sampai tersimpan; Sesuaikan stok sampai jurnal stok tercatat |
+| `O/inventaris/stockOpname` | Daftar opname outlet tenant; Tombol Buat Opname tampil; Unduh daftar |
+| `O/inventaris/stockOpname/buatStockOpname` | Buat opname outlet sampai DRAFT tersimpan |
+| `O/inventaris/stockOpname/[id]` | Rincian opname; Simpan hitungan dan ajukan (SUBMITTED); Setujui, tolak, dan batalkan; Dokumen ruang gudang ditolak di ruang outlet |
+| `O/inventaris/stockAdjustment` | Daftar adjustment lokasi Outlet saja |
+| `O/inventaris/stockAdjustment/[id]` | Rincian adjustment, sumber dokumen; Dokumen ruang gudang ditolak |
+| `O/inventaris/jurnalStok` | Jurnal outlet tenant dengan cari dan periode; Unduh jurnal |
+| `O/inventaris/pengajuanStok` | Daftar pengajuan per tab; Tombol Buat Pengajuan tampil |
+| `O/inventaris/pengajuanStok/buatPengajuan` | Buat pengajuan DRAFT lalu submit |
+| `O/inventaris/pengajuanStok/[id]` | Rincian pengajuan; Ubah DRAFT; Setujui dan tolak |
+| `O/inventaris/pengajuanStok/[id]/edit` | Ubah pengajuan DRAFT sampai tersimpan |
+| `O/inventaris/penerimaanBarang` | Surat jalan menuju outlet |
+| `O/inventaris/penerimaanBarang/[id]` | Rincian surat jalan; Terima surat jalan DIKIRIM sampai stok outlet bertambah |
+| `O/inventaris/pengirimanBarang` | Surat jalan dari outlet (pengembalian ke gudang); Buat kiriman |
+| `O/inventaris/pengirimanBarang/[id]` | Rincian surat jalan; Kirim PENDING; Revisi PENDING; Batalkan PENDING |
+| `O/inventaris/pengirimanBarang/[id]/edit` | Revisi surat jalan sampai tersimpan |
+| `O/inventaris/pembelianStok` | Daftar pembelian outlet; Tombol Catat Pembelian tampil |
+| `O/inventaris/pembelianStok/[id]` | Rincian pembelian; Ubah info; Hapus pembelian |
+| `O/inventaris/pembelianStok/catatPembelian` | Catat pembelian sampai stok outlet bertambah dan saldo berkurang |
+| `O/jadwal` | Kalender jadwal outlet; Isi sel kosong; Ubah sel berisi; Hapus jadwal; Tombol Generate tampil |
+| `O/jadwal/generate` | Generate jadwal dari pola roster sampai tersimpan |
+| `O/pola-roster` | Daftar pola roster; Tambah pola; Ubah pola; Hapus pola |
+| `O/shift` | Daftar shift; Tambah shift; Ubah shift; Nonaktifkan shift |
+| `O/rekap-absensi` | Rekap absensi per bulan; Unduh rekap |
+| `G` | Ruang gudang terbuka hanya dengan read-dashboard-gudang; tanpa itu dialihkan; Kartu pengajuan; Stok kritis gudang; Panel jurnal |
+| `G/inventaris` | Stok gudang dengan tab Stok Kritis; Tambah barang dari master; Ubah batas minimum; Sesuaikan stok; Hapus barang gudang |
+| `G/jurnalStok` | Jurnal gudang dengan cari dan periode |
+| `G/stockOpname` | Daftar opname gudang; Tombol Buat Opname Gudang tampil |
+| `G/stockOpname/buatStockOpname` | Buat opname gudang sampai DRAFT tersimpan |
+| `G/stockOpname/[id]` | Rincian opname; Simpan hitungan dan ajukan; Setujui, tolak, dan batalkan |
+| `G/stockAdjustment` | Daftar adjustment lokasi Gudang saja |
+| `G/stockAdjustment/[id]` | Rincian adjustment; Dokumen ruang outlet ditolak |
+| `G/pengajuanStok` | Pengajuan masuk per tab sesuai izin (statusTerlihat) |
+| `G/pengajuanStok/[id]` | Rincian pengajuan; Setujui dan tolak; Buat surat jalan dari pengajuan disetujui |
+| `G/transferStok` | Daftar surat jalan gudang |
+| `G/transferStok/[id]` | Rincian surat jalan; Kirim PENDING sampai stok gudang berkurang; Revisi PENDING; Batalkan PENDING |
+| `G/pembelianStok` | Daftar pembelian gudang; Tombol Catat Pembelian tampil |
+| `G/pembelianStok/[id]` | Rincian pembelian; Ubah info; Hapus pembelian |
+| `G/pembelianStok/catatPembelian` | Catat pembelian gudang sampai stok gudang bertambah |
+| `G/transferStok/[id]/edit` | Revisi surat jalan sampai tersimpan |
+| `G/pengirimanStok` | Surat jalan keluar gudang |
+| `G/penerimaanStok` | Surat jalan masuk gudang (pengembalian outlet) |
+| `G/penerimaanStok/[id]` | Rincian; Terima pengembalian sampai stok gudang bertambah |
+| `G/jadwal` | Kalender jadwal gudang; Isi, ubah, dan hapus jadwal |
+| `G/jadwal/generate` | Generate jadwal gudang sampai tersimpan |
+| `G/shift` | Daftar shift gudang; Tambah, ubah, dan nonaktifkan shift |
+| `G/pola-roster` | Daftar pola roster gudang; Tambah, ubah, dan hapus pola |
+| `G/pengguna` | Daftar pengguna ruang gudang; Tambah, ubah, dan hapus pengguna |
+| `G/pengaturan` | Profil gudang; Ubah profil gudang |
+
+Rute ditolak (7): `O/keuangan/mesinKasir`, `O/keuangan/mesinKasir/[id]`, `O/keuangan/laporanTutupKasir`, `O/keuangan/laporanTutupKasir/[id]`, `O/membership`, `O/pengaturan/langganan`, `O/pengaturan/akun`.
+
+## Temuan awal yang dibawa
+
+- Sidebar menampilkan menu gudang di laman tolak `G/...` bagi pengguna
+  tanpa akses gudang (Guest, Staff, Kasir).
+- Rute `O/jadwal`, `O/shift`, `O/pola-roster`, dan `O/rekap-absensi`
+  masih menuntut `read-location`, berbeda dari rute stok outlet sesudah
+  PW60. Supervisor tidak memegang `read-pengguna`, sehingga jadwal
+  ditolak baginya sementara shift, pola roster, dan rekap absensi terbuka.

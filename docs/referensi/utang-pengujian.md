@@ -18,7 +18,7 @@ Hanya menyentuh frontend dan data uji; tidak menunggu backend maupun
 keputusan baru.
 
 - **Uji per peran template bawaan** (pemilik proyek, 5 Desember 2026;
-  paket PW61 di `referensi/antrean-web.md`): e2e hampir seluruhnya
+  dipetakan PW61 di `referensi/peta-uji-peran.md`, diuji PW64): e2e hampir seluruhnya
   berjalan sebagai Owner. Celah Guest yang selalu terpental ke Profil
   baru ditemukan pemilik proyek saat login manual (diperbaiki PW60).
   Setiap template perlu dibuktikan: laman yang terbuka dan ditolak, CRUD

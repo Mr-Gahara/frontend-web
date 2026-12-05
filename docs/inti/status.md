@@ -51,9 +51,10 @@ stok outlet dengan peringatan lokasi kerja di dialog pengguna; Guest
 tidak lagi terpental ke Profil; Promo & Diskon hanya bagi pengelola
 diskon (`modul/akses.md` TR2a sampai TR5a dan GR10a, PD10a, LN24a). Dua
 butir backend baru, 199 dan 200 (`referensi/laporan-untuk-backend.md`).
-Vitest 1413 lolos dari 163 berkas. Berikutnya: PW61 (kelompok pengujian
-per peran template, lewat dialog keputusan), lalu PW62 (suite penuh) dan
-PW63 (kirim ke produksi) atas izin pemilik proyek.
+Vitest 1413 lolos dari 163 berkas. PW61 memetakan uji per peran template
+bawaan tanpa menguji (`referensi/peta-uji-peran.md`). Berikutnya: PW64
+(menulis dan menjalankan uji itu, lewat dialog keputusan), lalu PW62
+(suite penuh) dan PW63 (kirim ke produksi) atas izin pemilik proyek.
 
 PW59 selesai (`d2b85b4`, dokumen saja): dua kalimat basi dari laporan
 sisa dibetulkan, filter lokasi daftar penjualan di `modul/penjualan.md`
