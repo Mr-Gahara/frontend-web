@@ -297,6 +297,6 @@ dan `3efd05b`), dan cabang lain tidak maju.
   seluruh penjualan tenant dan tidak mengirim lokasi. Halaman buat belum
   punya pemilih outlet bagi pemegang izin lintas outlet. Keduanya wajib
   ditutup sebelum multi-outlet (`kontrak/temuan.md` butir 48 dan 49).
-  Filter `?locationID=` backend belum dapat dipakai (butir 144, RH2b).
-  Daftar memakainya sejak `20c026b` (RG4a); jalur tanpa `read-location`
+  Filter `?locationID=` backend dipakai daftar sejak `20c026b` (RG4a),
+  sesudah butir 144 tertutup (B89 Nizar); jalur tanpa `read-location`
   dan pemilih outlet di halaman buat tetap terbuka.

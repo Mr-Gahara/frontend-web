@@ -54,7 +54,7 @@ sambungan sampai 10 detik) dan B396 (`code: "SESI_KASIR_DITUTUP"` di 409
 sesi kasir) tanpa pekerjaan web; tidak ada seed, migrasi, atau index
 baru. Backend kini menulis catatan khusus web di `docs/klien/web.md`
 (AR86); W3 dan W4 di sana, dua komentar basi di kode web, dibetulkan.
-Vitest 1391 lolos dari 162 berkas. PW58 (suite penuh) menyusul.
+Vitest 1391 lolos dari 162 berkas. Suite penuhnya PW58 (di atas).
 
 PW55 selesai (`7089d2d`): PW53 dan PW56 dikirim ke produksi atas izin
 pemilik proyek, image web `3d06c8f` (kode sama dengan `dec65e5`, yang
