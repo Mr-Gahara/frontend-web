@@ -12,17 +12,17 @@ riwayat baseline dan utang yang lunas di `arsip/riwayat-pengujian.md`.
 
 ## Baseline
 
-**Suite penuh 3 Desember 2026 pagi, utuh** (web `9b26a9e`, backend
-`ridho` lokal `4b9e5f4`, pukul 10.42 sampai 11.41 WIB, PW54, dengan
+**Suite penuh 5 Desember 2026 siang, utuh** (web `dcd8cf6`, backend
+`ridho` lokal `ad0379a`, pukul 12.35 sampai 13.35 WIB, PW58, dengan
 charger tersambung dan `systemd-inhibit`): e2e 879 lolos dan 2 dilewati
-dari 881 dalam 59,0 menit, tanpa gagal maupun flaky; termasuk spec
-ber-OTP. Vitest 1391 lolos dari 162 berkas pada kode yang sama (PW56,
-`dec65e5`; `9b26a9e` hanya dokumen). Baseline utuh baru sesudah PW53
-dan PW56, menggantikan PW46, dan yang pertama terhadap backend
-`4b9e5f4` (B391 sampai B394). Kedua yang dilewati bersyarat data,
-teridentifikasi dari laporan JSON: periode jurnal stok
-(`inventaris/jurnalStok/lihat-jurnal-stok`, sebelum tanggal 8) dan
-Terima Barang gudang di `tampilan/tautan-nomor-daftar`
+dari 881 dalam 60,2 menit, tanpa gagal maupun flaky; termasuk spec
+ber-OTP. Vitest 1391 lolos dari 162 berkas pada kode yang sama
+(`dcd8cf6`; kodenya sama dengan `005b06e`, sesudahnya hanya dokumen).
+Baseline utuh baru sesudah PW57, menggantikan PW54, dan yang pertama
+terhadap backend `ad0379a` (B395, B396, refactor jadwal shift AR76).
+Kedua yang dilewati bersyarat data, teridentifikasi dari laporan JSON:
+periode jurnal stok (`inventaris/jurnalStok/lihat-jurnal-stok`, sebelum
+tanggal 8) dan Terima Barang gudang di `tampilan/tautan-nomor-daftar`
 (`referensi/utang-pengujian.md`). Tidak ada perubahan kode atau harapan
 spec.
 
@@ -41,7 +41,8 @@ suite penuh 27 November 2026 pada 28 November 2026, suite penuh
 30 November 2026 malam pada 2 Desember 2026, dan suite penuh
 2 Desember 2026 siang (PW41) serta sore (PW44, terputus) pada hari yang
 sama, dan suite penuh utuh 2 Desember 2026 malam (PW46) pada
-3 Desember 2026; yang tersisa di atas hanya suite penuh terbaru, yang
+3 Desember 2026, dan suite penuh utuh 3 Desember 2026 pagi (PW54) pada
+5 Desember 2026; yang tersisa di atas hanya suite penuh terbaru, yang
 juga run utuh terakhir.
 
 ## Kredensial uji
