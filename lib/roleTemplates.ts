@@ -161,6 +161,8 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "read-shift",
       "read-pola-roster",
       "read-jadwal-shift",
+      // Jadwal menampilkan staf: GET /pengguna menuntut read-pengguna.
+      "read-pengguna",
       // Laporan & Dashboard
       "read-laporan",
       "read-dashboard-outlet",

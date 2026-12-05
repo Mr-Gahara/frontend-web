@@ -117,6 +117,23 @@ for (const kasus of KASUS) {
   });
 }
 
+test("template Supervisor membuka jadwal shift outlet dan gudang dengan daftar staf, tanpa tombol ubah", async ({ page }) => {
+  // Supervisor memegang read-pengguna sejak PW61 (pemilik proyek,
+  // 5 Desember 2026): kalender jadwal menampilkan staf dari GET /pengguna,
+  // yang di backend menuntut read-pengguna. Izin tulis jadwal tetap tidak
+  // dipegang, sehingga tombol Generate tidak tampil.
+  await masukSebagai(page, peranDariTemplate("supervisor", "864231"));
+  for (const ruang of ["Outlet", "Gudang"] as const) {
+    await bukaHalaman(page, {
+      url: `/dashboard/${ruang.toLowerCase()}/jadwal`,
+      judul: `Jadwal Shift ${ruang}`,
+      api: /\/api\/pengguna(\?|$)/i,
+    });
+    await expect(page.getByRole("link", { name: /Generate/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Generate/ })).toHaveCount(0);
+  }
+});
+
 test("template Kasir membuka opname dan adjustment outlet, tetapi tidak ruang gudang, pembelian stok, dan rekap absensi", async ({
   page,
 }) => {

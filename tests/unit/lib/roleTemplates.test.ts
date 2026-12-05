@@ -1,3 +1,4 @@
+import { bolehBukaHalaman } from "@/lib/auth/permissions";
 import { describe, expect, it } from "vitest";
 import { ROLE_TEMPLATES } from "../../../lib/roleTemplates";
 
@@ -116,6 +117,15 @@ describe("ROLE_TEMPLATES: izin shift, pola roster, dan jadwal shift (B139, B140)
     expect(izinTemplate("supervisor").filter((nama) => SDM_JADWAL.includes(nama)).sort()).toEqual(
       [...SDM_BACA].sort(),
     );
+  });
+
+  it("supervisor membuka jadwal outlet dan gudang, tetapi tidak laman Pengguna (PW61)", () => {
+    const izin = izinTemplate("supervisor");
+    expect(bolehBukaHalaman("/dashboard/outlet/jadwal", izin)).toBe(true);
+    expect(bolehBukaHalaman("/dashboard/gudang/jadwal", izin)).toBe(true);
+    expect(bolehBukaHalaman("/dashboard/outlet/pengguna", izin)).toBe(false);
+    expect(bolehBukaHalaman("/dashboard/gudang/pengguna", izin)).toBe(false);
+    expect(izin.filter((nama) => /-pengguna$/.test(nama))).toEqual(["read-pengguna"]);
   });
 
   it.each(["manajer", "general-manajer"])("%s memegang kedua belas izin", (id) => {

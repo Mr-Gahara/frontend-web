@@ -112,6 +112,7 @@ tetap `AR`, `B`, dan `P`.
 | PW62 | Suite e2e penuh terhadap backend `ec32023` sesudah PW60 | Menunggu izin | Belum | - |
 | PW63 | Kirim PW60 ke produksi | Menunggu izin | Belum | - |
 | PW64 | Kelompok pengujian per peran menurut peta PW61, terpisah dari suite penuh | Keputusan | Belum | - |
+| PW65 | Template Supervisor membuka Jadwal (`read-pengguna`, TR6a) | Sekarang | Selesai | (hash commit ini) |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -140,7 +141,9 @@ PW58 atas izin pemilik proyek; selesai. PW59 dari laporan sisa
 5 Desember 2026 sesudah PW58, dokumen saja; selesai. PW60 dari laporan
 sisa 5 Desember 2026 (backend maju ke `ec32023`); selesai. PW61
 (permintaan pemilik proyek 5 Desember 2026) hanya memetakan; selesai.
-PW64 menulis dan menjalankan ujinya lewat dialog keputusan. PW62 dan
+PW65 (temuan peta PW61, pemilik proyek 5 Desember 2026) selesai
+sebelum PW64. PW64 menulis dan menjalankan ujinya lewat dialog
+keputusan. PW62 dan
 PW63 atas izin pemilik proyek, sebaiknya PW62 sebelum PW63.
 
 ## Rincian paket
@@ -860,13 +863,13 @@ template.
 
 ### PW61: peta uji per peran template bawaan
 
-Selesai 5 Desember 2026, dokumen saja. Atas arahan pemilik proyek,
-PW61 hanya memetakan dan belum menguji: `referensi/peta-uji-peran.md`
+Selesai 5 Desember 2026, dokumen saja. Atas arahan pemilik proyek, PW61
+hanya memetakan dan belum menguji: `referensi/peta-uji-peran.md`
 mencatat, untuk setiap template bawaan, rute yang diuji terbuka dan
 ditolak (dihitung dari `IZIN_HALAMAN` dan `bolehBukaRute`), skenario
 umum setiap rute, dan skenario khusus per rute sesuai izin template.
-Rute terbuka: Guest 16, Staff 22, Kasir 26, Supervisor 53, Manajer 96,
-General Manajer 99, dari 106 rute.
+Rute terbuka: Guest 16, Staff 22, Kasir 26, Supervisor 55 (sesudah
+PW65), Manajer 96, General Manajer 99, dari 106 rute.
 
 ### PW64: kelompok pengujian per peran menurut peta PW61
 
@@ -891,6 +894,15 @@ dibawa (`modul/akses.md`, Utang terbuka): sidebar menampilkan menu gudang
 di laman tolak `/dashboard/gudang/...` bagi pengguna tanpa akses gudang,
 dan rute jadwal, shift, pola roster, serta rekap absensi outlet masih
 menuntut `read-location`.
+
+### PW65: template Supervisor membuka Jadwal
+
+Selesai 5 Desember 2026, sebelum PW64 atas permintaan pemilik proyek.
+Peta PW61 menunjukkan jadwal ditolak bagi Supervisor karena template
+tidak memegang `read-pengguna`, yang dituntut backend untuk daftar staf
+kalender. Template ditambah `read-pengguna` saja (`modul/akses.md`
+TR6a); jadwal outlet dan gudang terbuka, laman Pengguna tetap ditolak.
+Spec `akses/template-role` membuktikannya.
 
 ### PW62: suite e2e penuh sesudah PW60
 

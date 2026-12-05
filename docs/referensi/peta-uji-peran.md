@@ -4,13 +4,14 @@ Sifat perubahan: **Jarang**: diperbarui bila template bawaan, `IZIN_HALAMAN`, at
 
 Lapis referensi: kirim saat mengerjakan atau menjalankan kelompok pengujian per peran (PW61).
 
-Pemetaan PW61, dibuat 5 Desember 2026 terhadap web `fc23726` dan backend
-`ec32023`. Belum diuji: dokumen ini hanya mencatat, untuk setiap template
-bawaan di `lib/roleTemplates.ts`, rute mana yang diuji terbuka atau
-ditolak dan skenario apa yang diuji di setiap rute. Daftar rute dihitung
-dari `IZIN_HALAMAN` dan `bolehBukaRute` (`lib/auth/permissions.ts`),
-bukan ditulis tangan. Skenario aksi mengikuti aturan tombol di
-`features/*/izin.ts` dan catatan `kontrak/izin-halaman.md`.
+Pemetaan PW61, dibuat 5 Desember 2026 terhadap web `fc23726` (template
+Supervisor sesudah PW65) dan backend `ec32023`. Belum diuji: dokumen ini
+hanya mencatat, untuk setiap template bawaan di `lib/roleTemplates.ts`,
+rute mana yang diuji terbuka atau ditolak dan skenario apa yang diuji di
+setiap rute. Daftar rute dihitung dari `IZIN_HALAMAN` dan
+`bolehBukaRute` (`lib/auth/permissions.ts`), bukan ditulis tangan.
+Skenario aksi mengikuti aturan tombol di `features/*/izin.ts` dan
+catatan `kontrak/izin-halaman.md`.
 
 Singkatan rute: `D` untuk `/dashboard`, `O` untuk `/dashboard/outlet`,
 dan `G` untuk `/dashboard/gudang`.
@@ -40,7 +41,7 @@ berisi pemberitahuan yang tindakannya boleh dibuka, dan Ganti pengguna.
 | Guest | 5 | 6 | 16 | 90 | 25 |
 | Staff | 10 | 15 | 22 | 84 | 36 |
 | Kasir | 20 | 22 | 26 | 80 | 48 |
-| Supervisor | 40 | 41 | 53 | 53 | 95 |
+| Supervisor | 40 | 42 | 55 | 51 | 98 |
 | Manajer | 60 | 116 | 96 | 10 | 224 |
 | General Manajer | 80 | 133 | 99 | 7 | 243 |
 
@@ -145,13 +146,13 @@ Rute gudang yang lolos `IZIN_HALAMAN` tetapi ditolak layout gudang karena templa
 
 ## Supervisor
 
-Rute terbuka (53) dan skenario khususnya:
+Rute terbuka (55) dan skenario khususnya:
 
 | Rute | Skenario khusus |
 |---|---|
 | `D` | Mengarah ke laman pertama yang boleh dibuka (Dashboard outlet bila memegang read-dashboard-outlet, selain itu laman outlet pertama di sidebar, ruang gudang bagi lokasi kerja Gudang, atau Profil) |
 | `D/profil` | Nama, peran, dan toko diri sendiri tampil; Ubah PIN diri sendiri berhasil |
-| `O` | Kartu Omzet dan laba tampil; Kartu transaksi hari ini tampil; Status Venue tampil; Panel yang izinnya tidak dipegang tidak dipasang dan tidak meminta data |
+| `O` | Kartu Omzet dan laba tampil; Kartu transaksi hari ini tampil; Status Venue tampil; Panel Status Staf tampil; Panel yang izinnya tidak dipegang tidak dipasang dan tidak meminta data |
 | `O/penjualan` | Daftar terkunci ke outlet tenant (locationID dari /location/current); Filter, cari nomor referensi, dan paginasi server; Tombol Buat Penjualan tampil; Unduh daftar per bulan; Klik baris membuka detail |
 | `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif; Tambah pelanggan baru dari form |
 | `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil; Bayar penjualan UNPAID atau PARTIAL; Finalisasi invoice DRAFT; Void DRAFT atau UNPAID tanpa bayar; Batalkan pembayaran PAID |
@@ -184,6 +185,7 @@ Rute terbuka (53) dan skenario khususnya:
 | `O/inventaris/pengajuanStok/[id]/edit` | Ubah pengajuan DRAFT sampai tersimpan |
 | `O/inventaris/pembelianStok` | Daftar pembelian outlet |
 | `O/inventaris/pembelianStok/[id]` | Rincian pembelian |
+| `O/jadwal` | Kalender jadwal outlet |
 | `O/pola-roster` | Daftar pola roster |
 | `O/shift` | Daftar shift |
 | `O/rekap-absensi` | Rekap absensi per bulan; Unduh rekap |
@@ -199,11 +201,12 @@ Rute terbuka (53) dan skenario khususnya:
 | `G/pengajuanStok/[id]` | Rincian pengajuan |
 | `G/pembelianStok` | Daftar pembelian gudang |
 | `G/pembelianStok/[id]` | Rincian pembelian |
+| `G/jadwal` | Kalender jadwal gudang |
 | `G/shift` | Daftar shift gudang |
 | `G/pola-roster` | Daftar pola roster gudang |
 | `G/pengaturan` | Profil gudang |
 
-Rute ditolak (53): seluruh rute lain di luar tabel di atas.
+Rute ditolak (51): seluruh rute lain di luar tabel di atas.
 
 ## Manajer
 
@@ -424,5 +427,7 @@ Rute ditolak (7): `O/keuangan/mesinKasir`, `O/keuangan/mesinKasir/[id]`, `O/keua
   tanpa akses gudang (Guest, Staff, Kasir).
 - Rute `O/jadwal`, `O/shift`, `O/pola-roster`, dan `O/rekap-absensi`
   masih menuntut `read-location`, berbeda dari rute stok outlet sesudah
-  PW60. Supervisor tidak memegang `read-pengguna`, sehingga jadwal
-  ditolak baginya sementara shift, pola roster, dan rekap absensi terbuka.
+  PW60.
+- Diperbaiki PW65 sebelum pengujian: Supervisor tidak memegang
+  `read-pengguna`, sehingga jadwal ditolak baginya; sejak PW65
+  template Supervisor memegangnya dan jadwal outlet serta gudang terbuka.

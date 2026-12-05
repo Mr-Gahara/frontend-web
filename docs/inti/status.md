@@ -51,8 +51,10 @@ stok outlet dengan peringatan lokasi kerja di dialog pengguna; Guest
 tidak lagi terpental ke Profil; Promo & Diskon hanya bagi pengelola
 diskon (`modul/akses.md` TR2a sampai TR5a dan GR10a, PD10a, LN24a). Dua
 butir backend baru, 199 dan 200 (`referensi/laporan-untuk-backend.md`).
-Vitest 1413 lolos dari 163 berkas. PW61 memetakan uji per peran template
-bawaan tanpa menguji (`referensi/peta-uji-peran.md`). Berikutnya: PW64
+PW61 memetakan uji per peran template bawaan tanpa menguji
+(`referensi/peta-uji-peran.md`); PW65 menambah `read-pengguna` ke
+template Supervisor agar Jadwal terbuka (TR6a). Vitest 1414 lolos dari
+163 berkas. Berikutnya: PW64
 (menulis dan menjalankan uji itu, lewat dialog keputusan), lalu PW62
 (suite penuh) dan PW63 (kirim ke produksi) atas izin pemilik proyek.
 
@@ -139,8 +141,8 @@ Dikirim ke produksi di PW50.
 30 November 2026; image web `3d06c8f` sejak 3 Desember 2026 (PW55,
 Produksi di VPS, di bawah), memuat sampai PW56.
 Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
-`origin/ridho` dan `origin/main` (PW60). Vitest 1413 lolos dari 163
-berkas (PW60). Ringkasan PW15 sampai PW47 dipindah ke
+`origin/ridho` dan `origin/main` (PW60). Vitest 1414 lolos dari 163
+berkas (PW65). Ringkasan PW15 sampai PW47 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 

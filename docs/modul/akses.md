@@ -264,6 +264,15 @@ Guest selalu terpental ke Profil:
   `auth/gerbang-rute` saat PW60).
 - Tidak berubah: form produk, kartu lokasi Profil Toko, dan panel Status
   Staf tetap menuntut `read-location`.
+- **TR6a: Supervisor membuka Jadwal** (pemilik proyek, 5 Desember 2026,
+  PW65). Peta uji PW61 menunjukkan jadwal outlet dan gudang ditolak bagi
+  template Supervisor karena tidak memegang `read-pengguna`, padahal
+  kalender jadwal menampilkan staf dari `GET /pengguna` yang di backend
+  menuntut izin itu (`routes/penggunaRoute.js`). Template Supervisor
+  ditambah `read-pengguna` saja, tanpa izin tulis jadwal dan tanpa
+  `read-role`: laman Pengguna tetap ditolak, tombol Auto-Generate tidak
+  tampil, dan panel Status Staf dashboard ikut tampil. Peran yang sudah
+  dibuat dari template sebelum PW65 tidak berubah sendiri.
 
 ## Catatan
 
