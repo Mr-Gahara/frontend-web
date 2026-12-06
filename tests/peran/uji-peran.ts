@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { login } from "../helpers/transfer-uji";
 import { jalankanCrudWakil, MODUL_TEMPLATE } from "../helpers/crud-peran-uji";
+import { periksaAksi } from "../helpers/aksi-peran-uji";
+import { ID_UJI } from "../helpers/id-rute-uji";
 import {
   Rekaman,
   TERBUKA_PETA,
@@ -11,13 +13,15 @@ import {
   periksaLonceng,
   periksaMatriksRute,
   periksaSidebar,
+  SEMUA_RUTE,
   type IdTemplate,
 } from "../helpers/peran-uji";
 
 /**
  * Mendaftarkan kelompok uji satu template bawaan (PW64): matriks rute dan
  * tujuan sesudah login, sidebar di 1280 dan 390 px beserta lonceng, dan CRUD
- * wakil per modul yang dijanjikan template. Setiap test menulis rekamannya
+ * wakil per modul yang dijanjikan template, serta tombol aksi di setiap laman
+ * terbuka menurut izin route backend (PW73). Setiap test menulis rekamannya
  * (harapan, hasil, foto) untuk diperiksa manual.
  */
 export function daftarkanUjiPeran(id: IdTemplate) {
@@ -74,6 +78,23 @@ export function daftarkanUjiPeran(id: IdTemplate) {
       await page.goto(TUJUAN_LOGIN[id]);
       await page.waitForLoadState("networkidle");
       salah.push(...(await periksaLonceng(page, peran, rekaman)));
+      expect(salah).toEqual([]);
+    } finally {
+      rekaman.simpan();
+    }
+  });
+
+  test(`${peran.nama}: tombol aksi di seluruh laman terbuka, 1280 dan 390 px`, async ({ page }) => {
+    const rekaman = new Rekaman(peran, "hasil-aksi.json");
+    try {
+      await login(page);
+      const { idNyata } = await masukPeran(page, peran);
+      const { salah } = await periksaAksi(page, {
+        rute: SEMUA_RUTE.filter((r) => r !== "/dashboard" && harapanTerbuka(peran, r)),
+        alamat: (r) => r.replace("[id]", idNyata.get(r) ?? ID_UJI),
+        dimiliki: peran.izinDaftar,
+        rekaman,
+      });
       expect(salah).toEqual([]);
     } finally {
       rekaman.simpan();

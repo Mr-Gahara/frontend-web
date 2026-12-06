@@ -4,6 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSession } from "@/lib/auth/useSession";
+import { aksiKategori } from "@/features/kategori/izin";
 import { pesanError } from "@/lib/api/error";
 import { pesanErrorKategori } from "@/features/kategori/pesan";
 import {
@@ -80,6 +81,9 @@ export default function KategoriPage() {
   // dialog hapus menampilkan peringatan.
   const { permissions } = useSession();
   const bolehHitungPemakaian = bolehBacaProduk(permissions);
+  // Tombol aksi mengikuti izin endpoint-nya (keputusan rancangan butir 14, PW73).
+  const aksi = useMemo(() => aksiKategori(permissions), [permissions]);
+  const adaAksiBaris = aksi.ubah || aksi.hapus;
   const { data: produkList = [], isSuccess: produkTermuat } = useDaftarProduk({
     enabled: bolehHitungPemakaian,
   });
@@ -210,12 +214,14 @@ export default function KategoriPage() {
       },
       {
         id: "aksi",
-        header: () => (
-          <div className="text-right text-kecil font-bold text-navy/60">
-            Aksi
-          </div>
-        ),
-        cell: ({ row }) => (
+        header: () =>
+          adaAksiBaris ? (
+            <div className="text-right text-kecil font-bold text-navy/60">
+              Aksi
+            </div>
+          ) : null,
+        cell: ({ row }) =>
+          !adaAksiBaris ? null : (
           <div className="flex justify-end">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -232,30 +238,34 @@ export default function KategoriPage() {
                 align="end"
                 className="bg-gading border-navy/10"
               >
-                <DropdownMenuItem
-                  className="cursor-pointer text-navy hover:bg-navy/5 font-bold"
-                  onClick={() => {
-                    setEditTarget(row.original);
-                    setFormError("");
-                    setShowDialog(true);
-                  }}
-                >
-                  Edit
-                </DropdownMenuItem>
-                <DropdownMenuSeparator className="bg-navy/10" />
-                <DropdownMenuItem
-                  className="cursor-pointer text-red-600 focus:text-red-700 focus:bg-red-500/10 font-bold"
-                  onClick={() => setDeleteTarget(row.original)}
-                >
-                  Hapus
-                </DropdownMenuItem>
+                {aksi.ubah && (
+                  <DropdownMenuItem
+                    className="cursor-pointer text-navy hover:bg-navy/5 font-bold"
+                    onClick={() => {
+                      setEditTarget(row.original);
+                      setFormError("");
+                      setShowDialog(true);
+                    }}
+                  >
+                    Edit
+                  </DropdownMenuItem>
+                )}
+                {aksi.ubah && aksi.hapus && <DropdownMenuSeparator className="bg-navy/10" />}
+                {aksi.hapus && (
+                  <DropdownMenuItem
+                    className="cursor-pointer text-red-600 focus:text-red-700 focus:bg-red-500/10 font-bold"
+                    onClick={() => setDeleteTarget(row.original)}
+                  >
+                    Hapus
+                  </DropdownMenuItem>
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
         ),
       },
     ],
-    [],
+    [aksi, adaAksiBaris],
   );
 
   return (
@@ -274,17 +284,19 @@ export default function KategoriPage() {
             </p>
           </div>
         </div>
-        <Button
-          onClick={() => {
-            setEditTarget(null);
-            setFormError("");
-            setShowDialog(true);
-          }}
-          size="aksi"
-          className="cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm w-full sm:w-auto"
-        >
-          <Plus className="h-4 w-4" /> Tambah Kategori
-        </Button>
+        {aksi.tambah && (
+          <Button
+            onClick={() => {
+              setEditTarget(null);
+              setFormError("");
+              setShowDialog(true);
+            }}
+            size="aksi"
+            className="cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm w-full sm:w-auto"
+          >
+            <Plus className="h-4 w-4" /> Tambah Kategori
+          </Button>
+        )}
       </div>
 
       <div className="w-full">

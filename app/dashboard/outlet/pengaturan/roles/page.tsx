@@ -26,11 +26,16 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { useSudahHidrasi } from "@/hooks/use-sudah-hidrasi";
+import { useSession } from "@/lib/auth/useSession";
+import { aksiRole } from "@/features/role/izin";
 
 export default function RolesPage() {
   const router = useRouter();
 
   const mounted = useSudahHidrasi();
+  // Tombol aksi mengikuti izin endpoint-nya (keputusan rancangan butir 14, PW73).
+  const { permissions: izinSaya } = useSession();
+  const aksi = aksiRole(izinSaya);
   const [deleteTarget, setDeleteTarget] = useState<Role | null>(null);
   const [expandedRoles, setExpandedRoles] = useState<Set<string>>(new Set());
 
@@ -127,14 +132,16 @@ export default function RolesPage() {
               Kelola jabatan karyawan dan batasan wewenang mereka di sistem.
             </p>
           </div>
-          <Button
-            onClick={() => router.push("/dashboard/outlet/pengaturan/roles/buatRole")}
-            size="aksi"
-            className="cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm w-full sm:w-auto"
-          >
-            <Plus className="h-4 w-4" />
-            Tambah Posisi
-          </Button>
+          {aksi.tambah && (
+            <Button
+              onClick={() => router.push("/dashboard/outlet/pengaturan/roles/buatRole")}
+              size="aksi"
+              className="cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm w-full sm:w-auto"
+            >
+              <Plus className="h-4 w-4" />
+              Tambah Posisi
+            </Button>
+          )}
         </div>
       </div>
 
@@ -233,24 +240,28 @@ export default function RolesPage() {
                       {safeRolePerms.length} / {allowedPermissionsMaster.length}{" "}
                       Akses
                     </span>
-                    <button
-                      onClick={() =>
-                        router.push(
-                          `/dashboard/outlet/pengaturan/roles/${roleIdentifier}/edit`,
-                        )
-                      }
-                      disabled={!canManage}
-                      className="text-isi font-bold text-navy hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:no-underline"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      onClick={() => setDeleteTarget(role)}
-                      disabled={!canManage}
-                      className="text-isi font-bold text-red-600/60 hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:no-underline"
-                    >
-                      Hapus
-                    </button>
+                    {aksi.ubah && (
+                      <button
+                        onClick={() =>
+                          router.push(
+                            `/dashboard/outlet/pengaturan/roles/${roleIdentifier}/edit`,
+                          )
+                        }
+                        disabled={!canManage}
+                        className="text-isi font-bold text-navy hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:no-underline"
+                      >
+                        Edit
+                      </button>
+                    )}
+                    {aksi.hapus && (
+                      <button
+                        onClick={() => setDeleteTarget(role)}
+                        disabled={!canManage}
+                        className="text-isi font-bold text-red-600/60 hover:underline cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:no-underline"
+                      >
+                        Hapus
+                      </button>
+                    )}
                   </div>
                 </div>
 

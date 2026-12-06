@@ -1,4 +1,4 @@
-import { IZIN } from "@/lib/auth/permissions";
+import { IZIN, bolehBukaHalaman } from "@/lib/auth/permissions";
 import type { SesiBookingResponse } from "@/types/sesiBooking";
 
 /** Izin sesi booking sesuai route backend (keputusan rancangan butir 14). */
@@ -21,4 +21,14 @@ export function bolehTandaiSelesai(
   if (booking.status !== "Aktif" || !booking.sudahDibayar) return false;
   if (booking.waktuSelesai && new Date(booking.waktuSelesai) <= sekarang) return false;
   return permissions.includes(IZIN_BOOKING.ubah);
+}
+
+/**
+ * Tombol Buat Reservasi Baru di kepala modul reservasi mengikuti gerbang laman
+ * buat reservasi (POST /sesibooking create-booking, ditambah izin baca isian
+ * form; keputusan rancangan butir 14, PW73). Master reservasi terbuka bagi
+ * Staff dan Supervisor yang tidak membuat booking.
+ */
+export function bolehBuatReservasi(permissions: readonly string[]): boolean {
+  return bolehBukaHalaman("/dashboard/outlet/reservasi/buatReservasi", [...permissions]);
 }
