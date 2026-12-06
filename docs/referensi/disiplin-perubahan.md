@@ -983,3 +983,19 @@ Kesalahan yang pernah terjadi dan cara menghindarinya:
   menulis AK1a untuk Arus Kas, padahal AK1a sudah dipakai kartu akun kas;
   periksa dulu `grep -rn '<kode>' docs features tests`, lalu ambil nomor
   berikutnya dari awalan modulnya (di sini LR7a).
+- **Aturan akses berbasis "seluruh izin di dalam himpunan X" diuji dengan
+  peran kostum minimal, bukan hanya template.** PW72 mendefinisikan peran
+  kasir sebagai "seluruh izin di template Kasir dan memegang
+  read-laporan", sehingga peran kostum `read-laporan` saja ikut tertutup
+  dari laman Laporan; unit test berbasis template lolos, dan baru
+  `akses/syarat-rute` yang menangkapnya. Tambahkan izin pembeda (di sini
+  `akses-pos`) dan kasus himpunan kecil di unit test.
+- **Izin baru di template dicek ke seed backend sebelum dipakai.**
+  `delete-booking` ada di `seeds/permissionSeed.js` tetapi di daftar
+  `permissionDibuang`; `akses/template-role` menangkapnya. Periksa
+  `grep -n '<izin>' seeds/permissionSeed.js` dan pastikan bukan di
+  bagian yang dibuang.
+- **Skrip `zsh -c` di Bash tanpa `rm -rf`.** Pemeriksa keamanan menolak
+  penghapusan di dalam skrip shell yang tidak dapat diperiksanya; salin
+  ke folder baru bernama unik, dan hapus dengan perintah terpisah
+  berjalur tetap bila perlu.

@@ -41,7 +41,16 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 6 Desember 2026, sesudah PW64)
+### Mulai di sini (keadaan akhir 6 Desember 2026, sesudah PW72)
+
+PW72 selesai (`4eba5b1`): GR11a (Guest hanya Penjualan, Ringkasan
+Laba/Rugi, dan Profil) dan GR12a (Kasir: Dashboard outlet lengkap, Sesi
+Booking, master reservasi tanpa hapus, membership pelanggan, Laporan
+ditolak; Supervisor ke atas: membership pelanggan penuh), di
+`modul/akses.md`. Tombol Buat Penjualan dan aksi master reservasi kini
+mengikuti izin. Kelompok per peran 17 lolos, 701 pemeriksaan cocok.
+Vitest 1455 lolos dari 165 berkas. Berikutnya tetap PW66 sampai PW71,
+lalu PW62 dan PW63 atas izin pemilik proyek.
 
 PW64 selesai (`2d978d9`, `37172fd`): kelompok uji per peran template
 bawaan, `npm run test:e2e:peran`, terpisah dari suite penuh (matriks
@@ -152,23 +161,23 @@ Dikirim ke produksi di PW50.
 30 November 2026; image web `3d06c8f` sejak 3 Desember 2026 (PW55,
 Produksi di VPS, di bawah), memuat sampai PW56.
 Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
-`origin/ridho` dan `origin/main` (PW60). Vitest 1415 lolos dari 163
-berkas (PW64); image produksi belum memuat PW60 dan PW64 (PW63).
+`origin/ridho` dan `origin/main` (PW60). Vitest 1455 lolos dari 165
+berkas (PW72); image produksi belum memuat PW60, PW64, dan PW72 (PW63).
 Ringkasan PW15 sampai PW47 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW71`, satu paket per sesi lewat
+`PW01` sampai `PW72`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** PW66 sampai PW71, skenario khusus per peran per
-   kelompok modul. PW01 sampai PW61, PW64, dan PW65 selesai; hasil
+   kelompok modul. PW01 sampai PW61, PW64, PW65, dan PW72 selesai; hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
 3. **Menunggu izin pemilik proyek:** PW62 (suite penuh terhadap backend
-   `ec32023`, kini juga membuktikan PW64) lalu PW63 (kirim PW60 dan
-   PW64 ke produksi).
+   `ec32023`, kini juga membuktikan PW64 dan PW72) lalu PW63 (kirim
+   PW60, PW64, dan PW72 ke produksi).
 4. **Menunggu backend:** tidak ada. Langkah pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu

@@ -41,14 +41,33 @@ berisi pemberitahuan yang tindakannya boleh dibuka, dan Ganti pengguna.
 
 | Template | Level | Izin | Rute terbuka | Rute ditolak | Skenario khusus |
 |---|---|---|---|---|---|
-| Guest | 5 | 6 | 16 | 90 | 25 |
+| Guest | 5 | 6 | 5 | 101 | lihat catatan |
 | Staff | 10 | 15 | 22 | 84 | 36 |
-| Kasir | 20 | 22 | 26 | 80 | 48 |
-| Supervisor | 40 | 42 | 55 | 51 | 98 |
-| Manajer | 60 | 116 | 96 | 10 | 224 |
-| General Manajer | 80 | 133 | 99 | 7 | 243 |
+| Kasir | 20 | 39 | 35 | 71 | lihat catatan |
+| Supervisor | 40 | 50 | 56 | 50 | lihat catatan |
+| Manajer | 60 | 124 | 97 | 9 | lihat catatan |
+| General Manajer | 80 | 141 | 100 | 6 | lihat catatan |
 
 Jumlah rute 106: entri `IZIN_HALAMAN` ditambah `/dashboard`.
+
+Angka di atas sesudah GR11a dan GR12a (PW72, 6 Desember 2026,
+`modul/akses.md`); tabel per peran di bawah masih isi PW61, dengan
+perubahan berikut yang berlaku di atasnya:
+
+- Guest: hanya `D`, `D/profil`, `O/penjualan`, `O/penjualan/[id]`, dan
+  `O/keuangan/ringkasanLabaRugi` yang terbuka; rute lain di tabel Guest,
+  termasuk akun kas, mutasi kas, arus kas, pembayaran per metode,
+  Pengaturan Outlet, dan master reservasi, ditolak. Tombol Buat Penjualan
+  tidak tampil.
+- Kasir: terbuka tambahan `O/reservasi`, `O/reservasi/buatReservasi`,
+  Aset, Tarif, dan Tipe Aset beserta form tambah dan ubahnya (tanpa
+  Hapus), dan `O/membership` (anggota penuh, paket tanpa hapus). Dashboard
+  outlet menampilkan kartu omzet, laba bersih, HPP, grafik, dan rincian
+  venue. Laman Laporan tetap ditolak.
+- Supervisor, Manajer, dan General Manajer: `O/membership` terbuka dengan
+  anggota dan paket penuh.
+- Skenario khusus rute yang baru terbuka belum dihitung; dipetakan saat
+  PW66 (penjualan dan pelanggan) dan PW70 (reservasi).
 
 ## Guest
 

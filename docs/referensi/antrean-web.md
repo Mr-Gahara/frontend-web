@@ -110,7 +110,7 @@ tetap `AR`, `B`, dan `P`.
 | PW60 | Langkah sesudah tarik backend `ec32023` (B397): ruang outlet tanpa `read-location`, template sesuai peran, Guest tidak terpental | Keputusan | Selesai | `9a45e39` |
 | PW61 | Peta uji per peran template bawaan: rute dan skenario per rute | Keputusan | Selesai | `57a3f1d` |
 | PW62 | Suite e2e penuh terhadap backend `ec32023` sesudah PW60 | Menunggu izin | Belum | - |
-| PW63 | Kirim PW60 dan PW64 ke produksi | Menunggu izin | Belum | - |
+| PW63 | Kirim PW60, PW64, dan PW72 ke produksi | Menunggu izin | Belum | - |
 | PW64 | Kelompok pengujian per peran menurut peta PW61, terpisah dari suite penuh | Keputusan | Selesai | `37172fd` |
 | PW65 | Template Supervisor membuka Jadwal (`read-pengguna`, TR6a) | Sekarang | Selesai | `d29e839` |
 | PW66 | Uji per peran: penjualan, pembayaran, dan pelanggan (skenario khusus peta PW61) | Sekarang | Belum | - |
@@ -119,6 +119,7 @@ tetap `AR`, `B`, dan `P`.
 | PW69 | Uji per peran: ruang gudang | Sekarang | Belum | - |
 | PW70 | Uji per peran: reservasi, promo, dan pengaturan outlet | Sekarang | Belum | - |
 | PW71 | Uji per peran: SDM dan akses (jadwal, shift, absensi, pengguna, posisi), dashboard, profil, dan Ganti pengguna | Sekarang | Belum | - |
+| PW72 | Akses per peran sesudah tinjauan hasil uji: Guest baca keuangan (GR11a), Kasir lengkap dan membership per peran (GR12a) | Keputusan | Selesai | `4eba5b1` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -150,8 +151,9 @@ sisa 5 Desember 2026 (backend maju ke `ec32023`); selesai. PW61
 PW65 (temuan peta PW61, pemilik proyek 5 Desember 2026) selesai
 sebelum PW64. PW64 selesai 6 Desember 2026 lewat dialog keputusan;
 skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
+PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
 PW62 dan PW63 atas izin pemilik proyek, sebaiknya PW62 sebelum PW63,
-dan PW62 kini juga membuktikan perbaikan PW64 di suite penuh.
+dan PW62 kini juga membuktikan PW64 dan PW72 di suite penuh.
 
 ## Rincian paket
 
@@ -925,16 +927,30 @@ test:e2e:peran`) sesudah test baru lolos per berkas. Pembagian:
 - PW71: jadwal, shift, pola roster, absensi, pengguna, posisi dan akses,
   Dashboard outlet, Profil, dan Ganti pengguna.
 
+### PW72: akses per peran sesudah tinjauan hasil uji
+
+Selesai 6 Desember 2026 (`4eba5b1`), atas permintaan pemilik proyek saat
+meninjau hasil uji per peran PW64, lewat dialog keputusan. GR11a: Guest
+hanya membuka Penjualan, Ringkasan Laba/Rugi, dan Profil. GR12a: Kasir
+mendapat Dashboard outlet lengkap kecuali status staf, Sesi Booking dan
+reservasi (tanpa hapus, karena backend tidak punya), master reservasi
+tanpa hapus, dan membership pelanggan; laman Laporan ditolak baginya.
+Supervisor ke atas mendapat membership pelanggan penuh. Sekalian
+diperbaiki: tombol Buat Penjualan dan aksi master reservasi yang tampil
+tanpa izin. Rinciannya di `modul/akses.md`; kelompok per peran 17 lolos,
+701 pemeriksaan cocok; hasil dikemas ulang untuk pemilik proyek di luar
+repo, menggantikan run pertama.
+
 ### PW62: suite e2e penuh sesudah PW60
 
 Atas izin pemilik proyek. Suite penuh utuh terhadap backend `ec32023`
 dan web sesudah PW60.
 
-### PW63: kirim PW60 dan PW64 ke produksi
+### PW63: kirim PW60, PW64, dan PW72 ke produksi
 
 Atas izin pemilik proyek. Backend produksi sudah `3a307c5` (B397, AR97),
 sehingga PW60 dapat dikirim tanpa menunggu backend. Perbaikan kode PW64
-(`2d978d9`) ikut terkirim.
+(`2d978d9`) dan PW72 (`4eba5b1`) ikut terkirim.
 
 ## Perubahan backend tanpa pekerjaan web
 

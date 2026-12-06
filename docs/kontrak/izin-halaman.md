@@ -8,6 +8,13 @@ Gate setiap menu sidebar dibandingkan dengan permission endpoint yang dipanggil 
 
 Untuk setiap menu sidebar: gate yang dipakai saat ini, endpoint GET yang dipanggil `page.tsx` halamannya, dan permission yang diwajibkan backend untuk endpoint tersebut. Halaman yang memuat data lewat komponen terpisah ditandai untuk diperiksa manual.
 
+Di luar syarat `IZIN_HALAMAN`, dua aturan peran menutup rute walau
+izinnya dipegang (6 Desember 2026, `modul/akses.md`): GR11a (peran baca
+keuangan seperti Guest hanya membuka `/dashboard`, Profil, Penjualan
+beserta detailnya, dan Ringkasan Laba/Rugi) dan GR12a (peran kasir tidak
+membuka Ringkasan Laba/Rugi, Arus Kas, dan Pembayaran per Metode). Kolom
+gate di bawah tetap syarat `IZIN_HALAMAN`.
+
 Baris halaman yang sudah dimigrasikan diperbarui manual dari `IZIN_HALAMAN` (`lib/auth/permissions.ts`):
 
 - 20 September 2026: pengguna, produk, kategori, bahan baku, stok, stock adjustment, jurnal stok, inventaris gudang, stock opname, dan pengajuan stok (daftar).

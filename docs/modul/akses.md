@@ -274,6 +274,45 @@ Guest selalu terpental ke Profil:
   tampil, dan panel Status Staf dashboard ikut tampil. Peran yang sudah
   dibuat dari template sebelum PW65 tidak berubah sendiri.
 
+### Akses per peran sesudah uji per peran (PW72, 6 Desember 2026)
+
+Permintaan pemilik proyek saat meninjau hasil uji per peran PW64.
+
+- **GR11a: peran baca keuangan hanya membuka Penjualan, Ringkasan
+  Laba/Rugi, dan Profil.** Peran baca keuangan adalah pengguna yang
+  memegang `read-laporan` dan seluruh izinnya ada di izin template Guest
+  (`IZIN_BACA_KEUANGAN`, `lib/auth/permissions.ts`). Baginya hanya
+  `RUTE_BACA_KEUANGAN` terbuka: `/dashboard`, Profil, daftar dan detail
+  Penjualan, dan Ringkasan Laba/Rugi. Pengaturan Outlet beserta isinya
+  (Profil Toko, Metode Pembayaran), master reservasi, Akun Kas & Bank
+  (termasuk Pindah Dana), Mutasi Kas, Arus Kas, dan Pembayaran per Metode
+  ditolak dari menu maupun alamat langsung, walau izin bacanya dipegang;
+  pesannya "Peran Anda hanya untuk membaca Keuangan dan Laporan". Dipilih
+  berdasar izin, bukan nama peran, sehingga peran kostum dengan izin
+  serupa ikut; peran lain tidak berubah. Backend tetap menjawab data itu
+  lewat API (bacanya cukup login atau izin yang dipegang).
+- **GR12a: Kasir mengelola dashboard, sesi booking, master reservasi, dan
+  membership pelanggan.** Template Kasir ditambah `read-laporan` (kartu
+  omzet, laba bersih, HPP, dan grafik Dashboard outlet; status staf tetap
+  tidak), `read-booking`, `create-booking`, dan `update-booking` (sesi
+  booking dan reservasi penuh; backend tidak punya DELETE sesi booking
+  dan mencabut `delete-booking` dari seed), `create-` dan `update-` aset,
+  tarif, dan tipe aset (tanpa hapus), serta membership pelanggan: anggota
+  penuh dan paket tanpa hapus. Laman Laporan (Ringkasan Laba/Rugi, Arus
+  Kas, Pembayaran per Metode) tetap ditutup bagi peran kasir, yaitu
+  pemegang `akses-pos` dan `read-laporan` yang seluruh izinnya di template
+  Kasir; pesannya "Halaman ini tidak termasuk peran kasir". Supervisor,
+  Manajer, dan General Manajer ditambah membership pelanggan penuh
+  (anggota dan paket). Langganan akun toko (`read-langganan`) tidak
+  termasuk. Peran yang sudah dibuat dari template sebelumnya tidak
+  berubah sendiri.
+- Ditemukan bersamaan dan diperbaiki: tombol Buat Penjualan tampil tanpa
+  izin laman Buat Penjualan, dan laman Aset, Tarif, serta Tipe Aset
+  menampilkan Tambah, Edit, dan Hapus tanpa izin. Kini Tambah dan Edit
+  mengikuti gerbang laman form, Hapus mengikuti `delete-<master>`
+  (`features/aset/izin-master.ts`); `MenuEditHapus` menyembunyikan butir
+  yang tidak diberi aksi.
+
 ## Catatan
 
 ### Catatan dari form role

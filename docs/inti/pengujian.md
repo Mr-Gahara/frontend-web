@@ -48,8 +48,11 @@ juga run utuh terakhir.
 **Kelompok uji per peran 6 Desember 2026** (PW64, web `2d978d9`
 ditambah kelompok ujinya di `37172fd`, backend `ridho` lokal
 `ec32023`, dengan charger tersambung dan `systemd-inhibit`): 17 lolos
-dalam 14,4 menit, 696 pemeriksaan semua cocok dengan harapan. Kelompok
-ini terpisah dari suite penuh dan tidak masuk hitungan baseline di atas:
+dalam 14,4 menit, 696 pemeriksaan semua cocok dengan harapan. Diulang
+sesudah PW72 (web `4eba5b1`, backend sama): 17 lolos dalam 17,1 menit,
+701 pemeriksaan cocok; rute terbuka Guest 5, Staff 22, Kasir 35,
+Supervisor 56, Manajer 97, General Manajer 100. Kelompok ini terpisah
+dari suite penuh dan tidak masuk hitungan baseline di atas:
 
 ```bash
 npm run test:e2e:peran -- --reporter=line,json
