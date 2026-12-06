@@ -447,4 +447,4 @@ menu gudang hanya tampil bila ruang gudang boleh dibuka, dan rute jadwal,
 Generate, shift, pola roster, serta rekap absensi outlet melepas
 `read-location`. Uji per peran template bawaan kini menjadi kelompok
 pengujian sendiri (`npm run test:e2e:peran`, `inti/pengujian.md`);
-skenario khusus per rute yang belum diuji dipecah ke PW66 sampai PW71.
+skenario khusus per rute yang belum diuji dipecah ke PW66 sampai PW77.

@@ -8,7 +8,7 @@ Pemetaan PW61, dibuat 5 Desember 2026 terhadap web `fc23726` (template
 Supervisor sesudah PW65) dan backend `ec32023`. Sejak PW64 (6 Desember
 2026) skenario umum di bawah diuji otomatis oleh kelompok per peran
 (`npm run test:e2e:peran`, `inti/pengujian.md`); skenario khusus per
-rute diuji di PW66 sampai PW71. Dokumen ini mencatat, untuk setiap
+rute diuji di PW66 sampai PW77. Dokumen ini mencatat, untuk setiap
 template bawaan di `lib/roleTemplates.ts`,
 rute mana yang diuji terbuka atau ditolak dan skenario apa yang diuji di
 setiap rute. Daftar rute dihitung dari `IZIN_HALAMAN` dan
@@ -442,6 +442,25 @@ Rute terbuka (99) dan skenario khususnya:
 | `G/pengaturan` | Profil gudang; Ubah profil gudang |
 
 Rute ditolak (7): `O/keuangan/mesinKasir`, `O/keuangan/mesinKasir/[id]`, `O/keuangan/laporanTutupKasir`, `O/keuangan/laporanTutupKasir/[id]`, `O/membership`, `O/pengaturan/langganan`, `O/pengaturan/akun`.
+
+## Pemetaan rute ke paket
+
+Setiap rute `IZIN_HALAMAN` masuk tepat satu paket uji per peran
+(pemilik proyek, 6 Desember 2026; definisi selesai di
+`referensi/antrean-web.md`, PW66 sampai PW77). Dihitung dari
+`IZIN_HALAMAN` saat dipetakan: 106 rute. PW73 (tombol aksi), PW75
+(lokasi kerja), PW76 (alur lintas peran), dan PW77 (API) melintasi
+seluruh rute.
+
+| Paket | Rute | Daftar |
+|---|---|---|
+| PW66 | 6 | `O/penjualan`, `O/penjualan/buatPenjualan`, `O/penjualan/[id]`, `O/penjualan/[id]/pembayaran`, `O/pelanggan`, `O/membership` |
+| PW67 | 20 | `O/pengeluaran`, `O/pengeluaran/catatBeban`, `O/keuangan/akunkas`, `O/keuangan/akunkas/buatAkunKas`, `O/keuangan/akunkas/[id]/ubah`, `O/keuangan/akunkas/pindahDana`, `O/keuangan/mutasiArusKas`, `O/keuangan/ringkasanLabaRugi`, `O/keuangan/arusKas`, `O/keuangan/pembayaranMetode`, `O/keuangan/mesinKasir`, `O/keuangan/mesinKasir/[id]`, `O/keuangan/laporanTutupKasir`, `O/keuangan/laporanTutupKasir/[id]`, `O/keuangan/belanjaStok`, `O/pengaturan/pajak`, `O/pengaturan/metodePembayaran`, `O/pengaturan/metodePembayaran/buatMetodePembayaran`, `O/pengaturan/metodePembayaran/[id]`, `O/pengaturan/kategoriBeban` |
+| PW68 | 14 | `O/inventaris/produk`, `O/inventaris/produk/buatProduk`, `O/inventaris/produk/[id]/edit`, `O/inventaris/kategori`, `O/inventaris/bahanBaku`, `O/inventaris/bahanBaku/buatBahanBaku`, `O/inventaris/bahanBaku/[id]/edit`, `O/inventaris/stok`, `O/inventaris/stockOpname`, `O/inventaris/stockOpname/buatStockOpname`, `O/inventaris/stockOpname/[id]`, `O/inventaris/stockAdjustment`, `O/inventaris/stockAdjustment/[id]`, `O/inventaris/jurnalStok` |
+| PW69 | 20 | `G`, `G/inventaris`, `G/jurnalStok`, `G/stockOpname`, `G/stockOpname/buatStockOpname`, `G/stockOpname/[id]`, `G/stockAdjustment`, `G/stockAdjustment/[id]`, `G/pengajuanStok`, `G/pengajuanStok/[id]`, `G/transferStok`, `G/transferStok/[id]`, `G/pembelianStok`, `G/pembelianStok/[id]`, `G/pembelianStok/catatPembelian`, `G/transferStok/[id]/edit`, `G/pengirimanStok`, `G/penerimaanStok`, `G/penerimaanStok/[id]`, `G/pengaturan` |
+| PW70 | 16 | `O/reservasi`, `O/reservasi/buatReservasi`, `O/reservasi/aset`, `O/reservasi/aset/buatAset`, `O/reservasi/aset/[id]/edit`, `O/reservasi/tarif`, `O/reservasi/tarif/buatTarif`, `O/reservasi/tarif/[id]/edit`, `O/reservasi/tipeAset`, `O/reservasi/tipeAset/buatTipeAset`, `O/reservasi/tipeAset/[id]/edit`, `O/diskon`, `O/pengaturan`, `O/pengaturan/toko`, `O/pengaturan/langganan`, `O/pengaturan/akun` |
+| PW71 | 18 | `D`, `D/profil`, `O`, `O/pengaturan/roles`, `O/pengaturan/roles/buatRole`, `O/pengaturan/roles/buatRole/kostum`, `O/pengaturan/roles/[id]/edit`, `O/pengguna`, `O/jadwal`, `O/jadwal/generate`, `O/pola-roster`, `O/shift`, `O/rekap-absensi`, `G/jadwal`, `G/jadwal/generate`, `G/shift`, `G/pola-roster`, `G/pengguna` |
+| PW74 | 12 | `O/inventaris/pengajuanStok`, `O/inventaris/pengajuanStok/buatPengajuan`, `O/inventaris/pengajuanStok/[id]`, `O/inventaris/pengajuanStok/[id]/edit`, `O/inventaris/penerimaanBarang`, `O/inventaris/penerimaanBarang/[id]`, `O/inventaris/pengirimanBarang`, `O/inventaris/pengirimanBarang/[id]`, `O/inventaris/pengirimanBarang/[id]/edit`, `O/inventaris/pembelianStok`, `O/inventaris/pembelianStok/[id]`, `O/inventaris/pembelianStok/catatPembelian` |
 
 ## Temuan awal yang dibawa
 

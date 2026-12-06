@@ -23,7 +23,9 @@ keputusan baru.
   sidebar 1280 dan 390 px, lonceng, dan satu CRUD wakil per modul
   (`npm run test:e2e:peran`, `inti/pengujian.md`). Skenario khusus per
   rute di peta (tombol, kartu, tab, dan alur tiap laman per peran) belum
-  diuji; dikerjakan per kelompok modul di PW66 sampai PW71.
+  diuji; dikerjakan per kelompok modul di PW66 sampai PW77 (peta
+  rute ke paket di `referensi/peta-uji-peran.md`), ditambah tombol aksi
+  (PW73), lokasi kerja (PW75), alur lintas peran (PW76), dan API (PW77).
 
 ## Menunggu keputusan pemilik proyek
 

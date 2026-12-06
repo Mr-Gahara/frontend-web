@@ -49,8 +49,9 @@ Booking, master reservasi tanpa hapus, membership pelanggan, Laporan
 ditolak; Supervisor ke atas: membership pelanggan penuh), di
 `modul/akses.md`. Tombol Buat Penjualan dan aksi master reservasi kini
 mengikuti izin. Kelompok per peran 17 lolos, 701 pemeriksaan cocok.
-Vitest 1455 lolos dari 165 berkas. Berikutnya tetap PW66 sampai PW71,
-lalu PW62 dan PW63 atas izin pemilik proyek.
+Vitest 1455 lolos dari 165 berkas. Uji per peran menyeluruh dipetakan ke
+PW66 sampai PW77 (PW73 lebih dulu; peta rute ke paket di
+`referensi/peta-uji-peran.md`); PW62 dan PW63 atas izin pemilik proyek.
 
 PW64 selesai (`2d978d9`, `37172fd`): kelompok uji per peran template
 bawaan, `npm run test:e2e:peran`, terpisah dari suite penuh (matriks
@@ -168,11 +169,12 @@ Ringkasan PW15 sampai PW47 dipindah ke
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW72`, satu paket per sesi lewat
+`PW01` sampai `PW77`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** PW66 sampai PW71, skenario khusus per peran per
-   kelompok modul. PW01 sampai PW61, PW64, PW65, dan PW72 selesai; hasil
+1. **Sekarang:** uji per peran menyeluruh PW66 sampai PW71 dan PW73
+   sampai PW77, PW73 (tombol aksi) lebih dulu. PW01 sampai PW61, PW64,
+   PW65, dan PW72 selesai; hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
 3. **Menunggu izin pemilik proyek:** PW62 (suite penuh terhadap backend

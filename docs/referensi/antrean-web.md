@@ -113,13 +113,18 @@ tetap `AR`, `B`, dan `P`.
 | PW63 | Kirim PW60, PW64, dan PW72 ke produksi | Menunggu izin | Belum | - |
 | PW64 | Kelompok pengujian per peran menurut peta PW61, terpisah dari suite penuh | Keputusan | Selesai | `37172fd` |
 | PW65 | Template Supervisor membuka Jadwal (`read-pengguna`, TR6a) | Sekarang | Selesai | `d29e839` |
-| PW66 | Uji per peran: penjualan, pembayaran, dan pelanggan (skenario khusus peta PW61) | Sekarang | Belum | - |
-| PW67 | Uji per peran: keuangan dan laporan | Sekarang | Belum | - |
-| PW68 | Uji per peran: stok outlet (produk, inventaris, opname, pengajuan, pembelian) | Sekarang | Belum | - |
-| PW69 | Uji per peran: ruang gudang | Sekarang | Belum | - |
-| PW70 | Uji per peran: reservasi, promo, dan pengaturan outlet | Sekarang | Belum | - |
-| PW71 | Uji per peran: SDM dan akses (jadwal, shift, absensi, pengguna, posisi), dashboard, profil, dan Ganti pengguna | Sekarang | Belum | - |
+| PW66 | Uji per peran: penjualan, pembayaran, pelanggan, dan membership (6 rute) | Sekarang | Belum | - |
+| PW67 | Uji per peran: keuangan, laporan, pajak, metode pembayaran, dan kategori beban (20 rute) | Sekarang | Belum | - |
+| PW68 | Uji per peran: produk, kategori, bahan baku, stok, jurnal stok, opname, dan adjustment outlet (14 rute) | Sekarang | Belum | - |
+| PW69 | Uji per peran: ruang gudang selain jadwal, shift, dan pengguna gudang (20 rute) | Sekarang | Belum | - |
+| PW70 | Uji per peran: reservasi, promo dan diskon, dan pengaturan outlet (16 rute) | Sekarang | Belum | - |
+| PW71 | Uji per peran: SDM dan akses (jadwal, shift, absensi, pengguna, posisi), dashboard, profil, dan Ganti pengguna (18 rute) | Sekarang | Belum | - |
 | PW72 | Akses per peran sesudah tinjauan hasil uji: Guest baca keuangan (GR11a), Kasir lengkap dan membership per peran (GR12a) | Keputusan | Selesai | `4eba5b1` |
+| PW73 | Uji per peran: pemindai tombol aksi di seluruh laman terbuka (sebelum PW66) | Sekarang | Belum | - |
+| PW74 | Uji per peran: alur stok outlet lintas dokumen (pengajuan, penerimaan, pengiriman, pembelian; 12 rute) | Sekarang | Belum | - |
+| PW75 | Uji per peran: variasi lokasi kerja (Outlet dan Gudang untuk setiap template) | Sekarang | Belum | - |
+| PW76 | Uji per peran: alur lintas peran (pengaju dan penyetuju) | Sekarang | Belum | - |
+| PW77 | Uji per peran lewat API: endpoint yang tidak dijanjikan template dijawab backend | Sekarang | Belum | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -152,6 +157,8 @@ PW65 (temuan peta PW61, pemilik proyek 5 Desember 2026) selesai
 sebelum PW64. PW64 selesai 6 Desember 2026 lewat dialog keputusan;
 skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
+Uji per peran menyeluruh: PW73 lebih dulu, lalu PW66 sampai PW71, PW74,
+PW75, PW76, dan PW77 (urutan bebas, satu paket per sesi).
 PW62 dan PW63 atas izin pemilik proyek, sebaiknya PW62 sebelum PW63,
 dan PW62 kini juga membuktikan PW64 dan PW72 di suite penuh.
 
@@ -906,26 +913,68 @@ kalender. Template ditambah `read-pengguna` saja (`modul/akses.md`
 TR6a); jadwal outlet dan gudang terbuka, laman Pengguna tetap ditolak.
 Spec `akses/template-role` membuktikannya.
 
-### PW66 sampai PW71: skenario khusus per peran per kelompok modul
+### PW66 sampai PW77: uji per peran menyeluruh
 
-Dipecah dari PW64 atas pilihan pemilik proyek (6 Desember 2026, cakupan
-"Matriks + CRUD wakil"). PW64 menguji matriks seluruh rute, sidebar,
-lonceng, tujuan sesudah login, dan satu CRUD wakil per modul; skenario
-khusus per rute di `referensi/peta-uji-peran.md` yang belum tercakup
-dikerjakan per kelompok modul, sebagai test tambahan di kelompok
-`tests/peran` (spec per peran yang sudah ada, atau berkas baru per
-kelompok bila lebih jelas), dengan data `E2E Peran` yang dibersihkan
-Owner. Setiap paket menjalankan kelompok per peran (`npm run
-test:e2e:peran`) sesudah test baru lolos per berkas. Pembagian:
+Pemilik proyek, 6 Desember 2026: "yang penting kita harus uji semuanya;
+butirnya boleh dipisah, asal dipetakan dan dicatat". PW64 baru membuktikan
+matriks seluruh rute, sidebar, lonceng, tujuan login, dan satu CRUD wakil
+per modul. Paket di bawah menutup sisanya; setiap rute `IZIN_HALAMAN`
+(106) masuk tepat satu paket modul, daftarnya di
+`referensi/peta-uji-peran.md` (Pemetaan rute ke paket).
 
-- PW66: `O/penjualan`, pembayaran, dan `O/pelanggan`.
-- PW67: `O/pengeluaran`, `O/keuangan/...`, dan laporan.
-- PW68: produk, kategori, inventaris, jurnal stok, opname, pengajuan,
-  penerimaan, dan pembelian stok outlet.
-- PW69: seluruh rute `G/...` selain jadwal dan shift gudang.
-- PW70: `O/reservasi/...`, `O/promo`, dan `O/pengaturan/...`.
-- PW71: jadwal, shift, pola roster, absensi, pengguna, posisi dan akses,
-  Dashboard outlet, Profil, dan Ganti pengguna.
+Definisi selesai setiap paket modul (PW66 sampai PW71 dan PW74), untuk
+setiap rute paket itu dan setiap template bawaan:
+
+- Skenario khusus rute itu di peta PW61, ditambah perubahan PW72.
+- CRUD lengkap yang dijanjikan template: buat, lihat daftar dan detail,
+  ubah, hapus, dan aksi status (finalisasi, bayar, void, setujui, tolak,
+  batal, nonaktifkan, unduh) sampai backend menjawab sukses dan datanya
+  berubah; aksi yang tidak dijanjikan tidak tampil, dan bila dipaksa
+  lewat alamat tidak terbuka.
+- Tombol, kartu, tab, kolom, dan menu titik tiga sesuai izin, di 1280 dan
+  390 px.
+- Data `E2E Peran` dibersihkan Owner; temuan backend ke
+  `referensi/laporan-untuk-backend.md`.
+- Test ditambahkan di kelompok `tests/peran`, dibuktikan per berkas,
+  lalu `npm run test:e2e:peran` utuh; hasil dan foto dikemas ulang untuk
+  pemilik proyek seperti PW64.
+
+Pembagian:
+
+- PW73 (dikerjakan pertama): pemindai otomatis tombol aksi. Untuk setiap
+  peran dan setiap rute terbuka, setiap tombol dan butir menu aksi
+  (Tambah, Buat, Edit, Ubah, Hapus, Batalkan, Setujui, Tolak, Unduh,
+  menu titik tiga) dicocokkan dengan izin endpoint-nya; menangkap jenis
+  bug tombol tanpa izin (Buat Penjualan dan master reservasi di PW72)
+  di seluruh laman sekaligus.
+- PW66: penjualan (daftar, buat, detail, pembayaran), pelanggan, dan
+  membership (6 rute).
+- PW67: pengeluaran, akun kas, Pindah Dana, mutasi kas, laporan, Mesin
+  Kasir, Laporan Tutup Kasir, Belanja Stok, pajak, metode pembayaran, dan
+  kategori beban (20 rute).
+- PW68: produk, kategori, bahan baku, stok, jurnal stok, stock opname,
+  dan stock adjustment outlet (14 rute).
+- PW74: pengajuan stok, penerimaan barang, pengiriman barang, dan
+  pembelian stok outlet (12 rute).
+- PW69: ruang gudang selain jadwal, shift, pola roster, dan pengguna
+  gudang (20 rute).
+- PW70: reservasi, aset, tarif, tipe aset, promo dan diskon, indeks
+  Pengaturan, Profil Toko, Langganan, dan Akun toko (16 rute).
+- PW71: `/dashboard`, Profil, Dashboard outlet, posisi dan akses,
+  pengguna, jadwal, generate, pola roster, shift, dan rekap absensi
+  outlet dan gudang (18 rute), ditambah Ganti pengguna.
+- PW75: variasi lokasi kerja. Setiap template dengan lokasi kerja
+  Outlet, Gudang, dan tanpa lokasi kerja (PW64 hanya Outlet untuk Guest,
+  Staff, Kasir dan tanpa lokasi untuk Supervisor ke atas): matriks,
+  sidebar kedua ruang, dan CRUD wakil.
+- PW76: alur lintas peran: pengajuan stok (pengaju dan penyetuju),
+  opname (submit dan setujui), transfer dan surat jalan, izin cuti, dan
+  perangkat kasir; termasuk aturan "disetujui pengguna lokasi lain".
+- PW77: uji per peran lewat API dengan token setiap template: endpoint
+  modul yang tidak dijanjikan template dijawab 403 oleh backend, dan
+  yang dijanjikan 2xx. Batasan GR11a dan GR12a hanya di web; selisih
+  dengan backend (misalnya butir 201) dicatat sebagai temuan backend,
+  bukan diubah di web.
 
 ### PW72: akses per peran sesudah tinjauan hasil uji
 
