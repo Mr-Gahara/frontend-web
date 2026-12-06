@@ -483,6 +483,55 @@ const jalan = (daftar) =>
 jalan(r.suites);
 console.log("gagal: " + n);
 EOF
+cat > ~/.cache/frontend-web/alat/izin-route.js <<'EOF'
+// Membuang izin checkPermission setiap route backend: METHOD /path -> [izin].
+// Dijalankan dari repo backend (hanya membaca); middleware izin diganti penanda.
+const path = require("path");
+const BE = process.argv[2];
+const Module = require("module");
+const asli = Module._load;
+const target = path.join(BE, "middleware", "authorizePermission.js");
+Module._load = function (req, parent, isMain) {
+  const r = Module._resolveFilename(req, parent, isMain);
+  if (r === target) {
+    const tanda = (jenis) => (...izin) => {
+      const f = (q, s, n) => n();
+      f.__izin = { jenis, izin };
+      return f;
+    };
+    return { checkPermission: tanda("some"), checkPermissionOrSelf: tanda("someOrSelf"), PESAN_TANPA_IZIN: "" };
+  }
+  return asli.apply(this, arguments);
+};
+const fs = require("fs");
+const dir = path.join(BE, "routes");
+const hasil = [];
+function jalan(stack, awal, warisan) {
+  let izinRouter = [...warisan];
+  for (const l of stack) {
+    if (l.route) {
+      for (const m of Object.keys(l.route.methods)) {
+        const izin = [...izinRouter];
+        for (const s of l.route.stack) if (s.handle.__izin && (!s.method || s.method === m)) izin.push(s.handle.__izin);
+        hasil.push({ m: m.toUpperCase(), p: awal + l.route.path, izin });
+      }
+    } else if (l.handle && l.handle.stack) {
+      throw new Error("router bersarang di " + awal);
+    } else if (l.handle && l.handle.__izin) {
+      izinRouter.push(l.handle.__izin);
+    }
+  }
+}
+for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".js") && f !== "index.js")) {
+  const mount = "/" + f.replace(/\(deprecated\)/gi, "").replace(/Route\.js$/i, "").replace(/Routes\.js$/i, "").replace(/\.js$/i, "").toLowerCase();
+  jalan(require(path.join(dir, f)).stack, mount, []);
+}
+for (const h of hasil) {
+  const t = h.izin.map((x) => (x.jenis === "some" ? "" : "~") + x.izin.join("|")).join(" & ") || "-";
+  console.log(`${h.m} ${h.p} :: ${t}`);
+}
+process.exit(0);
+EOF
 ```
 
 - `ganti.js`: dipanggil dengan ``node -e 'require(process.env.HOME + "/.cache/frontend-web/alat/ganti.js")("berkas", [[`lama`, `baru`]])'``.

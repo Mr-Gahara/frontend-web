@@ -1009,6 +1009,14 @@ Atas izin pemilik proyek. Backend produksi sudah `3a307c5` (B397, AR97),
 sehingga PW60 dapat dikirim tanpa menunggu backend. Perbaikan kode PW64
 (`2d978d9`) dan PW72 (`4eba5b1`) ikut terkirim.
 
+Sejak 6 Desember 2026 `main` juga memuat PW73 (`f239e70`, tombol aksi
+Produk, Kategori, Posisi, dan Buat Reservasi Baru mengikuti izin), yang
+ikut terkirim bila image dibangun dari `main`. PW73 dibuktikan spec
+terdampak (214 lolos) dan kelompok per peran utuh (1529 pemeriksaan
+cocok), bukan suite penuh: suite penuh PW62 berjalan pada `36f5757`.
+Perlu tidaknya suite penuh ulang sebelum kirim diputuskan pemilik proyek
+saat PW63.
+
 ## Perubahan backend tanpa pekerjaan web
 
 Diperiksa 26 November 2026 terhadap kode web `82b24c1`:
