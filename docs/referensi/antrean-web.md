@@ -113,7 +113,7 @@ tetap `AR`, `B`, dan `P`.
 | PW63 | Kirim PW60, PW64, dan PW72 ke produksi | Menunggu izin | Belum | - |
 | PW64 | Kelompok pengujian per peran menurut peta PW61, terpisah dari suite penuh | Keputusan | Selesai | `37172fd` |
 | PW65 | Template Supervisor membuka Jadwal (`read-pengguna`, TR6a) | Sekarang | Selesai | `d29e839` |
-| PW66 | Uji per peran: penjualan, pembayaran, pelanggan, dan membership (6 rute) | Sekarang | Belum | - |
+| PW66 | Uji per peran: penjualan, pembayaran, pelanggan, dan membership (6 rute) | Sekarang | Selesai | `53219f4` |
 | PW67 | Uji per peran: keuangan, laporan, pajak, metode pembayaran, dan kategori beban (20 rute) | Sekarang | Belum | - |
 | PW68 | Uji per peran: produk, kategori, bahan baku, stok, jurnal stok, opname, dan adjustment outlet (14 rute) | Sekarang | Belum | - |
 | PW69 | Uji per peran: ruang gudang selain jadwal, shift, dan pengguna gudang (20 rute) | Sekarang | Belum | - |
@@ -157,9 +157,9 @@ PW65 (temuan peta PW61, pemilik proyek 5 Desember 2026) selesai
 sebelum PW64. PW64 selesai 6 Desember 2026 lewat dialog keputusan;
 skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
-Uji per peran menyeluruh: PW73 selesai 6 Desember 2026 lewat dialog
-keputusan; berikutnya PW66 sampai PW71, PW74, PW75, PW76, dan PW77
-(urutan bebas, satu paket per sesi).
+Uji per peran menyeluruh: PW73 dan PW66 selesai 6 Desember 2026 lewat
+dialog keputusan; berikutnya PW67 sampai PW71, PW74, PW75, PW76, dan
+PW77 (urutan bebas, satu paket per sesi).
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
 pemilik proyek.
 
@@ -952,8 +952,16 @@ Pembagian:
   karena data dibawa ke PW67 (mesin kasir) dan PW71 (Non-Aktifkan shift
   outlet); rinciannya di `referensi/peta-uji-peran.md` (Tombol aksi per
   rute).
-- PW66: penjualan (daftar, buat, detail, pembayaran), pelanggan, dan
-  membership (6 rute).
+- PW66 (selesai 6 Desember 2026, `53219f4`, lewat dialog keputusan):
+  penjualan (daftar, buat, detail, pembayaran), pelanggan, dan
+  membership (6 rute), `tests/peran/penjualan.spec.ts`. Ditemukan:
+  penjualan Kasir di web berhenti di Draft karena template tidak memegang
+  `update-penjualan`; template Kasir kini memegangnya (TR7a,
+  `modul/akses.md`). Rincian booking di detail penjualan tetap bagi
+  setiap pembaca penjualan. Peta dikoreksi (tambah pelanggan dari form
+  buat penjualan tidak pernah ada, GM Semua Outlet). Kelompok per peran
+  utuh 30 lolos, 1810 pemeriksaan cocok; rinciannya di
+  `referensi/peta-uji-peran.md` (Skenario PW66).
 - PW67: pengeluaran, akun kas, Pindah Dana, mutasi kas, laporan, Mesin
   Kasir, Laporan Tutup Kasir, Belanja Stok, pajak, metode pembayaran, dan
   kategori beban (20 rute).
@@ -1015,7 +1023,9 @@ ikut terkirim bila image dibangun dari `main`. PW73 dibuktikan spec
 terdampak (214 lolos) dan kelompok per peran utuh (1529 pemeriksaan
 cocok), bukan suite penuh: suite penuh PW62 berjalan pada `36f5757`.
 Perlu tidaknya suite penuh ulang sebelum kirim diputuskan pemilik proyek
-saat PW63.
+saat PW63. Hal yang sama berlaku untuk PW66 (`53219f4`, template Kasir
+memegang `update-penjualan`), dibuktikan kelompok per peran utuh (1810
+pemeriksaan cocok) dan `akses/template-role`.
 
 ## Perubahan backend tanpa pekerjaan web
 

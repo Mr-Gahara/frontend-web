@@ -273,6 +273,20 @@ Guest selalu terpental ke Profil:
   `read-role`: laman Pengguna tetap ditolak, tombol Auto-Generate tidak
   tampil, dan panel Status Staf dashboard ikut tampil. Peran yang sudah
   dibuat dari template sebelum PW65 tidak berubah sendiri.
+- **TR7a: Kasir memfinalisasi penjualan** (pemilik proyek, 6 Desember
+  2026, PW66). Uji per peran PW66 menunjukkan penjualan yang dibuat Kasir
+  di web berhenti di Draft: web selalu membuat Draft (FS1a,
+  `modul/penjualan.md`), dan finalisasinya lewat `PUT /penjualan/:id` yang
+  menuntut `update-penjualan`, sedangkan template Kasir tidak
+  memegangnya (tidak ada catatan keputusan yang menahannya). Template
+  Kasir ditambah `update-penjualan`, sehingga Kasir memfinalisasi invoice
+  di detail seperti Supervisor. Izin yang sama memberi Kasir Void
+  penjualan Draft dan Belum Bayar tanpa bayar, serta ubah Draft; Hapus
+  Draft (`delete-penjualan`) dan batalkan pembayaran (`update-pembayaran`)
+  tetap tidak. Form buat penjualan tidak berubah (FS1a tetap). Peran Kasir
+  yang sudah ada di toko tidak ikut berubah. Pilihan lain yang ditolak:
+  tombol Simpan Penjualan langsung di form (membalik FS1a), dan tetap
+  hanya Draft dengan finalisasi oleh Supervisor.
 
 ### Akses per peran sesudah uji per peran (PW72, 6 Desember 2026)
 
@@ -473,4 +487,6 @@ Generate, shift, pola roster, serta rekap absensi outlet melepas
 `read-location`. Uji per peran template bawaan kini menjadi kelompok
 pengujian sendiri (`npm run test:e2e:peran`, `inti/pengujian.md`);
 skenario khusus per rute yang belum diuji dipecah ke PW66 sampai PW77.
-Tombol aksi di seluruh laman terbuka diuji sejak PW73 (`f239e70`).
+Tombol aksi di seluruh laman terbuka diuji sejak PW73 (`f239e70`), dan
+skenario penjualan, pelanggan, dan membership per template sejak PW66
+(`53219f4`; `referensi/peta-uji-peran.md`, Skenario PW66).

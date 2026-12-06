@@ -54,8 +54,12 @@ sesudah PW72 (web `4eba5b1`, backend sama): 17 lolos dalam 17,1 menit,
 Supervisor 56, Manajer 97, General Manajer 100. Diulang sesudah PW73
 (web `f239e70`, backend sama, ditambah pemindai tombol aksi): 24 lolos
 dalam 28,3 menit, tanpa gagal maupun flaky, 1529 pemeriksaan cocok, 828
-di antaranya tombol aksi. Kelompok ini terpisah dari suite penuh dan
-tidak masuk hitungan baseline di atas:
+di antaranya tombol aksi. Diulang sesudah PW66 (web `53219f4` tanpa
+pemeriksaan panel filter, backend sama): 30 lolos dalam 34,3 menit,
+tanpa gagal maupun flaky, 1810 pemeriksaan cocok, 281 di antaranya
+PW66; spec PW66 sesudah panel filter ditambah 6 lolos dalam 4,2 menit,
+287 pemeriksaan cocok. Kelompok ini terpisah dari suite penuh dan tidak
+masuk hitungan baseline di atas:
 
 ```bash
 npm run test:e2e:peran -- --reporter=line,json
@@ -66,7 +70,8 @@ matriks 106 rute `IZIN_HALAMAN`, tujuan sesudah login, sidebar di 1280
 dan 390 px, lonceng, satu CRUD wakil per modul yang dijanjikan
 template, dan tombol aksi di setiap laman terbuka (PW73), ditambah
 pemindai tombol aksi sebagai Owner (`tests/peran/owner.spec.ts`), yang
-menjaga peta tombol tetap lengkap. Dijalankan bila template bawaan,
+menjaga peta tombol tetap lengkap, dan skenario khusus per paket modul
+(`tests/peran/penjualan.spec.ts`, PW66). Dijalankan bila template bawaan,
 `IZIN_HALAMAN`, atau aturan tombol berubah, dan sebelum kirim ke
 produksi; spec per peran boleh dijalankan sendiri saat menulis.
 Rekaman dan foto setiap pemeriksaan ditulis ke

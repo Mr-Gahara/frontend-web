@@ -30,6 +30,9 @@ keputusan baru.
   yang tidak teramati karena data uji: menu mesin kasir dan Tutup kasir
   dari web (daftar dan rincian sesi; PW67), dan Non-Aktifkan shift
   outlet (PW71) (`referensi/peta-uji-peran.md`, Tombol aksi per rute).
+  Skenario penjualan, pelanggan, dan membership diuji PW66 (`53219f4`);
+  ubah Draft (izin `update-penjualan`) tidak diuji karena web tidak punya
+  form ubah penjualan.
 
 ## Menunggu keputusan pemilik proyek
 

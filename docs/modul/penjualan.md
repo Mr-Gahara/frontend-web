@@ -174,6 +174,10 @@ Diputuskan pemilik proyek pada 1 Desember 2026, dari uji produksi
   disimpan sebagai Draft. Stok belum dipotong dan pembayaran belum dapat
   dicatat sampai invoice difinalisasi di halaman detail." Sebelumnya
   "transaksi baru yang belum dibayar", padahal web selalu membuat DRAFT.
+  Karena itu setiap pembuat penjualan web juga butuh `update-penjualan`
+  untuk finalisasi; template Kasir memegangnya sejak PW66 (TR7a,
+  `modul/akses.md`), dan uji per peran `tests/peran/penjualan.spec.ts`
+  memeriksa penjualan buatan sendiri sampai Lunas.
 - **FS2a: toast finalisasi mengikuti `rincianStok` respons PUT**
   (`kalimatFinalisasi` di `features/penjualan/stok-keluar.ts`;
   `useFinalisasiPenjualan` meneruskan respons ke `onSuccess`): ada

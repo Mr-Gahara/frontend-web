@@ -717,6 +717,21 @@ bersyarat).
   berikutnya: opname DRAFT yang tertinggal membuat POST opname di lokasi
   yang sama dijawab 409 "Sudah ada sesi opname aktif". Batalkan sebagai
   Owner (`PATCH /stockopname/:id/cancel`) sebelum mengulang.
+- Uji per peran yang harapannya dihitung dari izin template (aturan
+  `features/*/izin.ts` atas izin peran) tidak menangkap izin yang kurang
+  di template: aksinya tidak tampil dan tidak dicoba, sehingga test tetap
+  lolos. Tambahkan pemeriksaan hasil yang dijanjikan, yang tidak
+  diturunkan dari izin, lalu buktikan merah dengan template lama. PW66:
+  test Kasir lolos terhadap template tanpa `update-penjualan` sampai
+  ditambah "penjualan buatan sendiri sampai Lunas", yang gagal dengan
+  status akhir DRAFT.
+- Penunggu respons yang dipasang sebelum `page.goto` menangkap permintaan
+  laman sebelumnya yang masih berjalan, misalnya panel Dashboard outlet
+  yang meminta `GET /penjualan` berstatus PAID sesudah peran uji masuk.
+  Pasang penunggu sesudah `goto(..., { waitUntil: "commit" })` (PW66,
+  `bukaDaftar` di `tests/helpers/penjualan-peran-uji.ts`).
+- Nama pelanggan bawaan ("Customer") juga muncul di baris pelanggan lain;
+  baris bawaan disaring lewat lencana "Bawaan", bukan nama saja (PW66).
 
 ## Spec rujukan
 

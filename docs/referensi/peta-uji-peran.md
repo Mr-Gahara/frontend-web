@@ -43,7 +43,7 @@ berisi pemberitahuan yang tindakannya boleh dibuka, dan Ganti pengguna.
 |---|---|---|---|---|---|
 | Guest | 5 | 6 | 5 | 101 | lihat catatan |
 | Staff | 10 | 15 | 22 | 84 | 36 |
-| Kasir | 20 | 39 | 35 | 71 | lihat catatan |
+| Kasir | 20 | 40 | 35 | 71 | lihat catatan |
 | Supervisor | 40 | 50 | 56 | 50 | lihat catatan |
 | Manajer | 60 | 124 | 97 | 9 | lihat catatan |
 | General Manajer | 80 | 141 | 100 | 6 | lihat catatan |
@@ -66,8 +66,11 @@ perubahan berikut yang berlaku di atasnya:
   venue. Laman Laporan tetap ditolak.
 - Supervisor, Manajer, dan General Manajer: `O/membership` terbuka dengan
   anggota dan paket penuh.
-- Skenario khusus rute yang baru terbuka belum dihitung; dipetakan saat
-  PW66 (penjualan dan pelanggan) dan PW70 (reservasi).
+- Kasir memegang `update-penjualan` sejak PW66 (TR7a, `modul/akses.md`):
+  Finalisasi invoice Draft dan Void Draft atau Belum Bayar tanpa bayar.
+- Skenario khusus keenam rute PW66 (penjualan, pelanggan, membership)
+  berlaku menurut bagian Skenario PW66 di bawah, yang mengoreksi baris
+  tabel per peran untuk rute itu; reservasi dipetakan saat PW70.
 
 ## Guest
 
@@ -139,8 +142,8 @@ Rute terbuka (26) dan skenario khususnya:
 | `D/profil` | Nama, peran, dan toko diri sendiri tampil; Ubah PIN diri sendiri berhasil |
 | `O` | Kartu transaksi hari ini tampil; Status Venue tampil; Panel yang izinnya tidak dipegang tidak dipasang dan tidak meminta data |
 | `O/penjualan` | Daftar terkunci ke outlet tenant (locationID dari /location/current); Filter, cari nomor referensi, dan paginasi server; Tombol Buat Penjualan tampil; Unduh daftar per bulan; Klik baris membuka detail |
-| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif; Tambah pelanggan baru dari form |
-| `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil; Bayar penjualan UNPAID atau PARTIAL |
+| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif |
+| `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil; Bayar penjualan UNPAID atau PARTIAL; Finalisasi invoice DRAFT; Void DRAFT atau UNPAID tanpa bayar (TR7a) |
 | `O/penjualan/[id]/pembayaran` | Terima pembayaran tunai dengan uang diterima dan kembalian, status berubah; Pembayaran non-tunai memilih metode |
 | `O/keuangan/akunkas/pindahDana` | Tanpa izin bagian: keterangan izin per bagian, tanpa permintaan yang pasti 403 (DN1a) |
 | `O/pelanggan` | Daftar pelanggan dengan cari; Tambah pelanggan; Ubah pelanggan |
@@ -176,7 +179,7 @@ Rute terbuka (55) dan skenario khususnya:
 | `D/profil` | Nama, peran, dan toko diri sendiri tampil; Ubah PIN diri sendiri berhasil |
 | `O` | Kartu Omzet dan laba tampil; Kartu transaksi hari ini tampil; Status Venue tampil; Panel Status Staf tampil; Panel yang izinnya tidak dipegang tidak dipasang dan tidak meminta data |
 | `O/penjualan` | Daftar terkunci ke outlet tenant (locationID dari /location/current); Filter, cari nomor referensi, dan paginasi server; Tombol Buat Penjualan tampil; Unduh daftar per bulan; Klik baris membuka detail |
-| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif; Tambah pelanggan baru dari form |
+| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif |
 | `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil; Bayar penjualan UNPAID atau PARTIAL; Finalisasi invoice DRAFT; Void DRAFT atau UNPAID tanpa bayar; Batalkan pembayaran PAID |
 | `O/penjualan/[id]/pembayaran` | Terima pembayaran tunai dengan uang diterima dan kembalian, status berubah; Pembayaran non-tunai memilih metode |
 | `O/keuangan/akunkas/pindahDana` | Tanpa izin bagian: keterangan izin per bagian, tanpa permintaan yang pasti 403 (DN1a) |
@@ -240,7 +243,7 @@ Rute terbuka (96) dan skenario khususnya:
 | `D/profil` | Nama, peran, dan toko diri sendiri tampil; Ubah PIN diri sendiri berhasil |
 | `O` | Kartu Omzet dan laba tampil; Kartu transaksi hari ini tampil; Status Venue tampil; Rincian venue (booking hari ini) tampil; Panel Status Staf tampil; Panel izin cuti tampil; Panel yang izinnya tidak dipegang tidak dipasang dan tidak meminta data |
 | `O/penjualan` | Daftar terkunci ke outlet tenant (locationID dari /location/current); Filter, cari nomor referensi, dan paginasi server; Tombol Buat Penjualan tampil; Unduh daftar per bulan; Klik baris membuka detail |
-| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif; Tambah pelanggan baru dari form |
+| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif |
 | `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil; Bayar penjualan UNPAID atau PARTIAL; Finalisasi invoice DRAFT; Void DRAFT atau UNPAID tanpa bayar; Hapus DRAFT; Batalkan pembayaran PAID; Rincian booking tampil |
 | `O/penjualan/[id]/pembayaran` | Terima pembayaran tunai dengan uang diterima dan kembalian, status berubah; Pembayaran non-tunai memilih metode |
 | `O/pengeluaran` | Daftar beban berhalaman dengan filter; Tombol Catat Beban tampil; Void beban; Nama akun kas dan kategori tampil |
@@ -344,8 +347,8 @@ Rute terbuka (99) dan skenario khususnya:
 | `D` | Mengarah ke laman pertama yang boleh dibuka (Dashboard outlet bila memegang read-dashboard-outlet, selain itu laman outlet pertama di sidebar, ruang gudang bagi lokasi kerja Gudang, atau Profil) |
 | `D/profil` | Nama, peran, dan toko diri sendiri tampil; Ubah PIN diri sendiri berhasil |
 | `O` | Kartu Omzet dan laba tampil; Kartu transaksi hari ini tampil; Status Venue tampil; Rincian venue (booking hari ini) tampil; Panel Status Staf tampil; Panel izin cuti tampil; Panel yang izinnya tidak dipegang tidak dipasang dan tidak meminta data |
-| `O/penjualan` | Daftar terkunci ke outlet tenant (locationID dari /location/current); Pemilih lokasi dan Semua Outlet tampil; Filter, cari nomor referensi, dan paginasi server; Tombol Buat Penjualan tampil; Unduh daftar per bulan; Klik baris membuka detail |
-| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif; Tambah pelanggan baru dari form |
+| `O/penjualan` | Semua Outlet tanpa locationID, dengan pemilih lokasi (akses-lintas-outlet); Filter, cari nomor referensi, dan paginasi server; Tombol Buat Penjualan tampil; Unduh daftar per bulan; Klik baris membuka detail |
+| `O/penjualan/buatPenjualan` | Buat penjualan tunai sampai PAID, stok berkurang; Simpan sebagai draft atau invoice tanpa bayar; Pilih pelanggan dan diskon aktif |
 | `O/penjualan/[id]` | Rincian item, pajak, diskon, Stok Keluar, dan riwayat pembayaran tampil; Bayar penjualan UNPAID atau PARTIAL; Finalisasi invoice DRAFT; Void DRAFT atau UNPAID tanpa bayar; Hapus DRAFT; Batalkan pembayaran PAID; Rincian booking tampil |
 | `O/penjualan/[id]/pembayaran` | Terima pembayaran tunai dengan uang diterima dan kembalian, status berubah; Pembayaran non-tunai memilih metode |
 | `O/pengeluaran` | Daftar beban berhalaman dengan filter; Tombol Catat Beban tampil; Void beban; Nama akun kas dan kategori tampil |
@@ -442,6 +445,56 @@ Rute terbuka (99) dan skenario khususnya:
 | `G/pengaturan` | Profil gudang; Ubah profil gudang |
 
 Rute ditolak (7): `O/keuangan/mesinKasir`, `O/keuangan/mesinKasir/[id]`, `O/keuangan/laporanTutupKasir`, `O/keuangan/laporanTutupKasir/[id]`, `O/membership`, `O/pengaturan/langganan`, `O/pengaturan/akun`.
+
+## Skenario PW66: penjualan, pelanggan, dan membership
+
+Diuji `tests/peran/penjualan.spec.ts` (PW66, 6 Desember 2026), satu test
+per template, di 1280 dan 390 px untuk tombol, menu titik tiga, panel,
+dan tab. Owner menyiapkan penjualan Draft, Belum Bayar, Sebagian, Lunas,
+dan ber-booking (dibayar, belum lewat jamnya) beserta pelanggan uji
+"E2E Peran Pelanggan PW66" lewat API; setiap aksi dikerjakan peran uji
+lewat UI sampai backend menjawab sukses dan datanya berubah. Owner
+membersihkan sesudahnya: pembayaran dibatalkan lalu penjualan di-void,
+pelanggan baru, paket, dan member uji dihapus, dan booking uji
+dibatalkan. Harapan tombol dihitung dari `features/penjualan/izin.ts`,
+`features/pelanggan/izin.ts`, dan `features/membership/izin.ts`.
+
+| Rute | Skenario | Guest | Staff | Kasir | Supervisor | Manajer | GM |
+|---|---|---|---|---|---|---|---|
+| `O/penjualan` | Cakupan lokasi: locationID outlet tenant tanpa pemilih, GM Semua Outlet tanpa locationID dengan pemilih | ya | ya | ya | ya | ya | ya |
+| `O/penjualan` | Panel filter status, paginasi server, Unduh CSV per bulan, klik baris membuka detail | ya | ya | ya | ya | ya | ya |
+| `O/penjualan` | Tombol Buat Penjualan | - | - | ya | ya | ya | ya |
+| `O/penjualan` | Menu baris per status (Lihat Detail, Terima Pembayaran, Void Penjualan, Hapus Permanen) sesuai `aksiPenjualan` | ya | ya | ya | ya | ya | ya |
+| `O/penjualan` | Void Belum Bayar dari menu baris | - | - | ya | ya | ya | ya |
+| `O/penjualan` | Hapus Draft dari menu baris | - | - | - | - | ya | ya |
+| `O/penjualan/buatPenjualan` | Buat dengan pelanggan dan diskon item aktif (Draft, FS1a) | - | - | ya | ya | ya | ya |
+| `O/penjualan/buatPenjualan` | Penjualan buatan sendiri sampai Lunas | - | - | ya | ya | ya | ya |
+| `O/penjualan/[id]` | Tombol detail per status (Finalisasi Invoice, Terima Pembayaran, Void Penjualan) | ya | ya | ya | ya | ya | ya |
+| `O/penjualan/[id]` | Finalisasi Draft: Belum Bayar, stok bahan berkurang sesuai resep | - | - | ya | ya | ya | ya |
+| `O/penjualan/[id]` | Batalkan pembayaran Lunas dari riwayat, kembali Belum Bayar | - | - | - | ya | ya | ya |
+| `O/penjualan/[id]` | Rincian booking tampil | ya | ya | ya | ya | ya | ya |
+| `O/penjualan/[id]` | Tandai Selesai booking yang sudah dibayar | - | - | ya | - | ya | ya |
+| `O/penjualan/[id]/pembayaran` | Non-tunai sebagian memilih metode; pelunasan tunai dengan uang diterima, kembalian, dan kas sebesar jumlah bayar | - | - | ya | ya | ya | ya |
+| `O/pelanggan` | Cari; panel Tambah Pelanggan Cepat dan menu baris sesuai `aksiPelanggan`; pelanggan bawaan tanpa Hapus | - | - | ya | ya | ya | ya |
+| `O/pelanggan` | Tambah dan ubah pelanggan | - | - | ya | ya | ya | ya |
+| `O/pelanggan` | Hapus pelanggan bukan bawaan | - | - | - | - | ya | ya |
+| `O/membership` | Tab Member dan Paket, Daftarkan Member, Tambah Paket | - | - | ya | ya | ya | ya |
+| `O/membership` | Tambah, ubah harga, dan nonaktifkan paket; daftarkan member dari penjualan pelanggan, ubah tanggal mulai, dan hapus member | - | - | ya | ya | ya | ya |
+| `O/membership` | Hapus paket | - | - | - | ya | ya | ya |
+
+Koreksi atas peta PW61 untuk rute ini:
+
+- "Tambah pelanggan baru dari form" Buat Penjualan dihapus: form itu
+  tidak pernah punya kontrol tambah pelanggan (tidak ada di riwayat git);
+  baris itu diturunkan dari izin `create-pelanggan` saja. Tambah
+  pelanggan diuji di `O/pelanggan`.
+- Rincian booking di detail penjualan tampil bagi setiap pembaca
+  penjualan, bukan hanya Manajer dan GM (pemilik proyek, 6 Desember
+  2026, PW66); Tandai Selesai hanya bagi `update-booking`.
+- General Manajer membuka daftar penjualan di Semua Outlet tanpa
+  `locationID`, bukan terkunci ke outlet tenant.
+- Kasir tidak dapat menyelesaikan penjualan web sebelum TR7a: web selalu
+  membuat Draft (FS1a), dan finalisasi menuntut `update-penjualan`.
 
 ## Tombol aksi per rute
 
