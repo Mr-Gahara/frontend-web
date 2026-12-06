@@ -11,6 +11,7 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
+    "test:e2e:peran": "playwright test -c playwright.peran.config.ts",
     "test:unit": "vitest",
     "test:unit:ui": "vitest --ui",
     "docs:periksa": "node scripts/dokumen/periksa.cjs",

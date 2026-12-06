@@ -128,7 +128,7 @@ test.describe("Arus kas", () => {
     await expect(page.getByRole("alert").filter({ hasText: "uji" })).toBeVisible();
   });
 
-  test("staf berlokasi kerja Outlet: keterangan tingkat toko, laporan dan unduhan tidak diminta (AK1a, PW64)", async ({ page }) => {
+  test("staf berlokasi kerja Outlet: keterangan tingkat toko, laporan dan unduhan tidak diminta (LR7a, PW64)", async ({ page }) => {
     // Backend menolak arus kas bagi pengguna berlokasi kerja tanpa
     // akses-lintas-outlet (403, cab06a2); laman tidak memintanya.
     await masukSebagai(page, {

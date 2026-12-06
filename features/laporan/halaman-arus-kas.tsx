@@ -135,7 +135,7 @@ export function HalamanArusKas() {
   // Backend menolak arus kas bagi staf berlokasi kerja (bukan Owner, tanpa
   // akses-lintas-outlet): kas tidak terikat lokasi (cab06a2). Laporan tidak
   // diminta dan laman memberi keterangan (pemilik proyek, 6 Desember 2026,
-  // AK1a; temuan uji per peran PW64 pada template Guest).
+  // LR7a; temuan uji per peran PW64 pada template Guest).
   const lokasiKerja = useRuangLokasiKerja();
   const diLuarLokasiKerja = lokasiKerja.ruang !== null;
   const laporan = useArusKas(params, { enabled: lokasiKerja.siap && !diLuarLokasiKerja });
