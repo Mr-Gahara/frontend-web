@@ -79,6 +79,11 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "akses-pos",
       "create-penjualan",
       "read-penjualan",
+      // Finalisasi invoice di detail (TR7a, pemilik proyek 6 Desember
+      // 2026, PW66): web membuat penjualan sebagai Draft (FS1a), dan
+      // finalisasinya lewat PUT /penjualan/:id. Izin yang sama memberi Void
+      // penjualan Draft dan Belum Bayar tanpa bayar, serta ubah Draft.
+      "update-penjualan",
       // Pelanggan
       "read-pelanggan",
       "create-pelanggan",

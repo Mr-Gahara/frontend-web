@@ -3,7 +3,8 @@ import { IZIN } from "@/lib/auth/permissions";
 /**
  * Izin aksi halaman pelanggan, mengikuti checkPermission di
  * routes/pelangganRoute.js backend (keputusan rancangan butir 9 dan 14).
- * GET /pelanggan tidak memeriksa izin.
+ * GET /pelanggan dan GET /pelanggan/:id menuntut read-pelanggan (backend
+ * ec32023; komentar lama menyebutnya tanpa izin).
  */
 export const IZIN_PELANGGAN = {
   buat: IZIN.buatPelanggan,

@@ -73,7 +73,7 @@ export const DIR_HASIL = process.env.PERAN_HASIL ?? path.join("test-results", "p
 
 export interface BarisHasil {
   peran: string;
-  jenis: "rute" | "tujuan-login" | "sidebar" | "lonceng" | "crud" | "aksi";
+  jenis: "rute" | "tujuan-login" | "sidebar" | "lonceng" | "crud" | "aksi" | "skenario";
   rute: string;
   alamat: string;
   harapan: string;
