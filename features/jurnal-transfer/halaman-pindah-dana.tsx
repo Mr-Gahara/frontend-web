@@ -44,7 +44,7 @@ import type { JurnalTransfer } from "@/types/jurnalTransfer";
 import { DialogBatalTransfer } from "./dialog-batal-transfer";
 import { DialogRincianTransfer } from "./dialog-rincian-transfer";
 import { useBuatTransfer, useDaftarTransfer } from "./hooks";
-import { IZIN } from "@/lib/auth/permissions";
+import { IZIN, bolehBukaHalaman } from "@/lib/auth/permissions";
 import { aksiTransfer, bolehBatalTransfer } from "./izin";
 import {
   FILTER_AWAL_TRANSFER,
@@ -103,13 +103,17 @@ function IsiPindahDana() {
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 sm:px-4 sm:py-8">
-      <Link
-        href={URL_DAFTAR_AKUN_KAS}
-        className="inline-flex w-fit items-center text-isi font-semibold text-navy/60 hover:text-navy"
-      >
-        <ArrowLeft className="mr-2 h-4 w-4" />
-        Kembali ke Daftar Akun Kas
-      </Link>
+      {/* Tautan kembali hanya bagi yang dapat membuka Daftar Akun Kas (PW67):
+          Staff, Kasir, dan Supervisor membuka Pindah Dana tanpa read-akunkas. */}
+      {bolehBukaHalaman(URL_DAFTAR_AKUN_KAS, permissions) && (
+        <Link
+          href={URL_DAFTAR_AKUN_KAS}
+          className="inline-flex w-fit items-center text-isi font-semibold text-navy/60 hover:text-navy"
+        >
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Kembali ke Daftar Akun Kas
+        </Link>
+      )}
       <div className="space-y-0.5">
         <h1 className="text-judul font-bold tracking-tight text-navy">Pindah Dana</h1>
         <p className="text-isi font-medium text-navy/60">

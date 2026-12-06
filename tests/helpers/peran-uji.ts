@@ -42,15 +42,16 @@ const LOKASI_OUTLET: readonly IdTemplate[] = ["guest", "staff", "kasir"];
  * Ringkasan), sesudah keputusan 6 Desember 2026: GR11a (Guest hanya
  * Penjualan, detailnya, Ringkasan Laba/Rugi, Profil, dan /dashboard) dan
  * GR12a (Kasir: sesi booking, master reservasi, membership; Supervisor ke
- * atas: membership).
+ * atas: membership), dan TR8a (PW67: Supervisor ke atas membuka Mesin Kasir
+ * dan Laporan Tutup Kasir beserta rinciannya).
  */
 export const TERBUKA_PETA: Record<IdTemplate, number> = {
   guest: 5,
   staff: 22,
   kasir: 35,
-  supervisor: 56,
-  manajer: 97,
-  "general-manajer": 100,
+  supervisor: 60,
+  manajer: 101,
+  "general-manajer": 104,
 };
 
 /** Tujuan /dashboard sesudah login (GR10a): Dashboard outlet, atau laman outlet pertama bagi Guest. */

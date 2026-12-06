@@ -108,6 +108,10 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       // proyek 6 Desember 2026): kartu omzet, laba, HPP, dan grafik. Laman
       // Laporan tetap ditutup bagi peran kasir (lib/auth/permissions.ts).
       "read-laporan",
+      // Sesi kasir (TR8a, pemilik proyek 6 Desember 2026, PW67): Kasir
+      // wajib membuka kasir di aplikasi sebelum bertransaksi (kasirBuka.js
+      // backend), sehingga penjualannya masuk laporan tutup kasir.
+      "buka-tutup-kasir",
       // Sesi booking dan reservasi penuh (GR12a): baca, buat, dan ubah
       // termasuk batal. Backend tidak punya DELETE sesi booking dan
       // mencabut delete-booking dari seed (permissionDibuang).
@@ -196,6 +200,10 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "read-pengguna",
       // Laporan & Dashboard
       "read-laporan",
+      // Mesin Kasir dan Laporan Tutup Kasir untuk dibaca (TR8a, pemilik
+      // proyek 6 Desember 2026, PW67). Tanpa buka-tutup-kasir: bertransaksi
+      // memakai sesi yang terbuka di perangkat (K-09 backend).
+      "read-sesi-kasir",
       "read-dashboard-outlet",
       "read-dashboard-gudang",
       // Membership pelanggan CRUD penuh: anggota dan paket (pemilik proyek,
@@ -345,6 +353,12 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "delete-jadwal-shift",
       // Laporan & Dashboard
       "read-laporan",
+      // Mesin Kasir dan Laporan Tutup Kasir (TR8a, pemilik proyek
+      // 6 Desember 2026, PW67): baca, kelola mesin kasir, dan Tutup kasir
+      // dari web. Tanpa buka-tutup-kasir: bertransaksi memakai sesi yang
+      // terbuka di perangkat (K-09 backend).
+      "read-sesi-kasir",
+      "kelola-perangkat-kasir",
       "read-dashboard-outlet",
       "read-dashboard-gudang",
       // Membership pelanggan CRUD penuh: anggota dan paket (pemilik proyek,
@@ -512,6 +526,12 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "delete-jadwal-shift",
       // Laporan & Dashboard
       "read-laporan",
+      // Mesin Kasir dan Laporan Tutup Kasir (TR8a, pemilik proyek
+      // 6 Desember 2026, PW67): baca, kelola mesin kasir, dan Tutup kasir
+      // dari web. Tanpa buka-tutup-kasir: bertransaksi memakai sesi yang
+      // terbuka di perangkat (K-09 backend).
+      "read-sesi-kasir",
+      "kelola-perangkat-kasir",
       "read-dashboard-outlet",
       "read-dashboard-gudang",
       // Membership pelanggan CRUD penuh: anggota dan paket (pemilik proyek,
