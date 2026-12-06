@@ -313,6 +313,31 @@ Permintaan pemilik proyek saat meninjau hasil uji per peran PW64.
   (`features/aset/izin-master.ts`); `MenuEditHapus` menyembunyikan butir
   yang tidak diberi aksi.
 
+### Tombol aksi menurut izin endpoint (PW73, 6 Desember 2026)
+
+Ditemukan pemindai tombol aksi per peran (`referensi/peta-uji-peran.md`,
+Tombol aksi per rute) dan diperbaiki menurut keputusan rancangan butir 9
+dan 14, atas pilihan pemilik proyek dalam dialog PW73:
+
+- Produk: Tambah dan Edit mengikuti gerbang laman form (`create-produk`
+  atau `update-produk` beserta izin baca isiannya), Hapus mengikuti
+  `delete-produk` (`aksiProduk`, `features/produk/izin.ts`).
+- Kategori: Tambah, Edit, dan Hapus mengikuti `create-`, `update-`, dan
+  `delete-kategori` (`aksiKategori`, `features/kategori/izin.ts`).
+- Posisi & Akses: Tambah Posisi dan Edit mengikuti gerbang laman form,
+  Hapus mengikuti `delete-role` (`aksiRole`, `features/role/izin.ts`);
+  pembanding level tetap menonaktifkan aksi atas posisi setara atau lebih
+  tinggi.
+- Buat Reservasi Baru di kepala modul reservasi mengikuti gerbang laman
+  buat reservasi (`bolehBuatReservasi`, `features/sesi-booking/izin.ts`),
+  karena Staff dan Supervisor membuka master reservasi tanpa
+  `create-booking`.
+
+Kolom Aksi Produk dan Kategori kosong bila tidak ada aksi baris, seperti
+Pajak dan Bahan Baku. Tidak ada template bawaan yang memegang izin
+endpoint tanpa izin baca laman form-nya, sehingga gerbang laman dan izin
+endpoint sejalan bagi template.
+
 ## Catatan
 
 ### Catatan dari form role
@@ -448,3 +473,4 @@ Generate, shift, pola roster, serta rekap absensi outlet melepas
 `read-location`. Uji per peran template bawaan kini menjadi kelompok
 pengujian sendiri (`npm run test:e2e:peran`, `inti/pengujian.md`);
 skenario khusus per rute yang belum diuji dipecah ke PW66 sampai PW77.
+Tombol aksi di seluruh laman terbuka diuji sejak PW73 (`f239e70`).

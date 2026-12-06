@@ -25,7 +25,8 @@ console.log("OK");
 Untuk penggantian di banyak berkas, kumpulkan pasangan dalam array dan tulis
 berkas hanya bila seluruhnya cocok.
 
-Tiga belas helper disimpan di `~/.cache/frontend-web/alat/`, bersebelahan
+Helper disimpan di `~/.cache/frontend-web/alat/` (16 skrip dan folder
+`pindai-visual` per 6 Desember 2026), bersebelahan
 dengan cache kontrak. Sampai submodul stok, helper disimpan di `/tmp`, dan
 folder itu dua
 kali dikosongkan sistem dalam sehari: sekali membuat perbaikan dokumen tidak
@@ -568,6 +569,19 @@ EOF
   dicetak beserta alasannya, dan sisanya, termasuk status dari variabel,
   dihitung sukses. Keluar dengan kode 1 bila ada yang sukses, sehingga
   dapat menjadi gerbang (`referensi/playwright.md`, Perintah verifikasi).
+- `izin-route.js`: `node ~/.cache/frontend-web/alat/izin-route.js
+  ~/Documents/backend-js` (baca saja) mencetak setiap route backend
+  sebagai `METHOD /path :: izin`, dengan `|` untuk izin alternatif
+  (`checkPermission` menerima salah satunya), `&` untuk beberapa
+  pemeriksaan berurutan, `~` untuk `checkPermissionOrSelf`, dan `-` untuk
+  cukup login. Middleware izin diganti penanda saat modul route
+  di-`require`, lalu `router.stack` dijalani per berkas dengan aturan mount
+  `routes/index.js`. Rantai `.route()` memuat middleware semua method di
+  satu `route.stack`, sehingga penanda dipilih per `layer.method`; versi
+  pertama tanpa saringan itu menggabungkan izin POST, PUT, dan DELETE.
+  Dipakai PW73 untuk `PETA_AKSI` (278 endpoint per `ec32023`), dan dapat
+  dipakai PW77. Izin per ruang yang disaring service (`utils/izinRuang.js`)
+  tidak terlihat di keluarannya.
 - `galat-e2e.js`: membaca `/tmp/p.json` (atau berkas di argumen pertama)
   dan mencetak judul, berkas, baris, dan status setiap test yang gagal
   atau habis waktu, lalu setiap galatnya beserta lokasinya di spec dan

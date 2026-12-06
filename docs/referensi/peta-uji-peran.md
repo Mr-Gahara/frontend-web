@@ -443,6 +443,50 @@ Rute terbuka (99) dan skenario khususnya:
 
 Rute ditolak (7): `O/keuangan/mesinKasir`, `O/keuangan/mesinKasir/[id]`, `O/keuangan/laporanTutupKasir`, `O/keuangan/laporanTutupKasir/[id]`, `O/membership`, `O/pengaturan/langganan`, `O/pengaturan/akun`.
 
+## Tombol aksi per rute
+
+Pemindai PW73 (6 Desember 2026, `f239e70`), dalam kelompok per peran:
+`tests/helpers/aksi-peran-uji.ts` beserta test tombol aksi di
+`tests/peran/uji-peran.ts` dan `tests/peran/owner.spec.ts`. Keputusan
+pemilik proyek lewat dialog PW73:
+
+- Harapan setiap tombol diambil dari izin route backend `ridho`
+  `ec32023` (`checkPermission` di `routes/<modul>Route.js`, salah satu
+  izin cukup), bukan dari aturan izin web, dan ditulis di `PETA_AKSI` per
+  rute. Pembelian stok, inventory, dan stock adjustment memakai izin
+  umum atau izin ruang laman itu, karena service menyaringnya per ruang
+  (`utils/izinRuang.js`). Izin route dibaca dengan helper
+  `izin-route.js` (`referensi/helper-dan-shell.md`).
+- Yang dipindai di 1280 dan 390 px: tombol dan tautan berkata kerja aksi
+  di isi laman (bukan sidebar, topbar, tab, atau paginasi), butir menu
+  titik tiga baris pertama, dan menu lain di luar baris (Unduh). Menu
+  hanya dibuka lalu ditutup; tidak ada aksi yang diklik.
+- Kontrol aksi tanpa aturan gagal sebagai belum dipetakan; aturan
+  bertanda tetap (tombol kepala laman, Unduh, simpan form buat) wajib
+  tampil bagi pemegang izinnya. Kontrol tanpa endpoint (Batal, baris
+  isian, pil penyaring) dipetakan cukup login.
+- Owner dipindai dengan izin dari token sesinya, agar peta lengkap.
+  Aturan yang tidak pernah terlihat karena data dicatat, lalu diuji di
+  paket modulnya: menu mesin kasir (Ubah nama dan laci, Berhenti jadi
+  mesin kasir) dan Tutup kasir dari web di daftar maupun rincian sesi
+  (data uji tanpa mesin kasir dan sesi buka, PW67), serta Non-Aktifkan
+  shift outlet (baris pertama shift outlet nonaktif, PW71).
+
+Pelanggaran yang ditemukan terhadap kode `f225ec3` dan diperbaiki di
+`f239e70` (`modul/akses.md`): Tambah, Edit, dan Hapus Produk dan Kategori
+bagi Staff, Kasir, dan Supervisor; Tambah Posisi, Edit, dan Hapus bagi
+Manajer; Buat Reservasi Baru di Aset, Tarif, dan Tipe Aset bagi Staff dan
+Supervisor. Guest dan General Manajer tanpa pelanggaran.
+
+Kata kerja aksi dicocokkan beserta akhiran -kan (`POLA_AKSI`): versi
+pertama berbatas kata setelah kata dasar sehingga "Pindahkan Dana"
+lolos tanpa dinilai, dan "Ganti nama" serta "Berhenti jadi mesin kasir"
+tidak termasuk daftar. Saat menambah tombol berkata kerja baru, periksa
+`POLA_AKSI` dan tambahkan aturannya di `PETA_AKSI`; test Owner gagal bila
+kontrol aksi baru belum dipetakan, dan unit test
+`tests/unit/lib/auth/peta-aksi-peran.test.ts` menjaga rute dan nama
+izinnya.
+
 ## Pemetaan rute ke paket
 
 Setiap rute `IZIN_HALAMAN` masuk tepat satu paket uji per peran

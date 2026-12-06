@@ -120,7 +120,7 @@ tetap `AR`, `B`, dan `P`.
 | PW70 | Uji per peran: reservasi, promo dan diskon, dan pengaturan outlet (16 rute) | Sekarang | Belum | - |
 | PW71 | Uji per peran: SDM dan akses (jadwal, shift, absensi, pengguna, posisi), dashboard, profil, dan Ganti pengguna (18 rute) | Sekarang | Belum | - |
 | PW72 | Akses per peran sesudah tinjauan hasil uji: Guest baca keuangan (GR11a), Kasir lengkap dan membership per peran (GR12a) | Keputusan | Selesai | `4eba5b1` |
-| PW73 | Uji per peran: pemindai tombol aksi di seluruh laman terbuka (sebelum PW66) | Sekarang | Belum | - |
+| PW73 | Uji per peran: pemindai tombol aksi di seluruh laman terbuka (sebelum PW66) | Sekarang | Selesai | `f239e70` |
 | PW74 | Uji per peran: alur stok outlet lintas dokumen (pengajuan, penerimaan, pengiriman, pembelian; 12 rute) | Sekarang | Belum | - |
 | PW75 | Uji per peran: variasi lokasi kerja (Outlet dan Gudang untuk setiap template) | Sekarang | Belum | - |
 | PW76 | Uji per peran: alur lintas peran (pengaju dan penyetuju) | Sekarang | Belum | - |
@@ -157,8 +157,9 @@ PW65 (temuan peta PW61, pemilik proyek 5 Desember 2026) selesai
 sebelum PW64. PW64 selesai 6 Desember 2026 lewat dialog keputusan;
 skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
-Uji per peran menyeluruh: PW73 lebih dulu, lalu PW66 sampai PW71, PW74,
-PW75, PW76, dan PW77 (urutan bebas, satu paket per sesi).
+Uji per peran menyeluruh: PW73 selesai 6 Desember 2026 lewat dialog
+keputusan; berikutnya PW66 sampai PW71, PW74, PW75, PW76, dan PW77
+(urutan bebas, satu paket per sesi).
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
 pemilik proyek.
 
@@ -941,12 +942,16 @@ setiap rute paket itu dan setiap template bawaan:
 
 Pembagian:
 
-- PW73 (dikerjakan pertama): pemindai otomatis tombol aksi. Untuk setiap
-  peran dan setiap rute terbuka, setiap tombol dan butir menu aksi
-  (Tambah, Buat, Edit, Ubah, Hapus, Batalkan, Setujui, Tolak, Unduh,
-  menu titik tiga) dicocokkan dengan izin endpoint-nya; menangkap jenis
-  bug tombol tanpa izin (Buat Penjualan dan master reservasi di PW72)
-  di seluruh laman sekaligus.
+- PW73 (selesai 6 Desember 2026, `f239e70`, lewat dialog keputusan):
+  pemindai tombol aksi untuk keenam template dan Owner, harapannya dari
+  izin route backend `ec32023`. Pemindai menemukan Tambah, Edit, dan
+  Hapus Produk dan Kategori bagi Staff, Kasir, dan Supervisor, Tambah
+  Posisi, Edit, dan Hapus bagi Manajer, dan Buat Reservasi Baru di master
+  reservasi bagi Staff dan Supervisor; keempatnya diperbaiki. Kelompok per
+  peran utuh 24 lolos, 1529 pemeriksaan cocok. Aturan yang tidak teramati
+  karena data dibawa ke PW67 (mesin kasir) dan PW71 (Non-Aktifkan shift
+  outlet); rinciannya di `referensi/peta-uji-peran.md` (Tombol aksi per
+  rute).
 - PW66: penjualan (daftar, buat, detail, pembayaran), pelanggan, dan
   membership (6 rute).
 - PW67: pengeluaran, akun kas, Pindah Dana, mutasi kas, laporan, Mesin

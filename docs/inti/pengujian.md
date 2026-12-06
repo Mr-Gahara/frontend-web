@@ -51,8 +51,11 @@ ditambah kelompok ujinya di `37172fd`, backend `ridho` lokal
 dalam 14,4 menit, 696 pemeriksaan semua cocok dengan harapan. Diulang
 sesudah PW72 (web `4eba5b1`, backend sama): 17 lolos dalam 17,1 menit,
 701 pemeriksaan cocok; rute terbuka Guest 5, Staff 22, Kasir 35,
-Supervisor 56, Manajer 97, General Manajer 100. Kelompok ini terpisah
-dari suite penuh dan tidak masuk hitungan baseline di atas:
+Supervisor 56, Manajer 97, General Manajer 100. Diulang sesudah PW73
+(web `f239e70`, backend sama, ditambah pemindai tombol aksi): 24 lolos
+dalam 28,3 menit, tanpa gagal maupun flaky, 1529 pemeriksaan cocok, 828
+di antaranya tombol aksi. Kelompok ini terpisah dari suite penuh dan
+tidak masuk hitungan baseline di atas:
 
 ```bash
 npm run test:e2e:peran -- --reporter=line,json
@@ -60,12 +63,15 @@ npm run test:e2e:peran -- --reporter=line,json
 
 Isinya, untuk enam template bawaan (`tests/peran/<template>.spec.ts`):
 matriks 106 rute `IZIN_HALAMAN`, tujuan sesudah login, sidebar di 1280
-dan 390 px, lonceng, dan satu CRUD wakil per modul yang dijanjikan
-template. Dijalankan bila template bawaan, `IZIN_HALAMAN`, atau aturan
-tombol berubah, dan sebelum kirim ke produksi; spec per peran boleh
-dijalankan sendiri saat menulis. Rekaman dan foto setiap pemeriksaan
-ditulis ke `test-results/peran-hasil` (atau `PERAN_HASIL`). Pengguna
-uji "E2E Peran <Template>" ber-PIN 864301 sampai 864306.
+dan 390 px, lonceng, satu CRUD wakil per modul yang dijanjikan
+template, dan tombol aksi di setiap laman terbuka (PW73), ditambah
+pemindai tombol aksi sebagai Owner (`tests/peran/owner.spec.ts`), yang
+menjaga peta tombol tetap lengkap. Dijalankan bila template bawaan,
+`IZIN_HALAMAN`, atau aturan tombol berubah, dan sebelum kirim ke
+produksi; spec per peran boleh dijalankan sendiri saat menulis.
+Rekaman dan foto setiap pemeriksaan ditulis ke
+`test-results/peran-hasil` (atau `PERAN_HASIL`). Pengguna uji "E2E
+Peran <Template>" ber-PIN 864301 sampai 864306.
 
 ## Kredensial uji
 

@@ -24,8 +24,12 @@ keputusan baru.
   (`npm run test:e2e:peran`, `inti/pengujian.md`). Skenario khusus per
   rute di peta (tombol, kartu, tab, dan alur tiap laman per peran) belum
   diuji; dikerjakan per kelompok modul di PW66 sampai PW77 (peta
-  rute ke paket di `referensi/peta-uji-peran.md`), ditambah tombol aksi
-  (PW73), lokasi kerja (PW75), alur lintas peran (PW76), dan API (PW77).
+  rute ke paket di `referensi/peta-uji-peran.md`), ditambah lokasi
+  kerja (PW75), alur lintas peran (PW76), dan API (PW77). Tombol aksi di
+  seluruh laman terbuka diuji PW73 (`f239e70`), kecuali empat aturan
+  yang tidak teramati karena data uji: menu mesin kasir dan Tutup kasir
+  dari web (daftar dan rincian sesi; PW67), dan Non-Aktifkan shift
+  outlet (PW71) (`referensi/peta-uji-peran.md`, Tombol aksi per rute).
 
 ## Menunggu keputusan pemilik proyek
 

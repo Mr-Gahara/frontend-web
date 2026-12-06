@@ -41,7 +41,19 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 6 Desember 2026, sesudah PW62)
+### Mulai di sini (keadaan akhir 6 Desember 2026, sesudah PW73)
+
+PW73 selesai (`f239e70`), lewat dialog keputusan: pemindai tombol aksi
+per peran (`tests/helpers/aksi-peran-uji.ts`, `tests/peran/owner.spec.ts`)
+dengan harapan dari izin route backend `ec32023`, di 1280 dan 390 px.
+Diperbaiki empat tombol tanpa izin: Tambah, Edit, dan Hapus Produk dan
+Kategori (Staff, Kasir, Supervisor), Tambah Posisi, Edit, dan Hapus
+(Manajer), dan Buat Reservasi Baru di master reservasi (Staff,
+Supervisor) (`modul/akses.md`). Kelompok per peran utuh 24 lolos dalam
+28,3 menit, 1529 pemeriksaan cocok; spec terdampak 214 lolos. Vitest 1476
+lolos dari 167 berkas. Berikutnya: PW66 sampai PW71 dan PW74 sampai PW77;
+PW63 atas izin pemilik proyek, dan PW73 belum termasuk di dalamnya
+(suite penuh PW62 belum memuatnya; diputuskan saat PW63).
 
 PW62 selesai (`c964cfc`, dokumen saja): suite penuh utuh terhadap backend
 `ec32023`, web `36f5757` (sesudah PW60, PW64, dan PW72), 887 lolos dan 2
@@ -169,8 +181,9 @@ Dikirim ke produksi di PW50.
 30 November 2026; image web `3d06c8f` sejak 3 Desember 2026 (PW55,
 Produksi di VPS, di bawah), memuat sampai PW56.
 Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
-`origin/ridho` dan `origin/main` (PW60). Vitest 1455 lolos dari 165
-berkas (PW72); image produksi belum memuat PW60, PW64, dan PW72 (PW63).
+`origin/ridho` dan `origin/main` (PW60). Vitest 1476 lolos dari 167
+berkas (PW73); image produksi belum memuat PW60, PW64, PW72, dan PW73
+(PW63).
 Ringkasan PW15 sampai PW47 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
@@ -179,9 +192,9 @@ Ringkasan PW15 sampai PW47 dipindah ke
 `PW01` sampai `PW77`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** uji per peran menyeluruh PW66 sampai PW71 dan PW73
-   sampai PW77, PW73 (tombol aksi) lebih dulu. PW01 sampai PW62, PW64,
-   PW65, dan PW72 selesai; hasil
+1. **Sekarang:** uji per peran menyeluruh PW66 sampai PW71 dan PW74
+   sampai PW77. PW01 sampai PW62, PW64, PW65, PW72, dan PW73 selesai;
+   hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
 3. **Menunggu izin pemilik proyek:** PW63 (kirim PW60, PW64, dan PW72

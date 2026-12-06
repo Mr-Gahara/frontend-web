@@ -91,6 +91,9 @@ tidak lagi menuntut `read-location`, dan web memakainya untuk seluruh
 pengguna ruang outlet (PW60). Pemilik proyek memutuskan Kasir dan Staff
 ikut mengelola stok outlet, sehingga pencatatan pelaku setiap perubahan
 stok menjadi penting; dua butir baru di bawah lahir dari pemeriksaan itu.
+Baris butir 48 di `docs/pengembangan/klien.md` backend (masih `Menunggu
+verifikasi`) dapat ditutup `Selesai`: web membuktikannya di PW60 dan
+suite penuh PW62 (6 Desember 2026, backend `ec32023`).
 
 ### Butir 199 (laporan 5 Desember 2026): ubah data induk bahan baku dan stok minimum tanpa pelaku
 
