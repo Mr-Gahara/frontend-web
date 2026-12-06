@@ -41,7 +41,14 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 6 Desember 2026, sesudah PW72)
+### Mulai di sini (keadaan akhir 6 Desember 2026, sesudah PW62)
+
+PW62 selesai (dokumen saja): suite penuh utuh terhadap backend
+`ec32023`, web `36f5757` (sesudah PW60, PW64, dan PW72), 887 lolos dan 2
+dilewati bersyarat data dari 889 dalam 82,0 menit, tanpa gagal maupun
+flaky (Baseline `inti/pengujian.md`). Berikutnya: PW73 (pemindai tombol
+aksi per peran), lalu PW66 sampai PW71 dan PW74 sampai PW77; PW63 (kirim
+PW60, PW64, dan PW72 ke produksi) atas izin pemilik proyek.
 
 PW72 selesai (`4eba5b1`): GR11a (Guest hanya Penjualan, Ringkasan
 Laba/Rugi, dan Profil) dan GR12a (Kasir: Dashboard outlet lengkap, Sesi
@@ -51,7 +58,7 @@ ditolak; Supervisor ke atas: membership pelanggan penuh), di
 mengikuti izin. Kelompok per peran 17 lolos, 701 pemeriksaan cocok.
 Vitest 1455 lolos dari 165 berkas. Uji per peran menyeluruh dipetakan ke
 PW66 sampai PW77 (PW73 lebih dulu; peta rute ke paket di
-`referensi/peta-uji-peran.md`); PW62 dan PW63 atas izin pemilik proyek.
+`referensi/peta-uji-peran.md`).
 
 PW64 selesai (`2d978d9`, `37172fd`): kelompok uji per peran template
 bawaan, `npm run test:e2e:peran`, terpisah dari suite penuh (matriks
@@ -85,8 +92,8 @@ dan ringkasan PW57 di bawah. Antrean tidak punya paket Belum.
 
 PW58 selesai (`8674c30`, dokumen saja): suite penuh utuh terhadap backend
 `ad0379a`, web `dcd8cf6`, 879 lolos dan 2 dilewati bersyarat data dari
-881 dalam 60,2 menit, tanpa gagal maupun flaky (Baseline
-`inti/pengujian.md`).
+881 dalam 60,2 menit, tanpa gagal maupun flaky (kini di
+`arsip/riwayat-pengujian.md`, Riwayat baseline).
 
 PW57 selesai (`005b06e`): backend `ridho` dan `main` maju 16 commit dari
 `4b9e5f4` ke `ad0379a` (AR74 sampai AR94). B395 (Caddy mengulang
@@ -173,13 +180,12 @@ Ringkasan PW15 sampai PW47 dipindah ke
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** uji per peran menyeluruh PW66 sampai PW71 dan PW73
-   sampai PW77, PW73 (tombol aksi) lebih dulu. PW01 sampai PW61, PW64,
+   sampai PW77, PW73 (tombol aksi) lebih dulu. PW01 sampai PW62, PW64,
    PW65, dan PW72 selesai; hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
-3. **Menunggu izin pemilik proyek:** PW62 (suite penuh terhadap backend
-   `ec32023`, kini juga membuktikan PW64 dan PW72) lalu PW63 (kirim
-   PW60, PW64, dan PW72 ke produksi).
+3. **Menunggu izin pemilik proyek:** PW63 (kirim PW60, PW64, dan PW72
+   ke produksi; suite penuhnya PW62).
 4. **Menunggu backend:** tidak ada. Langkah pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu

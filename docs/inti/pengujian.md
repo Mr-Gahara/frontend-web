@@ -12,19 +12,18 @@ riwayat baseline dan utang yang lunas di `arsip/riwayat-pengujian.md`.
 
 ## Baseline
 
-**Suite penuh 5 Desember 2026 siang, utuh** (web `dcd8cf6`, backend
-`ridho` lokal `ad0379a`, pukul 12.35 sampai 13.35 WIB, PW58, dengan
-charger tersambung dan `systemd-inhibit`): e2e 879 lolos dan 2 dilewati
-dari 881 dalam 60,2 menit, tanpa gagal maupun flaky; termasuk spec
-ber-OTP. Vitest 1391 lolos dari 162 berkas pada kode yang sama
-(`dcd8cf6`; kodenya sama dengan `005b06e`, sesudahnya hanya dokumen).
-Baseline utuh baru sesudah PW57, menggantikan PW54, dan yang pertama
-terhadap backend `ad0379a` (B395, B396, refactor jadwal shift AR76).
-Kedua yang dilewati bersyarat data, teridentifikasi dari laporan JSON:
-periode jurnal stok (`inventaris/jurnalStok/lihat-jurnal-stok`, sebelum
-tanggal 8) dan Terima Barang gudang di `tampilan/tautan-nomor-daftar`
-(`referensi/utang-pengujian.md`). Tidak ada perubahan kode atau harapan
-spec.
+**Suite penuh 6 Desember 2026 siang, utuh** (web `36f5757`, backend
+`ridho` lokal `ec32023`, pukul 10.49 sampai 12.11 WIB, PW62, dengan
+charger tersambung dan `systemd-inhibit`): e2e 887 lolos dan 2 dilewati
+dari 889 dalam 82,0 menit, tanpa gagal maupun flaky; termasuk spec
+ber-OTP. Vitest 1455 lolos dari 165 berkas pada kode yang sama
+(`4eba5b1`; sesudahnya hanya dokumen). Baseline utuh pertama terhadap
+backend `ec32023` (B397), sesudah PW60, PW64, dan PW72; menggantikan
+PW58. Kedua yang dilewati sama dengan PW58, bersyarat data dan
+teridentifikasi dari laporan JSON: periode jurnal stok
+(`inventaris/jurnalStok/lihat-jurnal-stok`, FL11a) dan Terima Barang
+gudang di `tampilan/tautan-nomor-daftar` (`referensi/utang-pengujian.md`).
+Tidak ada perubahan kode atau harapan spec.
 
 Baseline 16 dan 17 November 2026, dari penyesuaian backend `4a19be8`
 sampai suite penuh per penyesuaian backend `3570bd4`, dan baseline
@@ -42,7 +41,8 @@ suite penuh 27 November 2026 pada 28 November 2026, suite penuh
 2 Desember 2026 siang (PW41) serta sore (PW44, terputus) pada hari yang
 sama, dan suite penuh utuh 2 Desember 2026 malam (PW46) pada
 3 Desember 2026, dan suite penuh utuh 3 Desember 2026 pagi (PW54) pada
-5 Desember 2026; yang tersisa di atas hanya suite penuh terbaru, yang
+5 Desember 2026, dan suite penuh utuh 5 Desember 2026 siang (PW58) pada
+6 Desember 2026; yang tersisa di atas hanya suite penuh terbaru, yang
 juga run utuh terakhir.
 
 **Kelompok uji per peran 6 Desember 2026** (PW64, web `2d978d9`

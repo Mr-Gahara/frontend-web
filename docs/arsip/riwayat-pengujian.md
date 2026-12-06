@@ -99,7 +99,23 @@ malam harinya, digantikan suite penuh utuh 2 Desember 2026 malam (PW46);
 suite penuh utuh 2 Desember 2026 malam (PW46) dipindah pada 3 Desember
 2026, digantikan suite penuh utuh 3 Desember 2026 pagi (PW54);
 suite penuh utuh 3 Desember 2026 pagi (PW54) dipindah pada 5 Desember
-2026, digantikan suite penuh utuh 5 Desember 2026 siang (PW58).
+2026, digantikan suite penuh utuh 5 Desember 2026 siang (PW58);
+suite penuh utuh 5 Desember 2026 siang (PW58) dipindah pada 6 Desember
+2026, digantikan suite penuh utuh 6 Desember 2026 siang (PW62).
+
+**Suite penuh 5 Desember 2026 siang, utuh** (web `dcd8cf6`, backend
+`ridho` lokal `ad0379a`, pukul 12.35 sampai 13.35 WIB, PW58, dengan
+charger tersambung dan `systemd-inhibit`): e2e 879 lolos dan 2 dilewati
+dari 881 dalam 60,2 menit, tanpa gagal maupun flaky; termasuk spec
+ber-OTP. Vitest 1391 lolos dari 162 berkas pada kode yang sama
+(`dcd8cf6`; kodenya sama dengan `005b06e`, sesudahnya hanya dokumen).
+Baseline utuh baru sesudah PW57, menggantikan PW54, dan yang pertama
+terhadap backend `ad0379a` (B395, B396, refactor jadwal shift AR76).
+Kedua yang dilewati bersyarat data, teridentifikasi dari laporan JSON:
+periode jurnal stok (`inventaris/jurnalStok/lihat-jurnal-stok`, sebelum
+tanggal 8) dan Terima Barang gudang di `tampilan/tautan-nomor-daftar`
+(`referensi/utang-pengujian.md`). Tidak ada perubahan kode atau harapan
+spec.
 
 **Suite penuh 3 Desember 2026 pagi, utuh** (web `9b26a9e`, backend
 `ridho` lokal `4b9e5f4`, pukul 10.42 sampai 11.41 WIB, PW54, dengan

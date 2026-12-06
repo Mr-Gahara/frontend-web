@@ -109,7 +109,7 @@ tetap `AR`, `B`, dan `P`.
 | PW59 | Dua kalimat basi: filter lokasi daftar penjualan dan ringkasan PW57 | Sekarang | Selesai | `d2b85b4` |
 | PW60 | Langkah sesudah tarik backend `ec32023` (B397): ruang outlet tanpa `read-location`, template sesuai peran, Guest tidak terpental | Keputusan | Selesai | `9a45e39` |
 | PW61 | Peta uji per peran template bawaan: rute dan skenario per rute | Keputusan | Selesai | `57a3f1d` |
-| PW62 | Suite e2e penuh terhadap backend `ec32023` sesudah PW60 | Menunggu izin | Belum | - |
+| PW62 | Suite e2e penuh terhadap backend `ec32023` sesudah PW60 | Menunggu izin | Selesai | (hash penutup) |
 | PW63 | Kirim PW60, PW64, dan PW72 ke produksi | Menunggu izin | Belum | - |
 | PW64 | Kelompok pengujian per peran menurut peta PW61, terpisah dari suite penuh | Keputusan | Selesai | `37172fd` |
 | PW65 | Template Supervisor membuka Jadwal (`read-pengguna`, TR6a) | Sekarang | Selesai | `d29e839` |
@@ -159,8 +159,8 @@ skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
 Uji per peran menyeluruh: PW73 lebih dulu, lalu PW66 sampai PW71, PW74,
 PW75, PW76, dan PW77 (urutan bebas, satu paket per sesi).
-PW62 dan PW63 atas izin pemilik proyek, sebaiknya PW62 sebelum PW63,
-dan PW62 kini juga membuktikan PW64 dan PW72 di suite penuh.
+PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
+pemilik proyek.
 
 ## Rincian paket
 
@@ -992,8 +992,11 @@ repo, menggantikan run pertama.
 
 ### PW62: suite e2e penuh sesudah PW60
 
-Atas izin pemilik proyek. Suite penuh utuh terhadap backend `ec32023`
-dan web sesudah PW60.
+Selesai 6 Desember 2026 atas izin pemilik proyek: suite penuh utuh
+terhadap backend `ec32023` dan web `36f5757` (sesudah PW60, PW64, dan
+PW72), 887 lolos dan 2 dilewati bersyarat data dari 889 dalam 82,0
+menit, tanpa gagal maupun flaky, termasuk spec ber-OTP. Baseline di
+`inti/pengujian.md`; tanpa perubahan kode.
 
 ### PW63: kirim PW60, PW64, dan PW72 ke produksi
 
