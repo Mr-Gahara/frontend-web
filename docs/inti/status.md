@@ -43,7 +43,7 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 6 Desember 2026, sesudah PW62)
 
-PW62 selesai (dokumen saja): suite penuh utuh terhadap backend
+PW62 selesai (`c964cfc`, dokumen saja): suite penuh utuh terhadap backend
 `ec32023`, web `36f5757` (sesudah PW60, PW64, dan PW72), 887 lolos dan 2
 dilewati bersyarat data dari 889 dalam 82,0 menit, tanpa gagal maupun
 flaky (Baseline `inti/pengujian.md`). Berikutnya: PW73 (pemindai tombol
