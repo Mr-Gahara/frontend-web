@@ -40,6 +40,7 @@ import {
   type FilterPanelPenjualan,
 } from "./filter-panel";
 import { useSession } from "@/lib/auth/useSession";
+import { bolehBukaHalaman } from "@/lib/auth/permissions";
 import { Penjualan, StatusPenjualan } from "@/types/penjualan";
 import { ColumnDef, type SortingState } from "@tanstack/react-table";
 import { KepalaUrut } from "@/components/ui/kepala-urut";
@@ -71,6 +72,8 @@ import {
   ReceiptText,
 } from "lucide-react";
 import { formatRupiah } from "@/lib/format";
+
+const URL_BUAT_PENJUALAN = "/dashboard/outlet/penjualan/buatPenjualan";
 
 const formatTanggal = (iso: string) =>
   new Intl.DateTimeFormat("id-ID", {
@@ -379,14 +382,17 @@ function IsiDaftarPenjualan({
               }
             />
           )}
-          <Button
-            onClick={() => router.push("/dashboard/outlet/penjualan/buatPenjualan")}
-            size="aksi"
-            className="w-full cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm sm:w-auto"
-          >
-            <Plus className="h-4 w-4" />
-            Buat Penjualan
-          </Button>
+          {/* Tombol hanya bagi yang boleh membuka laman Buat Penjualan (PW64). */}
+          {bolehBukaHalaman(URL_BUAT_PENJUALAN, permissions) && (
+            <Button
+              onClick={() => router.push(URL_BUAT_PENJUALAN)}
+              size="aksi"
+              className="w-full cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm sm:w-auto"
+            >
+              <Plus className="h-4 w-4" />
+              Buat Penjualan
+            </Button>
+          )}
         </div>
       </div>
 

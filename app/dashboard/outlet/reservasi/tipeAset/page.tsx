@@ -14,6 +14,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DataTable } from "@/components/ui/data-table";
 import MenuEditHapus from "@/components/menu-edit-hapus";
+import { useSession } from "@/lib/auth/useSession";
+import { aksiMasterReservasi } from "@/features/aset/izin-master";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -36,6 +38,9 @@ const PILIHAN_UKURAN = [10, 20, 50] as const;
 
 export default function TipeAsetPage() {
   const router = useRouter();
+  const { permissions } = useSession();
+  // Tambah, Edit, dan Hapus menurut izin endpoint-nya (GR12a).
+  const aksi = useMemo(() => aksiMasterReservasi("tipeAset", permissions), [permissions]);
 
   // --- STATE ---
   const [searchQuery, setSearchQuery] = useState("");
@@ -113,16 +118,22 @@ export default function TipeAsetPage() {
         header: () => <div className="text-right">Aksi</div>,
         cell: ({ row }) => (
           <MenuEditHapus
-            onEdit={() => router.push(`/dashboard/outlet/reservasi/tipeAset/${row.original.id}/edit`)}
-            onHapus={() => {
-              setSelectedTipeAset(row.original);
-              setIsDeleteModalOpen(true);
-            }}
+            onEdit={
+              aksi.ubah ? () => router.push(`/dashboard/outlet/reservasi/tipeAset/${row.original.id}/edit`) : undefined
+            }
+            onHapus={
+              aksi.hapus
+                ? () => {
+                    setSelectedTipeAset(row.original);
+                    setIsDeleteModalOpen(true);
+                  }
+                : undefined
+            }
           />
         ),
       },
     ],
-    [router],
+    [router, aksi],
   );
 
   return (
@@ -144,15 +155,17 @@ export default function TipeAsetPage() {
           </div>
         </div>
 
-        <Button
-          onClick={() =>
-            router.push("/dashboard/outlet/reservasi/tipeAset/buatTipeAset")
-          }
-          size="aksi"
-          className="cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm w-full sm:w-auto"
-        >
-          <Plus className="h-4 w-4 text-karamel" /> Tambah Kategori
-        </Button>
+        {aksi.tambah && (
+          <Button
+            onClick={() =>
+              router.push("/dashboard/outlet/reservasi/tipeAset/buatTipeAset")
+            }
+            size="aksi"
+            className="cursor-pointer bg-navy text-gading hover:bg-navy/90 shadow-sm w-full sm:w-auto"
+          >
+            <Plus className="h-4 w-4 text-karamel" /> Tambah Kategori
+          </Button>
+        )}
       </div>
 
       {/* FILTER & PENCARIAN: baris tanpa panel; total ada di kaki tabel (TB22a) */}

@@ -27,7 +27,8 @@ export type ModulCrud =
   | "reservasi"
   | "jadwal-shift"
   | "akses"
-  | "pengguna";
+  | "pengguna"
+  | "membership";
 
 /** Operasi wakil setiap modul, untuk catatan hasil dan tata cara uji manual. */
 export const OPERASI: Record<ModulCrud, string> = {
@@ -44,14 +45,16 @@ export const OPERASI: Record<ModulCrud, string> = {
   "jadwal-shift": "Master Shift outlet: Tambah Master Shift (POST /shift)",
   akses: "Posisi: Buat Posisi kostum (POST /role)",
   pengguna: "Kelola Pengguna outlet: Tambah Pengguna (POST /pengguna/register-pengguna)",
+  membership: "Membership pelanggan: Tambah Paket (POST /paketmembership)",
 };
 
 /** Modul yang dijanjikan izin tulis setiap template (lib/roleTemplates.ts). */
 export const MODUL_TEMPLATE: Record<IdTemplate, ModulCrud[]> = {
   guest: [],
   staff: ["inventaris", "stock-opname"],
-  kasir: ["inventaris", "stock-opname", "penjualan", "pelanggan"],
-  supervisor: ["inventaris", "stock-opname", "penjualan", "pelanggan", "pengajuan-stok", "gudang"],
+  // GR12a (6 Desember 2026): Kasir juga mengelola master reservasi dan membership pelanggan.
+  kasir: ["inventaris", "stock-opname", "penjualan", "pelanggan", "reservasi", "membership"],
+  supervisor: ["inventaris", "stock-opname", "penjualan", "pelanggan", "pengajuan-stok", "gudang", "membership"],
   manajer: [
     "inventaris",
     "stock-opname",
@@ -64,6 +67,7 @@ export const MODUL_TEMPLATE: Record<IdTemplate, ModulCrud[]> = {
     "pengaturan-outlet",
     "reservasi",
     "jadwal-shift",
+    "membership",
   ],
   "general-manajer": [
     "inventaris",
@@ -79,6 +83,7 @@ export const MODUL_TEMPLATE: Record<IdTemplate, ModulCrud[]> = {
     "jadwal-shift",
     "akses",
     "pengguna",
+    "membership",
   ],
 };
 
@@ -256,6 +261,21 @@ const OPERASI_UI: Record<ModulCrud, (page: Page, ctx: { owner: Auth }) => Promis
     const t = jawaban(page, "POST", /^\/api\/tipeaset$/);
     const tipe = await buatTipeAsetLewatForm(page, owner, nama);
     return { respons: await t, keterangan: nama, bersihkan: (p, o) => hapus(p, o, `/tipeaset/${tipe.id}`) };
+  },
+  membership: async (page) => {
+    const nama = `E2E Peran Paket ${unik()}`;
+    await page.goto("/dashboard/outlet/membership");
+    await page.getByRole("tab", { name: "Paket" }).click();
+    await page.getByRole("button", { name: "Tambah Paket" }).first().click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel("Nama paket *").fill(nama);
+    await dialog.getByLabel("Harga (Rp) *").fill("100000");
+    await dialog.getByLabel("Durasi (hari) *").fill("30");
+    const t = jawaban(page, "POST", /^\/api\/paketmembership$/);
+    await dialog.getByRole("button", { name: "Simpan" }).click();
+    const respons = await t;
+    const id = await idDari(respons);
+    return { respons, keterangan: nama, bersihkan: (p, o) => hapus(p, o, `/paketmembership/${id}`) };
   },
   "jadwal-shift": async (page) => {
     await page.goto("/dashboard/outlet/shift");

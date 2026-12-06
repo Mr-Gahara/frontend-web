@@ -37,14 +37,20 @@ const PIN: Record<IdTemplate, string> = {
 
 const LOKASI_OUTLET: readonly IdTemplate[] = ["guest", "staff", "kasir"];
 
-/** Jumlah rute terbuka menurut peta PW61 (docs/referensi/peta-uji-peran.md, Ringkasan). */
+/**
+ * Jumlah rute terbuka menurut peta PW61 (docs/referensi/peta-uji-peran.md,
+ * Ringkasan), sesudah keputusan 6 Desember 2026: GR11a (Guest hanya
+ * Penjualan, detailnya, Ringkasan Laba/Rugi, Profil, dan /dashboard) dan
+ * GR12a (Kasir: sesi booking, master reservasi, membership; Supervisor ke
+ * atas: membership).
+ */
 export const TERBUKA_PETA: Record<IdTemplate, number> = {
-  guest: 16,
+  guest: 5,
   staff: 22,
-  kasir: 26,
-  supervisor: 55,
-  manajer: 96,
-  "general-manajer": 99,
+  kasir: 35,
+  supervisor: 56,
+  manajer: 97,
+  "general-manajer": 100,
 };
 
 /** Tujuan /dashboard sesudah login (GR10a): Dashboard outlet, atau laman outlet pertama bagi Guest. */

@@ -25,6 +25,8 @@
  * features/<modul>/izin.ts merujuk ke sini. Yang tetap ditulis sebagai
  * teks hanya data template role (lib/roleTemplates.ts).
  */
+import { ROLE_TEMPLATES } from "@/lib/roleTemplates";
+
 export const IZIN = {
   // Izin ruang dan izin baca.
   dashboardOutlet: "read-dashboard-outlet",
@@ -96,6 +98,9 @@ export const IZIN = {
   ubahTarif: "update-tarif",
   buatTipeAset: "create-tipe-aset",
   ubahTipeAset: "update-tipe-aset",
+  hapusAset: "delete-aset",
+  hapusTarif: "delete-tarif",
+  hapusTipeAset: "delete-tipe-aset",
   buatMetodePembayaran: "create-metode-pembayaran",
   ubahMetodePembayaran: "update-metode-pembayaran",
   buatRole: "create-role",
@@ -413,7 +418,79 @@ export const IZIN_HALAMAN: Record<string, readonly SyaratIzin[]> = {
 export function bolehBukaHalaman(href: string, dimiliki: string[]): boolean {
   const butuh = IZIN_HALAMAN[href];
   if (!butuh) return true;
+  if (ditutupBagiBacaKeuangan(href, dimiliki)) return false;
   return penuhiSyarat(butuh, dimiliki);
+}
+
+/**
+ * Izin peran baca keuangan (keputusan GR11a, pemilik proyek 6 Desember
+ * 2026), sama dengan izin template Guest. Pengguna yang memegang
+ * read-laporan dan seluruh izinnya ada di daftar ini hanya membuka rute
+ * RUTE_BACA_KEUANGAN. Syarat read-laporan menjaga peran kostum yang hanya
+ * memegang izin akun kas atau sesi kasir tetap membuka lamannya.
+ */
+export const IZIN_BACA_KEUANGAN: readonly string[] = [
+  "read-akun",
+  "read-tenant",
+  IZIN.akunKas,
+  IZIN.pembayaran,
+  IZIN.penjualan,
+  IZIN.laporan,
+];
+
+/** Benar bila pengguna memegang read-laporan dan seluruh izinnya izin baca keuangan (GR11a). */
+export function hanyaBacaKeuangan(dimiliki: readonly string[]): boolean {
+  return dimiliki.includes(IZIN.laporan) && dimiliki.every((izin) => IZIN_BACA_KEUANGAN.includes(izin));
+}
+
+/**
+ * Satu-satunya rute yang dibuka peran baca keuangan (GR11a, pemilik proyek
+ * 6 Desember 2026): Penjualan, Ringkasan Laba/Rugi, dan Profil. Pengaturan
+ * Outlet, master reservasi, Akun Kas & Bank (termasuk Pindah Dana), Mutasi
+ * Kas, Arus Kas, dan Pembayaran per Metode ditutup dari menu maupun
+ * alamat langsung, walau izin bacanya dipegang. Kunci sama dengan
+ * IZIN_HALAMAN; syarat izin tiap rute tetap berlaku.
+ */
+const RUTE_BACA_KEUANGAN = new Set([
+  "/dashboard",
+  "/dashboard/profil",
+  "/dashboard/outlet/penjualan",
+  "/dashboard/outlet/penjualan/[id]",
+  "/dashboard/outlet/keuangan/ringkasanLabaRugi",
+]);
+
+function ditutupBagiBacaKeuangan(kunci: string | undefined, dimiliki: readonly string[]): boolean {
+  if (hanyaBacaKeuangan(dimiliki) && !(kunci && RUTE_BACA_KEUANGAN.has(kunci))) return true;
+  return Boolean(kunci && RUTE_TUTUP_KASIR.has(kunci) && peranKasir(dimiliki));
+}
+
+/**
+ * Izin template Kasir (lib/roleTemplates.ts). Sejak GR12a (pemilik proyek,
+ * 6 Desember 2026) Kasir memegang read-laporan hanya agar kartu dan grafik
+ * Dashboard outlet lengkap; laman Laporan yang ikut terbuka tetap ditutup
+ * bagi peran kasir, dan menunya disembunyikan. Sesi booking, reservasi, dan
+ * membership terbuka penuh sesuai izinnya.
+ */
+const IZIN_TEMPLATE_KASIR: readonly string[] = ROLE_TEMPLATES.find((t) => t.id === "kasir")?.permissions ?? [];
+
+const RUTE_TUTUP_KASIR = new Set([
+  "/dashboard/outlet/keuangan/ringkasanLabaRugi",
+  "/dashboard/outlet/keuangan/arusKas",
+  "/dashboard/outlet/keuangan/pembayaranMetode",
+]);
+
+/**
+ * Benar bila pengguna adalah peran kasir (GR12a): memegang akses-pos dan
+ * read-laporan, dan seluruh izinnya ada di template Kasir. Syarat akses-pos
+ * menjaga peran kostum pembaca laporan (misalnya read-laporan saja) tetap
+ * membuka laman Laporan.
+ */
+export function peranKasir(dimiliki: readonly string[]): boolean {
+  return (
+    dimiliki.includes(IZIN.aksesPos) &&
+    dimiliki.includes(IZIN.laporan) &&
+    dimiliki.every((izin) => IZIN_TEMPLATE_KASIR.includes(izin))
+  );
 }
 
 function penuhiSyarat(butuh: readonly SyaratIzin[], dimiliki: string[]): boolean {
@@ -438,15 +515,19 @@ const POLA_HALAMAN = Object.keys(IZIN_HALAMAN)
  * mengembalikan undefined.
  */
 export function syaratRute(pathname: string): readonly SyaratIzin[] | undefined {
-  const persis = IZIN_HALAMAN[pathname];
-  if (persis) return persis;
+  const kunci = kunciRute(pathname);
+  return kunci ? IZIN_HALAMAN[kunci] : undefined;
+}
+
+/** Kunci IZIN_HALAMAN sebuah rute nyata, dengan aturan cocok syaratRute. */
+function kunciRute(pathname: string): string | undefined {
+  if (IZIN_HALAMAN[pathname]) return pathname;
   const bagian = pathname.split("/");
-  const cocok = POLA_HALAMAN.find(
+  return POLA_HALAMAN.find(
     (pola) =>
       pola.bagian.length === bagian.length &&
       pola.bagian.every((b, i) => (b.startsWith("[") ? bagian[i] !== "" : b === bagian[i])),
-  );
-  return cocok ? IZIN_HALAMAN[cocok.kunci] : undefined;
+  )?.kunci;
 }
 
 /**
@@ -457,6 +538,7 @@ export function syaratRute(pathname: string): readonly SyaratIzin[] | undefined 
 export function bolehBukaRute(pathname: string, dimiliki: string[]): boolean {
   const butuh = syaratRute(pathname);
   if (!butuh) return true;
+  if (ditutupBagiBacaKeuangan(kunciRute(pathname), dimiliki)) return false;
   return penuhiSyarat(butuh, dimiliki);
 }
 

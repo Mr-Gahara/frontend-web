@@ -11,6 +11,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/data-table";
 import MenuEditHapus from "@/components/menu-edit-hapus";
+import { useSession } from "@/lib/auth/useSession";
+import { aksiMasterReservasi } from "@/features/aset/izin-master";
 import type { Tarif } from "@/types/tarif";
 import {
   AlertDialog,
@@ -51,6 +53,9 @@ function formatHariAktif(hariArray?: number[]) {
 
 export default function DaftarTarifPage() {
   const router = useRouter();
+  const { permissions } = useSession();
+  // Tambah, Edit, dan Hapus menurut izin endpoint-nya (GR12a).
+  const aksi = useMemo(() => aksiMasterReservasi("tarif", permissions), [permissions]);
 
   // --- STATE ---
   const [searchQuery, setSearchQuery] = useState("");
@@ -190,16 +195,22 @@ export default function DaftarTarifPage() {
         header: () => <div className="text-right">Aksi</div>,
         cell: ({ row }) => (
           <MenuEditHapus
-            onEdit={() => router.push(`/dashboard/outlet/reservasi/tarif/${row.original.id}/edit`)}
-            onHapus={() => {
-              setSelectedTarifId(row.original.id);
-              setDeleteModalOpen(true);
-            }}
+            onEdit={
+              aksi.ubah ? () => router.push(`/dashboard/outlet/reservasi/tarif/${row.original.id}/edit`) : undefined
+            }
+            onHapus={
+              aksi.hapus
+                ? () => {
+                    setSelectedTarifId(row.original.id);
+                    setDeleteModalOpen(true);
+                  }
+                : undefined
+            }
           />
         ),
       },
     ],
-    [router],
+    [router, aksi],
   );
 
   return (
@@ -213,13 +224,15 @@ export default function DaftarTarifPage() {
           value={searchQuery}
           onChange={setSearchQuery}
         />
-        <Button
-          onClick={() => router.push("/dashboard/outlet/reservasi/tarif/buatTarif")}
-          size="aksi"
-          className="w-full sm:w-auto shadow-sm bg-navy text-gading hover:bg-navy/90"
-        >
-          <Plus className="h-4 w-4 text-karamel" /> Tambah Tarif
-        </Button>
+        {aksi.tambah && (
+          <Button
+            onClick={() => router.push("/dashboard/outlet/reservasi/tarif/buatTarif")}
+            size="aksi"
+            className="w-full sm:w-auto shadow-sm bg-navy text-gading hover:bg-navy/90"
+          >
+            <Plus className="h-4 w-4 text-karamel" /> Tambah Tarif
+          </Button>
+        )}
       </div>
 
       {/* TABEL DATA: DataTable (TB1a sampai TB7a); galat menggantikan tabel (TB15a) */}

@@ -14,6 +14,12 @@ import { ROLE_TEMPLATES } from "../../../lib/roleTemplates";
  *   read-location, tanpa meminta daftar lokasi, dengan aksi menurut izinnya.
  * - Dialog pengguna memperingatkan peran kelola stok tanpa lokasi kerja.
  */
+/** Membuka grup sidebar bila masih tertutup; grup laman aktif sudah terbuka. */
+async function bukaGrup(page: Page, nama: string) {
+  const tombol = page.locator('[data-sidebar="sidebar"]').getByRole("button", { name: nama, exact: true });
+  if ((await tombol.getAttribute("aria-expanded")) !== "true") await tombol.click();
+}
+
 const izinTemplate = (id: string) => ROLE_TEMPLATES.find((t) => t.id === id)!.permissions;
 
 const PERAN_GUEST: PeranUji = {
@@ -33,6 +39,8 @@ const PERAN_KASIR: PeranUji = {
 };
 
 const PESAN_TANPA_IZIN = /Anda tidak memiliki izin membuka/;
+const PESAN_PERAN_KASIR = "Halaman ini tidak termasuk peran kasir. Minta Owner mengubah peran Anda bila Anda perlu membukanya.";
+const PESAN_PERAN_KEUANGAN = "Peran Anda hanya untuk membaca Keuangan dan Laporan. Minta Owner menambahkan izin bila Anda perlu membuka halaman ini.";
 
 /** Mencatat permintaan daftar lokasi (GET /api/location tanpa /current dan id). */
 function catatDaftarLokasi(page: Page): string[] {
@@ -65,23 +73,116 @@ test.describe("template Guest", () => {
     await expect(sidebar.getByText("Promo & Diskon", { exact: true })).toHaveCount(0);
     await expect(sidebar.getByText("Dashboard", { exact: true })).toHaveCount(0);
 
-    // Laman lain yang diizinkan terbuka tanpa terpental.
-    await sidebar.getByText("Keuangan", { exact: true }).click();
-    await sidebar.getByText("Akun Kas & Bank", { exact: true }).click();
-    await page.waitForURL("**/dashboard/outlet/keuangan/akunkas");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await page.waitForTimeout(1500);
-    expect(new URL(page.url()).pathname).toBe("/dashboard/outlet/keuangan/akunkas");
-
     for (const rute of ["/dashboard/outlet/diskon", "/dashboard/outlet"]) {
       await page.goto(rute);
       await expect(page.getByText(PESAN_TANPA_IZIN), rute).toBeVisible();
       expect(new URL(page.url()).pathname, rute).toBe(rute);
     }
   });
+
+  test("hanya Penjualan, Ringkasan Laba/Rugi, dan Profil; menu dan laman lain tertutup (GR11a)", async ({ page }) => {
+    test.setTimeout(120_000);
+    await login(page);
+    await masukSebagai(page, PERAN_GUEST);
+    await page.goto("/dashboard/outlet/penjualan");
+    await expect(page.getByRole("heading", { name: "Data Penjualan" })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole("button", { name: "Buat Penjualan" }), "tanpa create-penjualan").toHaveCount(0);
+
+    const sidebar = page.locator('[data-sidebar="sidebar"]');
+    await bukaGrup(page, "Keuangan");
+    await expect(sidebar.getByText("Penjualan", { exact: true })).toBeVisible();
+    await bukaGrup(page, "Laporan");
+    await expect(sidebar.getByText("Ringkasan Laba/Rugi", { exact: true })).toBeVisible();
+    for (const menu of ["Akun Kas & Bank", "Mutasi Kas", "Arus Kas", "Pembayaran per Metode", "Pengaturan Outlet"]) {
+      await expect(sidebar.getByText(menu, { exact: true }), menu).toHaveCount(0);
+    }
+
+    await sidebar.getByText("Ringkasan Laba/Rugi", { exact: true }).click();
+    await page.waitForURL("**/dashboard/outlet/keuangan/ringkasanLabaRugi");
+    await expect(page.getByText(PESAN_PERAN_KEUANGAN)).toHaveCount(0);
+
+    for (const rute of [
+      "/dashboard/outlet/keuangan/akunkas",
+      "/dashboard/outlet/keuangan/akunkas/pindahDana",
+      "/dashboard/outlet/keuangan/mutasiArusKas",
+      "/dashboard/outlet/keuangan/arusKas",
+      "/dashboard/outlet/keuangan/pembayaranMetode",
+      "/dashboard/outlet/pengaturan",
+      "/dashboard/outlet/pengaturan/toko",
+      "/dashboard/outlet/pengaturan/metodePembayaran",
+      "/dashboard/outlet/reservasi/aset",
+    ]) {
+      const diminta: string[] = [];
+      const catat = (r: { url: () => string }) => {
+        // GET /tenant/:id dipanggil kerangka aplikasi (nama toko di sidebar) di setiap laman.
+        if (/\/api\/(akunkas|laporan|jurnaltransfer|metodepembayaran|aset)/i.test(r.url())) diminta.push(r.url());
+      };
+      await page.goto(rute);
+      page.on("request", catat);
+      await expect(page.getByText(PESAN_PERAN_KEUANGAN), rute).toBeVisible({ timeout: 20_000 });
+      await page.waitForLoadState("networkidle");
+      page.off("request", catat);
+      expect(new URL(page.url()).pathname, rute).toBe(rute);
+      expect(diminta, `${rute}: data laman tidak diminta`).toEqual([]);
+    }
+  });
 });
 
 test.describe("template Kasir", () => {
+  test("Dashboard outlet lengkap kecuali status staf; Laporan tertutup; Sesi Booking, master reservasi, dan Membership terbuka (GR12a)", async ({ page }) => {
+    test.setTimeout(150_000);
+    await login(page);
+    await masukSebagai(page, PERAN_KASIR);
+    const labaRugi = page.waitForResponse((r) => /\/api\/laporan\/laba-rugi/.test(r.url()) && r.request().method() === "GET");
+    await page.goto("/dashboard/outlet");
+    expect((await labaRugi).status(), "laba rugi dashboard terbaca dengan read-laporan").toBe(200);
+    for (const judul of ["Omzet Hari Ini", "Transaksi Hari Ini", "Laba Bersih (Kemarin)", "HPP (Kemarin)", "Pendapatan Bulan Ini"]) {
+      await expect(page.getByText(judul, { exact: true }).first(), judul).toBeVisible({ timeout: 20_000 });
+    }
+    await expect(page.getByText("Status Venue", { exact: true })).toBeVisible();
+
+    const sidebar = page.locator('[data-sidebar="sidebar"]');
+    await expect(sidebar.getByText("Laporan", { exact: true })).toHaveCount(0);
+    for (const menu of ["Sesi Booking & Reservasi", "Membership"]) {
+      await expect(sidebar.getByText(menu, { exact: true }).first(), menu).toBeVisible();
+    }
+    for (const rute of [
+      "/dashboard/outlet/keuangan/ringkasanLabaRugi",
+      "/dashboard/outlet/keuangan/arusKas",
+      "/dashboard/outlet/keuangan/pembayaranMetode",
+    ]) {
+      await page.goto(rute);
+      await expect(page.getByText(PESAN_PERAN_KASIR), rute).toBeVisible({ timeout: 20_000 });
+      expect(new URL(page.url()).pathname, rute).toBe(rute);
+    }
+
+    // Terbuka tanpa penolakan dan tanpa 401/403; tombol tambah tampil, hapus master tidak.
+    for (const rute of [
+      "/dashboard/outlet/reservasi",
+      "/dashboard/outlet/reservasi/buatReservasi",
+      "/dashboard/outlet/reservasi/aset",
+      "/dashboard/outlet/reservasi/aset/buatAset",
+      "/dashboard/outlet/reservasi/tarif",
+      "/dashboard/outlet/reservasi/tarif/buatTarif",
+      "/dashboard/outlet/reservasi/tipeAset",
+      "/dashboard/outlet/reservasi/tipeAset/buatTipeAset",
+      "/dashboard/outlet/membership",
+    ]) {
+      const tolak: string[] = [];
+      const catat = (r: { url: () => string; status: () => number }) => {
+        if (/\/api\//.test(r.url()) && [401, 403].includes(r.status())) tolak.push(`${r.status()} ${r.url()}`);
+      };
+      page.on("response", catat);
+      await page.goto(rute);
+      await expect(page.getByRole("heading", { level: 1 }).first(), rute).toBeVisible({ timeout: 20_000 });
+      await page.waitForLoadState("networkidle");
+      page.off("response", catat);
+      await expect(page.getByText(PESAN_TANPA_IZIN), rute).toHaveCount(0);
+      await expect(page.getByText(PESAN_PERAN_KASIR), rute).toHaveCount(0);
+      expect(tolak, rute).toEqual([]);
+    }
+  });
+
   test("membuka stok, bahan baku, dan stock opname outlet tanpa read-location, dengan aksi menurut izin", async ({
     page,
   }) => {

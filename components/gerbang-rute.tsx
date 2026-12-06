@@ -14,7 +14,7 @@
 
 import { usePathname } from "next/navigation";
 import { useSession } from "@/lib/auth/useSession";
-import { bolehBukaRute, syaratKurangRute } from "@/lib/auth/permissions";
+import { bolehBukaRute, hanyaBacaKeuangan, peranKasir, syaratKurangRute } from "@/lib/auth/permissions";
 import { labelSyarat } from "@/lib/auth/label-izin";
 import { labelMenuRute } from "@/components/sidebar-menu";
 import { useDaftarPermission } from "@/features/role/hooks";
@@ -74,7 +74,18 @@ export function PesanTanpaIzin({ pathname, permissions }: { pathname?: string; p
   // GET /permission terbuka bagi setiap pengguna yang masuk (authEither).
   const daftar = useDaftarPermission({ aktif: kurang.length > 0 });
   const deskripsi = new Map((daftar.data ?? []).map((p) => [p.nama, p.deskripsi ?? ""]));
-  if (kurang.length === 0) return <HalamanGalat kode={403} tertanam />;
+  if (kurang.length === 0) {
+    // Izin dipegang, tetapi laman ditutup bagi peran baca keuangan (GR11a)
+    // atau peran kasir (GR12a).
+    const penjelasan = !permissions
+      ? undefined
+      : hanyaBacaKeuangan(permissions)
+        ? "Peran Anda hanya untuk membaca Keuangan dan Laporan. Minta Owner menambahkan izin bila Anda perlu membuka halaman ini."
+        : peranKasir(permissions)
+          ? "Halaman ini tidak termasuk peran kasir. Minta Owner mengubah peran Anda bila Anda perlu membukanya."
+          : undefined;
+    return <HalamanGalat kode={403} tertanam penjelasan={penjelasan} />;
+  }
   return (
     <HalamanGalat
       kode={403}

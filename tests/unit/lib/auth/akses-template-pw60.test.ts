@@ -70,15 +70,12 @@ describe("template Kasir dan Staff: kelola stok outlet", () => {
 });
 
 describe("Guest tanpa read-dashboard-outlet", () => {
-  it("laman Dashboard outlet ditutup, laman keuangan tetap terbuka", () => {
+  // Sejak GR11a (6 Desember 2026) Akun Kas dan Mutasi Kas juga ditutup bagi
+  // Guest; rinciannya di guest-baca-keuangan.test.ts.
+  it("laman Dashboard outlet ditutup, Penjualan dan Ringkasan Laba/Rugi tetap terbuka", () => {
     const p = izin("guest");
     expect(bolehBukaRute("/dashboard/outlet", p)).toBe(false);
-    for (const rute of [
-      "/dashboard/outlet/penjualan",
-      "/dashboard/outlet/keuangan/akunkas",
-      "/dashboard/outlet/keuangan/mutasiArusKas",
-      "/dashboard/outlet/keuangan/ringkasanLabaRugi",
-    ]) {
+    for (const rute of ["/dashboard/outlet/penjualan", "/dashboard/outlet/keuangan/ringkasanLabaRugi"]) {
       expect(bolehBukaRute(rute, p), rute).toBe(true);
     }
   });

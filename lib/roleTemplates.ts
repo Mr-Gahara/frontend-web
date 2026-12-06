@@ -66,7 +66,7 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
     id: "kasir",
     namaRole: "Kasir",
     deskripsi:
-      "Akses operasional POS — transaksi penjualan, pelanggan, dan pembayaran — ditambah melihat, menghitung, dan mengoreksi stok outlet. Cocok untuk staf kasir front-line. Isi lokasi kerja Outlet agar hanya mengelola stok outlet.",
+      "Akses operasional POS — transaksi penjualan, pelanggan, pembayaran, sesi booking, dan membership — ditambah melihat, menghitung, dan mengoreksi stok outlet. Cocok untuk staf kasir front-line. Isi lokasi kerja Outlet agar hanya mengelola stok outlet.",
     level: 20,
     permissions: [
       "read-akun",
@@ -99,6 +99,32 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "update-inventory-minimum",
       // Dashboard (masuk ruang outlet web)
       "read-dashboard-outlet",
+      // Dashboard outlet lengkap kecuali status staf (GR12a, pemilik
+      // proyek 6 Desember 2026): kartu omzet, laba, HPP, dan grafik. Laman
+      // Laporan tetap ditutup bagi peran kasir (lib/auth/permissions.ts).
+      "read-laporan",
+      // Sesi booking dan reservasi penuh (GR12a): baca, buat, dan ubah
+      // termasuk batal. Backend tidak punya DELETE sesi booking dan
+      // mencabut delete-booking dari seed (permissionDibuang).
+      "read-booking",
+      "create-booking",
+      "update-booking",
+      // Master reservasi (aset, tarif, tipe aset) tanpa hapus; bacanya
+      // cukup login di backend (GR6a).
+      "create-aset",
+      "update-aset",
+      "create-tarif",
+      "update-tarif",
+      "create-tipe-aset",
+      "update-tipe-aset",
+      // Membership: anggota CRUD penuh, paket tanpa hapus (GR12a).
+      "read-membership",
+      "create-membership",
+      "update-membership",
+      "delete-membership",
+      "read-paket-membership",
+      "create-paket-membership",
+      "update-paket-membership",
     ],
   },
 
@@ -167,6 +193,16 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "read-laporan",
       "read-dashboard-outlet",
       "read-dashboard-gudang",
+      // Membership pelanggan CRUD penuh: anggota dan paket (pemilik proyek,
+      // 6 Desember 2026, GR12a).
+      "read-membership",
+      "create-membership",
+      "update-membership",
+      "delete-membership",
+      "read-paket-membership",
+      "create-paket-membership",
+      "update-paket-membership",
+      "delete-paket-membership",
     ],
   },
 
@@ -306,6 +342,16 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "read-laporan",
       "read-dashboard-outlet",
       "read-dashboard-gudang",
+      // Membership pelanggan CRUD penuh: anggota dan paket (pemilik proyek,
+      // 6 Desember 2026, GR12a).
+      "read-membership",
+      "create-membership",
+      "update-membership",
+      "delete-membership",
+      "read-paket-membership",
+      "create-paket-membership",
+      "update-paket-membership",
+      "delete-paket-membership",
     ],
   },
 
@@ -463,6 +509,16 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "read-laporan",
       "read-dashboard-outlet",
       "read-dashboard-gudang",
+      // Membership pelanggan CRUD penuh: anggota dan paket (pemilik proyek,
+      // 6 Desember 2026, GR12a).
+      "read-membership",
+      "create-membership",
+      "update-membership",
+      "delete-membership",
+      "read-paket-membership",
+      "create-paket-membership",
+      "update-paket-membership",
+      "delete-paket-membership",
     ],
   },
 ];
