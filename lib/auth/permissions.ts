@@ -346,22 +346,19 @@ export const IZIN_HALAMAN: Record<string, readonly SyaratIzin[]> = {
     [IZIN.buatPembelianStok, IZIN.buatPembelianStokOutlet],
   ],
 
-  // Jadwal outlet: lokasi ruang dimuat untuk menyaring shift dan pola per
-  // lokasi (B168). Tanpa read-jadwal-shift backend hanya mengirim jadwal
-  // sendiri (B140), sehingga kalender karyawan ruang menuntutnya.
-  "/dashboard/outlet/jadwal": [IZIN.location, IZIN.pengguna, IZIN.jadwalShift, IZIN.shift],
-  "/dashboard/outlet/jadwal/generate": [
-    IZIN.location,
-    IZIN.pengguna,
-    IZIN.shift,
-    IZIN.polaRoster,
-    IZIN.buatJadwalShift,
-  ],
-  "/dashboard/outlet/pola-roster": [IZIN.location, IZIN.polaRoster, IZIN.shift],
-  "/dashboard/outlet/shift": [IZIN.location, IZIN.shift],
+  // Jadwal outlet: lokasi ruang menyaring shift dan pola per lokasi (B168).
+  // Ruang outlet membacanya dari /location/current, yang cukup login sejak
+  // backend B397, sehingga read-location tidak dituntut (PW64, keputusan
+  // rancangan butir 29); ruang gudang tetap, karena memakai /location.
+  // Tanpa read-jadwal-shift backend hanya mengirim jadwal sendiri (B140),
+  // sehingga kalender karyawan ruang menuntutnya.
+  "/dashboard/outlet/jadwal": [IZIN.pengguna, IZIN.jadwalShift, IZIN.shift],
+  "/dashboard/outlet/jadwal/generate": [IZIN.pengguna, IZIN.shift, IZIN.polaRoster, IZIN.buatJadwalShift],
+  "/dashboard/outlet/pola-roster": [IZIN.polaRoster, IZIN.shift],
+  "/dashboard/outlet/shift": [IZIN.shift],
   // Rekap absensi per lokasi ruang (B358): locationID dari lokasi ruang,
   // seperti monitoring (keputusan rancangan butir 29).
-  "/dashboard/outlet/rekap-absensi": [IZIN.location, IZIN.absensi],
+  "/dashboard/outlet/rekap-absensi": [IZIN.absensi],
 
   // Gudang
   "/dashboard/gudang": [],

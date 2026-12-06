@@ -18,10 +18,11 @@ export function useLabaRugi(rentang: RentangLaporan, opsi: { enabled?: boolean }
   });
 }
 /** Arus kas (B291). Seluruh query, termasuk akun kas dan kelompok, menjadi kunci cache. */
-export function useArusKas(params: Record<string, string>) {
+export function useArusKas(params: Record<string, string>, { enabled = true }: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: queryKeys.laporan.arusKas(params),
     queryFn: () => laporanApi.arusKas(params),
+    enabled,
   });
 }
 

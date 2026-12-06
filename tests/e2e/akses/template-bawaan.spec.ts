@@ -121,6 +121,27 @@ test.describe("template Kasir", () => {
   });
 });
 
+test.describe("sidebar di laman gudang yang ditolak", () => {
+  test("Kasir tanpa akses ruang gudang tetap melihat menu outlet, bukan menu gudang (PW64)", async ({ page }) => {
+    test.setTimeout(90_000);
+    await login(page);
+    await masukSebagai(page, PERAN_KASIR);
+    // Penjualan sebagai jangkar berizin sebelum laman yang ditolak.
+    await page.goto("/dashboard/outlet/penjualan");
+    const sidebar = page.locator('[data-sidebar="sidebar"]');
+    await expect(sidebar.getByText("Keuangan", { exact: true })).toBeVisible();
+
+    // Barang Gudang menuntut read-location yang tidak dipegang Kasir, sehingga
+    // gerbang rute menolaknya di tempat tanpa pengalihan.
+    await page.goto("/dashboard/gudang/inventaris");
+    await expect(page.getByText(PESAN_TANPA_IZIN)).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe("/dashboard/gudang/inventaris");
+    await expect(sidebar.getByText("Keuangan", { exact: true })).toBeVisible();
+    await expect(sidebar.getByText("Dashboard WMS", { exact: true })).toHaveCount(0);
+    await expect(sidebar.getByText("Outlet Ops.", { exact: true })).toBeVisible();
+  });
+});
+
 test.describe("dialog pengguna", () => {
   test("peringatan lokasi kerja untuk peran kelola stok tanpa lokasi kerja", async ({ page }) => {
     test.setTimeout(90_000);

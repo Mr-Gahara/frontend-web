@@ -1,5 +1,6 @@
 import { expect, test, type Page, type Response } from "@playwright/test";
 import { JAWAB_GAGAL, bukaDenganAuth, login } from "../../helpers/transfer-uji";
+import { masukSebagai } from "../../helpers/terkunci-uji";
 import { bukaPanelFilter, terapkanPanelFilter } from "../../helpers/filter-uji";
 import { rincianArusKas } from "../../../features/laporan/arus-kas";
 import { formatRupiah } from "../../../lib/format";
@@ -125,5 +126,29 @@ test.describe("Arus kas", () => {
     await page.route(POLA_ARUS_KAS, (route) => route.fulfill(JAWAB_GAGAL));
     await bukaDenganAuth(page, URL_ARUS_KAS);
     await expect(page.getByRole("alert").filter({ hasText: "uji" })).toBeVisible();
+  });
+
+  test("staf berlokasi kerja Outlet: keterangan tingkat toko, laporan dan unduhan tidak diminta (AK1a, PW64)", async ({ page }) => {
+    // Backend menolak arus kas bagi pengguna berlokasi kerja tanpa
+    // akses-lintas-outlet (403, cab06a2); laman tidak memintanya.
+    await masukSebagai(page, {
+      nama: "E2E Arus Kas Lokasi",
+      pin: "864307",
+      deskripsi: "Peran uji e2e: baca laporan tanpa lintas outlet, berlokasi kerja Outlet",
+      izin: (n) => n === "read-laporan" || n === "read-dashboard-outlet",
+      lokasiKerja: "Outlet",
+    });
+    let diminta = 0;
+    page.on("request", (r) => {
+      if (POLA_ARUS_KAS.test(r.url())) diminta += 1;
+    });
+    await bukaDenganAuth(page, URL_ARUS_KAS);
+    await expect(
+      page.getByText("Laporan arus kas hanya untuk tingkat toko, di luar lokasi kerja Anda.", { exact: true }),
+    ).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole("heading", { name: "Laporan Arus Kas" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /unduh/i })).toHaveCount(0);
+    await page.waitForLoadState("networkidle");
+    expect(diminta, "GET /laporan/arus-kas tidak dikirim").toBe(0);
   });
 });

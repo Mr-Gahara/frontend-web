@@ -44,6 +44,7 @@ import type { JurnalTransfer } from "@/types/jurnalTransfer";
 import { DialogBatalTransfer } from "./dialog-batal-transfer";
 import { DialogRincianTransfer } from "./dialog-rincian-transfer";
 import { useBuatTransfer, useDaftarTransfer } from "./hooks";
+import { IZIN } from "@/lib/auth/permissions";
 import { aksiTransfer, bolehBatalTransfer } from "./izin";
 import {
   FILTER_AWAL_TRANSFER,
@@ -93,7 +94,12 @@ export function HalamanPindahDana() {
 function IsiPindahDana() {
   const { permissions } = useSession();
   const aksi = aksiTransfer(permissions);
-  const akunKas = useDaftarAkunKas();
+  // Daftar akun hanya diminta bila ada bagian yang memakainya dan read-akunkas
+  // dipegang: tanpa itu GET /akunkas pasti 403 (DN1a; temuan uji per peran
+  // PW64 pada template Staff, Kasir, dan Supervisor).
+  const akunKas = useDaftarAkunKas({
+    enabled: (aksi.buat || aksi.baca) && permissions.includes(IZIN.akunKas),
+  });
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 sm:px-4 sm:py-8">

@@ -23,8 +23,20 @@ describe("gate halaman shift, pola roster, dan jadwal (B139, B140, B168)", () =>
     expect(bolehBukaHalaman(`${ruang}/jadwal/generate`, KALENDER)).toBe(false);
   });
 
-  it("lokasi ruang wajib, karena shift dan pola disaring per lokasi", () => {
-    expect(bolehBukaHalaman("/dashboard/outlet/shift", [IZIN.shift])).toBe(false);
+  it("ruang gudang menuntut read-location, karena lokasinya dari /location", () => {
+    expect(bolehBukaHalaman("/dashboard/gudang/shift", [IZIN.shift])).toBe(false);
+    expect(bolehBukaHalaman("/dashboard/gudang/pola-roster", [IZIN.polaRoster, IZIN.shift])).toBe(false);
+    expect(bolehBukaHalaman("/dashboard/gudang/jadwal", [IZIN.pengguna, IZIN.jadwalShift, IZIN.shift])).toBe(false);
+  });
+
+  it("ruang outlet tanpa read-location: lokasinya dari /location/current (B397, PW64)", () => {
+    expect(bolehBukaHalaman("/dashboard/outlet/shift", [IZIN.shift])).toBe(true);
+    expect(bolehBukaHalaman("/dashboard/outlet/pola-roster", [IZIN.polaRoster, IZIN.shift])).toBe(true);
+    expect(bolehBukaHalaman("/dashboard/outlet/jadwal", [IZIN.pengguna, IZIN.jadwalShift, IZIN.shift])).toBe(true);
+    expect(
+      bolehBukaHalaman("/dashboard/outlet/jadwal/generate", [IZIN.pengguna, IZIN.shift, IZIN.polaRoster, IZIN.buatJadwalShift]),
+    ).toBe(true);
+    expect(bolehBukaHalaman("/dashboard/outlet/rekap-absensi", [IZIN.absensi])).toBe(true);
   });
 });
 

@@ -31,6 +31,9 @@ export function HalamanDashboardOutlet() {
 
   return (
     <div className="p-3 sm:p-6 flex flex-col gap-3 sm:gap-6 w-full">
+      {/* Judul laman untuk pembaca layar tanpa mengubah tampilan (butir 41;
+          pemilik proyek 6 Desember 2026, PW64): laman bersyarat izin wajib punya h1. */}
+      <h1 className="sr-only">Dashboard Outlet</h1>
       <BannerSetupFitur />
       <PesanStokProduk />
       {(panel.laporan || panel.transaksi) && (

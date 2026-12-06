@@ -104,7 +104,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
    */
   const bolehLihatItem = (item: MenuItem) => bolehLihatMenu(item, plan, permissions);
 
-  const isGudangWorkspace = pathname.startsWith("/dashboard/gudang");
+  // Ruang di luar lokasi kerja tidak ditawarkan (LK3a).
+  const { ruang: ruangKerja } = useRuangLokasiKerja();
+  const { outlet: canAccessOutlet, gudang: canAccessGudang } = aksesRuang(permissions, ruangKerja);
+  // Menu gudang hanya bila ruang gudang boleh dibuka: laman /dashboard/gudang/...
+  // yang ditolak bagi pengguna tanpa akses gudang tetap bersidebar outlet
+  // (PW64, temuan peta PW61 pada template Guest, Staff, dan Kasir).
+  const isGudangWorkspace = pathname.startsWith("/dashboard/gudang") && canAccessGudang;
   const activeMenus = isGudangWorkspace ? gudangMenus : outletMenus;
   // Satu menu menyala, termasuk di halaman turunan menu tunggal (hrefMenuAktif).
   const hrefAktif = hrefMenuAktif(
@@ -120,9 +126,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     ? "Gudang Ops."
     : "Outlet Ops.";
 
-  // Ruang di luar lokasi kerja tidak ditawarkan (LK3a).
-  const { ruang: ruangKerja } = useRuangLokasiKerja();
-  const { outlet: canAccessOutlet, gudang: canAccessGudang } = aksesRuang(permissions, ruangKerja);
   // Ruang Gudang tetap ditawarkan saat lokasi tidak dapat dibaca (tanpa
   // read-location) atau gagal dimuat; layout gudang yang menampilkan
   // pesannya (keputusan GD4a dan GD5a). Gudang didaftarkan lewat wizard

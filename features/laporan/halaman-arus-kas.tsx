@@ -32,6 +32,7 @@ import {
   type PanelRincian,
 } from "./arus-kas";
 import { useArusKas } from "./hooks";
+import { useRuangLokasiKerja } from "@/features/pengguna/hooks-profil";
 
 
 /** Angka bertanda: "+Rp 1.000", "−Rp 1.000", atau "Rp 0". */
@@ -131,7 +132,13 @@ export function HalamanArusKas() {
   const bolehPilihAkun = permissions.includes(IZIN.akunKas);
   const akunKas = useDaftarAkunKas({ enabled: bolehPilihAkun });
   const params = useMemo(() => parameterArusKas(filter), [filter]);
-  const laporan = useArusKas(params);
+  // Backend menolak arus kas bagi staf berlokasi kerja (bukan Owner, tanpa
+  // akses-lintas-outlet): kas tidak terikat lokasi (cab06a2). Laporan tidak
+  // diminta dan laman memberi keterangan (pemilik proyek, 6 Desember 2026,
+  // AK1a; temuan uji per peran PW64 pada template Guest).
+  const lokasiKerja = useRuangLokasiKerja();
+  const diLuarLokasiKerja = lokasiKerja.ruang !== null;
+  const laporan = useArusKas(params, { enabled: lokasiKerja.siap && !diLuarLokasiKerja });
 
   const tampilan = useMemo(() => {
     if (!laporan.data) return null;
@@ -156,150 +163,162 @@ export function HalamanArusKas() {
           <h2 className="text-subjudul font-bold tracking-wide">Laporan Arus Kas</h2>
           <p className="text-isi font-medium text-navy/70 mt-1">Uang masuk dan keluar dari buku mutasi akun kas.</p>
         </div>
-        <TombolUnduhLaporan unduh={(format) => laporanApi.unduhArusKas(parameterArusKas(filter, format))} />
-      </div>
-
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-3">
-          <div
-            role="group"
-            aria-label="Kelompokkan per"
-            className="flex bg-cokelat-zaitun/20 rounded-lg p-1 border border-navy/10 shadow-inner gap-0.5"
-          >
-            {(Object.keys(LABEL_KELOMPOK) as KelompokArusKas[]).map((k) => (
-              <button
-                key={k}
-                type="button"
-                aria-pressed={filter.kelompok === k}
-                onClick={() => setFilter({ ...filter, kelompok: k })}
-                className={cn(
-                  "h-8 px-3.5 text-isi font-bold rounded-md transition-colors cursor-pointer",
-                  filter.kelompok === k ? "bg-sage text-gading shadow-sm" : "text-navy/70 hover:text-navy",
-                )}
-              >
-                {LABEL_KELOMPOK[k]}
-              </button>
-            ))}
-          </div>
-          <TombolFilter
-            jumlahAktif={jumlahFilterArusKas(filter, bawaan)}
-            onBuka={panel.buka}
-            terbuka={panel.terbuka}
-          />
-        </div>
-        <PilFilterAktif
-          pil={pilFilterArusKas(filter, bawaan, akunKas.data, hariIni, setFilter)}
-          onAturUlangSemua={() => setFilter({ ...bawaan, kelompok: filter.kelompok })}
-        />
-      </div>
-      <PanelFilter
-        terbuka={panel.terbuka}
-        onTerbukaBerubah={panel.ubahTerbuka}
-        jumlahAktif={jumlahFilterArusKas(panel.draf, bawaan)}
-        onTerapkan={panel.terapkan}
-        onAturUlang={() => panel.setDraf({ ...bawaan, kelompok: panel.draf.kelompok })}
-      >
-        {bolehPilihAkun && (
-          <KelompokFilter judul="Akun kas" htmlFor="arus-kas-akun">
-            <PilihDaftar
-              id="arus-kas-akun"
-              nilai={panel.draf.akunKasID}
-              onUbah={(akunKasID) => panel.setDraf({ ...panel.draf, akunKasID })}
-              labelSemua="Semua akun"
-              opsi={(akunKas.data ?? []).map((a) => ({ id: a.id, nama: a.namaAkun }))}
-            />
-          </KelompokFilter>
+        {!diLuarLokasiKerja && (
+          <TombolUnduhLaporan unduh={(format) => laporanApi.unduhArusKas(parameterArusKas(filter, format))} />
         )}
-        <KelompokFilter judul="Periode">
-          <PilihanPeriode
-            idAwalan="arus-kas"
-            hariIni={hariIni}
-            labelDari="Dari"
-            labelSampai="Sampai"
-            batasiUrutan
-            wajib
-            rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai, periodeCepat: panel.draf.periodeCepat }}
-            onUbah={({ dari, sampai, periodeCepat }) =>
-              panel.setDraf({ ...panel.draf, dari: dari ?? panel.draf.dari, sampai: sampai ?? panel.draf.sampai, periodeCepat })
-            }
-          />
-        </KelompokFilter>
-      </PanelFilter>
+      </div>
 
-      {laporan.isError ? (
-        <div role="alert" className="flex flex-col items-center justify-center py-10 gap-3 text-navy/70 text-center">
-          <AlertTriangle className="w-10 h-10 text-rose-500/60" aria-hidden="true" />
-          <p className="font-bold">{pesanError(laporan.error, "Gagal memuat laporan arus kas.")}</p>
-        </div>
-      ) : !tampilan || !ringkasan ? (
-        <div className="flex flex-col gap-4" aria-label="Memuat laporan arus kas">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {[0, 1, 2].map((i) => (
-              <Skeleton key={i} className="h-34 rounded-3xl bg-navy/10" />
-            ))}
-          </div>
-          <Skeleton className="h-64 rounded-3xl bg-navy/5" />
+      {diLuarLokasiKerja ? (
+        <div className="flex min-h-[40vh] flex-col items-center justify-center gap-2 rounded-2xl border border-navy/10 p-6 text-center">
+          <p className="font-bold">Laporan arus kas hanya untuk tingkat toko, di luar lokasi kerja Anda.</p>
+          <p className="text-isi font-medium text-navy/60">Hubungi pemilik toko bila Anda perlu melihat arus kas toko.</p>
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4">
-            <KartuSaldo
-              judul="Saldo awal periode"
-              nilai={formatRupiah(ringkasan.saldoAwalPeriode)}
-              lencana={tanggalPendek(ringkasan.startDate)}
-              catatan="awal hari"
-              kelasLencana="bg-gading/10 text-gading"
-            />
-            <KartuSaldo
-              judul="Arus kas bersih"
-              nilai={rupiahBertanda(ringkasan.arusKasBersih)}
-              lencana={LENCANA_ARAH[arah].label}
-              catatan={LENCANA_ARAH[arah].catatan}
-              kelasLencana={kelasLencanaArah}
-            />
-            <KartuSaldo
-              judul="Saldo akhir periode"
-              nilai={formatRupiah(ringkasan.saldoAkhirPeriode)}
-              lencana={tanggalPendek(ringkasan.endDate)}
-              catatan="akhir hari"
-              kelasLencana="bg-gading/10 text-gading"
-            />
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
-            {tampilan.panel.map((p) => (
-              <Panel key={p.judul} panel={p} />
-            ))}
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-3">
+              <div
+                role="group"
+                aria-label="Kelompokkan per"
+                className="flex bg-cokelat-zaitun/20 rounded-lg p-1 border border-navy/10 shadow-inner gap-0.5"
+              >
+                {(Object.keys(LABEL_KELOMPOK) as KelompokArusKas[]).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={filter.kelompok === k}
+                    onClick={() => setFilter({ ...filter, kelompok: k })}
+                    className={cn(
+                      "h-8 px-3.5 text-isi font-bold rounded-md transition-colors cursor-pointer",
+                      filter.kelompok === k ? "bg-sage text-gading shadow-sm" : "text-navy/70 hover:text-navy",
+                    )}
+                  >
+                    {LABEL_KELOMPOK[k]}
+                  </button>
+                ))}
+              </div>
+              <TombolFilter
+                jumlahAktif={jumlahFilterArusKas(filter, bawaan)}
+                onBuka={panel.buka}
+                terbuka={panel.terbuka}
+              />
+            </div>
+            <PilFilterAktif
+              pil={pilFilterArusKas(filter, bawaan, akunKas.data, hariIni, setFilter)}
+              onAturUlangSemua={() => setFilter({ ...bawaan, kelompok: filter.kelompok })}
+            />
           </div>
-          {!filter.akunKasID && (
-            <p className="-mt-1 text-kecil font-medium text-navy/70">
-              Transfer antar akun tidak dihitung untuk Semua akun, karena hanya memindah uang. Pilih satu akun kas
-              untuk melihatnya.
-            </p>
+          <PanelFilter
+            terbuka={panel.terbuka}
+            onTerbukaBerubah={panel.ubahTerbuka}
+            jumlahAktif={jumlahFilterArusKas(panel.draf, bawaan)}
+            onTerapkan={panel.terapkan}
+            onAturUlang={() => panel.setDraf({ ...bawaan, kelompok: panel.draf.kelompok })}
+          >
+            {bolehPilihAkun && (
+              <KelompokFilter judul="Akun kas" htmlFor="arus-kas-akun">
+                <PilihDaftar
+                  id="arus-kas-akun"
+                  nilai={panel.draf.akunKasID}
+                  onUbah={(akunKasID) => panel.setDraf({ ...panel.draf, akunKasID })}
+                  labelSemua="Semua akun"
+                  opsi={(akunKas.data ?? []).map((a) => ({ id: a.id, nama: a.namaAkun }))}
+                />
+              </KelompokFilter>
+            )}
+            <KelompokFilter judul="Periode">
+              <PilihanPeriode
+                idAwalan="arus-kas"
+                hariIni={hariIni}
+                labelDari="Dari"
+                labelSampai="Sampai"
+                batasiUrutan
+                wajib
+                rentang={{ dari: panel.draf.dari, sampai: panel.draf.sampai, periodeCepat: panel.draf.periodeCepat }}
+                onUbah={({ dari, sampai, periodeCepat }) =>
+                  panel.setDraf({ ...panel.draf, dari: dari ?? panel.draf.dari, sampai: sampai ?? panel.draf.sampai, periodeCepat })
+                }
+              />
+            </KelompokFilter>
+          </PanelFilter>
+
+          {laporan.isError ? (
+            <div role="alert" className="flex flex-col items-center justify-center py-10 gap-3 text-navy/70 text-center">
+              <AlertTriangle className="w-10 h-10 text-rose-500/60" aria-hidden="true" />
+              <p className="font-bold">{pesanError(laporan.error, "Gagal memuat laporan arus kas.")}</p>
+            </div>
+          ) : !tampilan || !ringkasan ? (
+            <div className="flex flex-col gap-4" aria-label="Memuat laporan arus kas">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                {[0, 1, 2].map((i) => (
+                  <Skeleton key={i} className="h-34 rounded-3xl bg-navy/10" />
+                ))}
+              </div>
+              <Skeleton className="h-64 rounded-3xl bg-navy/5" />
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4">
+                <KartuSaldo
+                  judul="Saldo awal periode"
+                  nilai={formatRupiah(ringkasan.saldoAwalPeriode)}
+                  lencana={tanggalPendek(ringkasan.startDate)}
+                  catatan="awal hari"
+                  kelasLencana="bg-gading/10 text-gading"
+                />
+                <KartuSaldo
+                  judul="Arus kas bersih"
+                  nilai={rupiahBertanda(ringkasan.arusKasBersih)}
+                  lencana={LENCANA_ARAH[arah].label}
+                  catatan={LENCANA_ARAH[arah].catatan}
+                  kelasLencana={kelasLencanaArah}
+                />
+                <KartuSaldo
+                  judul="Saldo akhir periode"
+                  nilai={formatRupiah(ringkasan.saldoAkhirPeriode)}
+                  lencana={tanggalPendek(ringkasan.endDate)}
+                  catatan="akhir hari"
+                  kelasLencana="bg-gading/10 text-gading"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
+                {tampilan.panel.map((p) => (
+                  <Panel key={p.judul} panel={p} />
+                ))}
+              </div>
+              {!filter.akunKasID && (
+                <p className="-mt-1 text-kecil font-medium text-navy/70">
+                  Transfer antar akun tidak dihitung untuk Semua akun, karena hanya memindah uang. Pilih satu akun kas
+                  untuk melihatnya.
+                </p>
+              )}
+
+              <section aria-labelledby="arus-kas-periode" className="flex flex-col gap-2">
+                <h3 id="arus-kas-periode" className="text-besar font-bold">
+                  {JUDUL_KELOMPOK[filter.kelompok]}
+                </h3>
+                <ul className="flex flex-col gap-2">
+                  {tampilan.periode.map((b) => (
+                    <li
+                      key={b.kunci}
+                      className="border border-navy/[0.12] rounded-2xl px-4 py-3 flex flex-col gap-1"
+                    >
+                      <div className="flex justify-between gap-3 text-isi font-bold">
+                        <span>{b.label}</span>
+                        <span className={warnaBersih(b.bersih)}>{rupiahBertanda(b.bersih)}</span>
+                      </div>
+                      <div className="flex justify-between gap-3 text-kecil text-navy/75">
+                        <span>Masuk {formatRupiah(b.masuk)}</span>
+                        <span>Keluar {formatRupiah(b.keluar)}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </>
           )}
-
-          <section aria-labelledby="arus-kas-periode" className="flex flex-col gap-2">
-            <h3 id="arus-kas-periode" className="text-besar font-bold">
-              {JUDUL_KELOMPOK[filter.kelompok]}
-            </h3>
-            <ul className="flex flex-col gap-2">
-              {tampilan.periode.map((b) => (
-                <li
-                  key={b.kunci}
-                  className="border border-navy/[0.12] rounded-2xl px-4 py-3 flex flex-col gap-1"
-                >
-                  <div className="flex justify-between gap-3 text-isi font-bold">
-                    <span>{b.label}</span>
-                    <span className={warnaBersih(b.bersih)}>{rupiahBertanda(b.bersih)}</span>
-                  </div>
-                  <div className="flex justify-between gap-3 text-kecil text-navy/75">
-                    <span>Masuk {formatRupiah(b.masuk)}</span>
-                    <span>Keluar {formatRupiah(b.keluar)}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
         </>
       )}
     </div>
