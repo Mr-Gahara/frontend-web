@@ -969,3 +969,17 @@ Kesalahan yang pernah terjadi dan cara menghindarinya:
   membuat commit walau ada temuan, karena status keluar diambil dari
   `tail` dan `;` tidak berhenti (PW47, diperbaiki dengan amend sebelum
   push). Pakai `npm run --silent docs:periksa && git add ... && git commit ...`.
+- **Entri `IZIN_HALAMAN` yang berubah dibuktikan dengan seluruh folder
+  `tests/e2e/akses`, bukan hanya spec yang menyebut rutenya.** PW60
+  memberi `/dashboard/outlet` syarat izin tanpa menjalankan
+  `akses/gerbang-baca-saja`, yang ikut memeriksa setiap rute bersyarat
+  dan menuntut h1; kegagalannya baru terlihat di PW64.
+- **Jangan jalankan `npx prettier --write`.** Repo tidak punya
+  konfigurasi Prettier, sehingga pemformat bawaan menulis ulang seluruh
+  berkas (PW64: 259 baris berubah untuk perubahan belasan baris).
+  Kembalikan berkasnya (`git checkout <berkas>`) dan terapkan ulang
+  perubahannya saja.
+- **Kode keputusan baru dicek unik sebelum dipakai.** PW64 sempat
+  menulis AK1a untuk Arus Kas, padahal AK1a sudah dipakai kartu akun kas;
+  periksa dulu `grep -rn '<kode>' docs features tests`, lalu ambil nomor
+  berikutnya dari awalan modulnya (di sini LR7a).

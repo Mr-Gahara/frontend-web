@@ -41,7 +41,20 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 5 Desember 2026, sesudah PW60)
+### Mulai di sini (keadaan akhir 6 Desember 2026, sesudah PW64)
+
+PW64 selesai (`2d978d9`, `37172fd`): kelompok uji per peran template
+bawaan, `npm run test:e2e:peran`, terpisah dari suite penuh (matriks
+106 rute, tujuan login, sidebar 1280 dan 390 px, lonceng, satu CRUD
+wakil per modul; `inti/pengujian.md`). Run akhir 17 lolos dalam 14,4
+menit, 696 pemeriksaan cocok. Perbaikan sebelum run: sidebar outlet di
+laman gudang yang ditolak, rute jadwal outlet tanpa `read-location`,
+Pindah Dana tanpa `/akunkas` yang pasti 403, Arus Kas bagi staf
+berlokasi kerja (LR7a, `modul/keuangan.md`), dan h1 tersembunyi
+Dashboard outlet. Butir backend baru 201. Vitest 1415 lolos dari 163
+berkas. Berikutnya: PW66 sampai PW71 (skenario khusus per peran per
+kelompok modul), lalu PW62 (suite penuh) dan PW63 (kirim ke produksi)
+atas izin pemilik proyek.
 
 PW60 selesai (`9a45e39`): backend `ridho` maju 5 commit dari `ad0379a`
 ke `ec32023` (AR95 sampai AR99); B397 membuka `/location/current` cukup
@@ -54,9 +67,7 @@ butir backend baru, 199 dan 200 (`referensi/laporan-untuk-backend.md`).
 PW61 memetakan uji per peran template bawaan tanpa menguji
 (`referensi/peta-uji-peran.md`); PW65 menambah `read-pengguna` ke
 template Supervisor agar Jadwal terbuka (TR6a). Vitest 1414 lolos dari
-163 berkas. Berikutnya: PW64
-(menulis dan menjalankan uji itu, lewat dialog keputusan), lalu PW62
-(suite penuh) dan PW63 (kirim ke produksi) atas izin pemilik proyek.
+163 berkas.
 
 PW59 selesai (`d2b85b4`, dokumen saja): dua kalimat basi dari laporan
 sisa dibetulkan, filter lokasi daftar penjualan di `modul/penjualan.md`
@@ -141,21 +152,23 @@ Dikirim ke produksi di PW50.
 30 November 2026; image web `3d06c8f` sejak 3 Desember 2026 (PW55,
 Produksi di VPS, di bawah), memuat sampai PW56.
 Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
-`origin/ridho` dan `origin/main` (PW60). Vitest 1414 lolos dari 163
-berkas (PW65). Ringkasan PW15 sampai PW47 dipindah ke
+`origin/ridho` dan `origin/main` (PW60). Vitest 1415 lolos dari 163
+berkas (PW64); image produksi belum memuat PW60 dan PW64 (PW63).
+Ringkasan PW15 sampai PW47 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW59`, satu paket per sesi lewat
+`PW01` sampai `PW71`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** tidak ada.
-   PW01 sampai PW59 selesai; hasil setiap paket di
-   `referensi/antrean-web.md`.
+1. **Sekarang:** PW66 sampai PW71, skenario khusus per peran per
+   kelompok modul. PW01 sampai PW61, PW64, dan PW65 selesai; hasil
+   setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
-3. **Menunggu izin pemilik proyek:** tidak ada. Suite penuh berikutnya
-   menyusul perubahan kode atau backend berikutnya.
+3. **Menunggu izin pemilik proyek:** PW62 (suite penuh terhadap backend
+   `ec32023`, kini juga membuktikan PW64) lalu PW63 (kirim PW60 dan
+   PW64 ke produksi).
 4. **Menunggu backend:** tidak ada. Langkah pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu

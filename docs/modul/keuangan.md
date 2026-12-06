@@ -467,6 +467,15 @@ Diputuskan pemilik proyek pada 12 November 2026, dari lima desain kanvas
   `apiClient.unduh` karena butuh header Authorization.
 - **LR6a: filter awal bulan berjalan sampai hari ini**, Semua akun, per
   hari.
+- **LR7a: staf berlokasi kerja mendapat keterangan, bukan laporan**
+  (pemilik proyek, 6 Desember 2026, PW64). Backend menolak arus kas bagi
+  pengguna berlokasi kerja tanpa `akses-lintas-outlet` (403 sejak
+  `cab06a2`, kas tidak terikat lokasi). Laman dan menunya tetap, tetapi
+  bagi mereka (aturan yang sama dengan backend, `useRuangLokasiKerja`)
+  laporan tidak diminta, tombol Unduh disembunyikan, dan laman
+  menampilkan "Laporan arus kas hanya untuk tingkat toko, di luar lokasi
+  kerja Anda." Ditemukan uji per peran template Guest; dibuktikan spec
+  `keuangan/arus-kas`.
 
 ### Keputusan bisnis Mesin Kasir
 

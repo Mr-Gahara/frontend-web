@@ -17,15 +17,13 @@ kejadian sesekali yang tidak berulang ada di `arsip/riwayat-pengujian.md`.
 Hanya menyentuh frontend dan data uji; tidak menunggu backend maupun
 keputusan baru.
 
-- **Uji per peran template bawaan** (pemilik proyek, 5 Desember 2026;
-  dipetakan PW61 di `referensi/peta-uji-peran.md`, diuji PW64): e2e hampir seluruhnya
-  berjalan sebagai Owner. Celah Guest yang selalu terpental ke Profil
-  baru ditemukan pemilik proyek saat login manual (diperbaiki PW60).
-  Setiap template perlu dibuktikan: laman yang terbuka dan ditolak, CRUD
-  yang dijanjikan berhasil sampai backend, dan tombol serta menu yang
-  tidak dijanjikan tidak tampil. Dikerjakan sebagai kelompok pengujian
-  terpisah dari suite penuh. PW60 baru membuktikan sebagian Guest dan
-  Kasir (`akses/template-bawaan`).
+- **Skenario khusus per peran** (pemilik proyek, 5 Desember 2026;
+  dipetakan PW61 di `referensi/peta-uji-peran.md`): PW64 membuktikan
+  untuk keenam template matriks seluruh rute, tujuan sesudah login,
+  sidebar 1280 dan 390 px, lonceng, dan satu CRUD wakil per modul
+  (`npm run test:e2e:peran`, `inti/pengujian.md`). Skenario khusus per
+  rute di peta (tombol, kartu, tab, dan alur tiap laman per peran) belum
+  diuji; dikerjakan per kelompok modul di PW66 sampai PW71.
 
 ## Menunggu keputusan pemilik proyek
 

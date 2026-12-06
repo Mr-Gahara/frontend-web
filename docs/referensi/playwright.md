@@ -704,6 +704,19 @@ bersyarat).
   sebelumnya: skrip PW32 berhenti diam-diam sesudah empat dari tujuh
   tautan karena jumlahnya dihitung di halaman login. Cetak jumlah yang
   diklik dan cocokkan dengan jumlah tautan sebelum menyimpulkan.
+- Pemeriksa penolakan rute menerima dua bentuk: heading "Akses ditolak"
+  (izin) dan "Ruang ini di luar lokasi kerja Anda." (ruang di luar
+  lokasi kerja, LK3a). Uji coba pertama kelompok per peran salah
+  melaporkan 26 rute gudang Guest "terbuka" karena hanya mencari yang
+  pertama (PW64); lihat foto laman sebelum menduga masalah waktu.
+- Setiap run Playwright mengosongkan `test-results/`, termasuk rekaman
+  `test-results/peran-hasil`. Salin rekaman ke scratchpad sebelum
+  menjalankan spec lain bila masih dibutuhkan untuk dikemas atau
+  diperiksa.
+- Sisa data uji dari test yang terhenti dapat menggagalkan run
+  berikutnya: opname DRAFT yang tertinggal membuat POST opname di lokasi
+  yang sama dijawab 409 "Sudah ada sesi opname aktif". Batalkan sebagai
+  Owner (`PATCH /stockopname/:id/cancel`) sebelum mengulang.
 
 ## Spec rujukan
 
@@ -1225,3 +1238,8 @@ bersyarat).
   `getByLabel`, `getByRole("group" | "radiogroup", { name })`, dan
   keyboard (Tab, Spasi, Enter) untuk grup radio. Popover diperiksa dengan
   lingkup `[data-slot=popover-content]`, dialog dengan `[role=dialog]`.
+- `tests/peran/uji-peran.ts` dengan `tests/helpers/peran-uji.ts` dan
+  `crud-peran-uji.ts` (PW64): kelompok uji per peran template bawaan,
+  `npm run test:e2e:peran`. Harapan dihitung dari `IZIN_HALAMAN`, bukan
+  ditulis tangan; setiap pemeriksaan dicatat dengan foto ke
+  `test-results/peran-hasil`.

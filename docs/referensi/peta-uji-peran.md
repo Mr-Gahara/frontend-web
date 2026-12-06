@@ -5,8 +5,11 @@ Sifat perubahan: **Jarang**: diperbarui bila template bawaan, `IZIN_HALAMAN`, at
 Lapis referensi: kirim saat mengerjakan atau menjalankan kelompok pengujian per peran (PW61).
 
 Pemetaan PW61, dibuat 5 Desember 2026 terhadap web `fc23726` (template
-Supervisor sesudah PW65) dan backend `ec32023`. Belum diuji: dokumen ini
-hanya mencatat, untuk setiap template bawaan di `lib/roleTemplates.ts`,
+Supervisor sesudah PW65) dan backend `ec32023`. Sejak PW64 (6 Desember
+2026) skenario umum di bawah diuji otomatis oleh kelompok per peran
+(`npm run test:e2e:peran`, `inti/pengujian.md`); skenario khusus per
+rute diuji di PW66 sampai PW71. Dokumen ini mencatat, untuk setiap
+template bawaan di `lib/roleTemplates.ts`,
 rute mana yang diuji terbuka atau ditolak dan skenario apa yang diuji di
 setiap rute. Daftar rute dihitung dari `IZIN_HALAMAN` dan
 `bolehBukaRute` (`lib/auth/permissions.ts`), bukan ditulis tangan.
@@ -423,11 +426,21 @@ Rute ditolak (7): `O/keuangan/mesinKasir`, `O/keuangan/mesinKasir/[id]`, `O/keua
 
 ## Temuan awal yang dibawa
 
+Semua diperbaiki di PW64 (`2d978d9`) sebelum kelompok per peran
+dijalankan:
+
 - Sidebar menampilkan menu gudang di laman tolak `G/...` bagi pengguna
-  tanpa akses gudang (Guest, Staff, Kasir).
-- Rute `O/jadwal`, `O/shift`, `O/pola-roster`, dan `O/rekap-absensi`
-  masih menuntut `read-location`, berbeda dari rute stok outlet sesudah
-  PW60.
+  tanpa akses gudang (Guest, Staff, Kasir); kini sidebar outlet.
+- Rute `O/jadwal`, `O/jadwal/generate`, `O/shift`, `O/pola-roster`,
+  dan `O/rekap-absensi` menuntut `read-location`; kini dilepas.
+- Ditemukan uji coba PW64: Pindah Dana meminta `/akunkas` tanpa
+  `read-akunkas` (403 pada Staff, Kasir, Supervisor); kini tidak diminta.
+- Ditemukan uji coba PW64: Arus Kas ditolak backend bagi staf berlokasi
+  kerja (Guest berlokasi kerja Outlet); kini keterangan LR7a
+  (`modul/keuangan.md`), dan ketidakselarasannya dengan `/akunkas`
+  dilaporkan sebagai butir 201.
+- Dashboard outlet tanpa h1 sejak bersyarat izin di PW60; kini h1
+  tersembunyi "Dashboard Outlet".
 - Diperbaiki PW65 sebelum pengujian: Supervisor tidak memegang
   `read-pengguna`, sehingga jadwal ditolak baginya; sejak PW65
   template Supervisor memegangnya dan jadwal outlet serta gudang terbuka.

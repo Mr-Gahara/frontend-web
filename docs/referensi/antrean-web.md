@@ -110,9 +110,15 @@ tetap `AR`, `B`, dan `P`.
 | PW60 | Langkah sesudah tarik backend `ec32023` (B397): ruang outlet tanpa `read-location`, template sesuai peran, Guest tidak terpental | Keputusan | Selesai | `9a45e39` |
 | PW61 | Peta uji per peran template bawaan: rute dan skenario per rute | Keputusan | Selesai | `57a3f1d` |
 | PW62 | Suite e2e penuh terhadap backend `ec32023` sesudah PW60 | Menunggu izin | Belum | - |
-| PW63 | Kirim PW60 ke produksi | Menunggu izin | Belum | - |
-| PW64 | Kelompok pengujian per peran menurut peta PW61, terpisah dari suite penuh | Keputusan | Belum | - |
+| PW63 | Kirim PW60 dan PW64 ke produksi | Menunggu izin | Belum | - |
+| PW64 | Kelompok pengujian per peran menurut peta PW61, terpisah dari suite penuh | Keputusan | Selesai | `37172fd` |
 | PW65 | Template Supervisor membuka Jadwal (`read-pengguna`, TR6a) | Sekarang | Selesai | `d29e839` |
+| PW66 | Uji per peran: penjualan, pembayaran, dan pelanggan (skenario khusus peta PW61) | Sekarang | Belum | - |
+| PW67 | Uji per peran: keuangan dan laporan | Sekarang | Belum | - |
+| PW68 | Uji per peran: stok outlet (produk, inventaris, opname, pengajuan, pembelian) | Sekarang | Belum | - |
+| PW69 | Uji per peran: ruang gudang | Sekarang | Belum | - |
+| PW70 | Uji per peran: reservasi, promo, dan pengaturan outlet | Sekarang | Belum | - |
+| PW71 | Uji per peran: SDM dan akses (jadwal, shift, absensi, pengguna, posisi), dashboard, profil, dan Ganti pengguna | Sekarang | Belum | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -142,9 +148,10 @@ PW58 atas izin pemilik proyek; selesai. PW59 dari laporan sisa
 sisa 5 Desember 2026 (backend maju ke `ec32023`); selesai. PW61
 (permintaan pemilik proyek 5 Desember 2026) hanya memetakan; selesai.
 PW65 (temuan peta PW61, pemilik proyek 5 Desember 2026) selesai
-sebelum PW64. PW64 menulis dan menjalankan ujinya lewat dialog
-keputusan. PW62 dan
-PW63 atas izin pemilik proyek, sebaiknya PW62 sebelum PW63.
+sebelum PW64. PW64 selesai 6 Desember 2026 lewat dialog keputusan;
+skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
+PW62 dan PW63 atas izin pemilik proyek, sebaiknya PW62 sebelum PW63,
+dan PW62 kini juga membuktikan perbaikan PW64 di suite penuh.
 
 ## Rincian paket
 
@@ -873,27 +880,20 @@ PW65), Manajer 96, General Manajer 99, dari 106 rute.
 
 ### PW64: kelompok pengujian per peran menurut peta PW61
 
-Permintaan pemilik proyek 5 Desember 2026, sesudah celah Guest di PW60:
-e2e sekarang hampir seluruhnya berjalan sebagai Owner, sehingga celah
-izin, alur, dan tampilan per peran tidak tertangkap. Menulis dan
-menjalankan uji menurut `referensi/peta-uji-peran.md`. Untuk setiap
-template bawaan (Guest, Staff, Kasir, Supervisor, Manajer, General
-Manajer), dengan pengguna uji berizin persis template:
-
-- Laman yang terbuka dan yang ditolak, termasuk tujuan sesudah login.
-- CRUD yang dijanjikan template berhasil sampai backend menjawab sukses,
-  dan yang tidak dijanjikan tidak tampil maupun tidak dapat dibuka.
-- Menu, tombol, kartu, dan lonceng tampil sesuai izin, juga di layar HP.
-
-Dijalankan sebagai kelompok pengujian terpisah dari suite penuh (perintah
-sendiri), agar suite penuh yang sekitar satu jam tidak bertambah. Temuan
-backend ditulis ke `referensi/laporan-untuk-backend.md`. Rancangan
-(pembagian per peran atau per modul, perintah, data uji, dan jadwal
-menjalankan) diputuskan lewat dialog di awal paket. Temuan awal yang
-dibawa (`modul/akses.md`, Utang terbuka): sidebar menampilkan menu gudang
-di laman tolak `/dashboard/gudang/...` bagi pengguna tanpa akses gudang,
-dan rute jadwal, shift, pola roster, serta rekap absensi outlet masih
-menuntut `read-location`.
+Selesai 6 Desember 2026 (`2d978d9` perbaikan, `37172fd` kelompok uji).
+Dialog keputusan: cakupan matriks seluruh rute ditambah sidebar,
+lonceng, tujuan login, dan satu CRUD wakil per modul; folder
+`tests/peran` dengan `npm run test:e2e:peran`; enam pengguna uji "E2E
+Peran <Template>" berizin persis template (Guest, Staff, Kasir berlokasi
+kerja Outlet); temuan awal diperbaiki dulu. Diperbaiki: menu gudang di
+laman gudang yang ditolak, `read-location` di rute jadwal outlet,
+`/akunkas` di Pindah Dana tanpa `read-akunkas`, Arus Kas bagi staf
+berlokasi kerja (LR7a), dan h1 tersembunyi Dashboard outlet
+(`gerbang-baca-saja` kembali lolos). Butir backend baru 201. Run akhir:
+17 lolos dalam 14,4 menit, 696 pemeriksaan cocok
+(`inti/pengujian.md`); hasil, foto, dan tata cara uji manual dikemas
+untuk pemilik proyek di luar repo. Skenario khusus per rute: PW66
+sampai PW71.
 
 ### PW65: template Supervisor membuka Jadwal
 
@@ -904,15 +904,37 @@ kalender. Template ditambah `read-pengguna` saja (`modul/akses.md`
 TR6a); jadwal outlet dan gudang terbuka, laman Pengguna tetap ditolak.
 Spec `akses/template-role` membuktikannya.
 
+### PW66 sampai PW71: skenario khusus per peran per kelompok modul
+
+Dipecah dari PW64 atas pilihan pemilik proyek (6 Desember 2026, cakupan
+"Matriks + CRUD wakil"). PW64 menguji matriks seluruh rute, sidebar,
+lonceng, tujuan sesudah login, dan satu CRUD wakil per modul; skenario
+khusus per rute di `referensi/peta-uji-peran.md` yang belum tercakup
+dikerjakan per kelompok modul, sebagai test tambahan di kelompok
+`tests/peran` (spec per peran yang sudah ada, atau berkas baru per
+kelompok bila lebih jelas), dengan data `E2E Peran` yang dibersihkan
+Owner. Setiap paket menjalankan kelompok per peran (`npm run
+test:e2e:peran`) sesudah test baru lolos per berkas. Pembagian:
+
+- PW66: `O/penjualan`, pembayaran, dan `O/pelanggan`.
+- PW67: `O/pengeluaran`, `O/keuangan/...`, dan laporan.
+- PW68: produk, kategori, inventaris, jurnal stok, opname, pengajuan,
+  penerimaan, dan pembelian stok outlet.
+- PW69: seluruh rute `G/...` selain jadwal dan shift gudang.
+- PW70: `O/reservasi/...`, `O/promo`, dan `O/pengaturan/...`.
+- PW71: jadwal, shift, pola roster, absensi, pengguna, posisi dan akses,
+  Dashboard outlet, Profil, dan Ganti pengguna.
+
 ### PW62: suite e2e penuh sesudah PW60
 
 Atas izin pemilik proyek. Suite penuh utuh terhadap backend `ec32023`
 dan web sesudah PW60.
 
-### PW63: kirim PW60 ke produksi
+### PW63: kirim PW60 dan PW64 ke produksi
 
 Atas izin pemilik proyek. Backend produksi sudah `3a307c5` (B397, AR97),
-sehingga PW60 dapat dikirim tanpa menunggu backend.
+sehingga PW60 dapat dikirim tanpa menunggu backend. Perbaikan kode PW64
+(`2d978d9`) ikut terkirim.
 
 ## Perubahan backend tanpa pekerjaan web
 

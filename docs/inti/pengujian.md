@@ -45,6 +45,25 @@ sama, dan suite penuh utuh 2 Desember 2026 malam (PW46) pada
 5 Desember 2026; yang tersisa di atas hanya suite penuh terbaru, yang
 juga run utuh terakhir.
 
+**Kelompok uji per peran 6 Desember 2026** (PW64, web `2d978d9`
+ditambah kelompok ujinya di `37172fd`, backend `ridho` lokal
+`ec32023`, dengan charger tersambung dan `systemd-inhibit`): 17 lolos
+dalam 14,4 menit, 696 pemeriksaan semua cocok dengan harapan. Kelompok
+ini terpisah dari suite penuh dan tidak masuk hitungan baseline di atas:
+
+```bash
+npm run test:e2e:peran -- --reporter=line,json
+```
+
+Isinya, untuk enam template bawaan (`tests/peran/<template>.spec.ts`):
+matriks 106 rute `IZIN_HALAMAN`, tujuan sesudah login, sidebar di 1280
+dan 390 px, lonceng, dan satu CRUD wakil per modul yang dijanjikan
+template. Dijalankan bila template bawaan, `IZIN_HALAMAN`, atau aturan
+tombol berubah, dan sebelum kirim ke produksi; spec per peran boleh
+dijalankan sendiri saat menulis. Rekaman dan foto setiap pemeriksaan
+ditulis ke `test-results/peran-hasil` (atau `PERAN_HASIL`). Pengguna
+uji "E2E Peran <Template>" ber-PIN 864301 sampai 864306.
+
 ## Kredensial uji
 
 - Akun: `toko@gmail.com` / `Toko1234`

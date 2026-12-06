@@ -151,9 +151,40 @@ Modul diskon (Nizar).
   `[[create-diskon, update-diskon]]` (`lib/auth/permissions.ts`);
   `useDaftarDiskon` di Buat Penjualan tidak berubah.
 
+### Butir 201 (laporan 6 Desember 2026): arus kas ditolak bagi staf berlokasi kerja, saldo akun kas tidak
+
+Modul laporan dan akun kas (Ridho).
+
+- **Bukti:** backend `ec32023` `services/laporan/laporanService.js`
+  baris 417 sampai 419: `getArusKas` menolak 403 "Laporan arus kas hanya
+  untuk tingkat toko, di luar lokasi kerja Anda." bila
+  `lokasiKerja(pengguna) !== null` (komentar: "Kas tidak terikat lokasi:
+  staf berlokasi kerja tidak melihat kas toko"; sejak `cab06a2`).
+  Sebaliknya `controllers/akunKasController.js` `getAll` (baris 54
+  sampai 69) menjawab seluruh akun kas tenant beserta saldonya hanya
+  dengan `read-akunkas`, tanpa memeriksa lokasi kerja. Uji per peran
+  PW64: pengguna uji template Guest (memegang `read-laporan` dan
+  `read-akunkas`, berlokasi kerja Outlet) ditolak di Arus Kas, tetapi
+  kartu "Saldo Kas Total" di laman keuangan yang sama menampilkan saldo
+  seluruh kas toko.
+- **Kenapa penting:** alasan penolakan arus kas (kas tingkat toko tidak
+  untuk staf berlokasi kerja) tidak berlaku sama di endpoint lain yang
+  membuka data kas yang sama, sehingga batasnya tidak melindungi apa
+  pun dan web tidak dapat mengikuti satu aturan.
+- **Saran (perlu keputusan backend):** pilih satu aturan untuk data kas
+  bagi staf berlokasi kerja: bila kas toko memang tertutup bagi mereka,
+  `GET /akunkas` (dan mutasi kas) ikut menolak atau menyaring; bila
+  terbuka, penolakan di `getArusKas` dilepas. Template bawaan Guest
+  memegang `read-akunkas` dan `read-laporan` sejak PW60.
+- **Penanganan sementara di frontend:** Arus Kas memberi keterangan
+  tanpa meminta laporan bagi staf berlokasi kerja (LR7a,
+  `modul/keuangan.md`); kartu Saldo Kas Total dan laman akun kas tidak
+  diubah, mengikuti jawaban backend.
+
 ## Prioritas seluruh laporan terbuka
 
 | Prioritas | Butir | Modul | Isi |
 |---|---|---|---|
 | 1 | 199 | Inventaris dan bahan baku (Ridho) | Pelaku perubahan stok minimum dan data induk bahan baku tidak tercatat |
 | 2 | 200 | Diskon (Nizar) | Tidak ada izin baca diskon; perlu keputusan backend |
+| 3 | 201 | Laporan dan akun kas (Ridho) | Arus kas ditolak bagi staf berlokasi kerja, saldo akun kas tidak; perlu satu aturan |

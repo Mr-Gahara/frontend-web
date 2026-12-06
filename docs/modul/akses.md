@@ -403,17 +403,9 @@ Tidak ada utang terbuka per 26 November 2026. Syarat 44 entri baru
 `IZIN_HALAMAN` dibuktikan lewat trace nyata `akses/syarat-rute` dan
 dilunasi 25 November 2026 (`arsip/riwayat-pengujian.md`).
 
-Dari PW60 (5 Desember 2026), dibawa ke PW64 (dipetakan di PW61,
-`referensi/peta-uji-peran.md`):
-
-- Sidebar mengikuti ruang path: pengguna tanpa akses ruang gudang yang
-  membuka rute `/dashboard/gudang/...` yang ditolak melihat menu gudang
-  (Dashboard WMS, dan Stock Opname bila memegang `read-stock-opname`) di
-  samping pesan Akses ditolak. Terlihat pada peran uji template Kasir
-  (spec `akses/template-role`).
-- Rute jadwal, shift, pola roster, dan rekap absensi outlet masih
-  menuntut `read-location`, padahal sejak B397 lokasinya terbaca tanpa
-  izin itu (keputusan rancangan butir 29).
-- Uji per peran template bawaan: e2e sekarang hampir seluruhnya berjalan
-  sebagai Owner, sehingga celah seperti Guest yang terpental ke Profil
-  baru ditemukan pemilik proyek secara manual.
+Temuan PW60 yang dibawa ke PW64 dilunasi 6 Desember 2026 (`2d978d9`):
+menu gudang hanya tampil bila ruang gudang boleh dibuka, dan rute jadwal,
+Generate, shift, pola roster, serta rekap absensi outlet melepas
+`read-location`. Uji per peran template bawaan kini menjadi kelompok
+pengujian sendiri (`npm run test:e2e:peran`, `inti/pengujian.md`);
+skenario khusus per rute yang belum diuji dipecah ke PW66 sampai PW71.
