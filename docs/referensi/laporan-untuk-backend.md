@@ -184,6 +184,47 @@ Modul laporan dan akun kas (Ridho).
   `modul/keuangan.md`); kartu Saldo Kas Total dan laman akun kas tidak
   diubah, mengikuti jawaban backend.
 
+### Butir 202 (laporan 6 Desember 2026): container produksi tanpa batas memori
+
+Deploy produksi (Ridho).
+
+- **Bukti:** backend `ec32023` `docker-compose.prod.yml`: kelima service
+  yang berjalan terus (`mongo` baris 31, `redis` baris 81, `backend`
+  baris 105, `frontend` baris 159, `caddy` baris 179) tidak punya
+  `mem_limit` maupun `deploy.resources`; berkas itu tidak memuat
+  keduanya sama sekali. Yang membatasi hanya isi proses: MongoDB lewat
+  `--wiredTigerCacheSizeGB 1`, Redis lewat `--maxmemory 256mb`. Backend
+  dan frontend (Node) tanpa batas. Sebaliknya `perf/compose.perf.yml`
+  memasang batas per container (frontend 512 MB, backend 1 GB, MongoDB
+  1,5 GB, Redis 384 MB, Caddy 256 MB pada 2c4g;
+  `docs/pengembangan/performa.md`). Belum ada catatan di dokumentasi
+  backend maupun web bahwa produksi berjalan tanpa batas itu.
+- **Kenapa penting:** backend, frontend web, MongoDB, dan Redis berbagi
+  satu VPS 8 GB. Pemakaian normal jauh di bawahnya (AR60, `ramai-ramai`:
+  total 1467 MiB, frontend 87 MiB, backend 244 MiB), tetapi bila satu
+  proses Node bocor memori, ia mengambil RAM sampai OOM killer kernel
+  memilih korban, yang dapat jatuh pada MongoDB karena pemakaiannya
+  terbesar. Dengan batas per container, hanya container yang bocor yang
+  mati, lalu `restart: unless-stopped` (sudah ada di kelima service)
+  menyalakannya kembali tanpa menyentuh data. Pemicunya teramati di
+  laptop saat PW67: dev server Next (`next dev`, bukan server produksi)
+  tumbuh sampai 8,8 GB dalam beberapa jam lalu dibunuh OOM killer. Server
+  produksi tidak mengompilasi sehingga tidak tumbuh dengan cara itu,
+  tetapi kejadian itu menunjukkan akibatnya bila satu proses tak
+  terbatas.
+- **Saran:** pasang `mem_limit` per service di `docker-compose.prod.yml`
+  dengan ruang di atas pemakaian terukur, misalnya frontend 512 MB,
+  backend 1 GB, MongoDB 2 GB (cache 1 GB ditambah overhead), Redis
+  384 MB, dan Caddy 256 MB, mengikuti angka `perf/compose.perf.yml` yang
+  sudah diuji; total sekitar 4,2 GB dari 8 GB, menyisakan ruang untuk
+  sistem dan backup harian. Untuk Node, pertimbangkan juga
+  `NODE_OPTIONS=--max-old-space-size` sedikit di bawah batas container
+  agar proses gagal dengan jejak heap, bukan dibunuh tanpa pesan.
+  Ukur ulang dengan `docker stats` di VPS sesudah dipasang.
+- **Penanganan sementara di frontend:** tidak ada; image web dibangun
+  di laptop dan berjalan sebagai `node server.js` standalone (sekitar
+  112 sampai 165 MB, `inti/status.md` Produksi di VPS).
+
 ## Prioritas seluruh laporan terbuka
 
 | Prioritas | Butir | Modul | Isi |
@@ -191,3 +232,4 @@ Modul laporan dan akun kas (Ridho).
 | 1 | 199 | Inventaris dan bahan baku (Ridho) | Pelaku perubahan stok minimum dan data induk bahan baku tidak tercatat |
 | 2 | 200 | Diskon (Nizar) | Tidak ada izin baca diskon; perlu keputusan backend |
 | 3 | 201 | Laporan dan akun kas (Ridho) | Arus kas ditolak bagi staf berlokasi kerja, saldo akun kas tidak; perlu satu aturan |
+| 4 | 202 | Deploy produksi (Ridho) | Container produksi tanpa batas memori; satu proses bocor dapat menjatuhkan MongoDB |

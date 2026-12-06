@@ -41,7 +41,23 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 6 Desember 2026, sesudah PW66)
+### Mulai di sini (keadaan akhir 6 Desember 2026, sesudah PW67)
+
+PW67 selesai (`2064666`), lewat dialog keputusan: uji per peran
+keuangan, laporan, pajak, metode pembayaran, kategori beban, Mesin
+Kasir, dan Laporan Tutup Kasir (`tests/peran/keuangan.spec.ts`,
+`referensi/peta-uji-peran.md` Skenario PW67). Ditemukan: izin sesi kasir
+tidak dipegang template mana pun; kini Kasir memegang
+`buka-tutup-kasir` (wajib membuka kasir di aplikasi), Supervisor ke atas
+`read-sesi-kasir`, Manajer dan General Manajer juga
+`kelola-perangkat-kasir` (TR8a, `modul/akses.md`). Tautan Kembali ke
+Daftar Akun Kas di Pindah Dana tidak lagi tampil bagi yang tidak dapat
+membukanya. Butir backend baru 202 (container produksi tanpa batas
+memori). Kelompok per peran utuh 36 lolos dalam 32,4 menit, 2068
+pemeriksaan cocok. Vitest 1490 lolos dari 169 berkas. Berikutnya: PW68
+sampai PW71 dan PW74 sampai PW77; PW63 atas izin pemilik proyek, dan
+PW73, PW66, serta PW67 belum termasuk di dalamnya (suite penuh PW62
+belum memuatnya; diputuskan saat PW63).
 
 PW66 selesai (`53219f4`), lewat dialog keputusan: uji per peran
 penjualan, pembayaran, pelanggan, dan membership
@@ -193,9 +209,9 @@ Dikirim ke produksi di PW50.
 30 November 2026; image web `3d06c8f` sejak 3 Desember 2026 (PW55,
 Produksi di VPS, di bawah), memuat sampai PW56.
 Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
-`origin/ridho` dan `origin/main` (PW60). Vitest 1481 lolos dari 168
-berkas (PW66); image produksi belum memuat PW60, PW64, PW72, PW73, dan
-PW66 (PW63).
+`origin/ridho` dan `origin/main` (PW60). Vitest 1490 lolos dari 169
+berkas (PW67); image produksi belum memuat PW60, PW64, PW72, PW73, PW66,
+dan PW67 (PW63).
 Ringkasan PW15 sampai PW47 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
@@ -204,8 +220,8 @@ Ringkasan PW15 sampai PW47 dipindah ke
 `PW01` sampai `PW77`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** uji per peran menyeluruh PW67 sampai PW71 dan PW74
-   sampai PW77. PW01 sampai PW62, PW64 sampai PW66, PW72, dan PW73
+1. **Sekarang:** uji per peran menyeluruh PW68 sampai PW71 dan PW74
+   sampai PW77. PW01 sampai PW62, PW64 sampai PW67, PW72, dan PW73
    selesai; hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.

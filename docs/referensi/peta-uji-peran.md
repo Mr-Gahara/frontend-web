@@ -43,16 +43,16 @@ berisi pemberitahuan yang tindakannya boleh dibuka, dan Ganti pengguna.
 |---|---|---|---|---|---|
 | Guest | 5 | 6 | 5 | 101 | lihat catatan |
 | Staff | 10 | 15 | 22 | 84 | 36 |
-| Kasir | 20 | 40 | 35 | 71 | lihat catatan |
-| Supervisor | 40 | 50 | 56 | 50 | lihat catatan |
-| Manajer | 60 | 124 | 97 | 9 | lihat catatan |
-| General Manajer | 80 | 141 | 100 | 6 | lihat catatan |
+| Kasir | 20 | 41 | 35 | 71 | lihat catatan |
+| Supervisor | 40 | 51 | 60 | 46 | lihat catatan |
+| Manajer | 60 | 126 | 101 | 5 | lihat catatan |
+| General Manajer | 80 | 143 | 104 | 2 | lihat catatan |
 
 Jumlah rute 106: entri `IZIN_HALAMAN` ditambah `/dashboard`.
 
-Angka di atas sesudah GR11a dan GR12a (PW72, 6 Desember 2026,
-`modul/akses.md`); tabel per peran di bawah masih isi PW61, dengan
-perubahan berikut yang berlaku di atasnya:
+Angka di atas sesudah GR11a dan GR12a (PW72, 6 Desember 2026) dan TR8a
+(PW67, 6 Desember 2026), `modul/akses.md`; tabel per peran di bawah
+masih isi PW61, dengan perubahan berikut yang berlaku di atasnya:
 
 - Guest: hanya `D`, `D/profil`, `O/penjualan`, `O/penjualan/[id]`, dan
   `O/keuangan/ringkasanLabaRugi` yang terbuka; rute lain di tabel Guest,
@@ -71,6 +71,16 @@ perubahan berikut yang berlaku di atasnya:
 - Skenario khusus keenam rute PW66 (penjualan, pelanggan, membership)
   berlaku menurut bagian Skenario PW66 di bawah, yang mengoreksi baris
   tabel per peran untuk rute itu; reservasi dipetakan saat PW70.
+- TR8a (PW67): Kasir memegang `buka-tutup-kasir` (wajib membuka kasir
+  di aplikasi; rute Mesin Kasir dan Laporan Tutup Kasir tetap ditolak
+  baginya). Supervisor memegang `read-sesi-kasir`, Manajer dan General
+  Manajer `read-sesi-kasir` dan `kelola-perangkat-kasir`: keempat rute
+  `O/keuangan/mesinKasir`, `O/keuangan/mesinKasir/[id]`,
+  `O/keuangan/laporanTutupKasir`, dan `O/keuangan/laporanTutupKasir/[id]`
+  terbuka bagi ketiganya, sehingga baris "Rute ditolak" Manajer dan
+  General Manajer di bawah tidak lagi memuatnya.
+- Skenario khusus kedua puluh rute PW67 berlaku menurut bagian Skenario
+  PW67 di bawah, yang mengoreksi baris tabel per peran untuk rute itu.
 
 ## Guest
 
@@ -496,6 +506,64 @@ Koreksi atas peta PW61 untuk rute ini:
 - Kasir tidak dapat menyelesaikan penjualan web sebelum TR7a: web selalu
   membuat Draft (FS1a), dan finalisasi menuntut `update-penjualan`.
 
+## Skenario PW67: keuangan, laporan, pajak, metode pembayaran, dan sesi kasir
+
+Diuji `tests/peran/keuangan.spec.ts` (PW67, 6 Desember 2026), satu test
+per template, di 1280 dan 390 px untuk tombol, tautan, kartu, dan menu
+titik tiga. Owner menyiapkan kategori beban fixture, akun sumber
+bersaldo, produk pajak uji, dan bagi pemegang `read-sesi-kasir` mesin
+kasir uji "E2E Peran PW67 Mesin" dengan kasir buka (dibuka lewat API
+aplikasi); setiap aksi dikerjakan peran uji lewat UI sampai backend
+menjawab sukses dan datanya berubah. Data uji berawalan "E2E Peran
+PW67" dibersihkan Owner sesudahnya: kategori dan pajak dihapus, relasi
+pajak produk dilepas, beban aktif di-void, akun kas dikosongkan lalu
+dinonaktifkan, metode dinonaktifkan (akun kas dan metode tidak dapat
+dihapus), dan mesin kasir uji dilepas. Harapan dihitung dari
+`features/<modul>/izin.ts` dan `bolehBukaRute`.
+
+| Rute | Skenario | Guest | Staff | Kasir | Supervisor | Manajer | GM |
+|---|---|---|---|---|---|---|---|
+| Layout Keuangan | Kartu Omzet, Pengeluaran, dan Laba Bersih bagi `read-laporan`, Saldo Kas Total bagi `read-akunkas`; kartu tanpa izin tidak tampil (SR1a) | ya | ya | ya | ya | ya | ya |
+| `O/pengaturan/kategoriBeban` | Tambah Kategori dan menu baris (Ganti nama, Hapus) sesuai `aksiKategoriBeban`; tambah, ganti nama, dan hapus sampai tersimpan | - | - | - | - | ya | ya |
+| `O/pengeluaran` | Daftar berhalaman, tautan Catat Beban, menu baris (Lihat rincian, Ubah, Batalkan) sesuai `aksiBeban` | - | - | - | - | ya | ya |
+| `O/pengeluaran/catatBeban` | Catat beban Rp1 sampai saldo akun berkurang; void dari menu baris mengembalikan saldo | - | - | - | - | ya | ya |
+| `O/keuangan/akunkas` | Tautan Pindah Dana, Tambah Akun, dan Ubah akun sesuai izin | - | - | - | - | ya | ya |
+| `O/keuangan/akunkas/buatAkunKas` | Buat akun aktif bersaldo 0 | - | - | - | - | ya | ya |
+| `O/keuangan/akunkas/[id]/ubah` | Ubah nama, lalu nonaktifkan akun bersaldo 0 | - | - | - | - | ya | ya |
+| `O/keuangan/akunkas/pindahDana` | Keterangan "Tidak ada izin Pindah Dana" tanpa izin transfer; tautan Kembali ke Daftar Akun Kas hanya bila Akun Kas terbuka | - | ya | ya | ya | ya | ya |
+| `O/keuangan/akunkas/pindahDana` | Pindah Rp1 ke akun baru sampai kedua saldo berubah, riwayat tampil, menu Batalkan transfer, batal mengembalikan saldo | - | - | - | - | ya | ya |
+| `O/keuangan/mutasiArusKas` | Mutasi berhalaman; Unduh CSV per bulan | - | - | - | - | ya | ya |
+| `O/keuangan/ringkasanLabaRugi` | Laba rugi periode berjalan; Unduh laporan CSV | ya | - | - | ya | ya | ya |
+| `O/keuangan/arusKas` | Arus kas; pilihan Akun kas di panel filter hanya bagi `read-akunkas`; Unduh laporan CSV | - | - | - | ya | ya | ya |
+| `O/keuangan/pembayaranMetode` | Pembayaran per metode; Unduh laporan CSV | - | - | - | ya | ya | ya |
+| `O/keuangan/belanjaStok` | Ringkasan; menu Catat pembelian (Ke outlet, Ke gudang); Unduh CSV per bulan; Ke outlet membuka form Catat Pembelian | - | - | - | - | ya | ya |
+| `O/pengaturan/pajak` | Tambah Pajak, menu baris (Edit, Hapus), dan Assign pajak produk sesuai `aksiPajak` | - | - | ya | ya | ya | ya |
+| `O/pengaturan/pajak` | Tambah, edit, pasang ke produk uji, lepas, dan hapus pajak sampai tersimpan | - | - | - | - | ya | ya |
+| `O/pengaturan/metodePembayaran` | Tautan tambah metode dan menu baris (Edit, Nonaktifkan) sesuai `aksiMetodePembayaran` | - | ya | ya | ya | ya | ya |
+| `O/pengaturan/metodePembayaran/buatMetodePembayaran`, `[id]` | Buat metode dengan akun tujuan, ubah nama dan pindah akun tujuan, nonaktifkan dari daftar | - | - | - | - | ya | ya |
+| `O/keuangan/mesinKasir` | Kartu kasir buka; Tutup kasir dari web, Tambah mesin kasir, dan menu (Ubah nama dan laci, Berhenti jadi mesin kasir) sesuai `bolehKelolaMesinKasir` | - | - | - | ya | ya | ya |
+| `O/keuangan/mesinKasir/[id]` | Lihat laporan tutup kasir; Tutup kasir dari web hanya bagi pengelola | - | - | - | ya | ya | ya |
+| `O/keuangan/mesinKasir` | Ubah nama selama kasir buka, Tutup kasir dari web, Berhenti jadi mesin kasir, lalu tambah kembali | - | - | - | - | ya | ya |
+| `O/keuangan/laporanTutupKasir`, `[id]` | Daftar periode; struk periode yang ditutup sesi uji, Cetak struk, Unduh Excel | - | - | - | ya | ya | ya |
+| Aplikasi (TR8a) | Penjualan sebelum kasir dibuka ditolak `KASIR_BELUM_DIBUKA`; buka kasir 201; penjualan membawa `sesiKasirID`; tutup kasir 200 | - | - | ya | - | - | - |
+
+Koreksi atas peta PW61 untuk rute ini:
+
+- "Kartu saldo menampilkan - tanpa read-akunkas" di Ringkasan Laba/Rugi:
+  kartu Saldo Kas Total tidak tampil tanpa `read-akunkas` (SR1a), bukan
+  bertanda "-".
+- Mesin Kasir dan Laporan Tutup Kasir ditolak bagi setiap template pada
+  peta PW61; sejak TR8a terbuka bagi Supervisor (baca), Manajer, dan
+  General Manajer (kelola).
+- Pindah Dana bagi Staff, Kasir, dan Supervisor menampilkan tautan
+  Kembali ke Daftar Akun Kas yang berujung Akses ditolak; diperbaiki
+  (DN1a, `modul/keuangan.md`).
+- "Catat pembelian dari Belanja Stok" hanya diuji sampai form Catat
+  Pembelian outlet terbuka; alur catatnya diuji PW74 (outlet) dan PW69
+  (gudang).
+- Pengguna uji kelompok per peran hanya berakses web; bukti aplikasi
+  Kasir membuka akses aplikasi sementara lalu mengembalikannya.
+
 ## Tombol aksi per rute
 
 Pemindai PW73 (6 Desember 2026, `f239e70`), dalam kelompok per peran:
@@ -522,8 +590,11 @@ pemilik proyek lewat dialog PW73:
   Aturan yang tidak pernah terlihat karena data dicatat, lalu diuji di
   paket modulnya: menu mesin kasir (Ubah nama dan laci, Berhenti jadi
   mesin kasir) dan Tutup kasir dari web di daftar maupun rincian sesi
-  (data uji tanpa mesin kasir dan sesi buka, PW67), serta Non-Aktifkan
-  shift outlet (baris pertama shift outlet nonaktif, PW71).
+  (data uji tanpa mesin kasir dan sesi buka; diamati PW67, Skenario
+  PW67), serta Non-Aktifkan shift outlet (baris pertama shift outlet
+  nonaktif, PW71). Run utuh PW67 juga mencatat Buat Surat Jalan di
+  `G/pengajuanStok/[id]` tidak teramati (bergantung status pengajuan
+  yang dibuka pemindai; diuji PW69).
 
 Pelanggaran yang ditemukan terhadap kode `f225ec3` dan diperbaiki di
 `f239e70` (`modul/akses.md`): Tambah, Edit, dan Hapus Produk dan Kategori

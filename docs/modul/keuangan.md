@@ -108,7 +108,10 @@ Pelanggan dan diskon:
 
 - **DN1a: form Pindah Dana di halaman tersendiri**,
   `/dashboard/outlet/keuangan/akunkas/pindahDana`, sejalan dengan halaman
-  buat dan ubah akun kas.
+  buat dan ubah akun kas. Tautan "Kembali ke Daftar Akun Kas" hanya
+  tampil bila Daftar Akun Kas dapat dibuka (PW67): Staff, Kasir, dan
+  Supervisor membuka Pindah Dana tanpa `read-akunkas`, dan tautannya
+  dulu berujung Akses ditolak.
 - **DN2a: riwayat transfer di halaman yang sama**, berpaginasi server,
   dengan filter akun dan status, serta Batalkan per baris lewat dialog
   beralasan opsional.
@@ -379,12 +382,14 @@ Diputuskan pemilik proyek pada 7 November 2026, saat penyambungan
   `/mesinKasir/[id]`. Panel mesin kasir dan tombol tutup tampil tambahan
   bagi pemegang izin kelola; pemegang `kelola-perangkat-kasir` saja tidak
   melihat tab Mesin Kasir.
-- **MK11a: kelola butuh ketiga izin**: panel mesin kasir dan tombol
-  tutup tampil hanya bila memegang `kelola-perangkat-kasir`,
-  `read-pengguna`, dan `read-akunkas` sekaligus (`bolehKelolaMesinKasir`
-  di `features/sesi-kasir/izin.ts`), karena form membaca perangkat
-  karyawan dan laci. Tanpa salah satunya halaman tampil seperti tanpa
-  izin kelola.
+- **MK11a: kelola butuh izin baca pendukungnya**: panel mesin kasir dan
+  tombol tutup tampil hanya bila memegang `kelola-perangkat-kasir` dan
+  `read-akunkas` sekaligus (`bolehKelolaMesinKasir` di
+  `features/sesi-kasir/izin.ts`), karena form membaca laci. Syarat
+  `read-pengguna` semula dicabut MK3b (`e1ea235`). Tanpa salah satunya
+  halaman tampil seperti tanpa izin kelola. Template Manajer dan General
+  Manajer memenuhinya sejak TR8a (`modul/akses.md`); Supervisor hanya
+  membaca.
 - **MK12a: data uji spec alur nyata**: sesi dibuka lewat login app
   sebagai Ridho di perangkat trusted miliknya `OWNER-DEVICE-UUID-001`
   (login app tidak memutar `tokenVersion` web), dengan satu akun Kas

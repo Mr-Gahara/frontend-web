@@ -58,7 +58,11 @@ di antaranya tombol aksi. Diulang sesudah PW66 (web `53219f4` tanpa
 pemeriksaan panel filter, backend sama): 30 lolos dalam 34,3 menit,
 tanpa gagal maupun flaky, 1810 pemeriksaan cocok, 281 di antaranya
 PW66; spec PW66 sesudah panel filter ditambah 6 lolos dalam 4,2 menit,
-287 pemeriksaan cocok. Kelompok ini terpisah dari suite penuh dan tidak
+287 pemeriksaan cocok. Diulang sesudah PW67 (web `2064666`, backend
+sama, dev server dinyalakan ulang): 36 lolos dalam 32,4 menit, tanpa
+gagal maupun flaky, 2068 pemeriksaan cocok, 228 di antaranya PW67; rute
+terbuka Guest 5, Staff 22, Kasir 35, Supervisor 60, Manajer 101, General
+Manajer 104 (TR8a). Kelompok ini terpisah dari suite penuh dan tidak
 masuk hitungan baseline di atas:
 
 ```bash
@@ -71,7 +75,8 @@ dan 390 px, lonceng, satu CRUD wakil per modul yang dijanjikan
 template, dan tombol aksi di setiap laman terbuka (PW73), ditambah
 pemindai tombol aksi sebagai Owner (`tests/peran/owner.spec.ts`), yang
 menjaga peta tombol tetap lengkap, dan skenario khusus per paket modul
-(`tests/peran/penjualan.spec.ts`, PW66). Dijalankan bila template bawaan,
+(`tests/peran/penjualan.spec.ts`, PW66; `tests/peran/keuangan.spec.ts`,
+PW67). Dijalankan bila template bawaan,
 `IZIN_HALAMAN`, atau aturan tombol berubah, dan sebelum kirim ke
 produksi; spec per peran boleh dijalankan sendiri saat menulis.
 Rekaman dan foto setiap pemeriksaan ditulis ke

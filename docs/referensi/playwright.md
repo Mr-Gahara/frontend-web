@@ -732,6 +732,32 @@ bersyarat).
   `bukaDaftar` di `tests/helpers/penjualan-peran-uji.ts`).
 - Nama pelanggan bawaan ("Customer") juga muncul di baris pelanggan lain;
   baris bawaan disaring lewat lencana "Bawaan", bukan nama saja (PW66).
+- Pemeriksaan hasil yang dijanjikan template harus dijalankan menurut
+  template, bukan menurut izin yang dipegangnya: bukti TR8a (Kasir wajib
+  membuka kasir) yang semula dijaga `izin.includes("buka-tutup-kasir")`
+  terlewati diam-diam dengan template lama, bukan merah. Diikat ke
+  `peran.id === "kasir"`, test gagal dengan penjualan 201 tanpa sesi dan
+  buka kasir 403 (PW67, `tests/helpers/keuangan-peran-uji.ts`).
+- Pengguna uji kelompok per peran dibuat dengan `aksesType` web saja;
+  login aplikasinya dijawab 403 "Akses tidak diizinkan untuk platform
+  ini" (`penggunaDeviceService.js`). Bukti aplikasi membuka akses
+  aplikasi lewat Owner sementara dan mengembalikannya di `finally`
+  (PW67).
+- Dialog Nonaktifkan Akun di ubah akun kas ber-role `dialog`, bukan
+  `alertdialog` seperti konfirmasi hapus pajak dan kategori; periksa
+  role dialog konfirmasi per laman sebelum menyaring (PW67).
+- Setiap `npx playwright test` mengosongkan `test-results/`, termasuk
+  rekaman `test-results/peran-hasil` run sebelumnya. Sebelum mengulang
+  satu test sesudah kelompok per peran utuh, salin rekamannya dulu, atau
+  jalankan kelompok utuh dengan `PERAN_HASIL` di luar `test-results`
+  (PW67: rekaman run pertama hilang saat test gagal diulang).
+- `ChunkLoadError` Turbopack dev di browser (server menjawab 200) membuat
+  laman jatuh ke layar galat 500; ini flake server dev, bukan bug laman.
+  Ulang test itu per berkas sebelum menelusuri kodenya (PW67, `roles`
+  di pemindai tombol aksi Manajer). Pada PW67 itu tanda awal dev server
+  yang membengkak: sesudah berjam-jam berjalan `next-server` dibunuh OOM
+  killer kernel (8,8 GB) di tengah run berikutnya. Nyalakan ulang dev
+  server sebelum kelompok per peran utuh bila sudah lama berjalan.
 
 ## Spec rujukan
 

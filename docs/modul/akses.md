@@ -287,6 +287,26 @@ Guest selalu terpental ke Profil:
   yang sudah ada di toko tidak ikut berubah. Pilihan lain yang ditolak:
   tombol Simpan Penjualan langsung di form (membalik FS1a), dan tetap
   hanya Draft dengan finalisasi oleh Supervisor.
+- **TR8a: Kasir membuka kasir, atasan membaca sesi kasir** (pemilik
+  proyek, 6 Desember 2026, PW67). Izin sesi kasir sudah ada di seed
+  backend sejak 3 November 2026 (`32b603b`), tetapi tidak dipegang
+  template mana pun, sehingga Mesin Kasir dan Laporan Tutup Kasir
+  tertutup bagi setiap template dan penjualan Kasir di aplikasi tidak
+  pernah masuk laporan tutup kasir; tidak ada catatan keputusan yang
+  menahannya. Template Kasir ditambah `buka-tutup-kasir`: Kasir wajib
+  membuka kasir di aplikasi sebelum bertransaksi (`kasirBuka.js`
+  backend, `KASIR_BELUM_DIBUKA`), dan penjualannya membawa `sesiKasirID`.
+  Supervisor, Manajer, dan General Manajer ditambah `read-sesi-kasir`
+  (Mesin Kasir, rincian sesi, dan Laporan Tutup Kasir terbuka untuk
+  dibaca); Manajer dan General Manajer juga `kelola-perangkat-kasir`
+  (tambah, ubah, dan lepas mesin kasir serta Tutup kasir dari web).
+  Supervisor ke atas tidak memegang `buka-tutup-kasir`, sehingga tetap
+  bertransaksi memakai sesi yang terbuka di perangkat (K-09). Kasir
+  tetap `peranKasir` (GR12a): laman Laporan dan Mesin Kasir ditolak
+  baginya. Peran yang sudah ada di toko tidak ikut berubah. Dijaga unit
+  test `tests/unit/lib/auth/sesi-kasir-template.test.ts` dan bukti
+  aplikasi di `tests/peran/keuangan.spec.ts` (merah terhadap template
+  lama: penjualan 201 tanpa sesi, buka kasir 403).
 
 ### Akses per peran sesudah uji per peran (PW72, 6 Desember 2026)
 
