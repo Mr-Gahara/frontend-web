@@ -564,6 +564,53 @@ Koreksi atas peta PW61 untuk rute ini:
 - Pengguna uji kelompok per peran hanya berakses web; bukti aplikasi
   Kasir membuka akses aplikasi sementara lalu mengembalikannya.
 
+## Skenario PW68: produk, kategori, bahan baku, stok, jurnal, opname, dan adjustment outlet
+
+Diuji `tests/peran/inventaris.spec.ts` (PW68, 7 Desember 2026), satu
+test per template, di 1280 dan 390 px untuk tombol dan menu titik tiga.
+Owner menyiapkan bahan fixture tetap "E2E Peran PW68 Stok" (stok 10,
+minimum 0) di outlet uji serta opname dan adjustment gudang pertama
+untuk penjaga ruang; setiap aksi dikerjakan peran uji lewat UI sampai
+backend menjawab sukses dan datanya terbaca ulang lewat API Owner. Data
+berawalan "E2E Peran PW68" dibersihkan Owner sesudahnya: produk, bahan
+(selain fixture), dan kategori dihapus, opname terbuka dibatalkan, dan
+stok serta minimum fixture dikembalikan. Harapan dihitung dari
+`features/<modul>/izin.ts` (`aksiProduk`, `aksiKategori`,
+`aksiBahanBaku`, `bolehHitungOpname`, `bolehTinjauOpname`) dan
+`bolehBukaRute`.
+
+| Rute | Skenario | Guest | Staff | Kasir | Supervisor | Manajer | GM |
+|---|---|---|---|---|---|---|---|
+| Keempat belas rute | Dibuka lewat alamat: Akses ditolak tanpa permintaan data | ya | - | - | - | - | - |
+| `O/inventaris/kategori` | Daftar; Tambah Kategori dan menu baris (Edit, Hapus) sesuai `aksiKategori` | - | ya | ya | ya | ya | ya |
+| `O/inventaris/kategori` | Tambah, ubah nama, dan hapus kategori tanpa produk sampai tersimpan | - | - | - | - | ya | ya |
+| `O/inventaris/bahanBaku` | Daftar bahan outlet (`locationID` outlet); Tambah Bahan Baru dan menu baris sesuai `aksiBahanBaku` | - | ya | ya | ya | ya | ya |
+| `O/inventaris/bahanBaku/buatBahanBaku`, `[id]/edit` | Buat bahan dengan stok awal 5 dan minimum 1 sampai terbaca di stok outlet; ubah nama; hapus bahan tanpa riwayat | - | - | - | - | ya | ya |
+| `O/inventaris/produk` | Daftar; tab Stok Kritis (`stokKritis=true`); Tambah Produk dan menu baris (Edit Produk, Hapus Produk) sesuai `aksiProduk` | - | ya | ya | ya | ya | ya |
+| `O/inventaris/produk/buatProduk`, `[id]/edit` | Produk beresep bahan uji (2 per porsi) dan produk berstok awal 3; ubah harga jual; hapus keduanya | - | - | - | - | ya | ya |
+| `O/inventaris/stok` | Daftar outlet (`locationID` outlet); tab Stok Kritis; Unduh CSV; menu Ubah batas minimum dan Sesuaikan stok sesuai izin | - | ya | ya | ya | ya | ya |
+| `O/inventaris/stok` | Pemilih Lokasi dan Semua Lokasi tanpa `locationID` (`akses-lintas-outlet`) | - | - | - | - | - | ya |
+| `O/inventaris/stok` | Batas minimum 4 lalu kembali 0; Sesuaikan stok +1 lalu kembali, jurnal bertambah dua | - | ya | ya | ya | ya | ya |
+| `O/inventaris/jurnalStok` | Jurnal outlet dengan periode; cari bahan fixture; Unduh CSV per bulan | - | ya | ya | ya | ya | ya |
+| `O/inventaris/stockOpname` | Daftar opname outlet; Buat Opname Baru; Unduh CSV per bulan | - | ya | ya | ya | ya | ya |
+| `O/inventaris/stockOpname/buatStockOpname`, `[id]` | Buat DRAFT, isi seluruh hitungan sama dengan stok sistem, simpan, ajukan (SUBMITTED); tombol peninjau tidak tampil | - | ya | ya | ya | - | - |
+| `O/inventaris/stockOpname/[id]` | Tolak, ajukan ulang, setujui (stok fixture tetap), Lihat Jurnal Penyesuaian membuka adjustment bersumber opname; opname kedua dibatalkan dari DRAFT | - | - | - | - | ya | ya |
+| `O/inventaris/stockOpname/[id]`, `O/inventaris/stockAdjustment/[id]` | Dokumen gudang lewat alamat: "Dokumen ini di luar lokasi kerja Anda." (403, LK4a) | - | ya | ya | - | - | - |
+| `O/inventaris/stockOpname/[id]`, `O/inventaris/stockAdjustment/[id]` | Dokumen gudang lewat alamat: "milik lokasi Gudang dan tidak ditampilkan di ruang ini" | - | - | - | ya | ya | ya |
+| `O/inventaris/stockAdjustment`, `[id]` | Daftar hanya lokasi Outlet; Unduh CSV per bulan; rincian menampilkan sumber dokumen | - | ya | ya | ya | ya | ya |
+
+Koreksi atas peta PW61 untuk rute ini:
+
+- "Dokumen ruang gudang ditolak" berbeda menurut lokasi kerja: Staff dan
+  Kasir (lokasi kerja Outlet) ditolak backend 403 dan semula melihat
+  "Gagal memuat ... Coba muat ulang halaman"; kini pesan lokasi kerja
+  (LK4a). Supervisor ke atas tanpa lokasi kerja menerima dokumennya dan
+  web menolaknya per ruang.
+- Stok General Manajer tidak terbatas outlet tenant: pemilih Lokasi
+  tampil dan bawaannya Semua Lokasi tanpa `locationID`.
+- Batalkan opname hanya bagi peninjau (Manajer dan GM); Staff, Kasir,
+  dan Supervisor tidak dapat membatalkan opname yang mereka buat.
+
 ## Tombol aksi per rute
 
 Pemindai PW73 (6 Desember 2026, `f239e70`), dalam kelompok per peran:

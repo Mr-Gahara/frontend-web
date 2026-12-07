@@ -42,6 +42,16 @@ keputusan baru.
   tidak dapat dihapus, sehingga setiap run Manajer dan General Manajer
   menambah satu akun non-aktif dan satu metode non-aktif di toko uji;
   batas 10 akun aktif tidak terdampak karena akun uji dinonaktifkan.
+  Skenario produk, kategori, bahan baku, stok, jurnal stok, stock
+  opname, dan stock adjustment outlet diuji PW68 (`ce0f402`). Jurnal stok
+  dan dokumen opname tidak dapat dihapus, sehingga setiap run menambah
+  di toko uji: 10 baris jurnal pada bahan fixture tetap "E2E Peran PW68
+  Stok" (dua per template non-Guest; stoknya dikembalikan ke 10), 2
+  opname APPROVED beserta 2 stock adjustment selisih 0 (Manajer dan
+  GM), dan 5 opname CANCELLED. Staff, Kasir, dan Supervisor tidak dapat
+  membatalkan opname yang mereka buat (Batalkan hanya bagi peninjau),
+  sehingga Owner membatalkannya lewat API. Rincian dokumen gudang yang
+  dibuka pengguna berlokasi kerja Gudang di ruang gudang diuji PW69.
 
 ## Menunggu keputusan pemilik proyek
 

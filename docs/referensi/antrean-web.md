@@ -115,7 +115,7 @@ tetap `AR`, `B`, dan `P`.
 | PW65 | Template Supervisor membuka Jadwal (`read-pengguna`, TR6a) | Sekarang | Selesai | `d29e839` |
 | PW66 | Uji per peran: penjualan, pembayaran, pelanggan, dan membership (6 rute) | Sekarang | Selesai | `53219f4` |
 | PW67 | Uji per peran: keuangan, laporan, pajak, metode pembayaran, dan kategori beban (20 rute) | Sekarang | Selesai | `2064666` |
-| PW68 | Uji per peran: produk, kategori, bahan baku, stok, jurnal stok, opname, dan adjustment outlet (14 rute) | Sekarang | Belum | - |
+| PW68 | Uji per peran: produk, kategori, bahan baku, stok, jurnal stok, opname, dan adjustment outlet (14 rute) | Sekarang | Selesai | `ce0f402` |
 | PW69 | Uji per peran: ruang gudang selain jadwal, shift, dan pengguna gudang (20 rute) | Sekarang | Belum | - |
 | PW70 | Uji per peran: reservasi, promo dan diskon, dan pengaturan outlet (16 rute) | Sekarang | Belum | - |
 | PW71 | Uji per peran: SDM dan akses (jadwal, shift, absensi, pengguna, posisi), dashboard, profil, dan Ganti pengguna (18 rute) | Sekarang | Belum | - |
@@ -158,8 +158,9 @@ sebelum PW64. PW64 selesai 6 Desember 2026 lewat dialog keputusan;
 skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
 Uji per peran menyeluruh: PW73, PW66, dan PW67 selesai 6 Desember 2026
-lewat dialog keputusan; berikutnya PW68 sampai PW71, PW74, PW75, PW76,
-dan PW77 (urutan bebas, satu paket per sesi).
+dan PW68 selesai 7 Desember 2026, lewat dialog keputusan; berikutnya
+PW69 sampai PW71, PW74, PW75, PW76, dan PW77 (urutan bebas, satu paket
+per sesi).
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
 pemilik proyek.
 
@@ -976,8 +977,17 @@ Pembagian:
   backend baru 202 (container produksi tanpa batas memori). Kelompok per
   peran utuh 36 lolos, 2068 pemeriksaan cocok; rinciannya di
   `referensi/peta-uji-peran.md` (Skenario PW67).
-- PW68: produk, kategori, bahan baku, stok, jurnal stok, stock opname,
-  dan stock adjustment outlet (14 rute).
+- PW68 (selesai 7 Desember 2026, `ce0f402`, lewat dialog keputusan):
+  produk, kategori, bahan baku, stok, jurnal stok, stock opname, dan
+  stock adjustment outlet (14 rute), `tests/peran/inventaris.spec.ts`.
+  Ditemukan: Staff dan Kasir (lokasi kerja Outlet) yang membuka rincian
+  stock opname atau stock adjustment gudang lewat alamat melihat "Gagal
+  memuat ... Coba muat ulang halaman" atas tolakan 403 backend; kini
+  "Dokumen ini di luar lokasi kerja Anda." di ruang outlet dan gudang
+  (LK4a, `modul/inventaris.md`). Guest ikut diuji: keempat belas rute
+  ditolak tanpa permintaan data. Kelompok per peran utuh 42 lolos,
+  2336 pemeriksaan cocok; rinciannya di `referensi/peta-uji-peran.md`
+  (Skenario PW68).
 - PW74: pengajuan stok, penerimaan barang, pengiriman barang, dan
   pembelian stok outlet (12 rute).
 - PW69: ruang gudang selain jadwal, shift, pola roster, dan pengguna

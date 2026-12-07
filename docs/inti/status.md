@@ -41,7 +41,20 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 6 Desember 2026, sesudah PW67)
+### Mulai di sini (keadaan akhir 7 Desember 2026, sesudah PW68)
+
+PW68 selesai (`ce0f402`), lewat dialog keputusan: uji per peran produk,
+kategori, bahan baku, stok, jurnal stok, stock opname, dan stock
+adjustment outlet (`tests/peran/inventaris.spec.ts`,
+`referensi/peta-uji-peran.md` Skenario PW68). Ditemukan: rincian stock
+opname dan stock adjustment gudang yang dibuka Staff atau Kasir
+berlokasi kerja Outlet menyarankan muat ulang atas tolakan 403; kini
+"Dokumen ini di luar lokasi kerja Anda." (LK4a, `modul/inventaris.md`).
+Kelompok per peran utuh 42 lolos dalam 41,2 menit, 2336 pemeriksaan
+cocok. Vitest 1493 lolos dari 169 berkas. Berikutnya: PW69 sampai PW71
+dan PW74 sampai PW77; PW63 atas izin pemilik proyek, dan PW73, PW66,
+PW67, serta PW68 belum termasuk di dalamnya (suite penuh PW62 belum
+memuatnya; diputuskan saat PW63).
 
 PW67 selesai (`2064666`), lewat dialog keputusan: uji per peran
 keuangan, laporan, pajak, metode pembayaran, kategori beban, Mesin

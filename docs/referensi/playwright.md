@@ -759,6 +759,17 @@ bersyarat).
   killer kernel (8,8 GB) di tengah run berikutnya. Nyalakan ulang dev
   server sebelum kelompok per peran utuh bila sudah lama berjalan.
 
+- Pemeriksaan "menu atau tombol tidak tampil" tanpa penanda siap lolos
+  palsu saat daftar belum termuat. `menuPerLebar` menerima penanda siap
+  (baris contoh tampil) sebelum membuka menu; tanpa itu menu Manajer di
+  daftar produk tercatat "(tidak ada)" pada run pertama PW68.
+- Layout inventaris outlet punya heading level 1 sendiri ("Modul
+  Inventaris"), jadi `getByRole("heading", { level: 1 })` di laman
+  modul itu melanggar strict mode; sebut namanya (PW68).
+- Klik pertama pemicu combobox kategori di form produk kadang tidak
+  membuka popover saat form baru dirender; buka ulang dalam `toPass`
+  sampai kolom Cari kategori tampil (PW68, `isiFormProduk`).
+
 ## Spec rujukan
 
 - `tests/e2e/inventaris/kategori/crud-kategori.spec.ts`: spec pembanding yang

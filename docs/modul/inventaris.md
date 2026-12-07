@@ -165,6 +165,14 @@ Diputuskan pemilik proyek pada 12 November 2026 (penyesuaian backend
   isi dokumen. Ini penjaga tampilan demi aturan stok outlet dan gudang
   tidak tercampur, bukan pengaman akses, dan dokumen yang tipe lokasinya
   tidak diketahui tetap ditampilkan.
+- **LK4a: rincian di luar lokasi kerja berpesan sendiri** (pemilik
+  proyek, 7 Desember 2026, PW68, `ce0f402`). Rincian stock opname dan
+  stock adjustment yang ditolak backend 403 (`tolakLuarLokasi`, "Lokasi
+  di luar lokasi kerja Anda") menampilkan "Dokumen ini di luar lokasi
+  kerja Anda." beserta tombol Kembali ke Daftar, bukan saran muat ulang
+  yang tidak akan berhasil; 404 dan galat lain tetap. Berlaku di ruang
+  outlet dan gudang (komponen bersama), lewat `pesanGagalDokumen` di
+  `lib/api/error.ts`. Rincian dokumen lain dinilai di PW69 dan PW74.
 - **PIC di form buat menampilkan nama pengguna dari server** (`eb0181f`),
   lewat `usePenggunaSaya`. `picID` tetap dari sesi; selama nama dimuat
   tampil "Memuat data Anda...", dan bila gagal dimuat kembali ke teks
