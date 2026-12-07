@@ -6,7 +6,7 @@ import { aksiTransfer } from "../../features/jurnal-transfer/izin";
 import { aksiPajak } from "../../features/pajak/izin";
 import { aksiMetodePembayaran } from "../../features/metode-pembayaran/izin";
 import { bolehKelolaMesinKasir } from "../../features/sesi-kasir/izin";
-import { IZIN, bolehBukaHalaman, bolehBukaRute } from "../../lib/auth/permissions";
+import { IZIN, bolehBukaHalaman } from "../../lib/auth/permissions";
 import { normalizeId } from "../../lib/api/normalize";
 import { daftarAkun, pilihAkun, saldoAkun, type AkunKasUji } from "./akun-kas-uji";
 import { KATEGORI_FIXTURE, pastikanKategoriFixture } from "./beban-uji";
@@ -29,7 +29,18 @@ import {
   tungguBatasHitungan,
   type SesiKasirMentah,
 } from "./sesi-kasir-uji";
-import { Catatan, LEBAR, aturLebar, butirMenu, tunggu, yangTampil } from "./skenario-peran-uji";
+import {
+  Catatan,
+  LEBAR,
+  aturLebar,
+  boleh,
+  bukaLaman,
+  butirMenu,
+  menuPerLebar,
+  tombolPerLebar,
+  tunggu,
+  unduhBulan,
+} from "./skenario-peran-uji";
 import { api, bukaDenganAuth, type Auth } from "./transfer-uji";
 
 /*
@@ -91,10 +102,6 @@ interface Data {
 interface Jejak {
   akunBaru?: string;
   penjualan: string[];
-}
-
-function boleh(peran: PeranTemplate, rute: string) {
-  return bolehBukaRute(rute.replace("[id]", "abc123"), [...peran.izinDaftar]);
 }
 
 // --- Persiapan dan pembersihan Owner ---
@@ -179,48 +186,6 @@ async function siapkanData(page: Page, owner: Auth, peran: PeranTemplate): Promi
   // Bukti TR8a dijanjikan bagi template Kasir, tidak diturunkan dari izinnya.
   if (peran.id === "kasir") d.fx = await siapkanFixture(page, owner, 50);
   return d;
-}
-
-// --- Pemeriksaan tombol per lebar ---
-
-async function tombolPerLebar(
-  page: Page,
-  c: Catatan,
-  rute: string,
-  alamat: string,
-  calon: Record<string, boolean>,
-  siap: () => Promise<void>,
-) {
-  for (const lebar of LEBAR) {
-    await aturLebar(page, lebar);
-    await siap();
-    const tampil = await yangTampil(page, Object.keys(calon));
-    c.cekDaftar(
-      rute,
-      `${alamat} ${lebar} px`,
-      Object.entries(calon).filter(([, v]) => v).map(([k]) => k),
-      tampil,
-      await c.foto(`${rute} ${alamat} ${lebar}`),
-    );
-  }
-  await aturLebar(page, 1280);
-}
-
-async function menuPerLebar(page: Page, c: Catatan, rute: string, alamat: string, pemicu: string, harapan: string[]) {
-  for (const lebar of LEBAR) {
-    await aturLebar(page, lebar);
-    const tombol = page.getByRole("button", { name: pemicu, exact: true }).first();
-    const ada = await tombol.isVisible();
-    const butir = ada ? await butirMenu(page, tombol) : [];
-    c.cekDaftar(rute, `${alamat} ${lebar} px`, harapan, butir);
-  }
-  await aturLebar(page, 1280);
-}
-
-/** Menunggu GET pertama laman (bukan milik lonceng) sesudah navigasi ter-commit. */
-async function bukaLaman(page: Page, url: string, pola: RegExp): Promise<Response> {
-  await page.goto(url, { waitUntil: "commit" });
-  return page.waitForResponse((r) => r.request().method() === "GET" && pola.test(r.url()));
 }
 
 // --- Layout Keuangan ---
@@ -504,19 +469,6 @@ async function ujiMutasi(page: Page, c: Catatan, peran: PeranTemplate) {
   c.cek(rute, "mutasi berhalaman", "GET /akunkas/mutasi 200", String(res.status()), res.status() === 200);
   await ujiKartuKeuangan(page, peran, c, rute);
   await unduhBulan(page, c, rute, "mutasi kas", /\/api\/akunkas\/mutasi(\?|$)/i);
-}
-
-async function unduhBulan(page: Page, c: Catatan, rute: string, namaData: string, pola: RegExp) {
-  await page.getByRole("button", { name: "Unduh", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: `Unduh ${namaData}` });
-  await expect(dialog).toBeVisible();
-  await dialog.getByText("CSV", { exact: true }).click();
-  const t = page.waitForResponse((r) => pola.test(r.url()) && new URL(r.url()).searchParams.get("format") === "csv");
-  const tBerkas = page.waitForEvent("download");
-  await dialog.getByRole("button", { name: "Unduh", exact: true }).click();
-  const res = await t;
-  const berkas = await tBerkas;
-  c.cek(rute, `unduh ${namaData} per bulan`, "format=csv 200 dan berkas terunduh", `${res.status()} ${berkas.suggestedFilename()}`, res.status() === 200 && /\.csv$/i.test(berkas.suggestedFilename()));
 }
 
 // --- Laporan ---

@@ -7,7 +7,9 @@ import {
   isNotFound,
   isRateLimited,
   isUnauthorized,
+  PESAN_DOKUMEN_LUAR_LOKASI_KERJA,
   pesanError,
+  pesanGagalDokumen,
 } from "@/lib/api/error";
 
 describe("ApiError", () => {
@@ -70,5 +72,25 @@ describe("pesanError", () => {
   it("memakai fallback untuk nilai yang bukan Error", () => {
     expect(pesanError(null, "Terjadi kesalahan.")).toBe("Terjadi kesalahan.");
     expect(pesanError(new Error(""), "Terjadi kesalahan.")).toBe("Terjadi kesalahan.");
+  });
+});
+
+describe("pesanGagalDokumen", () => {
+  const teks = { tidakAda: "Dokumen tidak ditemukan.", gagal: "Gagal memuat. Coba muat ulang halaman." };
+
+  it("tanpa galat atau 404 berarti dokumen tidak ada", () => {
+    expect(pesanGagalDokumen(null, teks)).toBe(teks.tidakAda);
+    expect(pesanGagalDokumen(new ApiError(404, "Tidak ditemukan."), teks)).toBe(teks.tidakAda);
+  });
+
+  it("403 di luar lokasi kerja tidak menyarankan muat ulang (PW68)", () => {
+    const e = new ApiError(403, "Lokasi di luar lokasi kerja Anda.");
+    expect(pesanGagalDokumen(e, teks)).toBe(PESAN_DOKUMEN_LUAR_LOKASI_KERJA);
+    expect(PESAN_DOKUMEN_LUAR_LOKASI_KERJA).not.toMatch(/muat ulang/i);
+  });
+
+  it("galat lain (500, jaringan) tetap menyarankan muat ulang", () => {
+    expect(pesanGagalDokumen(new ApiError(500, "Server error."), teks)).toBe(teks.gagal);
+    expect(pesanGagalDokumen(new Error("Failed to fetch"), teks)).toBe(teks.gagal);
   });
 });

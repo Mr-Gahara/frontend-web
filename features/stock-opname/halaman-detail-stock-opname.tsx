@@ -7,7 +7,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { DataTable } from "@/components/ui/data-table";
 import { TeksDuaBaris } from "@/components/ui/teks-dua-baris";
 import { toast } from "sonner";
-import { isNotFound, pesanError } from "@/lib/api/error";
+import { pesanError, pesanGagalDokumen } from "@/lib/api/error";
 import { useSession } from "@/lib/auth/useSession";
 import {
   useAjukanOpname,
@@ -290,9 +290,10 @@ export default function HalamanDetailStockOpname({ ruang }: Props) {
       <div className="flex h-[50vh] w-full flex-col items-center justify-center gap-4 text-navy">
         <Ban className="h-10 w-10 text-rose-500" />
         <p className="font-bold">
-          {!error || isNotFound(error)
-            ? "Dokumen stok opname tidak ditemukan."
-            : "Gagal memuat dokumen stok opname. Coba muat ulang halaman."}
+          {pesanGagalDokumen(error, {
+            tidakAda: "Dokumen stok opname tidak ditemukan.",
+            gagal: "Gagal memuat dokumen stok opname. Coba muat ulang halaman.",
+          })}
         </p>
         <Button onClick={() => router.push(teks.urlDaftar)} variant="outline">
           Kembali ke Daftar

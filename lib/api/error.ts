@@ -67,3 +67,16 @@ export function pesanError(e: unknown, fallback = "Terjadi kesalahan."): string 
   if (e instanceof Error && e.message) return e.message;
   return fallback;
 }
+/** Pesan rincian dokumen yang ditolak 403 di luar lokasi kerja pengguna (backend `tolakLuarLokasi`, PW68). */
+export const PESAN_DOKUMEN_LUAR_LOKASI_KERJA = "Dokumen ini di luar lokasi kerja Anda.";
+
+/**
+ * Pesan laman rincian dokumen yang gagal dimuat: tidak ada (404 atau data
+ * kosong), ditolak di luar lokasi kerja (403; memuat ulang tidak akan
+ * berhasil), atau galat lain yang layak dicoba lagi (pemilik proyek, PW68).
+ */
+export function pesanGagalDokumen(e: unknown, teks: { tidakAda: string; gagal: string }): string {
+  if (!e || isNotFound(e)) return teks.tidakAda;
+  if (isForbidden(e)) return PESAN_DOKUMEN_LUAR_LOKASI_KERJA;
+  return teks.gagal;
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { isNotFound } from "@/lib/api/error";
+import { pesanGagalDokumen } from "@/lib/api/error";
 import { TIPE_LOKASI_RUANG, URL_DAFTAR_ADJUSTMENT, type RuangAdjustment } from "./ruang";
 import { useStockAdjustment } from "@/features/stock-adjustment/hooks";
 import {
@@ -49,14 +49,14 @@ export default function HalamanDetailStockAdjustment({ ruang }: Props) {
   }
 
   if (error || !adjustment) {
-    const tidakAda = !error || isNotFound(error);
     return (
       <div className="flex h-[50vh] w-full flex-col items-center justify-center gap-4 text-navy">
         <Ban className="h-10 w-10 text-rose-500" />
         <p className="font-bold">
-          {tidakAda
-            ? "Jurnal Penyesuaian tidak ditemukan."
-            : "Gagal memuat Jurnal Penyesuaian. Coba muat ulang halaman."}
+          {pesanGagalDokumen(error, {
+            tidakAda: "Jurnal Penyesuaian tidak ditemukan.",
+            gagal: "Gagal memuat Jurnal Penyesuaian. Coba muat ulang halaman.",
+          })}
         </p>
         <Button
           onClick={() => router.push(urlDaftar)}

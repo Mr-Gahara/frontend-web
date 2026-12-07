@@ -1,5 +1,7 @@
 import { expect, type Locator, type Page, type Response } from "@playwright/test";
-import type { Rekaman } from "./peran-uji";
+import { bolehBukaRute } from "../../lib/auth/permissions";
+import { dariLonceng } from "./lonceng-uji";
+import type { PeranTemplate, Rekaman } from "./peran-uji";
 
 /*
  * Alat bersama skenario khusus per peran (PW66 dan sesudahnya): pencatat
@@ -74,4 +76,80 @@ export async function butirMenu(page: Page, pemicu: Locator): Promise<string[]> 
 
 export async function aturLebar(page: Page, lebar: number) {
   await page.setViewportSize({ width: lebar, height: lebar > 768 ? 800 : 844 });
+}
+
+/** Pola IZIN_HALAMAN terbuka bagi peran (segmen [id] diganti id contoh). */
+export function boleh(peran: PeranTemplate, rute: string) {
+  return bolehBukaRute(rute.replace("[id]", "abc123"), [...peran.izinDaftar]);
+}
+
+/** Tombol dan tautan yang tampil di 1280 dan 390 px dibandingkan dengan harapan per nama. */
+export async function tombolPerLebar(
+  page: Page,
+  c: Catatan,
+  rute: string,
+  alamat: string,
+  calon: Record<string, boolean>,
+  siap: () => Promise<void>,
+) {
+  for (const lebar of LEBAR) {
+    await aturLebar(page, lebar);
+    await siap();
+    const tampil = await yangTampil(page, Object.keys(calon));
+    c.cekDaftar(
+      rute,
+      `${alamat} ${lebar} px`,
+      Object.entries(calon).filter(([, v]) => v).map(([k]) => k),
+      tampil,
+      await c.foto(`${rute} ${alamat} ${lebar}`),
+    );
+  }
+  await aturLebar(page, 1280);
+}
+
+/**
+ * Butir menu titik tiga di 1280 dan 390 px. Pemicu berupa nama tombol yang
+ * unik di laman, atau fungsi yang mengembalikan pemicu di dalam barisnya
+ * (tombol "Buka menu" yang sama di setiap baris). Tanpa pemicu, butirnya kosong.
+ */
+export async function menuPerLebar(
+  page: Page,
+  c: Catatan,
+  rute: string,
+  alamat: string,
+  pemicu: string | (() => Locator),
+  harapan: string[],
+  siap?: () => Promise<void>,
+) {
+  for (const lebar of LEBAR) {
+    await aturLebar(page, lebar);
+    // Penanda siap (misalnya baris contoh tampil): tanpa itu ketiadaan menu tidak bermakna.
+    if (siap) await siap();
+    const tombol =
+      typeof pemicu === "string" ? page.getByRole("button", { name: pemicu, exact: true }).first() : pemicu();
+    const ada = await tombol.isVisible();
+    const butir = ada ? await butirMenu(page, tombol) : [];
+    c.cekDaftar(rute, `${alamat} ${lebar} px`, harapan, butir);
+  }
+  await aturLebar(page, 1280);
+}
+
+/** Menunggu GET pertama laman (bukan milik lonceng) sesudah navigasi ter-commit. */
+export async function bukaLaman(page: Page, url: string, pola: RegExp): Promise<Response> {
+  await page.goto(url, { waitUntil: "commit" });
+  return page.waitForResponse((r) => r.request().method() === "GET" && pola.test(r.url()) && !dariLonceng(r.url()));
+}
+
+/** Dialog Unduh (DialogUnduhBulan): CSV bulan bawaan, atau tanpa bulan untuk potret. */
+export async function unduhBulan(page: Page, c: Catatan, rute: string, namaData: string, pola: RegExp) {
+  await page.getByRole("button", { name: "Unduh", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: `Unduh ${namaData}` });
+  await expect(dialog).toBeVisible();
+  await dialog.getByText("CSV", { exact: true }).click();
+  const t = page.waitForResponse((r) => pola.test(r.url()) && new URL(r.url()).searchParams.get("format") === "csv");
+  const tBerkas = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "Unduh", exact: true }).click();
+  const res = await t;
+  const berkas = await tBerkas;
+  c.cek(rute, `unduh ${namaData}`, "format=csv 200 dan berkas terunduh", `${res.status()} ${berkas.suggestedFilename()}`, res.status() === 200 && /\.csv$/i.test(berkas.suggestedFilename()));
 }
