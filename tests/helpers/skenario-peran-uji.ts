@@ -147,9 +147,22 @@ export async function unduhBulan(page: Page, c: Catatan, rute: string, namaData:
   await expect(dialog).toBeVisible();
   await dialog.getByText("CSV", { exact: true }).click();
   const t = page.waitForResponse((r) => pola.test(r.url()) && new URL(r.url()).searchParams.get("format") === "csv");
-  const tBerkas = page.waitForEvent("download");
+  const tBerkas = page.waitForEvent("download").catch(() => null);
   await dialog.getByRole("button", { name: "Unduh", exact: true }).click();
   const res = await t;
+  const harapan = "format=csv 200 dan berkas terunduh, atau 400 batas baris ekspor dengan pesan backend di dialog";
+  if (res.status() === 400) {
+    // Hasil sah kedua (pemilik proyek, PW69): data uji yang menumpuk sebulan dapat
+    // melewati batas ekspor backend; web harus menyampaikan pesannya di dialog.
+    const pesan = ((await res.json()) as { message?: string }).message ?? "";
+    const batas = /paling banyak \d+ baris/i.test(pesan);
+    const tampil = batas && (await dialog.getByText(pesan, { exact: false }).waitFor({ timeout: 10_000 }).then(() => true, () => false));
+    c.cek(rute, `unduh ${namaData}`, harapan, `400 "${pesan}"; pesan di dialog ${tampil ? "tampil" : "tidak tampil"}`, batas && tampil, await c.foto(`${rute} unduh batas`));
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    return;
+  }
   const berkas = await tBerkas;
-  c.cek(rute, `unduh ${namaData}`, "format=csv 200 dan berkas terunduh", `${res.status()} ${berkas.suggestedFilename()}`, res.status() === 200 && /\.csv$/i.test(berkas.suggestedFilename()));
+  const nama = berkas?.suggestedFilename() ?? "tanpa berkas";
+  c.cek(rute, `unduh ${namaData}`, harapan, `${res.status()} ${nama}`, res.status() === 200 && /\.csv$/i.test(nama));
 }

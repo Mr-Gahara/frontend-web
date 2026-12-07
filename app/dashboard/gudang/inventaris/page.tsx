@@ -23,6 +23,8 @@ import {
 } from "@/features/inventaris/hooks";
 import { useDaftarBahanBaku } from "@/features/bahan-baku/hooks";
 import MenuAksiStok from "@/features/inventaris/menu-aksi-stok";
+import { useSession } from "@/lib/auth/useSession";
+import { IZIN } from "@/lib/auth/permissions";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Inventory } from "@/types/inventory";
@@ -87,6 +89,10 @@ function IsiGudangInventoryPage() {
     fisikAktual: number | "";
     catatan: string;
   }>({ isOpen: false, data: null, fisikAktual: "", catatan: "" });
+
+  // Masukkan Master Data mengikuti izin endpoint-nya (keputusan rancangan butir 14, PW69).
+  const { permissions } = useSession();
+  const bolehTambahBarang = permissions.includes(IZIN.buatInventory);
 
   // STATE BARU: Modal Tambah Barang ke Gudang
   const [addItemModal, setAddItemModal] = useState(false);
@@ -302,13 +308,15 @@ function IsiGudangInventoryPage() {
             value={searchTerm}
             onChange={setSearchTerm}
           />
-          <Button
-            onClick={() => setAddItemModal(true)}
-            size="aksi"
-            className="bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm cursor-pointer whitespace-nowrap w-full sm:w-auto"
-          >
-            <Plus className="h-4 w-4" /> Masukkan Master Data
-          </Button>
+          {bolehTambahBarang && (
+            <Button
+              onClick={() => setAddItemModal(true)}
+              size="aksi"
+              className="bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm cursor-pointer whitespace-nowrap w-full sm:w-auto"
+            >
+              <Plus className="h-4 w-4" /> Masukkan Master Data
+            </Button>
+          )}
           {/* Ekspor stok gudang saat ini sebagai potret, tanpa bulan (B354, P85). */}
           {gudangId && (
             <DialogUnduhBulan
@@ -445,8 +453,9 @@ function IsiGudangInventoryPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-isi font-bold text-navy">Stok Awal</label>
+                <label htmlFor="stok-awal-gudang" className="text-isi font-bold text-navy">Stok Awal</label>
                 <Input
+                  id="stok-awal-gudang"
                   type="number"
                   placeholder="0"
                   value={newItem.stok}
@@ -455,8 +464,9 @@ function IsiGudangInventoryPage() {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-isi font-bold text-navy">Batas Minimum</label>
+                <label htmlFor="minimum-awal-gudang" className="text-isi font-bold text-navy">Batas Minimum</label>
                 <Input
+                  id="minimum-awal-gudang"
                   type="number"
                   placeholder="0"
                   value={newItem.stokMinimum}
@@ -493,8 +503,9 @@ function IsiGudangInventoryPage() {
             </DialogDescription>
           </DialogHeader>
           <div className="py-4 space-y-2">
-            <label className="text-isi font-bold text-navy">Stok Minimum ({minStockModal.data?.item?.satuan || "pcs"})</label>
+            <label htmlFor="minimum-stok-gudang" className="text-isi font-bold text-navy">Stok Minimum ({minStockModal.data?.item?.satuan || "pcs"})</label>
             <Input
+              id="minimum-stok-gudang"
               type="number"
               value={minStockModal.inputValue}
               onChange={(e) => setMinStockModal((prev) => ({ ...prev, inputValue: e.target.value ? Number(e.target.value) : "" }))}
@@ -525,8 +536,9 @@ function IsiGudangInventoryPage() {
               <span className="font-mono font-bold text-navy text-subjudul">{opnameModal.data?.stok} <span className="text-isi font-sans">{opnameModal.data?.item?.satuan}</span></span>
             </div>
             <div className="space-y-2">
-              <label className="text-isi font-bold text-navy">Stok Fisik Sebenarnya <span className="text-rose-500">*</span></label>
+              <label htmlFor="stok-fisik-gudang" className="text-isi font-bold text-navy">Stok Fisik Sebenarnya <span className="text-rose-500">*</span></label>
               <Input
+                id="stok-fisik-gudang"
                 type="number"
                 value={opnameModal.fisikAktual}
                 onChange={(e) => setOpnameModal((prev) => ({ ...prev, fisikAktual: e.target.value ? Number(e.target.value) : "" }))}
@@ -535,8 +547,9 @@ function IsiGudangInventoryPage() {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-isi font-bold text-navy">Alasan Penyesuaian <span className="text-rose-500">*</span></label>
+              <label htmlFor="alasan-penyesuaian-gudang" className="text-isi font-bold text-navy">Alasan Penyesuaian <span className="text-rose-500">*</span></label>
               <Input
+                id="alasan-penyesuaian-gudang"
                 value={opnameModal.catatan}
                 onChange={(e) => setOpnameModal((prev) => ({ ...prev, catatan: e.target.value }))}
                 className="bg-white border-navy/20 text-navy focus-visible:ring-emerald-700 font-medium"

@@ -55,9 +55,13 @@ test.describe("Alur stock opname gudang", () => {
         "Akun uji belum punya gudang",
       );
 
-      // Satu gudang terpilih otomatis; lebih dari satu dipilih lewat Select.
+      // Satu gudang terpilih otomatis tanpa galat; lebih dari satu dipilih lewat Select.
+      // PW69: sebelumnya Select mengosongkan pilihan otomatis dan cabang di bawah menutupinya.
       const pemicu = page.getByText("Pilih Gudang...", { exact: true });
-      if (await pemicu.isVisible()) {
+      if (await page.getByText("Gudang otomatis terpilih", { exact: false }).isVisible()) {
+        await expect(pemicu).toBeHidden();
+        await expect(page.getByText("Silakan pilih gudang terlebih dahulu", { exact: false })).toHaveCount(0);
+      } else if (await pemicu.isVisible()) {
         await pemicu.click();
         await page.getByRole("option").first().click();
       }

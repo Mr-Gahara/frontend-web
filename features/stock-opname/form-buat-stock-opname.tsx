@@ -253,7 +253,11 @@ export default function FormBuatStockOpname({ ruang, sumberLokasi }: Props) {
                 ) : (
                   <Select
                     value={watchLocationID}
-                    onValueChange={(nilai) => setValue("locationID", nilai, { shouldValidate: true })}
+                    // Radix Select memanggil onValueChange("") sesudah gudang terisi otomatis
+                    // (pilihan tunggal), sehingga isian kosong lagi dan galat tampil (PW69).
+                    onValueChange={(nilai) => {
+                      if (nilai) setValue("locationID", nilai, { shouldValidate: true });
+                    }}
                     disabled={isLoadingLokasi || createMutation.isPending}
                   >
                     <SelectTrigger

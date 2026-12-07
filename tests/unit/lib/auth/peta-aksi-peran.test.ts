@@ -39,7 +39,7 @@ describe("PETA_AKSI pemindai tombol aksi", () => {
   });
 
   it("kata kerja aksi menangkap bentuk berakhiran -kan, dan tidak menangkap tautan data", () => {
-    for (const nama of ["Pindahkan Dana", "Batalkan transfer", "Non-Aktifkan", "Ganti nama", "Unduh", "PDF"]) {
+    for (const nama of ["Pindahkan Dana", "Batalkan transfer", "Non-Aktifkan", "Ganti nama", "Masukkan Master Data", "Unduh", "PDF"]) {
       expect(POLA_AKSI.test(nama), nama).toBe(true);
     }
     for (const nama of ["Previous", "Next", "Filter", "Reset Filter", "PJ-202612-0001", "Bukan aksi"]) {

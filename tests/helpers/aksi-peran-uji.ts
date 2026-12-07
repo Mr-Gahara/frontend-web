@@ -35,7 +35,7 @@ export interface AturanAksi {
 
 /** Kata kerja yang menandai kontrol aksi; kontrol lain (tautan data, filter, paginasi) tidak dinilai. */
 export const POLA_AKSI =
-  /^(Tambah|Buat|Catat|Edit|Ubah|Hapus|Batalkan|Batal|Setujui|Tolak|Unduh|Non-?aktifkan|Aktifkan|Finalisasi|Bayar|Terima|Kirim|Void|Ajukan|Pindah|Daftarkan|Generate|Simpan|Sesuaikan|Submit|Proses|Tandai|Lepas|Izinkan|Cabut|Revisi|Kosongkan|Selesai|Tutup|Buka|Perpanjang|Atur|Salin|Cetak|Ganti|Berhenti|Hentikan|PDF|Excel|CSV)(kan)?\b/i;
+  /^(Tambah|Buat|Catat|Masukkan|Edit|Ubah|Hapus|Batalkan|Batal|Setujui|Tolak|Unduh|Non-?aktifkan|Aktifkan|Finalisasi|Bayar|Terima|Kirim|Void|Ajukan|Pindah|Daftarkan|Generate|Simpan|Sesuaikan|Submit|Proses|Tandai|Lepas|Izinkan|Cabut|Revisi|Kosongkan|Selesai|Tutup|Buka|Perpanjang|Atur|Salin|Cetak|Ganti|Berhenti|Hentikan|PDF|Excel|CSV)(kan)?\b/i;
 
 const a = (pola: RegExp, izin: readonly string[], sumber: string, tetap = false): AturanAksi => ({
   pola,
@@ -303,6 +303,7 @@ export const PETA_AKSI: Record<string, AturanAksi[]> = {
 
   [`${G}/inventaris`]: [
     UNDUH(ruang("read", "inventory", "gudang"), "/inventory"),
+    a(/^Masukkan Master Data$/, ["create-inventory"], "POST /inventory (PW69)", true),
     a(/^Ubah batas minimum$/, ["update-inventory-minimum"], "PATCH /inventory/:id/minimum-stok"),
     a(/^Sesuaikan stok$/, ["opname-inventory"], "POST /inventory/:id/opname"),
   ],
