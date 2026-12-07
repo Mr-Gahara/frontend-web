@@ -179,6 +179,33 @@ Geist (`cdc8c47`), dan tab di `?tab=` (`a68a75f`).
   masih kerangka yang ditandai pemiliknya sendiri, sehingga tidak
   dilaporkan.
 
+### Catatan dari uji per peran PW69
+
+Uji per peran ruang gudang (7 Desember 2026, PW69, `1bfef85`;
+`referensi/peta-uji-peran.md` Skenario PW69).
+
+- **Gudang tunggal terpilih otomatis di Buat Draft Opname Gudang.**
+  Sebelumnya Select Radix memanggil `onValueChange("")` sesudah form
+  mengisi gudang tunggal, sehingga isian kosong lagi, tampil "Lokasi
+  tidak valid. Silakan pilih gudang terlebih dahulu.", dan tombol buat
+  nonaktif sampai gudang dipilih manual, bagi semua peran termasuk
+  Owner. Nilai kosong kini diabaikan. Spec
+  `alur-stok-opname-gudang.spec.ts` menutupi bug ini karena memilih
+  gudang sendiri bila pemicu tampil; kini spec menuntut gudang tunggal
+  terpilih tanpa galat.
+- **Masukkan Master Data hanya bagi pemegang `create-inventory`**
+  (`IZIN.buatInventory`), sesuai `POST /inventory`; sebelumnya tombolnya
+  tampil bagi semua yang membuka laman. Label isian dialog Masukkan
+  Master Data, Ubah batas minimum, dan Sesuaikan stok kini terhubung ke
+  isiannya (`htmlFor`).
+- **Tidak ada hapus barang gudang.** Pemilik proyek (dialog PW69) hanya
+  menerima hapus barang yang salah dimasukkan; `DELETE /inventory/:id`
+  menghapus baris berstok tanpa penjaga dan tanpa jurnal
+  (`referensi/laporan-untuk-backend.md` butir 203). Tombolnya dibuat di
+  PW78 sesudah backend memasang penjaganya.
+- Guest, Staff, dan Kasir berlokasi kerja Outlet ditolak di seluruh
+  rute gudang oleh penjaga lokasi kerja tanpa permintaan data.
+
 ## Utang terbuka
 
 ### Utang kecil dari modul Gudang

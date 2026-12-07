@@ -64,7 +64,11 @@ gagal maupun flaky, 2068 pemeriksaan cocok, 228 di antaranya PW67; rute
 terbuka Guest 5, Staff 22, Kasir 35, Supervisor 60, Manajer 101, General
 Manajer 104 (TR8a). Diulang sesudah PW68 (web `ce0f402`, backend sama):
 42 lolos dalam 41,2 menit, tanpa gagal maupun flaky, 2336 pemeriksaan
-cocok, 268 di antaranya PW68. Kelompok ini terpisah dari suite penuh dan tidak
+cocok, 268 di antaranya PW68. Diulang sesudah PW69 (web `1bfef85`, backend sama):
+47 lolos dan 1 gagal sekali (Kasir PW68, cari stok tanpa permintaan
+dalam 15 detik; diulang per berkas dua kali lolos) dalam 48,0 menit,
+2549 pemeriksaan cocok, 236 di antaranya PW69. Kelompok ini terpisah
+dari suite penuh dan tidak
 masuk hitungan baseline di atas:
 
 ```bash
@@ -78,7 +82,8 @@ template, dan tombol aksi di setiap laman terbuka (PW73), ditambah
 pemindai tombol aksi sebagai Owner (`tests/peran/owner.spec.ts`), yang
 menjaga peta tombol tetap lengkap, dan skenario khusus per paket modul
 (`tests/peran/penjualan.spec.ts`, PW66; `tests/peran/keuangan.spec.ts`,
-PW67; `tests/peran/inventaris.spec.ts`, PW68). Dijalankan bila template bawaan,
+PW67; `tests/peran/inventaris.spec.ts`, PW68; `tests/peran/gudang.spec.ts`,
+PW69). Dijalankan bila template bawaan,
 `IZIN_HALAMAN`, atau aturan tombol berubah, dan sebelum kirim ke
 produksi; spec per peran boleh dijalankan sendiri saat menulis.
 Rekaman dan foto setiap pemeriksaan ditulis ke

@@ -50,8 +50,19 @@ keputusan baru.
   opname APPROVED beserta 2 stock adjustment selisih 0 (Manajer dan
   GM), dan 5 opname CANCELLED. Staff, Kasir, dan Supervisor tidak dapat
   membatalkan opname yang mereka buat (Batalkan hanya bagi peninjau),
-  sehingga Owner membatalkannya lewat API. Rincian dokumen gudang yang
-  dibuka pengguna berlokasi kerja Gudang di ruang gudang diuji PW69.
+  sehingga Owner membatalkannya lewat API. Ruang gudang diuji PW69
+  (`1bfef85`). Pengajuan, surat jalan, opname, dan
+  jurnal stok tidak dapat dihapus, sehingga setiap run Manajer dan GM
+  menambah tiga pengajuan, dua sampai tiga surat jalan (stok fixture
+  "E2E Peran PW69 Stok" tetap 10 di outlet dan gudang), satu opname
+  APPROVED beserta adjustment selisih 0, dan satu opname CANCELLED;
+  Supervisor satu opname dan satu pengajuan yang ditutup Owner.
+  Penumpukan sebulan melewati batas ekspor 10000 baris (opname outlet
+  Desember ditolak 400); `unduhBulan` menerima tolakan itu bila pesannya
+  tampil, dan 97 opname uji CANCELLED Desember dihapus dari Mongo lokal
+  (pemilik proyek, PW69).
+  Template bawaan tidak berlokasi kerja Gudang, sehingga rincian
+  dokumen yang dibuka pengguna berlokasi kerja Gudang diuji PW75.
 
 ## Menunggu keputusan pemilik proyek
 

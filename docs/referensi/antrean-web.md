@@ -116,7 +116,7 @@ tetap `AR`, `B`, dan `P`.
 | PW66 | Uji per peran: penjualan, pembayaran, pelanggan, dan membership (6 rute) | Sekarang | Selesai | `53219f4` |
 | PW67 | Uji per peran: keuangan, laporan, pajak, metode pembayaran, dan kategori beban (20 rute) | Sekarang | Selesai | `2064666` |
 | PW68 | Uji per peran: produk, kategori, bahan baku, stok, jurnal stok, opname, dan adjustment outlet (14 rute) | Sekarang | Selesai | `ce0f402` |
-| PW69 | Uji per peran: ruang gudang selain jadwal, shift, dan pengguna gudang (20 rute) | Sekarang | Belum | - |
+| PW69 | Uji per peran: ruang gudang selain jadwal, shift, dan pengguna gudang (20 rute) | Sekarang | Selesai | `1bfef85` |
 | PW70 | Uji per peran: reservasi, promo dan diskon, dan pengaturan outlet (16 rute) | Sekarang | Belum | - |
 | PW71 | Uji per peran: SDM dan akses (jadwal, shift, absensi, pengguna, posisi), dashboard, profil, dan Ganti pengguna (18 rute) | Sekarang | Belum | - |
 | PW72 | Akses per peran sesudah tinjauan hasil uji: Guest baca keuangan (GR11a), Kasir lengkap dan membership per peran (GR12a) | Keputusan | Selesai | `4eba5b1` |
@@ -125,6 +125,7 @@ tetap `AR`, `B`, dan `P`.
 | PW75 | Uji per peran: variasi lokasi kerja (Outlet dan Gudang untuk setiap template) | Sekarang | Belum | - |
 | PW76 | Uji per peran: alur lintas peran (pengaju dan penyetuju) | Sekarang | Belum | - |
 | PW77 | Uji per peran lewat API: endpoint yang tidak dijanjikan template dijawab backend | Sekarang | Belum | - |
+| PW78 | Hapus barang gudang yang salah dimasukkan, sesudah backend menjaga `DELETE /inventory/:id` (butir 203) | Menunggu backend | Belum | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -158,9 +159,10 @@ sebelum PW64. PW64 selesai 6 Desember 2026 lewat dialog keputusan;
 skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
 Uji per peran menyeluruh: PW73, PW66, dan PW67 selesai 6 Desember 2026
-dan PW68 selesai 7 Desember 2026, lewat dialog keputusan; berikutnya
-PW69 sampai PW71, PW74, PW75, PW76, dan PW77 (urutan bebas, satu paket
-per sesi).
+dan PW68 serta PW69 selesai 7 Desember 2026, lewat dialog keputusan;
+berikutnya PW70, PW71, PW74, PW75, PW76, dan PW77 (urutan bebas, satu
+paket per sesi). PW78 (dialog PW69) menunggu backend memasang penjaga
+butir 203.
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
 pemilik proyek.
 
@@ -990,8 +992,19 @@ Pembagian:
   (Skenario PW68).
 - PW74: pengajuan stok, penerimaan barang, pengiriman barang, dan
   pembelian stok outlet (12 rute).
-- PW69: ruang gudang selain jadwal, shift, pola roster, dan pengguna
-  gudang (20 rute).
+- PW69 (selesai 7 Desember 2026, `1bfef85`, lewat dialog keputusan): ruang
+  gudang selain jadwal, shift, pola roster, dan pengguna gudang (20
+  rute), `tests/peran/gudang.spec.ts`. Ditemukan: Buat Draft Opname
+  Gudang tidak memilih gudang tunggal otomatis bagi semua peran (Select
+  mengosongkannya; spec lama menutupinya), kini diperbaiki dan spec
+  diperketat; Masukkan Master Data kini hanya bagi `create-inventory`.
+  Hapus barang gudang tidak dibuat: backend menghapus stok tanpa penjaga
+  (butir 203), tombolnya di PW78. Data uji yang menumpuk melewati batas
+  ekspor 10000 baris; `unduhBulan` menerima tolakan itu bila pesannya
+  tampil, dan opname uji CANCELLED Desember dihapus dari Mongo lokal.
+  Kelompok per peran utuh 47 lolos, 1 gagal sekali (Kasir PW68, lolos
+  dua kali per berkas), 2549 pemeriksaan cocok; rinciannya di
+  `referensi/peta-uji-peran.md` (Skenario PW69).
 - PW70: reservasi, aset, tarif, tipe aset, promo dan diskon, indeks
   Pengaturan, Profil Toko, Langganan, dan Akun toko (16 rute).
 - PW71: `/dashboard`, Profil, Dashboard outlet, posisi dan akses,
@@ -1009,6 +1022,17 @@ Pembagian:
   yang dijanjikan 2xx. Batasan GR11a dan GR12a hanya di web; selisih
   dengan backend (misalnya butir 201) dicatat sebagai temuan backend,
   bukan diubah di web.
+
+### PW78: hapus barang gudang yang salah dimasukkan
+
+Dari dialog PW69 (7 Desember 2026): pemilik proyek hanya menerima hapus
+barang gudang yang salah dimasukkan, bukan barang yang sudah punya stok
+atau riwayat. Menunggu backend menolak `DELETE /inventory/:id` kecuali
+stok 0 dan tanpa jurnal maupun dokumen untuk bahan itu di lokasi itu
+(`referensi/laporan-untuk-backend.md` butir 203). Sesudahnya: menu baris
+Hapus di `G/inventaris` bagi pemegang `delete-inventory`, dengan
+konfirmasi dan pesan tolakan backend, aturan di `PETA_AKSI`, dan uji
+per peran.
 
 ### PW72: akses per peran sesudah tinjauan hasil uji
 

@@ -41,7 +41,24 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 7 Desember 2026, sesudah PW68)
+### Mulai di sini (keadaan akhir 7 Desember 2026, sesudah PW69)
+
+PW69 selesai (`1bfef85`), lewat dialog keputusan: uji per peran ruang
+gudang, 20 rute (`tests/peran/gudang.spec.ts`,
+`referensi/peta-uji-peran.md` Skenario PW69). Ditemukan dan diperbaiki:
+Buat Draft Opname Gudang tidak memilih gudang tunggal otomatis bagi
+semua peran (spec lama menutupinya; kini diperketat), dan Masukkan
+Master Data tampil tanpa `create-inventory` (`modul/gudang.md`). Hapus
+barang gudang tidak dibuat; butir backend baru 203, tombolnya PW78
+(menunggu backend). Data uji yang menumpuk melewati batas ekspor 10000
+baris; `unduhBulan` menerima tolakan itu bila pesannya tampil, dan 97
+opname uji CANCELLED Desember dihapus dari Mongo lokal. Kelompok per
+peran utuh 47 lolos dan 1 gagal sekali (Kasir PW68, cari stok; diulang
+per berkas dua kali lolos) dalam 48,0 menit, 2549 pemeriksaan cocok.
+Vitest 1493 lolos dari 169 berkas. Berikutnya: PW70, PW71, dan PW74
+sampai PW77; PW63 atas izin pemilik proyek, dan PW73 serta PW66 sampai
+PW69 belum termasuk di dalamnya (suite penuh PW62 belum memuatnya;
+diputuskan saat PW63).
 
 PW68 selesai (`ce0f402`), lewat dialog keputusan: uji per peran produk,
 kategori, bahan baku, stok, jurnal stok, stock opname, dan stock
@@ -230,17 +247,18 @@ Ringkasan PW15 sampai PW47 dipindah ke
 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW77`, satu paket per sesi lewat
+`PW01` sampai `PW78`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** uji per peran menyeluruh PW68 sampai PW71 dan PW74
-   sampai PW77. PW01 sampai PW62, PW64 sampai PW67, PW72, dan PW73
-   selesai; hasil
+1. **Sekarang:** uji per peran menyeluruh PW70, PW71, dan PW74 sampai
+   PW77. PW01 sampai PW62, PW64 sampai PW69, PW72, dan PW73 selesai;
+   hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
 3. **Menunggu izin pemilik proyek:** PW63 (kirim PW60, PW64, dan PW72
    ke produksi; suite penuhnya PW62).
-4. **Menunggu backend:** tidak ada. Langkah pertama setiap sesi tetap
+4. **Menunggu backend:** PW78 (hapus barang gudang yang salah
+   dimasukkan; butir 203). Langkah pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu
    petakan paket baru di `referensi/antrean-web.md`. Backend dijalankan

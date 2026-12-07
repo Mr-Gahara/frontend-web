@@ -225,6 +225,39 @@ Deploy produksi (Ridho).
   di laptop dan berjalan sebagai `node server.js` standalone (sekitar
   112 sampai 165 MB, `inti/status.md` Produksi di VPS).
 
+### Butir 203 (laporan 7 Desember 2026): hapus baris inventory tanpa penjaga stok dan riwayat
+
+Inventaris (Ridho).
+
+- **Bukti:** backend `ec32023` `routes/inventoryRoute.js` baris 53:
+  `DELETE /inventory/:id` hanya memeriksa izin `delete-inventory`
+  (`seeds/permissionSeed.js` baris 592, "Hapus stok"). `services/
+  inventoryService.js` baris 274 sampai 284 (`delete`) hanya menolak
+  lokasi di luar lokasi kerja (`tolakLuarLokasi`) dan gudang yang tertutup
+  plan (`tolakDokumenGudang`, `utils/gudangPlan.js` baris 63), lalu
+  langsung `Inventory.findOneAndDelete`. Tidak ada pemeriksaan stok,
+  jurnal stok, opname, surat jalan, pengajuan, atau pembelian bahan itu
+  di lokasi itu, dan tidak ada baris jurnal yang mencatat stok yang
+  hilang. Tidak ada model yang menyimpan `_id` inventory sebagai rujukan
+  (dokumen merujuk bahan baku dan lokasi), jadi tidak ada data yatim,
+  tetapi stok lenyap tanpa jejak dan riwayat bahan di lokasi itu
+  kehilangan barisnya.
+- **Kenapa penting:** pemilik proyek (dialog PW69, 7 Desember 2026)
+  menilai barang yang sudah punya stok atau sudah dipakai tidak boleh
+  dihapus; yang wajar hanya membatalkan barang yang salah dimasukkan
+  saat itu juga. Kini Manajer, General Manajer, dan Owner (pemegang
+  `delete-inventory`) dapat menghapus baris bernilai stok lewat API.
+- **Saran:** tolak `DELETE /inventory/:id` (409) kecuali stok 0 dan belum
+  ada jurnal stok maupun dokumen (opname, surat jalan, pengajuan,
+  pembelian) untuk bahan itu di lokasi itu, yaitu barang yang salah
+  dimasukkan. Pesan tolakan menyebut alasannya, misalnya "Barang ini
+  sudah punya stok atau riwayat; sesuaikan stok ke 0 bila tidak dipakai
+  lagi."
+- **Penanganan sementara di frontend:** web tidak punya tombol hapus
+  barang gudang (peta PW61 dikoreksi di PW69). Tombolnya dibuat sesudah
+  backend memasang penjaga ini (paket PW78 di `referensi/antrean-web.md`).
+  Uji PW69 menghapus barang ujinya lewat API sebagai Owner.
+
 ## Prioritas seluruh laporan terbuka
 
 | Prioritas | Butir | Modul | Isi |
@@ -233,3 +266,4 @@ Deploy produksi (Ridho).
 | 2 | 200 | Diskon (Nizar) | Tidak ada izin baca diskon; perlu keputusan backend |
 | 3 | 201 | Laporan dan akun kas (Ridho) | Arus kas ditolak bagi staf berlokasi kerja, saldo akun kas tidak; perlu satu aturan |
 | 4 | 202 | Deploy produksi (Ridho) | Container produksi tanpa batas memori; satu proses bocor dapat menjatuhkan MongoDB |
+| 5 | 203 | Inventaris (Ridho) | Hapus baris inventory tanpa penjaga stok dan riwayat; stok hilang tanpa jurnal |

@@ -769,6 +769,24 @@ bersyarat).
 - Klik pertama pemicu combobox kategori di form produk kadang tidak
   membuka popover saat form baru dirender; buka ulang dalam `toPass`
   sampai kolom Cari kategori tampil (PW68, `isiFormProduk`).
+- Cabang cadangan di spec ("bila pemicu tampil, pilih sendiri") dapat
+  menutupi bug yang justru dijanjikan laman: spec opname gudang memilih
+  gudang manual setiap run, padahal "Gudang otomatis terpilih" rusak
+  bagi semua peran (PW69). Cabang cadangan harus memeriksa janji laman
+  lebih dulu, baru menangani keadaan lain.
+- Kueri pembersihan lewat API harus memakai parameter yang dikenal
+  backend: `GET /pembelianstok` menolak `cari` (400), dan `cari` di
+  `GET /pengajuanstok` hanya mencocokkan nomor dan nama lokasi, bukan
+  catatan. Saring di sisi uji menurut awalan data (PW69).
+- Aturan `tetap` di `PETA_AKSI` hanya bermakna bila nama tombolnya
+  diawali kata kerja `POLA_AKSI`; tombol di luar pola tidak pernah dibaca
+  pemindai sehingga aturannya selalu "tidak tampil". "Masukkan" masuk
+  pola di PW69 bersama aturan Masukkan Master Data.
+- Data uji per peran menumpuk sebulan dan dapat melewati batas ekspor
+  backend (10000 baris): opname outlet Desember ditolak 400 sesudah
+  run PW68 dan PW69 berulang. `unduhBulan` menerima tolakan batas itu
+  sebagai hasil sah bila pesannya tampil di dialog Unduh (pemilik
+  proyek, PW69).
 
 ## Spec rujukan
 
