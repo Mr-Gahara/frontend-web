@@ -17,6 +17,14 @@ kejadian sesekali yang tidak berulang ada di `arsip/riwayat-pengujian.md`.
 Hanya menyentuh frontend dan data uji; tidak menunggu backend maupun
 keputusan baru.
 
+- **Kasir PW68 gagal di kelompok per peran utuh**, dua run berturut-turut
+  (sesudah PW69 dan PW70): cari stok di `O/inventaris/stok` sesudah
+  Unduh tidak mengirim GET `/inventory?cari=` dalam 15 detik, padahal
+  per berkas selalu lolos (tiga kali). Backend menjawab cari lain dalam
+  belasan milidetik, sehingga dugaan ada di sisi laman atau uji (fokus
+  sesudah dialog Unduh tertutup). Ditelusuri di sesi tersendiri; sampai
+  itu, kegagalan ini dicatat dan tidak menutupi kegagalan lain.
+
 - **Skenario khusus per peran** (pemilik proyek, 5 Desember 2026;
   dipetakan PW61 di `referensi/peta-uji-peran.md`): PW64 membuktikan
   untuk keenam template matriks seluruh rute, tujuan sesudah login,
@@ -379,7 +387,10 @@ tanggal di butir di bawah adalah pembersihan sebelumnya.
   dari pilihan kasir), karena backend tidak punya `DELETE /diskon`. Diskon
   Non-Aktif tidak dihitung batas 50 diskon aktif. Dibersihkan
   20 November 2026: 28 diskon E2E Non-Aktif yang tidak dirujuk penjualan
-  maupun pemakaian diskon.
+  maupun pemakaian diskon. Uji per peran PW70 (`a8bc0a4`) menambah satu
+  diskon "E2E Peran PW70 Diskon ..." Non-Aktif per run Manajer dan GM,
+  dan satu penjualan booking VOID per run Kasir, Manajer, dan GM
+  (penjualan tidak dapat dihapus).
 - **Pengguna uji "E2E Profil" permanen** di basis data development,
   dibuat sekali dengan peran tanpa izin pengguna. Nama, PIN, dan nomor
   HP-nya dipulihkan Ridho di awal setiap test (PF5a).

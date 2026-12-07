@@ -787,6 +787,20 @@ bersyarat).
   run PW68 dan PW69 berulang. `unduhBulan` menerima tolakan batas itu
   sebagai hasil sah bila pesannya tampil di dialog Unduh (pemilik
   proyek, PW69).
+- Pencatat permintaan untuk "ditolak tanpa permintaan data" dipasang
+  sesudah `page.goto(..., { waitUntil: "commit" })`, bukan sebelumnya:
+  permintaan laman sebelumnya yang masih berjalan (GET `/aset` Status
+  Venue di Dashboard outlet tujuan `masukPeran`) ikut tercatat atas rute
+  ditolak pertama, dan `networkidle` sebelum navigasi tidak menolongnya
+  (PW70).
+- Respons master reservasi menamai tipe aset `dataAset`, baik di aset
+  (satu objek) maupun tarif (larik), bukan `tipeAsetID`
+  (`types/tarif.ts`, edit aset). Jam buka mode "Jam tertentu"
+  mewajibkan ketujuh hari terisi; isi Senin lalu "Samakan semua hari
+  dengan Senin" (PW70).
+- `npx playwright test` membersihkan `test-results` di awal run, termasuk
+  `peran-hasil`: hitung pemeriksaan kelompok utuh sebelum menjalankan
+  spec lain (PW70 kehilangan rekaman kelompok utuhnya karena ini).
 
 ## Spec rujukan
 

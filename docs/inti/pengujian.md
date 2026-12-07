@@ -67,7 +67,12 @@ Manajer 104 (TR8a). Diulang sesudah PW68 (web `ce0f402`, backend sama):
 cocok, 268 di antaranya PW68. Diulang sesudah PW69 (web `1bfef85`, backend sama):
 47 lolos dan 1 gagal sekali (Kasir PW68, cari stok tanpa permintaan
 dalam 15 detik; diulang per berkas dua kali lolos) dalam 48,0 menit,
-2549 pemeriksaan cocok, 236 di antaranya PW69. Kelompok ini terpisah
+2549 pemeriksaan cocok, 236 di antaranya PW69. Diulang sesudah PW70
+(web `a8bc0a4`, backend sama): 53 lolos dan 1 gagal (Kasir PW68, cari
+stok, kegagalan yang sama dengan run PW69; diulang per berkas lolos)
+dalam 59,4 menit; rekaman pemeriksaannya terhapus run berikutnya
+(`referensi/playwright.md`), spec PW70 per berkas 223 pemeriksaan
+cocok. Kelompok ini terpisah
 dari suite penuh dan tidak
 masuk hitungan baseline di atas:
 
@@ -83,7 +88,7 @@ pemindai tombol aksi sebagai Owner (`tests/peran/owner.spec.ts`), yang
 menjaga peta tombol tetap lengkap, dan skenario khusus per paket modul
 (`tests/peran/penjualan.spec.ts`, PW66; `tests/peran/keuangan.spec.ts`,
 PW67; `tests/peran/inventaris.spec.ts`, PW68; `tests/peran/gudang.spec.ts`,
-PW69). Dijalankan bila template bawaan,
+PW69; `tests/peran/reservasi.spec.ts`, PW70). Dijalankan bila template bawaan,
 `IZIN_HALAMAN`, atau aturan tombol berubah, dan sebelum kirim ke
 produksi; spec per peran boleh dijalankan sendiri saat menulis.
 Rekaman dan foto setiap pemeriksaan ditulis ke

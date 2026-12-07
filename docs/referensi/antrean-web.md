@@ -117,7 +117,7 @@ tetap `AR`, `B`, dan `P`.
 | PW67 | Uji per peran: keuangan, laporan, pajak, metode pembayaran, dan kategori beban (20 rute) | Sekarang | Selesai | `2064666` |
 | PW68 | Uji per peran: produk, kategori, bahan baku, stok, jurnal stok, opname, dan adjustment outlet (14 rute) | Sekarang | Selesai | `ce0f402` |
 | PW69 | Uji per peran: ruang gudang selain jadwal, shift, dan pengguna gudang (20 rute) | Sekarang | Selesai | `1bfef85` |
-| PW70 | Uji per peran: reservasi, promo dan diskon, dan pengaturan outlet (16 rute) | Sekarang | Belum | - |
+| PW70 | Uji per peran: reservasi, promo dan diskon, dan pengaturan outlet (16 rute) | Sekarang | Selesai | `a8bc0a4` |
 | PW71 | Uji per peran: SDM dan akses (jadwal, shift, absensi, pengguna, posisi), dashboard, profil, dan Ganti pengguna (18 rute) | Sekarang | Belum | - |
 | PW72 | Akses per peran sesudah tinjauan hasil uji: Guest baca keuangan (GR11a), Kasir lengkap dan membership per peran (GR12a) | Keputusan | Selesai | `4eba5b1` |
 | PW73 | Uji per peran: pemindai tombol aksi di seluruh laman terbuka (sebelum PW66) | Sekarang | Selesai | `f239e70` |
@@ -159,8 +159,8 @@ sebelum PW64. PW64 selesai 6 Desember 2026 lewat dialog keputusan;
 skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
 Uji per peran menyeluruh: PW73, PW66, dan PW67 selesai 6 Desember 2026
-dan PW68 serta PW69 selesai 7 Desember 2026, lewat dialog keputusan;
-berikutnya PW70, PW71, PW74, PW75, PW76, dan PW77 (urutan bebas, satu
+dan PW68 sampai PW70 selesai 7 Desember 2026, lewat dialog keputusan;
+berikutnya PW71, PW74, PW75, PW76, dan PW77 (urutan bebas, satu
 paket per sesi). PW78 (dialog PW69) menunggu backend memasang penjaga
 butir 203.
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
@@ -1005,8 +1005,17 @@ Pembagian:
   Kelompok per peran utuh 47 lolos, 1 gagal sekali (Kasir PW68, lolos
   dua kali per berkas), 2549 pemeriksaan cocok; rinciannya di
   `referensi/peta-uji-peran.md` (Skenario PW69).
-- PW70: reservasi, aset, tarif, tipe aset, promo dan diskon, indeks
-  Pengaturan, Profil Toko, Langganan, dan Akun toko (16 rute).
+- PW70 selesai (`a8bc0a4`, 7 Desember 2026): reservasi, master
+  reservasi, promo dan diskon, indeks Pengaturan, Profil Toko,
+  Langganan, dan Akun toko (16 rute), `tests/peran/reservasi.spec.ts`.
+  Kasir, Manajer, dan GM membuat reservasi lewat UI dan menandainya
+  selesai sesudah Owner membayar Rp1; master rantai penuh dibuat dan
+  diubah lewat form, GM menghapusnya lewat menu baris; Manajer dan GM
+  menambah, mengubah, mengaktifkan, dan menonaktifkan diskon; GM mengubah
+  catatan kaki struk, jam buka, dan logo, Manajer dan GM radius absen
+  outlet, lalu semuanya dipulihkan. Tidak ada temuan di kode aplikasi.
+  Per berkas 6 lolos, 223 pemeriksaan cocok; rinciannya di
+  `referensi/peta-uji-peran.md` (Skenario PW70).
 - PW71: `/dashboard`, Profil, Dashboard outlet, posisi dan akses,
   pengguna, jadwal, generate, pola roster, shift, dan rekap absensi
   outlet dan gudang (18 rute), ditambah Ganti pengguna.

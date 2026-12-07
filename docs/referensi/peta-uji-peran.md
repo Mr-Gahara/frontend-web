@@ -70,7 +70,8 @@ masih isi PW61, dengan perubahan berikut yang berlaku di atasnya:
   Finalisasi invoice Draft dan Void Draft atau Belum Bayar tanpa bayar.
 - Skenario khusus keenam rute PW66 (penjualan, pelanggan, membership)
   berlaku menurut bagian Skenario PW66 di bawah, yang mengoreksi baris
-  tabel per peran untuk rute itu; reservasi dipetakan saat PW70.
+  tabel per peran untuk rute itu; reservasi, diskon, dan pengaturan
+  toko menurut bagian Skenario PW70.
 - TR8a (PW67): Kasir memegang `buka-tutup-kasir` (wajib membuka kasir
   di aplikasi; rute Mesin Kasir dan Laporan Tutup Kasir tetap ditolak
   baginya). Supervisor memegang `read-sesi-kasir`, Manajer dan General
@@ -664,6 +665,48 @@ Koreksi atas peta PW61 untuk rute ini:
 - Masukkan Master Data kini hanya tampil bagi pemegang
   `create-inventory` (sebelumnya tampil bagi siapa pun yang membuka
   laman).
+
+## Skenario PW70: reservasi, diskon, dan pengaturan toko
+
+Diuji `tests/peran/reservasi.spec.ts` (PW70, 7 Desember 2026), satu test
+per template, di 1280 dan 390 px untuk tombol, menu titik tiga, dan
+kartu Pengaturan. Setiap aksi dikerjakan peran uji lewat UI sampai
+backend menjawab sukses dan datanya terbaca ulang lewat API Owner.
+Fixture booking dipakai bersama spec reservasi (aset, tarif, tipe aset,
+dan pelanggan "E2E Reservasi ..."). Sesudahnya Owner membatalkan
+pembayaran dan me-void penjualan booking uji, menghapus master
+berawalan "E2E Peran PW70", dan memulihkan catatan kaki struk, jam buka,
+logo, dan radius absen outlet ke keadaan semula. Harapan dihitung dari
+`bolehBuatReservasi`, `aksiDiskon`, izin halaman, dan `bolehBukaRute`.
+
+| Rute | Skenario | Guest | Staff | Kasir | Supervisor | Manajer | GM |
+|---|---|---|---|---|---|---|---|
+| Keenam belas rute | Dibuka lewat alamat: Akses ditolak tanpa permintaan data laman | ya | - | - | - | - | - |
+| `O/pengaturan/langganan`, `O/pengaturan/akun` | Akses ditolak tanpa permintaan data laman | ya | ya | ya | ya | ya | ya |
+| `O/reservasi`, `buatReservasi`, `O/diskon`, form tambah dan ubah master | Akses ditolak tanpa permintaan data laman | ya | ya | - | ya | - | - |
+| `O/reservasi/tipeAset`, `aset`, `tarif` | Daftar; tombol tambah dan menu baris fixture (Edit, Hapus) sesuai izin create, update, dan delete | - | ya | ya | ya | ya | ya |
+| `buatTipeAset`, `buatAset`, `buatTarif`, `[id]/edit` | Tipe aset, aset bertipe itu, dan tarif untuk tipe itu dibuat lewat form, lalu ketiganya diganti nama | - | - | ya | - | ya | ya |
+| `O/reservasi/tarif`, `aset`, `tipeAset` | Hapus lewat menu baris: tarif, aset, lalu tipe aset (GET 404 sesudahnya) | - | - | - | - | - | ya |
+| `O/reservasi` | Timeline hari ini; Buat Reservasi Baru sesuai `bolehBuatReservasi` | - | - | ya | - | ya | ya |
+| `O/reservasi/buatReservasi`, `O/reservasi` | Reservasi satu jam pada aset fixture sampai penjualan booking terbentuk; blok booking di timeline membuka detail penjualannya | - | - | ya | - | ya | ya |
+| `O/penjualan/[id]` | Owner membayar Rp1 non-tunai; Tandai Selesai sampai booking Selesai | - | - | ya | - | ya | ya |
+| `O/diskon` | Daftar; Tambah Diskon Non-Aktif; menu Edit dan Aktifkan; ubah nilai 5 menjadi 7; aktifkan lalu nonaktifkan | - | - | - | - | ya | ya |
+| `O/pengaturan` | Kartu sub-laman hanya menuju laman yang boleh dibuka (Langganan dan Akun Toko tidak tampil) | - | ya | ya | ya | ya | ya |
+| `O/pengaturan/toko` | Simpan Profil Toko, Simpan Jam Buka, dan unggah logo hanya bagi `update-tenant`; kartu Lokasi Outlet menolak tanpa `read-location` | - | ya | ya | ya | ya | ya |
+| `O/pengaturan/toko` | Radius absen outlet diubah lalu dikembalikan lewat Simpan Lokasi Outlet | - | - | - | - | ya | ya |
+| `O/pengaturan/toko` | Catatan kaki struk diubah lalu dikembalikan; jam buka tujuh hari disimpan; logo uji diunggah lalu dihapus (toko semula tanpa logo) | - | - | - | - | - | ya |
+
+Koreksi atas peta PW61 untuk rute ini:
+
+- Guest tidak membuka satu pun dari keenam belas rute (GR11a), termasuk
+  master reservasi, Pengaturan, dan Profil Toko yang masih tercantum di
+  tabel Guest.
+- Kasir membuat dan mengubah tipe aset, aset, dan tarif tanpa Hapus
+  (GR12a), dan membuat reservasi serta menandainya selesai.
+- Staff dan Kasir membuka Profil Toko tanpa `read-location`: kartu
+  Lokasi Outlet menampilkan "Anda tidak memiliki izin melihat lokasi
+  outlet." Supervisor melihatnya tanpa tombol simpan.
+- Langganan dan Akun toko ditolak bagi setiap template (Owner saja).
 
 ## Tombol aksi per rute
 

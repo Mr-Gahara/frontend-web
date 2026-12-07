@@ -914,6 +914,14 @@ yang disalurkan ke `tail -3` mencetak kode 0 padahal alat itu keluar 1.
   `grep -v "^rs0"` ikut membuang baris hasil. Bersihkan dengan
   `sed 's/^rs0 \[direct: primary\] db_produk> [. ]*//'`, atau pakai
   `--eval` untuk skrip pendek (18 November 2026).
+- **Run panjang tidak ditunggu dengan loop `pgrep -f` atau dihentikan
+  dengan `pkill -f`.** Polanya ikut mencocokkan baris perintah shell
+  yang menjalankannya: `until ! pgrep -f "test:e2e:peran"` tidak pernah
+  berhenti walau kelompok per peran sudah selesai, dan `pkill -f` dalam
+  perintah yang memuat pola itu membunuh dirinya sendiri (PW70).
+  Jalankan perintah ujinya langsung sebagai perintah latar yang berakhir
+  bersama run itu, dan begitu selesai langsung kerjakan langkah
+  berikutnya tanpa menunggu ditanya (perintah pemilik proyek, PW70).
 
 ## Catatan form (React Hook Form dan Zod)
 

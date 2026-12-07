@@ -41,7 +41,18 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 7 Desember 2026, sesudah PW69)
+### Mulai di sini (keadaan akhir 7 Desember 2026, sesudah PW70)
+
+PW70 selesai (`a8bc0a4`), lewat dialog keputusan: uji per peran
+reservasi, master reservasi, promo dan diskon, indeks Pengaturan, Profil
+Toko, Langganan, dan Akun toko, 16 rute (`tests/peran/reservasi.spec.ts`,
+`referensi/peta-uji-peran.md` Skenario PW70). Tidak ada temuan di kode
+aplikasi; per berkas 6 lolos, 223 pemeriksaan cocok. Kelompok per peran
+utuh 53 lolos dan 1 gagal (Kasir PW68, cari stok; kegagalan yang sama
+dengan run PW69, lolos per berkas) dalam 59,4 menit. Vitest 1493 lolos
+dari 169 berkas. Ringkasan PW48 sampai PW59 dipindah ke
+`arsip/catatan-putaran.md`. Berikutnya: PW71 dan PW74 sampai PW77; PW63
+atas izin pemilik proyek.
 
 PW69 selesai (`1bfef85`), lewat dialog keputusan: uji per peran ruang
 gudang, 20 rute (`tests/peran/gudang.spec.ts`,
@@ -156,102 +167,23 @@ PW61 memetakan uji per peran template bawaan tanpa menguji
 template Supervisor agar Jadwal terbuka (TR6a). Vitest 1414 lolos dari
 163 berkas.
 
-PW59 selesai (`d2b85b4`, dokumen saja): dua kalimat basi dari laporan
-sisa dibetulkan, filter lokasi daftar penjualan di `modul/penjualan.md`
-dan ringkasan PW57 di bawah. Antrean tidak punya paket Belum.
-
-PW58 selesai (`8674c30`, dokumen saja): suite penuh utuh terhadap backend
-`ad0379a`, web `dcd8cf6`, 879 lolos dan 2 dilewati bersyarat data dari
-881 dalam 60,2 menit, tanpa gagal maupun flaky (kini di
-`arsip/riwayat-pengujian.md`, Riwayat baseline).
-
-PW57 selesai (`005b06e`): backend `ridho` dan `main` maju 16 commit dari
-`4b9e5f4` ke `ad0379a` (AR74 sampai AR94). B395 (Caddy mengulang
-sambungan sampai 10 detik) dan B396 (`code: "SESI_KASIR_DITUTUP"` di 409
-sesi kasir) tanpa pekerjaan web; tidak ada seed, migrasi, atau index
-baru. Backend kini menulis catatan khusus web di `docs/klien/web.md`
-(AR86); W3 dan W4 di sana, dua komentar basi di kode web, dibetulkan.
-Vitest 1391 lolos dari 162 berkas. Suite penuhnya PW58 (di atas).
-
-PW55 selesai (`7089d2d`): PW53 dan PW56 dikirim ke produksi atas izin
-pemilik proyek, image web `3d06c8f` (kode sama dengan `dec65e5`, yang
-dibuktikan suite penuh PW54); container frontend sehat, keempat URL
-verifikasi `deploy/README.md` sesuai, dan bundel produksi memuat batas
-50 karakter kategori beban dan tautan WhatsApp admin. Backend di VPS
-saat itu masih `d4b8967` (Produksi di VPS, di bawah).
-
-PW54 selesai (`8a04bc6`, dokumen saja): suite penuh utuh terhadap backend
-`4b9e5f4`, web `9b26a9e`, 879 lolos dan 2 dilewati bersyarat data dari
-881 dalam 59,0 menit, tanpa gagal maupun flaky (kini di
-`arsip/riwayat-pengujian.md`, Riwayat baseline).
-
-PW56 selesai (`dec65e5`): nomor WhatsApp admin halaman Langganan diisi
-(LG1a, nomornya sengaja tidak ditulis di dokumentasi), dan tombol
-Hubungi admin membuka chat wa.me. Vitest 1391 lolos dari 162 berkas,
-spec `pengaturan/langganan` 6 lolos dari 6.
-
-PW53 selesai (`8cee9b6`): backend `ridho` dan `main` maju dari `d4b8967`
-ke `4b9e5f4` (AR65 sampai AR73, B391 sampai B394). Nama kategori beban
-paling panjang 50 karakter mengikuti B393 (`modul/keuangan.md`); B391,
-B392, dan B394 tanpa pekerjaan web. Butir 198 dan sisa butir 74
-`Selesai`, sehingga tidak ada laporan backend terbuka. Vitest 1389 lolos
-dari 162 berkas, spec `pengaturan/kategori-beban` 4 lolos dari 4.
-Berikutnya PW54 (suite penuh) dan PW55 (kirim ke produksi).
-
-PW52 selesai (`d38d6eb`, dokumen saja): kronologi tarik backend dipindah
-dari `inti/backend.md` ke `arsip/catatan-putaran.md`, dan
-`inti/keputusan-rancangan.md` dikecualikan dari batas sekitar 400 baris
-(README, pilihan pemilik proyek). Antrean tidak punya paket Belum.
-
-PW51 selesai (`3424d99`, dokumen saja): berkas ini kembali di bawah
-sekitar 400 baris; ringkasan PW15 sampai PW47 dan rantai antrean
-dipindah ke `arsip/catatan-putaran.md`.
-
-PW50 selesai (`1962d2e`): PW48 dan PW49 dikirim ke produksi atas izin
-pemilik proyek, image web `405efbe` (kode sama dengan `76af571`);
-container frontend sehat, keempat URL verifikasi `deploy/README.md`
-sesuai, dan CSS produksi memuat kelas kartu PW48. Rollback lewat
-`pos-frontend:sebelum-202612021836` (`25069f8`).
-
-PW46 selesai (`51859ee`): suite penuh utuh 2 Desember 2026 malam
-terhadap web `9db9796` dan backend `d4b8967`, 877 lolos, 2 dilewati
-bersyarat data, dan 1 gagal dari 880 dalam 61,2 menit; yang gagal
-(`admin/kelola-akun`, habis waktu di langkah BT2a) tidak tereproduksi
-dan dicatat sebagai kejadian sesekali (kini di
-`arsip/riwayat-pengujian.md`, Riwayat baseline). Baseline utuh saat itu,
-memuat PW43, PW48, dan PW49.
-
-PW49 selesai (`76af571`): tombol Pindah Dana dan Tambah Akun di Akun Kas
-& Bank tidak lagi meluber mulai 640 px (temuan pemilik proyek di
-produksi); lebarnya mengikuti teks dan rata kanan (TK2a,
-`modul/ui-ux.md`). Vitest 1388 lolos dari 162 berkas, tiga skenario baru
-`keuangan/tampilan-hp` gagal terhadap kode lama, spec terdampak 44 lolos
-dari 44. PW48 dan PW49 dikirim ke produksi di PW50.
-
-PW48 selesai (`4f7f508`): kartu pesan kosong dan "Memuat data..."
-`DataTable` di mode kartu selebar wadah, di seluruh 41 pemakainya
-(temuan pemilik proyek 2 Desember 2026; KP1a, `modul/ui-ux.md`). Vitest
-1388 lolos dari 162 berkas, spec baru `tampilan/kartu-pesan-tabel` 3
-lolos dan gagal terhadap kode lama, spec terdampak 116 lolos dari 116.
-Dikirim ke produksi di PW50.
-
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026; image web `3d06c8f` sejak 3 Desember 2026 (PW55,
 Produksi di VPS, di bawah), memuat sampai PW56.
 Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
-`origin/ridho` dan `origin/main` (PW60). Vitest 1490 lolos dari 169
-berkas (PW67); image produksi belum memuat PW60, PW64, PW72, PW73, PW66,
-dan PW67 (PW63).
-Ringkasan PW15 sampai PW47 dipindah ke
-`arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 Desember
-2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
+`origin/ridho` dan `origin/main` (PW60). Vitest 1493 lolos dari 169
+berkas (PW70); image produksi belum memuat PW60, PW64, PW72, PW73, dan
+PW66 sampai PW70 (PW63).
+Ringkasan PW15 sampai PW59 dipindah ke
+`arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 dan
+7 Desember 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
 `PW01` sampai `PW78`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** uji per peran menyeluruh PW70, PW71, dan PW74 sampai
-   PW77. PW01 sampai PW62, PW64 sampai PW69, PW72, dan PW73 selesai;
+1. **Sekarang:** uji per peran menyeluruh PW71 dan PW74 sampai
+   PW77. PW01 sampai PW62, PW64 sampai PW70, PW72, dan PW73 selesai;
    hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
