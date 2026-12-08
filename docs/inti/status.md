@@ -41,7 +41,16 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 7 Desember 2026, sesudah PW70)
+### Mulai di sini (keadaan akhir 8 Desember 2026, sesudah PW79)
+
+PW79 selesai (`eded55c`): kegagalan Kasir PW68 di kelompok per peran
+utuh tidak terulang di dua run kelompok utuh dengan trace (54 lolos
+dalam 54,3 menit, lalu 54 lolos dalam 59,2 menit sesudah penguatan);
+penyebab pastinya belum terbukti. Diperkuat hanya di uji: trace
+tersimpan saat gagal, `unduhBulan` menunggu dialog tertutup, dan
+`cariDi` menjelaskan diri bila permintaan tidak datang. Vitest 1493
+lolos dari 169 berkas. Berikutnya: PW71 dan PW74 sampai PW77; PW63
+atas izin pemilik proyek.
 
 PW70 selesai (`a8bc0a4`), lewat dialog keputusan: uji per peran
 reservasi, master reservasi, promo dan diskon, indeks Pengaturan, Profil

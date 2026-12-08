@@ -126,6 +126,7 @@ tetap `AR`, `B`, dan `P`.
 | PW76 | Uji per peran: alur lintas peran (pengaju dan penyetuju) | Sekarang | Belum | - |
 | PW77 | Uji per peran lewat API: endpoint yang tidak dijanjikan template dijawab backend | Sekarang | Belum | - |
 | PW78 | Hapus barang gudang yang salah dimasukkan, sesudah backend menjaga `DELETE /inventory/:id` (butir 203) | Menunggu backend | Belum | - |
+| PW79 | Kasir PW68 gagal di kelompok per peran utuh (cari stok sesudah Unduh) | Sekarang | Selesai | `eded55c` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -162,7 +163,7 @@ Uji per peran menyeluruh: PW73, PW66, dan PW67 selesai 6 Desember 2026
 dan PW68 sampai PW70 selesai 7 Desember 2026, lewat dialog keputusan;
 berikutnya PW71, PW74, PW75, PW76, dan PW77 (urutan bebas, satu
 paket per sesi). PW78 (dialog PW69) menunggu backend memasang penjaga
-butir 203.
+butir 203. PW79 (laporan sisa 8 Desember 2026) selesai.
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
 pemilik proyek.
 
@@ -1016,6 +1017,14 @@ Pembagian:
   outlet, lalu semuanya dipulihkan. Tidak ada temuan di kode aplikasi.
   Per berkas 6 lolos, 223 pemeriksaan cocok; rinciannya di
   `referensi/peta-uji-peran.md` (Skenario PW70).
+- PW79 selesai (`eded55c`, 8 Desember 2026): kegagalan Kasir PW68 di
+  kelompok per peran utuh (cari stok sesudah Unduh tanpa permintaan)
+  tidak terulang di dua run kelompok utuh dengan trace maupun dua run
+  sebagian; penyebab pastinya belum terbukti. Diperkuat: konfigurasi
+  kelompok menyimpan trace saat gagal, `unduhBulan` menunggu dialog
+  tertutup sesudah berhasil (celah perangkap fokus Radix selama animasi
+  tutup), dan `cariDi` menyebut isi kotak, dialog terbuka, dan GET yang
+  terkirim bila gagal. Kelompok utuh 54 lolos dalam 59,2 menit.
 - PW71: `/dashboard`, Profil, Dashboard outlet, posisi dan akses,
   pengguna, jadwal, generate, pola roster, shift, dan rekap absensi
   outlet dan gudang (18 rute), ditambah Ganti pengguna.

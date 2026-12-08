@@ -72,7 +72,12 @@ dalam 15 detik; diulang per berkas dua kali lolos) dalam 48,0 menit,
 stok, kegagalan yang sama dengan run PW69; diulang per berkas lolos)
 dalam 59,4 menit; rekaman pemeriksaannya terhapus run berikutnya
 (`referensi/playwright.md`), spec PW70 per berkas 223 pemeriksaan
-cocok. Kelompok ini terpisah
+cocok. Ditelusuri di PW79 (web `a8bc0a4`, backend sama, trace saat
+gagal): 54 lolos dalam 54,3 menit; sesudah penguatan (web `eded55c`):
+54 lolos dalam 59,2 menit, keduanya tanpa gagal maupun flaky. Sejak
+PW79 konfigurasi kelompok menyimpan trace saat gagal, sehingga
+kegagalan selang-seling ditelusuri dari trace run itu, bukan dengan
+mengulang run sampai terulang. Kelompok ini terpisah
 dari suite penuh dan tidak
 masuk hitungan baseline di atas:
 

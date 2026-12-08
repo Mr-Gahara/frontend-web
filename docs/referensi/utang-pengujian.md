@@ -17,13 +17,14 @@ kejadian sesekali yang tidak berulang ada di `arsip/riwayat-pengujian.md`.
 Hanya menyentuh frontend dan data uji; tidak menunggu backend maupun
 keputusan baru.
 
-- **Kasir PW68 gagal di kelompok per peran utuh**, dua run berturut-turut
-  (sesudah PW69 dan PW70): cari stok di `O/inventaris/stok` sesudah
-  Unduh tidak mengirim GET `/inventory?cari=` dalam 15 detik, padahal
-  per berkas selalu lolos (tiga kali). Backend menjawab cari lain dalam
-  belasan milidetik, sehingga dugaan ada di sisi laman atau uji (fokus
-  sesudah dialog Unduh tertutup). Ditelusuri di sesi tersendiri; sampai
-  itu, kegagalan ini dicatat dan tidak menutupi kegagalan lain.
+- **Kasir PW68 gagal di kelompok per peran utuh** (sesudah PW69 dan
+  PW70; cari stok sesudah Unduh tanpa GET `/inventory?cari=` dalam 15
+  detik): PW79 (`eded55c`) tidak dapat mengulangnya di dua run kelompok
+  utuh dan dua run sebagian, sehingga penyebab pastinya belum terbukti.
+  Celah yang paling mungkin (isian diketik saat dialog Unduh masih
+  menutup) ditutup, trace kini tersimpan saat gagal, dan `cariDi`
+  menyebut isi kotak, dialog terbuka, dan GET yang terkirim. Bila
+  terulang: telusuri dari trace dan pesan itu, bukan run ulang.
 
 - **Skenario khusus per peran** (pemilik proyek, 5 Desember 2026;
   dipetakan PW61 di `referensi/peta-uji-peran.md`): PW64 membuktikan
