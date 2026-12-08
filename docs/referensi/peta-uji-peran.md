@@ -71,7 +71,8 @@ masih isi PW61, dengan perubahan berikut yang berlaku di atasnya:
 - Skenario khusus keenam rute PW66 (penjualan, pelanggan, membership)
   berlaku menurut bagian Skenario PW66 di bawah, yang mengoreksi baris
   tabel per peran untuk rute itu; reservasi, diskon, dan pengaturan
-  toko menurut bagian Skenario PW70.
+  toko menurut bagian Skenario PW70; SDM dan akses, Dashboard outlet,
+  Profil, dan Ganti pengguna menurut bagian Skenario PW71.
 - TR8a (PW67): Kasir memegang `buka-tutup-kasir` (wajib membuka kasir
   di aplikasi; rute Mesin Kasir dan Laporan Tutup Kasir tetap ditolak
   baginya). Supervisor memegang `read-sesi-kasir`, Manajer dan General
@@ -707,6 +708,51 @@ Koreksi atas peta PW61 untuk rute ini:
   Lokasi Outlet menampilkan "Anda tidak memiliki izin melihat lokasi
   outlet." Supervisor melihatnya tanpa tombol simpan.
 - Langganan dan Akun toko ditolak bagi setiap template (Owner saja).
+
+## Skenario PW71: SDM dan akses, Dashboard outlet, Profil, dan Ganti pengguna
+
+Diuji `tests/peran/sdm.spec.ts` (PW71, 8 Desember 2026), satu test per
+template, di 1280 dan 390 px untuk tombol dan menu titik tiga. Setiap aksi
+dikerjakan peran uji lewat UI sampai backend menjawab sukses dan datanya
+terbaca ulang lewat API Owner. Jadwal memakai baris Ridho dengan shift
+dan pola fixture spec jadwal ("E2E Jadwal Pagi", "E2E Jadwal Pola"), pada
+hari bulan uji yang tidak dipakai spec jadwal lain. Sesudahnya Owner
+memulihkan PIN peran uji, menghapus jadwal hari uji serta posisi,
+pengguna, dan pola berawalan "E2E Peran PW71", dan menonaktifkan shift uji
+yang tersisa aktif; shift nonaktif menumpuk (dialog PW71). Harapan
+dihitung dari `aksiJadwal`, `aksiShift`, `aksiPolaRoster`, `aksiRole`,
+`aksiPengguna`, `panelDashboard`, dan `harapanTerbuka`.
+
+| Rute | Skenario | Guest | Staff | Kasir | Supervisor | Manajer | GM |
+|---|---|---|---|---|---|---|---|
+| Rute yang tidak terbuka | Akses ditolak tanpa permintaan data laman (di luar permintaan lonceng) | ya | ya | ya | ya | ya | - |
+| `D` | Dialihkan ke tujuan sesudah login | ya | ya | ya | ya | ya | ya |
+| `O` | Panel sesuai `panelDashboard`; panel yang tidak dipasang tidak meminta data; tanpa 401 dan 403 | - | ya | ya | ya | ya | ya |
+| `O/pengaturan/roles` | Daftar; Tambah Posisi, Edit, dan Hapus sesuai izin; aktif pada posisi lebih rendah, nonaktif pada posisi sendiri | - | - | - | - | ya | ya |
+| `buatRole`, `kostum`, `roles/[id]/edit`, `roles` | Posisi dari template berlevel lebih rendah yang namanya belum dipakai; posisi kostum level 1; ubah izin (menambah `read-pelanggan`); hapus keduanya | - | - | - | - | - | ya |
+| `O/pengguna`, `G/pengguna` | Daftar ruang; absensi staf tanpa pesan izin; menu baris sendiri (Edit, Hapus bila memegang `delete-pengguna`); baris Owner tanpa menu atau Edit dan Hapus nonaktif | - | - | - | - | ya | ya |
+| `O/pengguna`, `G/pengguna` | Edit diri sendiri: Lokasi Kerja tampil terkunci | - | - | - | - | ya | - |
+| `O/pengguna`, `G/pengguna` | Tambah pengguna berposisi E2E Peran Guest berlokasi kerja ruang itu, ubah nama, hapus | - | - | - | - | - | ya |
+| `O/shift`, `G/shift` | Daftar; Tambah Master Shift dan menu baris shift fixture sesuai izin | - | - | - | ya | ya | ya |
+| `O/shift`, `G/shift` | Tambah shift berlokasi ruang itu, ubah jam, nonaktifkan | - | - | - | - | ya | ya |
+| `O/pola-roster`, `G/pola-roster` | Daftar; Buat Pola Roster dan menu baris pola fixture sesuai izin | - | - | - | ya | ya | ya |
+| `O/pola-roster`, `G/pola-roster` | Buat pola dua hari (hari 1 shift fixture), ubah menjadi tiga hari, hapus (GET 404) | - | - | - | - | ya | ya |
+| `O/jadwal`, `G/jadwal` | Kalender; Tambah Manual dan Auto-Generate sesuai izin; klik sel kosong tanpa form bagi yang tidak memegang `create-jadwal-shift` | - | - | - | ya | ya | ya |
+| `O/jadwal`, `G/jadwal` | Isi sel kosong dengan shift fixture, ubah menjadi libur, hapus | - | - | - | - | ya | ya |
+| `O/jadwal/generate`, `G/jadwal/generate` | Generate dua hari dari pola fixture sampai tersimpan (hari 1 shift, hari 2 libur) | - | - | - | - | ya | ya |
+| `O/rekap-absensi` | Rekap bulan berjalan; Unduh Excel dan CSV | - | - | - | ya | ya | ya |
+| `D/profil` | Nama, peran, dan toko; Ganti pengguna kembali ke "Siapa yang bertugas?" tanpa logout akun; ubah PIN, masuk dengan PIN baru, kembalikan PIN | ya | ya | ya | ya | ya | ya |
+
+Koreksi atas peta PW61 untuk rute ini:
+
+- Manajer di Kelola Pengguna hanya membaca: Edit tersedia di baris
+  sendiri saja (`tawarkanEdit`), dengan Lokasi Kerja terkunci; baris lain
+  tanpa menu.
+- Lonceng meminta data SDM (pengguna, shift, pola roster, jadwal,
+  monitoring absensi, posisi) di setiap laman bagi pemegang izinnya
+  (sumber kesiapan dan staf, `modul/pemberitahuan.md`), sehingga
+  "tanpa permintaan data laman" di rute yang ditolak dinilai di luar
+  tanda permintaan lonceng yang diambil dari laman Profil.
 
 ## Tombol aksi per rute
 

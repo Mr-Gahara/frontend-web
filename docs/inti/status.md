@@ -41,7 +41,21 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 8 Desember 2026, sesudah PW79)
+### Mulai di sini (keadaan akhir 8 Desember 2026, sesudah PW71)
+
+PW71 selesai (`90c66fd`), lewat dialog keputusan: uji per peran SDM dan
+akses (posisi, pengguna, shift, pola roster, jadwal, generate, rekap
+absensi di outlet dan gudang), Dashboard, Dashboard outlet, Profil, dan
+Ganti pengguna (`tests/peran/sdm.spec.ts`,
+`referensi/peta-uji-peran.md` Skenario PW71). Tidak ada temuan di kode
+aplikasi; run pertama gagal 5 karena kode uji (permintaan lonceng di
+rute yang ditolak, booking venue berkunci sama dengan lonceng, judul
+login diperiksa terlalu cepat, kartu posisi Guest), sesudah diperbaiki
+per berkas 6 lolos, 286 pemeriksaan cocok. Kelompok per peran utuh 60
+lolos dalam 70,9 menit, 3081 pemeriksaan cocok. Vitest 1493 lolos dari
+169 berkas. Temuan pemilik proyek: kolom PDF arus kas saling menimpa
+(butir 204, PW80 menunggu backend). Berikutnya: PW74 sampai PW77; PW63
+atas izin pemilik proyek.
 
 PW79 selesai (`eded55c`): kegagalan Kasir PW68 di kelompok per peran
 utuh tidak terulang di dua run kelompok utuh dengan trace (54 lolos
@@ -188,11 +202,11 @@ Ringkasan PW15 sampai PW59 dipindah ke
 7 Desember 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW78`, satu paket per sesi lewat
+`PW01` sampai `PW80`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** uji per peran menyeluruh PW71 dan PW74 sampai
-   PW77. PW01 sampai PW62, PW64 sampai PW70, PW72, dan PW73 selesai;
+1. **Sekarang:** uji per peran menyeluruh PW74 sampai PW77. PW01
+   sampai PW62, PW64 sampai PW73, dan PW79 selesai;
    hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.

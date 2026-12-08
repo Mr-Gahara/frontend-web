@@ -118,7 +118,7 @@ tetap `AR`, `B`, dan `P`.
 | PW68 | Uji per peran: produk, kategori, bahan baku, stok, jurnal stok, opname, dan adjustment outlet (14 rute) | Sekarang | Selesai | `ce0f402` |
 | PW69 | Uji per peran: ruang gudang selain jadwal, shift, dan pengguna gudang (20 rute) | Sekarang | Selesai | `1bfef85` |
 | PW70 | Uji per peran: reservasi, promo dan diskon, dan pengaturan outlet (16 rute) | Sekarang | Selesai | `a8bc0a4` |
-| PW71 | Uji per peran: SDM dan akses (jadwal, shift, absensi, pengguna, posisi), dashboard, profil, dan Ganti pengguna (18 rute) | Sekarang | Belum | - |
+| PW71 | Uji per peran: SDM dan akses (jadwal, shift, absensi, pengguna, posisi), dashboard, profil, dan Ganti pengguna (18 rute) | Sekarang | Selesai | `90c66fd` |
 | PW72 | Akses per peran sesudah tinjauan hasil uji: Guest baca keuangan (GR11a), Kasir lengkap dan membership per peran (GR12a) | Keputusan | Selesai | `4eba5b1` |
 | PW73 | Uji per peran: pemindai tombol aksi di seluruh laman terbuka (sebelum PW66) | Sekarang | Selesai | `f239e70` |
 | PW74 | Uji per peran: alur stok outlet lintas dokumen (pengajuan, penerimaan, pengiriman, pembelian; 12 rute) | Sekarang | Belum | - |
@@ -161,8 +161,9 @@ sebelum PW64. PW64 selesai 6 Desember 2026 lewat dialog keputusan;
 skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
 Uji per peran menyeluruh: PW73, PW66, dan PW67 selesai 6 Desember 2026
-dan PW68 sampai PW70 selesai 7 Desember 2026, lewat dialog keputusan;
-berikutnya PW71, PW74, PW75, PW76, dan PW77 (urutan bebas, satu
+dan PW68 sampai PW70 selesai 7 Desember 2026, serta PW71 selesai
+8 Desember 2026, lewat dialog keputusan; berikutnya PW74, PW75, PW76,
+dan PW77 (urutan bebas, satu
 paket per sesi). PW78 (dialog PW69) menunggu backend memasang penjaga
 butir 203. PW79 (laporan sisa 8 Desember 2026) selesai. PW80 (temuan
 pemilik proyek 8 Desember 2026) menunggu backend memperbaiki butir 204.
@@ -1027,9 +1028,12 @@ Pembagian:
   tertutup sesudah berhasil (celah perangkap fokus Radix selama animasi
   tutup), dan `cariDi` menyebut isi kotak, dialog terbuka, dan GET yang
   terkirim bila gagal. Kelompok utuh 54 lolos dalam 59,2 menit.
-- PW71: `/dashboard`, Profil, Dashboard outlet, posisi dan akses,
-  pengguna, jadwal, generate, pola roster, shift, dan rekap absensi
-  outlet dan gudang (18 rute), ditambah Ganti pengguna.
+- PW71 selesai (`90c66fd`): `tests/peran/sdm.spec.ts`, 18 rute ditambah
+  Ganti pengguna; Manajer dan GM mengerjakan shift, pola roster, sel
+  jadwal, dan Generate lewat UI di kedua ruang, GM juga posisi dan
+  pengguna; keenam template mengubah dan mengembalikan PIN. Tanpa temuan
+  aplikasi. Per berkas 6 lolos (286 pemeriksaan); kelompok utuh 60 lolos
+  dalam 70,9 menit.
 - PW75: variasi lokasi kerja. Setiap template dengan lokasi kerja
   Outlet, Gudang, dan tanpa lokasi kerja (PW64 hanya Outlet untuk Guest,
   Staff, Kasir dan tanpa lokasi untuk Supervisor ke atas): matriks,

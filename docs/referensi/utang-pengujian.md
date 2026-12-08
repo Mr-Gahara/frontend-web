@@ -38,8 +38,9 @@ keputusan baru.
   seluruh laman terbuka diuji PW73 (`f239e70`), kecuali empat aturan
   yang tidak teramati karena data uji: menu mesin kasir dan Tutup kasir
   dari web (daftar dan rincian sesi; diamati PW67), dan Non-Aktifkan
-  shift outlet (PW71) (`referensi/peta-uji-peran.md`, Tombol aksi per
-  rute). Run utuh PW67 menambah Buat Surat Jalan di rincian pengajuan
+  shift outlet (diamati dan dikerjakan PW71 pada shift fixture dan shift
+  uji) (`referensi/peta-uji-peran.md`, Tombol aksi per rute).
+  Run utuh PW67 menambah Buat Surat Jalan di rincian pengajuan
   stok gudang yang tidak teramati karena status data (PW69).
   Skenario penjualan, pelanggan, dan membership diuji PW66 (`53219f4`);
   ubah Draft (izin `update-penjualan`) tidak diuji karena web tidak punya
