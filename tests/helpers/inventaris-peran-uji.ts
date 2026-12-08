@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page, type Response } from "@playwright/test";
+import { expect, type Locator, type Page, type Request, type Response } from "@playwright/test";
 import { aksiBahanBaku } from "../../features/bahan-baku/izin";
 import { aksiKategori } from "../../features/kategori/izin";
 import { aksiProduk } from "../../features/produk/izin";
@@ -252,8 +252,29 @@ async function cariDi(page: Page, placeholder: string, teks: string, pola: RegEx
   const t = page.waitForResponse(
     (r) => r.request().method() === "GET" && pola.test(r.url()) && new URL(r.url()).searchParams.get("cari") === teks,
   );
-  await page.getByPlaceholder(placeholder).fill(teks);
-  await t;
+  t.catch(() => undefined); // galat ditangani di bawah; tanpa penolakan tak tertangani
+  const kotak = page.getByPlaceholder(placeholder);
+  const terkirim: string[] = [];
+  const catat = (r: Request) => {
+    if (r.method() === "GET" && pola.test(r.url())) terkirim.push(new URL(r.url()).searchParams.get("cari") ?? "(tanpa cari)");
+  };
+  page.on("request", catat);
+  try {
+    await kotak.fill(teks);
+    await expect(kotak).toHaveValue(teks);
+    await t;
+  } catch (e) {
+    // Urutan telusur pengujian.md (permintaan terkirim? apa yang menahan?), PW79.
+    const isi = await kotak.inputValue().catch(() => "(tidak terbaca)");
+    const dialogTerbuka = await page.getByRole("dialog").count();
+    throw new Error(
+      `cari "${teks}" tanpa permintaan: isian "${isi}", dialog terbuka ${dialogTerbuka}, ` +
+        `permintaan sesudah isi [${terkirim.join(", ")}]`,
+      { cause: e },
+    );
+  } finally {
+    page.off("request", catat);
+  }
   await expect(barisDengan(page, teks)).toBeVisible({ timeout: 20_000 });
 }
 

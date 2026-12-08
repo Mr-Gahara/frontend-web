@@ -14,5 +14,8 @@ export default defineConfig({
   timeout: 600_000,
   // Satu aksi yang tertahan tidak menghabiskan waktu seluruh test peran
   // (uji coba pertama: CRUD Manajer dan Supervisor tertahan 10 menit).
-  use: { ...dasar.use, actionTimeout: 15_000, navigationTimeout: 30_000 },
+  // Trace disimpan saat gagal (PW79): kegagalan selang-seling di run kelompok
+  // utuh tidak dapat ditelusuri tanpa trace, dan run berikutnya belum tentu
+  // mengulangnya.
+  use: { ...dasar.use, actionTimeout: 15_000, navigationTimeout: 30_000, trace: "retain-on-failure" },
 });

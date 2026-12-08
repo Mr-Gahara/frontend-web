@@ -165,4 +165,8 @@ export async function unduhBulan(page: Page, c: Catatan, rute: string, namaData:
   const berkas = await tBerkas;
   const nama = berkas?.suggestedFilename() ?? "tanpa berkas";
   c.cek(rute, `unduh ${namaData}`, harapan, `${res.status()} ${nama}`, res.status() === 200 && /\.csv$/i.test(nama));
+  // Sesudah berhasil, dialog menutup sendiri (kirim → simpanBerkas → selesai).
+  // Langkah berikutnya menunggu tutupnya selesai: selama animasi tutup, perangkap
+  // fokus Radix masih aktif dan isian di luar dialog dapat kehilangan ketikan (PW79).
+  await expect(dialog).toBeHidden();
 }
