@@ -127,6 +127,7 @@ tetap `AR`, `B`, dan `P`.
 | PW77 | Uji per peran lewat API: endpoint yang tidak dijanjikan template dijawab backend | Sekarang | Belum | - |
 | PW78 | Hapus barang gudang yang salah dimasukkan, sesudah backend menjaga `DELETE /inventory/:id` (butir 203) | Menunggu backend | Belum | - |
 | PW79 | Kasir PW68 gagal di kelompok per peran utuh (cari stok sesudah Unduh) | Sekarang | Selesai | `eded55c` |
+| PW80 | Bukti PDF arus kas terbaca sesudah backend memperbaiki lebar kolom (butir 204) | Menunggu backend | Belum | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -163,7 +164,8 @@ Uji per peran menyeluruh: PW73, PW66, dan PW67 selesai 6 Desember 2026
 dan PW68 sampai PW70 selesai 7 Desember 2026, lewat dialog keputusan;
 berikutnya PW71, PW74, PW75, PW76, dan PW77 (urutan bebas, satu
 paket per sesi). PW78 (dialog PW69) menunggu backend memasang penjaga
-butir 203. PW79 (laporan sisa 8 Desember 2026) selesai.
+butir 203. PW79 (laporan sisa 8 Desember 2026) selesai. PW80 (temuan
+pemilik proyek 8 Desember 2026) menunggu backend memperbaiki butir 204.
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
 pemilik proyek.
 
@@ -1051,6 +1053,15 @@ stok 0 dan tanpa jurnal maupun dokumen untuk bahan itu di lokasi itu
 Hapus di `G/inventaris` bagi pemegang `delete-inventory`, dengan
 konfirmasi dan pesan tolakan backend, aturan di `PETA_AKSI`, dan uji
 per peran.
+
+### PW80: PDF arus kas terbaca
+
+Dari temuan pemilik proyek (8 Desember 2026): kolom PDF laman Arus Kas
+saling menimpa karena `kePdf` backend membagi lebar halaman rata ke 14
+kolom angka (`referensi/laporan-untuk-backend.md` butir 204). Sesudah
+backend memperbaikinya: unduh PDF arus kas sebulan berisi angka besar,
+periksa berkasnya (teks tiap kolom tidak melewati batas kolom), lalu
+tutup butir 204. Bila perlu, tambah pemeriksaan ke spec unduh laporan.
 
 ### PW72: akses per peran sesudah tinjauan hasil uji
 

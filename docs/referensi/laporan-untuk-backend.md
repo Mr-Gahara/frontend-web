@@ -258,6 +258,37 @@ Inventaris (Ridho).
   backend memasang penjaga ini (paket PW78 di `referensi/antrean-web.md`).
   Uji PW69 menghapus barang ujinya lewat API sebagai Owner.
 
+### Butir 204 (laporan 8 Desember 2026): kolom PDF arus kas saling menimpa
+
+Laporan (Ridho).
+
+- **Bukti:** temuan pemilik proyek, 8 Desember 2026: unduhan PDF laman
+  Arus Kas berisi teks kolom yang saling menimpa. Backend `ec32023`
+  `services/laporan/laporanEkspor.js` baris 229 sampai 251 (`kePdf`):
+  halaman A4 mendatar 842 pt, margin 36 pt, kolom tanggal 90 pt, dan
+  sisa lebar dibagi rata ke kolom lain (`lebarKolom`). Arus kas membawa
+  14 kolom angka (`FIELD_ARUS_KAS`, `services/laporan/laporanService.js`
+  baris 42 sampai 58), sehingga setiap kolom hanya sekitar 48,6 pt.
+  Judul kolom seperti "Transfer Keluar Void", "Pembelian Dibatalkan",
+  dan "Selisih Kas Kurang" (`JUDUL_KOLOM`, `controllers/laporanController.js`)
+  dalam Helvetica Bold 8 pt jauh lebih lebar dari itu, dan angka jutaan
+  hampir memenuhinya. Teks ditulis rata kanan tanpa dipotong atau
+  dibungkus, sehingga melebar ke kolom sebelah kirinya. Laba Rugi
+  (kolom lebih sedikit) tidak terdampak.
+- **Kenapa penting:** PDF adalah berkas yang dicetak atau dikirim
+  pemilik toko; tabel yang saling menimpa tidak dapat dibaca, sedangkan
+  web tidak dapat memperbaikinya karena berkas ekspor dibangun backend
+  (keputusan rancangan butir 37).
+- **Saran:** sesuaikan tata letak dengan jumlah kolom: judul kolom
+  dibungkus dua atau tiga baris, ukuran huruf mengecil bila kolom
+  sempit, atau tabel arus kas dipecah (misalnya kelompok masuk dan
+  keluar dalam dua tabel, atau tabel dialihkan menjadi baris per jenis
+  dan kolom per tanggal). Pemeriksaan sederhana di unit test: lebar
+  setiap teks (`lebarTeks`) tidak melebihi lebar kolomnya.
+- **Penanganan sementara di frontend:** tidak ada; CSV dan Excel tidak
+  terdampak. Pembuktian sesudah perbaikan di paket PW80
+  (`referensi/antrean-web.md`).
+
 ## Prioritas seluruh laporan terbuka
 
 | Prioritas | Butir | Modul | Isi |
@@ -267,3 +298,4 @@ Inventaris (Ridho).
 | 3 | 201 | Laporan dan akun kas (Ridho) | Arus kas ditolak bagi staf berlokasi kerja, saldo akun kas tidak; perlu satu aturan |
 | 4 | 202 | Deploy produksi (Ridho) | Container produksi tanpa batas memori; satu proses bocor dapat menjatuhkan MongoDB |
 | 5 | 203 | Inventaris (Ridho) | Hapus baris inventory tanpa penjaga stok dan riwayat; stok hilang tanpa jurnal |
+| 6 | 204 | Laporan (Ridho) | Kolom PDF arus kas saling menimpa; berkas cetak tidak terbaca |
