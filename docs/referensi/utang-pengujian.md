@@ -33,8 +33,8 @@ keputusan baru.
   (`npm run test:e2e:peran`, `inti/pengujian.md`). Skenario khusus per
   rute di peta (tombol, kartu, tab, dan alur tiap laman per peran) belum
   diuji; dikerjakan per kelompok modul di PW66 sampai PW77 (peta
-  rute ke paket di `referensi/peta-uji-peran.md`), ditambah lokasi
-  kerja (PW75), alur lintas peran (PW76), dan API (PW77). Tombol aksi di
+  rute ke paket di `referensi/peta-uji-peran.md`), ditambah alur lintas
+  peran (PW76) dan API (PW77); lokasi kerja selesai PW75 (`7665b3c`). Tombol aksi di
   seluruh laman terbuka diuji PW73 (`f239e70`), kecuali empat aturan
   yang tidak teramati karena data uji: menu mesin kasir dan Tutup kasir
   dari web (daftar dan rincian sesi; diamati PW67), dan Non-Aktifkan
@@ -72,8 +72,8 @@ keputusan baru.
   Desember ditolak 400); `unduhBulan` menerima tolakan itu bila pesannya
   tampil, dan 97 opname uji CANCELLED Desember dihapus dari Mongo lokal
   (pemilik proyek, PW69).
-  Template bawaan tidak berlokasi kerja Gudang, sehingga rincian
-  dokumen yang dibuka pengguna berlokasi kerja Gudang diuji PW75.
+  Rincian dokumen yang dibuka pengguna berlokasi kerja Gudang diuji
+  PW75 (`7665b3c`, `tests/peran/lokasi-kerja.spec.ts`).
 
 ## Menunggu keputusan pemilik proyek
 

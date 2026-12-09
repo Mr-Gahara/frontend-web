@@ -211,6 +211,20 @@ Diputuskan pemilik proyek pada 8 November 2026
   keputusan lanjutan pertama hilang dan staf tanpa izin itu ikut
   dibatasi; daftar lokasi tidak lagi diminta (`8901b20`, pengguna uji
   "E2E Lokasi Gudang Tanpa Lokasi").
+- **LK3b: menu sidebar mengikuti lokasi kerja** (`7665b3c`, PW75,
+  pemilik proyek 9 Desember 2026). Pengguna berlokasi kerja Gudang
+  melihat menu ruang gudang di laman mana pun, termasuk Profil dan alamat
+  outlet yang ditolak; bila posisinya tidak boleh masuk gudang, sidebar
+  tanpa menu ruang. Sebelumnya menu ruang dibaca dari alamat, sehingga
+  menu outlet tampil di Profil. Aturannya `ruangMenuSidebar`
+  (`features/pengguna/lokasi-kerja.ts`), diuji unit dan kelompok per
+  peran (`tests/peran/lokasi-kerja.spec.ts`).
+- **LK3c: peringatan lokasi kerja Gudang di dialog pengguna** (`7665b3c`,
+  PW75, pemilik proyek 9 Desember 2026). Bila lokasi kerja Gudang dipilih
+  untuk posisi tanpa `read-dashboard-gudang`, dialog menampilkan "Posisi
+  ini tidak dapat membuka ruang gudang, sehingga pengguna berlokasi kerja
+  Gudang hanya dapat membuka Profil."; simpan tidak ditahan. Diuji unit
+  dan `tests/e2e/akses/template-bawaan.spec.ts`.
 - **AB6a: label kedatangan di Status Staf** (`69f2b18`, B276, B278).
   Staf yang sudah absen mendapat label kecil "Terlambat N menit" atau
   "Luar jadwal" dari `sesiTerakhir` monitoring; Tepat Waktu tanpa label.

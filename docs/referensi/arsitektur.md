@@ -275,7 +275,9 @@ Dipecah di `57a7084` (keputusan PF4a):
   menu. Izin dibaca langsung dari sesi saat render, bukan disalin ke state
   lewat effect, sehingga menu berizin mengikuti sesi begitu pulih.
   Setiap tombol menu ditandai `data-panduan` dari `targetMenu(href)`
-  untuk tur dashboard (`5c3da45`).
+  untuk tur dashboard (`5c3da45`). Menu ruang dipilih `ruangMenuSidebar`
+  (`features/pengguna/lokasi-kerja.ts`) menurut lokasi kerja, bukan
+  alamat saja (LK3b, PW75).
 - `components/sidebar-menu.ts` — tipe menu serta `outletMenus` dan
   `gudangMenus`. Kelayakan tiap menu tetap ditentukan `IZIN_HALAMAN`.
   Sejak `5c3da45` juga `bolehLihatMenu`, aturan menu tampil (izin dan

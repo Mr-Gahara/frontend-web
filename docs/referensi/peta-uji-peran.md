@@ -800,6 +800,49 @@ Staff, dan Kasir 12; Supervisor 21; Manajer 30; GM 31). Kelompok per
 peran utuh 66 lolos dalam 60,8 menit, 3199 pemeriksaan cocok. Tidak ada
 temuan di kode aplikasi.
 
+## Skenario PW75: variasi lokasi kerja
+
+Diuji `tests/peran/lokasi-kerja.spec.ts` (PW75, `7665b3c`, 9 Desember
+2026) lewat `daftarkanUjiPeran(id, lokasi)` di `tests/peran/uji-peran.ts`.
+Varian di luar lokasi kerja bawaan PW64: Guest, Staff, dan Kasir dengan
+Gudang dan tanpa lokasi kerja; Supervisor, Manajer, dan GM dengan Outlet
+dan Gudang. GM membuktikan `akses-lintas-outlet` mengabaikan lokasi kerja.
+Lokasi kerja pengguna E2E Peran diubah lewat API Owner sebelum varian dan
+dipulihkan di `finally` (Outlet untuk Guest, Staff, Kasir; tanpa lokasi
+untuk Supervisor ke atas); penyiapan pengguna juga memulihkannya sendiri.
+
+| Pemeriksaan per varian | Harapan |
+|---|---|
+| Tujuan sesudah login | Ruang Gudang: `G` bila memegang dashboard gudang, selain itu Profil; lainnya seperti PW64 |
+| Matriks 106 rute | Ruang Outlet menolak rute gudang dan sebaliknya ("Ruang ini di luar lokasi kerja Anda."); tanpa 401 dan 403 |
+| Sidebar di 1280 dan 390 px | Dashboard outlet, Dashboard gudang, dan Profil: menu menurut lokasi kerja (LK3b), menu tingkat atas ruang lain tidak tampil |
+| Lonceng | Seperti PW64 |
+| Tombol aksi | Seperti PW73; unduhan Arus Kas hanya bagi pengguna tanpa lokasi kerja |
+| CRUD wakil | Hanya modul template yang ruangnya terbuka; bila tidak ada, dicatat tidak dikerjakan |
+
+Temuan aplikasi, diperbaiki di paket yang sama (dialog PW75):
+
+- Menu sidebar dibaca dari alamat, sehingga pengguna berlokasi kerja
+  Gudang melihat menu outlet di Profil (LK3b, `modul/jadwal-shift.md`).
+- Dialog pengguna kini memperingatkan lokasi kerja Gudang untuk posisi
+  tanpa `read-dashboard-gudang` (LK3c), diuji di
+  `tests/e2e/akses/template-bawaan.spec.ts`.
+
+Koreksi kode uji (harapan aplikasi tidak berubah): id detail Pembelian
+Stok kini dibaca per tipe lokasi (`LOKASI_SUMBER`,
+`tests/helpers/id-rute-uji.ts`), karena backend menolak detail lokasi
+lain (P65); aturan pemindai Arus Kas diberi `tanpaLokasiKerja` (cab06a2);
+rincian Pembelian Stok outlet diberi aturan Ubah Info dan Hapus; dan
+matriks menunggu penolakan atau pengalihan sebelum menilai rute yang
+diharapkan ditolak (flake Supervisor bawaan di kelompok utuh).
+
+Hasil: per berkas 42 lolos dan 4 gagal (diperbaiki di atas, lolos
+ulang). Kelompok per peran utuh 111 lolos dan 1 gagal (flake, lolos
+ulang) dalam 118 menit, 5467 dari 5470 pemeriksaan cocok; rekaman varian
+2271 baris, seluruhnya cocok (Guest Gudang 115, tanpa lokasi 121; Staff
+116 dan 157; Kasir 116 dan 187; Supervisor Outlet 205, Gudang 148;
+Manajer 274 dan 166; GM 333 dan 333).
+
 ## Tombol aksi per rute
 
 Pemindai PW73 (6 Desember 2026, `f239e70`), dalam kelompok per peran:

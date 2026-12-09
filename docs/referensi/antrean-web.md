@@ -122,7 +122,7 @@ tetap `AR`, `B`, dan `P`.
 | PW72 | Akses per peran sesudah tinjauan hasil uji: Guest baca keuangan (GR11a), Kasir lengkap dan membership per peran (GR12a) | Keputusan | Selesai | `4eba5b1` |
 | PW73 | Uji per peran: pemindai tombol aksi di seluruh laman terbuka (sebelum PW66) | Sekarang | Selesai | `f239e70` |
 | PW74 | Uji per peran: alur stok outlet lintas dokumen (pengajuan, penerimaan, pengiriman, pembelian; 12 rute) | Sekarang | Selesai | `4530a9f` |
-| PW75 | Uji per peran: variasi lokasi kerja (Outlet dan Gudang untuk setiap template) | Sekarang | Belum | - |
+| PW75 | Uji per peran: variasi lokasi kerja (Outlet dan Gudang untuk setiap template) | Sekarang | Selesai | `7665b3c` |
 | PW76 | Uji per peran: alur lintas peran (pengaju dan penyetuju) | Sekarang | Belum | - |
 | PW77 | Uji per peran lewat API: endpoint yang tidak dijanjikan template dijawab backend | Sekarang | Belum | - |
 | PW78 | Hapus barang gudang yang salah dimasukkan, sesudah backend menjaga `DELETE /inventory/:id` (butir 203) | Menunggu backend | Belum | - |
@@ -162,8 +162,8 @@ skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
 Uji per peran menyeluruh: PW73, PW66, dan PW67 selesai 6 Desember 2026
 dan PW68 sampai PW70 selesai 7 Desember 2026, serta PW71 selesai
-8 Desember 2026, serta PW74 selesai 9 Desember 2026, lewat dialog
-keputusan; berikutnya PW75, PW76, dan PW77 (urutan bebas, satu
+8 Desember 2026, serta PW74 dan PW75 selesai 9 Desember 2026, lewat
+dialog keputusan; berikutnya PW76 dan PW77 (urutan bebas, satu
 paket per sesi). PW78 (dialog PW69) menunggu backend memasang penjaga
 butir 203. PW79 (laporan sisa 8 Desember 2026) selesai. PW80 (temuan
 pemilik proyek 8 Desember 2026) menunggu backend memperbaiki butir 204.
@@ -1041,10 +1041,20 @@ Pembagian:
   pengguna; keenam template mengubah dan mengembalikan PIN. Tanpa temuan
   aplikasi. Per berkas 6 lolos (286 pemeriksaan); kelompok utuh 60 lolos
   dalam 70,9 menit.
-- PW75: variasi lokasi kerja. Setiap template dengan lokasi kerja
-  Outlet, Gudang, dan tanpa lokasi kerja (PW64 hanya Outlet untuk Guest,
-  Staff, Kasir dan tanpa lokasi untuk Supervisor ke atas): matriks,
-  sidebar kedua ruang, dan CRUD wakil.
+- PW75 selesai (`7665b3c`, 9 Desember 2026): `tests/peran/lokasi-kerja.spec.ts`,
+  12 varian (Guest, Staff, Kasir dengan Gudang dan tanpa lokasi;
+  Supervisor, Manajer, GM dengan Outlet dan Gudang): tujuan login,
+  matriks, sidebar tiga laman, lonceng, tombol aksi, dan CRUD wakil.
+  Lokasi kerja pengguna E2E Peran diubah lewat API Owner lalu
+  dipulihkan. Temuan aplikasi diperbaiki: sidebar pengguna berlokasi
+  kerja Gudang kini mengikuti lokasi kerja (LK3b), dan dialog pengguna
+  memperingatkan lokasi Gudang untuk posisi tanpa ruang gudang (LK3c).
+  Kode uji dibetulkan: id Pembelian Stok per tipe lokasi, unduhan Arus
+  Kas hanya bagi pengguna tanpa lokasi kerja, peta aksi detail Pembelian
+  Stok outlet, dan jangkar penolakan di matriks. Kelompok utuh 111 lolos
+  dan 1 flake (dibetulkan, lolos ulang) dalam 118 menit; rekaman varian
+  2271 baris cocok. Rinciannya di `referensi/peta-uji-peran.md`
+  (Skenario PW75).
 - PW76: alur lintas peran: pengajuan stok (pengaju dan penyetuju),
   opname (submit dan setujui), transfer dan surat jalan, izin cuti, dan
   perangkat kasir; termasuk aturan "disetujui pengguna lokasi lain".

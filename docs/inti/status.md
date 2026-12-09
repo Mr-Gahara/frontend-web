@@ -41,7 +41,19 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW74)
+### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW75)
+
+PW75 selesai (`7665b3c`), lewat dialog keputusan: uji per peran variasi
+lokasi kerja, 12 varian (`tests/peran/lokasi-kerja.spec.ts`,
+`referensi/peta-uji-peran.md` Skenario PW75): Guest, Staff, Kasir dengan
+Gudang dan tanpa lokasi; Supervisor, Manajer, GM dengan Outlet dan
+Gudang; matriks, tujuan login, sidebar, lonceng, tombol aksi, dan CRUD
+wakil. Dua perubahan aplikasi: menu sidebar mengikuti lokasi kerja
+(LK3b) dan peringatan lokasi kerja Gudang di dialog pengguna (LK3c),
+keduanya di `modul/jadwal-shift.md`. Kelompok per peran utuh 111 lolos
+dan 1 flake (jangkar penolakan ditambahkan, lolos ulang) dalam 118
+menit, 5467 dari 5470 pemeriksaan cocok. Vitest 1499 lolos dari 169
+berkas. Berikutnya: PW76 dan PW77; PW63 atas izin pemilik proyek.
 
 PW74 selesai (`4530a9f`), lewat dialog keputusan: uji per peran alur
 stok outlet lintas dokumen, 12 rute (`tests/peran/stok-outlet.spec.ts`,
@@ -205,9 +217,10 @@ template Supervisor agar Jadwal terbuka (TR6a). Vitest 1414 lolos dari
 30 November 2026; image web `3d06c8f` sejak 3 Desember 2026 (PW55,
 Produksi di VPS, di bawah), memuat sampai PW56.
 Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
-`origin/ridho` dan `origin/main` (PW60). Vitest 1493 lolos dari 169
-berkas (PW70); image produksi belum memuat PW60, PW64, PW72, PW73, dan
-PW66 sampai PW70 (PW63).
+`origin/ridho` dan `origin/main` (PW60). Vitest 1499 lolos dari 169
+berkas (PW75); image produksi belum memuat PW60, PW64, PW72, PW73,
+PW66 sampai PW71, PW74, dan PW75 (sidebar dan dialog pengguna, LK3b
+dan LK3c) (PW63).
 Ringkasan PW15 sampai PW59 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 dan
 7 Desember 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
@@ -216,8 +229,8 @@ Ringkasan PW15 sampai PW59 dipindah ke
 `PW01` sampai `PW80`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** uji per peran menyeluruh PW75 sampai PW77. PW01
-   sampai PW62, PW64 sampai PW74, dan PW79 selesai;
+1. **Sekarang:** uji per peran menyeluruh PW76 dan PW77. PW01
+   sampai PW62, PW64 sampai PW75, dan PW79 selesai;
    hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.
