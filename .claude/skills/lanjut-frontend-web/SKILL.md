@@ -14,7 +14,7 @@ Ridho (`Mr-Gahara`) hanya memantau. Jawab dalam Bahasa Indonesia, ringkas. Satu 
 - Branch dan working tree (kosong = bersih): !`cd ~/Documents/frontend-web && git status --short --branch | head -10`
 - Backend maju?: !`BE=~/Documents/backend-js; git -C "$BE" fetch --all --quiet; echo "lokal $(git -C "$BE" rev-parse --short HEAD) ($(git -C "$BE" branch --show-current))"; for r in yoga ridho nizar main; do echo "origin/$r mundur-maju:$(git -C "$BE" rev-list --left-right --count HEAD...origin/$r | tr '\t' ' ')"; done`
 - Tiket web terbuka: !`gh issue list -R Mr-Gahara/frontend-web --state open --limit 30 --json number,title,labels --jq '.[]|"#\(.number) \(.title) [\([.labels[].name]|join(","))]"' | cut -c1-200`
-- PR web terbuka: !`gh pr list -R Mr-Gahara/frontend-web --state open --json number,title,headRefName --jq '.[]|"#\(.number) \(.title) (\(.headRefName))"' | cut -c1-160`
+- PR web terbuka: !`gh pr list -R Mr-Gahara/frontend-web --state open --json number,title,headRefName,reviewDecision --jq '.[]|"#\(.number) \(.title) (\(.headRefName)) \(.reviewDecision)"' | cut -c1-160`
 
 ## Wajib dibaca sebelum bekerja
 1. Seluruh `docs/README.md` dan SELURUH `docs/inti/*.md` (status, tiket-dan-pr, cara-kerja,
@@ -27,6 +27,10 @@ Ridho (`Mr-Gahara`) hanya memantau. Jawab dalam Bahasa Indonesia, ringkas. Satu 
 3. Sebelum menulis kode Next.js: panduan terkait di `node_modules/next/dist/docs/` (AGENTS.md).
 
 ## Aturan kerja (ringkasan; sumber utamanya inti/cara-kerja.md dan inti/tiket-dan-pr.md)
+0. Bila ada PR web milikku yang sudah `APPROVED` tetapi belum di-merge (daftar PR di atas),
+   berhenti sebelum tiket baru dan sarankan `/gabung-pr-web <nomor>` lebih dulu, agar tiket
+   berikutnya dimulai dari `main` yang sudah memuatnya. PR yang diminta diubah (`CHANGES_REQUESTED`)
+   dikerjakan lebih dulu di branch-nya lewat sesi ini, bila aku menyebut nomor tiketnya.
 1. Bila working tree tidak bersih, berhenti dan tanyakan dulu. Bila tiket berlabel `menunggu:*`
    dan penahannya belum selesai, laporkan dan jangan kerjakan. Bila backend maju dari commit acuan
    di `inti/status.md`, laporkan dan usulkan tiket penyesuaian (PW berikutnya) sebelum tiket lain.

@@ -16,10 +16,15 @@ dengan `/nama-skill` di sesi Claude Code. Isinya satu berkas Markdown
 |---|---|---|
 | `/sisa-frontend-web` | Memetakan seluruh sisa pekerjaan web per kategori (dapat dikerjakan, keputusan, menunggu backend, menunggu izin, ditunda, dikecualikan, temuan, dokumen tertinggal) dari tiket dan dokumen, lalu merekomendasikan satu tiket berikutnya | Tidak, hanya membaca dan melaporkan |
 | `/lanjut-frontend-web <nomor issue>` | Mengerjakan satu tiket web sampai PR: baca dokumen wajib, rencana, dialog keputusan, kode, uji, dokumen penutup, push branch, PR | Ya, lewat branch dan PR |
+| `/gabung-pr-web <nomor PR>` | Dipakai Nizar: memeriksa syarat merge (approval, CI hijau, `Closes`, tanpa atribusi), merge commit, hapus branch, tutup tiket, pindah kartu ke Selesai, beri tahu tiket yang menunggu | Ya, merge ke `main` |
+| `/tinjau-pr-web <nomor PR>` | Dipakai Yoga: membaca PR, tiket, diff, dan CI; mencari bug nyata; mencocokkan dengan tiket dan aturan proyek; lalu mengirim approve, request changes, atau comment sesudah peninjau memilih | Hanya review di GitHub |
 
 Pola pakainya: `/sisa-frontend-web` untuk memilih tiket, lalu
-`/lanjut-frontend-web 3` untuk mengerjakannya, satu tiket per sesi,
-lalu sesi baru.
+`/lanjut-frontend-web 3` untuk mengerjakannya sampai PR, satu tiket per
+sesi. Yoga meninjau dengan `/tinjau-pr-web <PR>`; sesudah disetujui,
+Nizar menjalankan `/gabung-pr-web <PR>` sebelum tiket berikutnya.
+`/lanjut-frontend-web` berhenti dan mengingatkan bila masih ada PR
+milik Nizar yang sudah disetujui tetapi belum di-merge.
 
 ## Letak skill
 
@@ -56,7 +61,8 @@ dikeluarkan dari repo (`frontend-web#6`) dan skill tinggal di
 
    ```bash
    mkdir -p ~/.claude/skills
-   cp -r .claude/skills/sisa-frontend-web .claude/skills/lanjut-frontend-web ~/.claude/skills/
+   cp -r .claude/skills/sisa-frontend-web .claude/skills/lanjut-frontend-web .claude/skills/gabung-pr-web ~/.claude/skills/   # Nizar
+   cp -r .claude/skills/tinjau-pr-web ~/.claude/skills/   # Yoga, dari clone frontend-web miliknya
    ```
 
    Selama `.claude/skills/` masih di repo, langkah ini boleh dilewati;
