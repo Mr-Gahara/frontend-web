@@ -22,8 +22,12 @@ export interface PeranUji {
   deskripsi: string;
   /** Penyaring nama izin dari daftar izin role Owner. */
   izin: (nama: string) => boolean;
-  /** Tipe lokasi kerja pengguna uji (LK3a); tanpa ini tidak dibatasi. */
-  lokasiKerja?: "Outlet" | "Gudang";
+  /**
+   * Tipe lokasi kerja pengguna uji (LK3a). null memastikan tidak dibatasi,
+   * termasuk melepas lokasi kerja yang tertinggal (PW75); tanpa ini lokasi
+   * kerja pengguna yang sudah ada tidak disentuh.
+   */
+  lokasiKerja?: "Outlet" | "Gudang" | null;
   /** Platform login pengguna uji; tanpa ini hanya web. */
   aksesType?: ("web" | "app")[];
   /** Level peran; tanpa ini LEVEL_UJI. */
@@ -284,8 +288,9 @@ async function pastikanPengguna(page: Page, auth: () => string, peranUji: PeranU
   const ada = await cari();
   if (ada) {
     // Lokasi kerja diselaraskan ulang, seperti izin peran.
-    if (lokasiKerja && ada.locationID !== lokasiKerja) {
-      const ubah = await api(page, auth, "PUT", "/pengguna/" + idMilik(ada), { locationID: lokasiKerja });
+    const harapLokasi = peranUji.lokasiKerja === null ? null : lokasiKerja;
+    if (harapLokasi !== undefined && (ada.locationID ?? null) !== harapLokasi) {
+      const ubah = await api(page, auth, "PUT", "/pengguna/" + idMilik(ada), { locationID: harapLokasi });
       expect(ubah.status, `selaraskan lokasi kerja ${peranUji.nama}: ${ubah.pesan}`).toBe(200);
     }
     if (peranUji.aksesType && [...aksesType].sort().join() !== [...(ada.aksesType ?? [])].sort().join()) {

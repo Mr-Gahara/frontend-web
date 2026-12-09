@@ -21,8 +21,10 @@ import { PenggunaRequest, PenggunaItem } from "@/types/pengguna";
 import { Role } from "@/types/role";
 import type { Lokasi } from "@/types/location";
 import {
+  PERINGATAN_LOKASI_KERJA_GUDANG,
   PERINGATAN_LOKASI_KERJA_STOK,
   TANPA_LOKASI_KERJA,
+  peringatanLokasiKerjaGudang,
   peringatanLokasiKerjaStok,
 } from "@/features/pengguna/lokasi-kerja";
 import { X, UserPlus, UserCog, Smartphone, Monitor, MonitorSmartphone } from "lucide-react";
@@ -290,6 +292,14 @@ export default function PenggunaFormDialog({
               ) && (
                 <p role="status" className="text-kecil font-bold text-karamel-tua">
                   {PERINGATAN_LOKASI_KERJA_STOK}
+                </p>
+              )}
+              {peringatanLokasiKerjaGudang(
+                roleList.find((r) => r.id === form.roleID),
+                lokasiKerja.pilihan.find((l) => l.id === form.locationID),
+              ) && (
+                <p role="status" className="text-kecil font-bold text-karamel-tua">
+                  {PERINGATAN_LOKASI_KERJA_GUDANG}
                 </p>
               )}
             </div>

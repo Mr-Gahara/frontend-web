@@ -4,7 +4,7 @@ import { NAMA_PRODUK, buatDraftLewatUi, hapusDraft, siapkanFixture } from "./pen
 import { buatTipeAsetLewatForm, unik } from "./reservasi-uji";
 import { siapkanPeranDanPengguna } from "./terkunci-uji";
 import { api, bukaDenganAuth, type Auth } from "./transfer-uji";
-import { masukPeran, peranTemplate, type IdTemplate, type Rekaman } from "./peran-uji";
+import { masukPeran, peranTemplate, ruangKerja, type IdTemplate, type PeranTemplate, type Rekaman } from "./peran-uji";
 
 /*
  * CRUD wakil per modul yang dijanjikan template (PW64): satu operasi tulis
@@ -324,13 +324,36 @@ const OPERASI_UI: Record<ModulCrud, (page: Page, ctx: { owner: Auth }) => Promis
   },
 };
 
+/** Ruang tempat operasi wakil modul itu dikerjakan. */
+const ruangModul = (m: ModulCrud): "outlet" | "gudang" => (m === "gudang" ? "gudang" : "outlet");
+
 /**
  * Menjalankan CRUD wakil setiap modul template sebagai peran uji, mencatat
- * dan memfoto hasilnya, lalu membersihkan datanya sebagai Owner.
+ * dan memfoto hasilnya, lalu membersihkan datanya sebagai Owner. Varian
+ * lokasi kerja (PW75) hanya mengerjakan modul yang ruangnya terbuka bagi
+ * lokasi kerja itu (LK3a); modul di ruang lain dinilai matriks rute.
  */
-export async function jalankanCrudWakil(page: Page, id: IdTemplate, rekaman: Rekaman): Promise<string[]> {
-  const peran = peranTemplate(id);
-  const modul = MODUL_TEMPLATE[id];
+export async function jalankanCrudWakil(
+  page: Page,
+  id: IdTemplate,
+  rekaman: Rekaman,
+  peran: PeranTemplate = peranTemplate(id),
+): Promise<string[]> {
+  const ruang = ruangKerja(peran);
+  const modul = MODUL_TEMPLATE[id].filter((m) => ruang === null || ruangModul(m) === ruang);
+  if (!modul.length) {
+    rekaman.tambah({
+      jenis: "crud",
+      rute: "-",
+      alamat: "-",
+      harapan: "tidak ada modul template yang ruangnya terbuka bagi lokasi kerja ini",
+      hasil: `modul template ${MODUL_TEMPLATE[id].join(", ")} seluruhnya di ruang ${ruang === "gudang" ? "outlet" : "gudang"}; tidak dikerjakan`,
+      cocok: true,
+      catatan: "ruang di luar lokasi kerja ditolak (LK3a), dinilai di matriks rute",
+      foto: "",
+    });
+    return [];
+  }
   // Fixture penjualan disiapkan Owner (produk dan stok uji milik modul lain).
   if (modul.includes("penjualan")) await siapkanFixture(page, await bukaDenganAuth(page, "/dashboard"), 50);
   // Pengguna target General Manajer berperan template Guest; perannya disiapkan.

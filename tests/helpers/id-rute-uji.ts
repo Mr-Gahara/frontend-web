@@ -37,7 +37,19 @@ export const SUMBER_ID: Record<string, string> = {
   "/dashboard/gudang/penerimaanStok/[id]": "/transferstok?page=1&limit=1",
 };
 
-type BerId = { _id?: string; id?: string; namaRole?: string };
+/**
+ * Sumber yang tidak dapat disaring tipe lokasi: dibatasi ke lokasi pertama
+ * bertipe ruang rutenya (lokasi kerja pengguna uji, tests/helpers/terkunci-uji.ts),
+ * agar staf berlokasi kerja membuka dokumen lokasinya sendiri. Backend menolak
+ * detail lokasi lain dengan 403 (P65); tanpa ini pembelian terbaru tenant uji,
+ * yang dapat berlokasi gudang, dibuka di rute outlet (PW75).
+ */
+const LOKASI_SUMBER: Record<string, "Outlet" | "Gudang"> = {
+  "/dashboard/outlet/inventaris/pembelianStok/[id]": "Outlet",
+  "/dashboard/gudang/pembelianStok/[id]": "Gudang",
+};
+
+type BerId = { _id?: string; id?: string; namaRole?: string; tipe?: string };
 const idDari = (x: BerId) => x._id ?? x.id ?? "";
 
 /**
@@ -47,7 +59,11 @@ const idDari = (x: BerId) => x._id ?? x.id ?? "";
  */
 export async function ambilIdNyata(page: Page, owner: Auth): Promise<Map<string, string>> {
   const idNyata = new Map<string, string>();
-  for (const [pola, sumber] of Object.entries(SUMBER_ID)) {
+  const lokasi = (await api<BerId[]>(page, owner, "GET", "/location")).data ?? [];
+  for (const [pola, sumberDasar] of Object.entries(SUMBER_ID)) {
+    const tipe = LOKASI_SUMBER[pola];
+    const idLokasi = tipe ? idDari(lokasi.find((l) => l.tipe === tipe) ?? {}) : "";
+    const sumber = idLokasi ? `${sumberDasar}&locationID=${idLokasi}` : sumberDasar;
     const r = await api<BerId[]>(page, owner, "GET", sumber);
     const pertama = (r.data ?? []).find((x) => !/^owner$/i.test(x.namaRole ?? ""));
     if (r.status === 200 && pertama) idNyata.set(pola, idDari(pertama));

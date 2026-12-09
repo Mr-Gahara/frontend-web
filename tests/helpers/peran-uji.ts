@@ -14,12 +14,15 @@ import { gantiKePenggunaUji, siapkanPeranDanPengguna, type PeranUji } from "./te
  * "E2E Peran <Template>" yang izin dan levelnya persis template, sehingga
  * gerbang web dan izin route backend teruji bersama. Guest, Staff, dan Kasir
  * berlokasi kerja Outlet, seperti anjuran dialog pengguna bagi peran kelola
- * stok (TR3a); Supervisor ke atas tidak dibatasi.
+ * stok (TR3a); Supervisor ke atas tidak dibatasi. PW75 menguji varian lokasi
+ * kerja lain dengan pengguna yang sama (lokasiKerja di peranTemplate), lalu
+ * memulihkan bawaan ini.
  *
  * Harapan terbuka atau ditolak dihitung dari IZIN_HALAMAN lewat bolehBukaRute,
- * ditambah dua aturan di luar daftar itu: ruang gudang menuntut
- * read-dashboard-gudang dan lokasi kerja yang bukan Outlet (layout gudang,
- * GD4a dan LK3a), dan Akun Toko hanya bagi level Owner (OA7). Jumlahnya
+ * ditambah aturan di luar daftar itu: ruang gudang menuntut
+ * read-dashboard-gudang (layout gudang, GD4a), ruang di luar lokasi kerja
+ * ditolak bagi yang tidak memegang akses-lintas-outlet (LK3a), dan Akun Toko
+ * hanya bagi level Owner (OA7). Jumlahnya
  * dicocokkan dengan peta PW61, sehingga perubahan template atau IZIN_HALAMAN
  * yang belum dipetakan ikut tertangkap.
  */
@@ -36,6 +39,11 @@ const PIN: Record<IdTemplate, string> = {
 };
 
 const LOKASI_OUTLET: readonly IdTemplate[] = ["guest", "staff", "kasir"];
+
+export type LokasiUji = "Outlet" | "Gudang" | null;
+
+/** Lokasi kerja bawaan kelompok per peran (PW64): Outlet bagi Guest, Staff, dan Kasir. */
+export const lokasiBawaan = (id: IdTemplate): LokasiUji => (LOKASI_OUTLET.includes(id) ? "Outlet" : null);
 
 /**
  * Jumlah rute terbuka menurut peta PW61 (docs/referensi/peta-uji-peran.md,
@@ -117,9 +125,15 @@ export class Rekaman {
 export interface PeranTemplate extends PeranUji {
   id: IdTemplate;
   izinDaftar: readonly string[];
+  lokasiKerja: LokasiUji;
 }
 
-export function peranTemplate(id: IdTemplate): PeranTemplate {
+/**
+ * Peran uji persis template. Lokasi kerja bawaan PW64 dipastikan setiap kali
+ * (Supervisor ke atas dilepas lokasinya), sehingga varian PW75 yang terputus
+ * tidak terbawa ke spec lain.
+ */
+export function peranTemplate(id: IdTemplate, lokasiKerja: LokasiUji = lokasiBawaan(id)): PeranTemplate {
   const t = ROLE_TEMPLATES.find((x) => x.id === id);
   if (!t) throw new Error(`template ${id} tidak ada`);
   const izin = new Set(t.permissions);
@@ -131,8 +145,36 @@ export function peranTemplate(id: IdTemplate): PeranTemplate {
     izin: (n) => izin.has(n),
     level: t.level,
     izinDaftar: t.permissions,
-    ...(LOKASI_OUTLET.includes(id) ? { lokasiKerja: "Outlet" as const } : {}),
+    lokasiKerja,
   };
+}
+
+/** Ruang lokasi kerja peran (LK3a): null bila tanpa lokasi kerja atau memegang akses-lintas-outlet. */
+export function ruangKerja(peran: PeranTemplate): "outlet" | "gudang" | null {
+  if (!peran.lokasiKerja || peran.izinDaftar.includes("akses-lintas-outlet")) return null;
+  return peran.lokasiKerja === "Outlet" ? "outlet" : "gudang";
+}
+
+/**
+ * Tujuan /dashboard sesudah login (GR10a dan LK3a): ruang lokasi kerja
+ * Gudang menuju Dashboard WMS bila dashboard gudang dipegang, selain itu
+ * Profil; selebihnya seperti TUJUAN_LOGIN.
+ */
+export function tujuanLogin(peran: PeranTemplate): string {
+  if (ruangKerja(peran) !== "gudang") return TUJUAN_LOGIN[peran.id];
+  return peran.izinDaftar.includes(IZIN.dashboardGudang) ? "/dashboard/gudang" : "/dashboard/profil";
+}
+
+/**
+ * Menu ruang yang diharapkan di sidebar sebuah laman (PW75; pemilik proyek,
+ * 9 Desember 2026): berlokasi kerja Gudang, menu gudang di laman mana pun
+ * bila dashboard gudang dipegang, selain itu tanpa menu ruang; selebihnya
+ * menu gudang hanya di laman gudang yang boleh dimasuki, lainnya menu outlet.
+ */
+export function menuDiharapkan(peran: PeranTemplate, pathname: string): "outlet" | "gudang" | null {
+  const bolehGudang = harapanTerbuka(peran, "/dashboard/gudang");
+  if (ruangKerja(peran) === "gudang") return bolehGudang ? "gudang" : null;
+  return pathname.startsWith("/dashboard/gudang") && bolehGudang ? "gudang" : "outlet";
 }
 
 /** Seluruh rute dashboard: entri IZIN_HALAMAN, termasuk /dashboard. */
@@ -142,9 +184,11 @@ export const SEMUA_RUTE = Object.keys(IZIN_HALAMAN);
 export function harapanTerbuka(peran: PeranTemplate, rute: string): boolean {
   const izin = [...peran.izinDaftar];
   if (rute === "/dashboard/outlet/pengaturan/akun") return false;
+  const ruang = ruangKerja(peran);
   if (rute.startsWith("/dashboard/gudang")) {
-    if (!izin.includes(IZIN.dashboardGudang) || peran.lokasiKerja === "Outlet") return false;
+    if (!izin.includes(IZIN.dashboardGudang) || ruang === "outlet") return false;
   }
+  if (rute.startsWith("/dashboard/outlet") && ruang === "gudang") return false;
   return bolehBukaRute(rute, izin);
 }
 
@@ -211,6 +255,15 @@ export async function periksaMatriksRute(
     if (rute === "/dashboard") continue;
     const alamat = rute.replace("[id]", idNyata.get(rute) ?? ID_UJI);
     const gagal = await bukaDanCatat(page, alamat);
+    // Jangkar sebelum menilai rute yang diharapkan ditolak: gerbang dapat
+    // tampil sesaat sesudah networkidle, sehingga hitungan langsung keliru
+    // membaca laman sebagai terbuka (kelompok utuh PW75, foto menampilkan 403).
+    if (!harap) {
+      await expect
+        .poll(async () => (await ditolak(page).count()) > 0 || new URL(page.url()).pathname !== alamat, { timeout: 10_000 })
+        .toBe(true)
+        .catch(() => undefined);
+    }
     const tolak = (await ditolak(page).count()) > 0;
     const tiba = new URL(page.url()).pathname;
     const sebelum = salah.length;
@@ -266,12 +319,13 @@ function polaDari(path: string): string {
 export async function periksaSidebar(
   page: Page,
   peran: PeranTemplate,
-  ruang: "outlet" | "gudang",
+  ruang: "outlet" | "gudang" | null,
   rekaman: Rekaman,
+  konteks: string = ruang ?? "tanpa menu ruang",
 ): Promise<string[]> {
-  const menus: MenuGroup[] = ruang === "gudang" ? gudangMenus : outletMenus;
+  const menus: MenuGroup[] = ruang === "gudang" ? gudangMenus : ruang === "outlet" ? outletMenus : [];
   const lebar = page.viewportSize()?.width ?? 1280;
-  const label = `${ruang} ${lebar}px`;
+  const label = `${konteks} ${lebar}px`;
   if (lebar < 768) await page.getByRole("button", { name: "Toggle Sidebar" }).first().click();
   const sidebar = page.locator('[data-sidebar="sidebar"]:visible');
   await expect(sidebar.first(), `sidebar ${label}`).toBeVisible();
@@ -297,15 +351,26 @@ export async function periksaSidebar(
       }
     }
   }
+  // Menu tingkat atas ruang lain tidak tampil (labelnya yang tidak ada di ruang ini).
+  const milikRuang = new Set(menus.flatMap((g) => g.items.map((i) => i.label)));
+  const ruangLain = [...outletMenus, ...gudangMenus]
+    .filter((g) => !menus.includes(g))
+    .flatMap((g) => g.items.map((i) => i.label))
+    .filter((l) => !milikRuang.has(l));
+  for (const l of new Set(ruangLain)) {
+    if ((await sidebar.getByRole("button", { name: l, exact: true }).count()) > 0) {
+      salah.push(`${label}: menu ${l} dari ruang lain tampil`);
+    }
+  }
   rekaman.tambah({
     jenis: "sidebar",
     rute: new URL(page.url()).pathname,
     alamat: `sidebar ${label}`,
-    harapan: `menu tampil hanya: ${harapTampil.join(", ") || "-"}`,
+    harapan: `menu ${ruang ?? "tanpa ruang"} tampil hanya: ${harapTampil.join(", ") || "-"}`,
     hasil: salah.length ? salah.join("; ") : "sama dengan harapan",
     cocok: salah.length === 0,
     catatan: "",
-    foto: await rekaman.foto(page, `sidebar-${ruang}-${lebar}`),
+    foto: await rekaman.foto(page, `sidebar-${konteks}-${lebar}`),
   });
   if (lebar < 768) await page.keyboard.press("Escape");
   return salah;

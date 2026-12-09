@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   lokasiKerjaDikirim,
+  peringatanLokasiKerjaGudang,
   pilihanLokasiKerja,
   roleOwner,
   ruangDariPath,
   ruangDitolak,
   ruangLokasiKerja,
+  ruangMenuSidebar,
   tampilkanLokasiKerja,
 } from "@/features/pengguna/lokasi-kerja";
 import type { Lokasi } from "@/types/location";
@@ -75,5 +77,50 @@ describe("ruang mengikuti lokasi kerja (LK3a)", () => {
     expect(ruangDitolak("/dashboard/gudang/inventaris", "gudang")).toBe(false);
     expect(ruangDitolak("/dashboard/profil", "gudang")).toBe(false);
     expect(ruangDitolak("/dashboard/outlet", null)).toBe(false);
+  });
+});
+
+describe("menu ruang sidebar menurut lokasi kerja (PW75)", () => {
+  const keduanya = { outlet: true, gudang: true };
+  const gudangSaja = { outlet: false, gudang: true };
+  const tanpaRuang = { outlet: false, gudang: false };
+
+  it("berlokasi kerja Gudang: menu gudang di laman mana pun bila boleh masuk gudang", () => {
+    expect(ruangMenuSidebar("/dashboard/profil", "gudang", gudangSaja)).toBe("gudang");
+    expect(ruangMenuSidebar("/dashboard/outlet/penjualan", "gudang", gudangSaja)).toBe("gudang");
+    expect(ruangMenuSidebar("/dashboard/gudang/inventaris", "gudang", gudangSaja)).toBe("gudang");
+  });
+
+  it("berlokasi kerja Gudang tanpa izin dashboard gudang: tanpa menu ruang", () => {
+    expect(ruangMenuSidebar("/dashboard/profil", "gudang", tanpaRuang)).toBeNull();
+    expect(ruangMenuSidebar("/dashboard/outlet", "gudang", tanpaRuang)).toBeNull();
+  });
+
+  it("selain itu mengikuti path: gudang hanya di laman gudang yang boleh dimasuki", () => {
+    expect(ruangMenuSidebar("/dashboard/gudang", null, keduanya)).toBe("gudang");
+    expect(ruangMenuSidebar("/dashboard/profil", null, keduanya)).toBe("outlet");
+    expect(ruangMenuSidebar("/dashboard/gudang", "outlet", { outlet: true, gudang: false })).toBe("outlet");
+    expect(ruangMenuSidebar("/dashboard/gudang", null, { outlet: true, gudang: false })).toBe("outlet");
+    expect(ruangMenuSidebar("/dashboard/outlet/penjualan", null, tanpaRuang)).toBe("outlet");
+  });
+});
+
+describe("peringatan lokasi kerja Gudang tanpa ruang gudang (PW75)", () => {
+  const peran = (...izin: unknown[]) => ({ permissions: izin }) as Pick<Role, "permissions">;
+
+  it("tampil bila lokasi Gudang dan peran tidak memegang read-dashboard-gudang", () => {
+    expect(peringatanLokasiKerjaGudang(peran("read-inventory"), { tipe: "Gudang" })).toBe(true);
+    expect(peringatanLokasiKerjaGudang(peran({ id: "1", nama: "read-inventory" }), { tipe: "Gudang" })).toBe(true);
+  });
+
+  it("tidak tampil bila peran memegang read-dashboard-gudang, dalam bentuk nama maupun objek", () => {
+    expect(peringatanLokasiKerjaGudang(peran("read-dashboard-gudang"), { tipe: "Gudang" })).toBe(false);
+    expect(peringatanLokasiKerjaGudang(peran({ id: "2", nama: "read-dashboard-gudang" }), { tipe: "Gudang" })).toBe(false);
+  });
+
+  it("tidak tampil untuk lokasi Outlet, tanpa lokasi, atau tanpa peran terpilih", () => {
+    expect(peringatanLokasiKerjaGudang(peran("read-inventory"), { tipe: "Outlet" })).toBe(false);
+    expect(peringatanLokasiKerjaGudang(peran("read-inventory"), undefined)).toBe(false);
+    expect(peringatanLokasiKerjaGudang(undefined, { tipe: "Gudang" })).toBe(false);
   });
 });

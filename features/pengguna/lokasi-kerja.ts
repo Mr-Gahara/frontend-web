@@ -131,3 +131,42 @@ export function aksesRuang(
     gudang: permissions.includes(IZIN.dashboardGudang) && ruang !== "outlet",
   };
 }
+
+/**
+ * Menu ruang yang ditampilkan sidebar (PW75; pemilik proyek, 9 Desember
+ * 2026): pengguna berlokasi kerja Gudang melihat menu gudang di laman mana
+ * pun, termasuk Profil dan alamat outlet yang ditolak, bila boleh masuk
+ * gudang; bila tidak, tidak ada menu ruang (null). Pengguna lain mengikuti
+ * path seperti sebelumnya: menu gudang hanya di laman gudang yang boleh
+ * dimasuki (PW64), selain itu menu outlet.
+ */
+export function ruangMenuSidebar(
+  pathname: string,
+  ruang: RuangKerja | null,
+  akses: { outlet: boolean; gudang: boolean },
+): RuangKerja | null {
+  if (ruang === "gudang") return akses.gudang ? "gudang" : null;
+  return ruangDariPath(pathname) === "gudang" && akses.gudang ? "gudang" : "outlet";
+}
+
+export const PERINGATAN_LOKASI_KERJA_GUDANG =
+  "Posisi ini tidak dapat membuka ruang gudang, sehingga pengguna berlokasi kerja Gudang hanya dapat membuka Profil.";
+
+/**
+ * Peringatan di dialog pengguna (PW75; pemilik proyek, 9 Desember 2026):
+ * lokasi kerja terpilih bertipe Gudang, tetapi peran terpilih tidak memegang
+ * read-dashboard-gudang. Ruang outlet ditolak lokasi kerja (LK3a) dan ruang
+ * gudang ditolak izin, sehingga pengguna itu hanya dapat membuka Profil.
+ * Tidak menahan simpan. Izin peran dari GET /role berbentuk { id, nama },
+ * walau tipenya string, sehingga keduanya diterima.
+ */
+export function peringatanLokasiKerjaGudang(
+  role: Pick<Role, "permissions"> | undefined,
+  lokasi: Pick<Lokasi, "tipe"> | undefined,
+): boolean {
+  if (!role || lokasi?.tipe !== "Gudang") return false;
+  const nama = (role.permissions as readonly unknown[]).map((p) =>
+    typeof p === "string" ? p : ((p as { nama?: string } | null)?.nama ?? ""),
+  );
+  return !nama.includes(IZIN.dashboardGudang);
+}

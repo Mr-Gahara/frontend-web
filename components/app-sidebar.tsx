@@ -6,7 +6,7 @@ import { useSession } from "@/lib/auth/useSession";
 import { IZIN, bolehBukaHalaman } from "@/lib/auth/permissions";
 import { useDaftarLokasi } from "@/features/inventaris/hooks";
 import { useRuangLokasiKerja } from "@/features/pengguna/hooks-profil";
-import { aksesRuang } from "@/features/pengguna/lokasi-kerja";
+import { aksesRuang, ruangMenuSidebar } from "@/features/pengguna/lokasi-kerja";
 import { bolehMenurutPlan, planMencakup } from "@/lib/auth/fitur-plan";
 import { useLogoToko, useTenant } from "@/features/tenant/hooks";
 import { useUrlObjek } from "@/hooks/use-url-objek";
@@ -106,12 +106,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   // Ruang di luar lokasi kerja tidak ditawarkan (LK3a).
   const { ruang: ruangKerja } = useRuangLokasiKerja();
-  const { outlet: canAccessOutlet, gudang: canAccessGudang } = aksesRuang(permissions, ruangKerja);
+  const akses = aksesRuang(permissions, ruangKerja);
+  const { outlet: canAccessOutlet, gudang: canAccessGudang } = akses;
   // Menu gudang hanya bila ruang gudang boleh dibuka: laman /dashboard/gudang/...
   // yang ditolak bagi pengguna tanpa akses gudang tetap bersidebar outlet
-  // (PW64, temuan peta PW61 pada template Guest, Staff, dan Kasir).
-  const isGudangWorkspace = pathname.startsWith("/dashboard/gudang") && canAccessGudang;
-  const activeMenus = isGudangWorkspace ? gudangMenus : outletMenus;
+  // (PW64, temuan peta PW61 pada template Guest, Staff, dan Kasir). Pengguna
+  // berlokasi kerja Gudang melihat menu gudang di laman mana pun, atau tanpa
+  // menu ruang bila tidak boleh masuk gudang (PW75, ruangMenuSidebar).
+  const ruangMenu = ruangMenuSidebar(pathname, ruangKerja, akses);
+  const isGudangWorkspace = ruangMenu === "gudang";
+  const activeMenus = ruangMenu === "gudang" ? gudangMenus : ruangMenu === "outlet" ? outletMenus : [];
   // Satu menu menyala, termasuk di halaman turunan menu tunggal (hrefMenuAktif).
   const hrefAktif = hrefMenuAktif(
     pathname,

@@ -31,6 +31,12 @@ export interface AturanAksi {
    * bergantung baris atau status, dan ketiadaannya tidak dinilai.
    */
   tetap?: boolean;
+  /**
+   * Hanya bagi pengguna tanpa ruang lokasi kerja: backend menolak staf
+   * berlokasi kerja (arus kas tidak terikat lokasi, cab06a2), sehingga laman
+   * menyembunyikan kontrolnya bagi mereka (PW75).
+   */
+  tanpaLokasiKerja?: boolean;
 }
 
 /** Kata kerja yang menandai kontrol aksi; kontrol lain (tautan data, filter, paginasi) tidak dinilai. */
@@ -102,7 +108,7 @@ export const PETA_AKSI: Record<string, AturanAksi[]> = {
   ],
   [`${O}/keuangan/mutasiArusKas`]: [UNDUH(["read-akunkas"], "/akunkas/mutasi")],
   [`${O}/keuangan/ringkasanLabaRugi`]: [FORMAT(["read-laporan"], "/laporan/laba-rugi")],
-  [`${O}/keuangan/arusKas`]: [FORMAT(["read-laporan"], "/laporan/arus-kas")],
+  [`${O}/keuangan/arusKas`]: [{ ...FORMAT(["read-laporan"], "/laporan/arus-kas"), tanpaLokasiKerja: true }],
   [`${O}/keuangan/pembayaranMetode`]: [FORMAT(["read-laporan"], "/laporan/pembayaran-per-metode")],
   [`${O}/keuangan/mesinKasir`]: [
     a(/^Tambah mesin kasir$/, ["kelola-perangkat-kasir"], "POST /sesikasir/perangkat"),
@@ -281,6 +287,10 @@ export const PETA_AKSI: Record<string, AturanAksi[]> = {
   [`${O}/inventaris/pembelianStok`]: [
     a(/^Catat Pembelian$/, ruang("create", "pembelian-stok", "outlet"), "POST /pembelianstok (izinRuang.js)", true),
   ],
+  [`${O}/inventaris/pembelianStok/[id]`]: [
+    a(/^Ubah Info$/, ruang("update", "pembelian-stok", "outlet"), "PUT /pembelianstok/:id (izinRuang.js)"),
+    a(/^Hapus$/, ruang("delete", "pembelian-stok", "outlet"), "DELETE /pembelianstok/:id (izinRuang.js)"),
+  ],
   [`${O}/inventaris/pembelianStok/catatPembelian`]: [
     TANPA_ENDPOINT(/^(Tambah Barang|Hapus barang baris.*)$/, "baris isian"),
     BATAL,
@@ -428,12 +438,15 @@ export async function periksaAksi(
     alamat: (rute: string) => string;
     dimiliki: readonly string[];
     rekaman: Rekaman;
+    /** Pengguna memegang ruang lokasi kerja (ruangKerja bukan null). */
+    berlokasiKerja?: boolean;
   },
 ): Promise<HasilAksi> {
   const salah: string[] = [];
   const teramati = new Set<AturanAksi>();
   const belumDipetakan = new Map<string, Set<string>>();
-  const pegang = (a: AturanAksi) => a.izin.length === 0 || a.izin.some((x) => opsi.dimiliki.includes(x));
+  const pegang = (a: AturanAksi) =>
+    !(a.tanpaLokasiKerja && opsi.berlokasiKerja) && (a.izin.length === 0 || a.izin.some((x) => opsi.dimiliki.includes(x)));
   for (const rute of opsi.rute) {
     const alamat = opsi.alamat(rute);
     const aturan = PETA_AKSI[rute] ?? [];
@@ -461,7 +474,10 @@ export async function periksaAksi(
         }
         terlihat.add(a);
         teramati.add(a);
-        if (!pegang(a)) salah.push(`${rute} ${lebar}px: "${k.nama}" tampil tanpa ${a.izin.join(" atau ")} (${a.sumber})`);
+        if (!pegang(a)) {
+          const sebab = a.tanpaLokasiKerja && opsi.berlokasiKerja ? "bagi staf berlokasi kerja" : `tanpa ${a.izin.join(" atau ")}`;
+          salah.push(`${rute} ${lebar}px: "${k.nama}" tampil ${sebab} (${a.sumber})`);
+        }
       }
       for (const a of aturan) {
         if (a.tetap && pegang(a) && !terlihat.has(a)) {
@@ -474,7 +490,7 @@ export async function periksaAksi(
         rute,
         alamat: `${alamat} ${lebar}px`,
         harapan: aturan.length
-          ? aturan.map((a) => `${a.pola.source} [${a.izin.join("|") || "login"}]${a.tetap ? " tetap" : ""}`).join("; ")
+          ? aturan.map((a) => `${a.pola.source} [${a.izin.join("|") || "login"}]${a.tetap ? " tetap" : ""}${a.tanpaLokasiKerja ? " tanpa lokasi kerja" : ""}`).join("; ")
           : "tanpa kontrol aksi",
         hasil: [...new Set(kontrol.map((k) => k.nama))].join(", ") || "tanpa kontrol aksi",
         cocok: baru.length === 0,

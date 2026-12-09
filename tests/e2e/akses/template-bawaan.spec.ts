@@ -12,7 +12,8 @@ import { ROLE_TEMPLATES } from "../../../lib/roleTemplates";
  *   /location/current tanpa read-location (backend B397).
  * - Kasir membuka Stok, Bahan Baku, dan Stock Opname outlet tanpa
  *   read-location, tanpa meminta daftar lokasi, dengan aksi menurut izinnya.
- * - Dialog pengguna memperingatkan peran kelola stok tanpa lokasi kerja.
+ * - Dialog pengguna memperingatkan peran kelola stok tanpa lokasi kerja,
+ *   dan lokasi kerja Gudang bagi peran tanpa read-dashboard-gudang (PW75).
  */
 /** Membuka grup sidebar bila masih tertutup; grup laman aktif sudah terbuka. */
 async function bukaGrup(page: Page, nama: string) {
@@ -36,6 +37,14 @@ const PERAN_KASIR: PeranUji = {
   deskripsi: "Peran uji berizin persis template Kasir (PW60)",
   izin: (nama) => izinTemplate("kasir").includes(nama),
   level: 20,
+};
+
+const PERAN_SUPERVISOR: PeranUji = {
+  nama: "E2E Bawaan Supervisor",
+  pin: "582925",
+  deskripsi: "Peran uji berizin persis template Supervisor (PW75)",
+  izin: (nama) => izinTemplate("supervisor").includes(nama),
+  level: 40,
 };
 
 const PESAN_TANPA_IZIN = /Anda tidak memiliki izin membuka/;
@@ -266,5 +275,46 @@ test.describe("dialog pengguna", () => {
     await dialog.getByRole("combobox", { name: "Lokasi Kerja" }).click();
     await page.getByRole("option", { name: "Tidak dibatasi" }).click();
     await expect(peringatan).toBeVisible();
+  });
+
+  test("peringatan lokasi kerja Gudang bagi peran tanpa ruang gudang (PW75)", async ({ page }) => {
+    test.setTimeout(90_000);
+    await login(page);
+    await siapkanPeran(page, PERAN_KASIR);
+    await siapkanPeran(page, PERAN_SUPERVISOR);
+    await page.goto("/dashboard/outlet/pengguna");
+    await expect(page.getByRole("heading", { name: /kelola pengguna/i })).toBeVisible();
+    await page.getByRole("button", { name: /tambah pengguna/i }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+
+    const peringatan = dialog.getByText(
+      "Posisi ini tidak dapat membuka ruang gudang, sehingga pengguna berlokasi kerja Gudang hanya dapat membuka Profil.",
+    );
+    const pilih = async (isian: string, opsi: string | RegExp) => {
+      await dialog.getByRole("combobox", { name: isian }).click();
+      await page.getByRole("option", { name: opsi }).first().click();
+    };
+
+    // Kasir tidak memegang read-dashboard-gudang: Gudang memunculkan peringatan.
+    await pilih("Peran / Role", PERAN_KASIR.nama);
+    await expect(peringatan).toHaveCount(0);
+    await pilih("Lokasi Kerja", /\(Gudang\)$/);
+    await expect(peringatan).toBeVisible();
+    // Outlet dan Tidak dibatasi tidak memunculkannya.
+    await pilih("Lokasi Kerja", /\(Outlet\)$/);
+    await expect(peringatan).toHaveCount(0);
+    await pilih("Lokasi Kerja", /\(Gudang\)$/);
+    await expect(peringatan).toBeVisible();
+    await pilih("Lokasi Kerja", "Tidak dibatasi");
+    await expect(peringatan).toHaveCount(0);
+    // Supervisor memegang read-dashboard-gudang: Gudang tanpa peringatan.
+    await pilih("Lokasi Kerja", /\(Gudang\)$/);
+    await pilih("Peran / Role", PERAN_SUPERVISOR.nama);
+    await expect(peringatan).toHaveCount(0);
+    // Peringatan tidak menahan simpan: tombol simpan tetap aktif.
+    await pilih("Peran / Role", PERAN_KASIR.nama);
+    await expect(peringatan).toBeVisible();
+    await expect(dialog.getByRole("button", { name: /simpan/i })).toBeEnabled();
   });
 });
