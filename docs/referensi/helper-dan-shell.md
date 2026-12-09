@@ -628,8 +628,10 @@ EOF
   `routes/index.js`. Rantai `.route()` memuat middleware semua method di
   satu `route.stack`, sehingga penanda dipilih per `layer.method`; versi
   pertama tanpa saringan itu menggabungkan izin POST, PUT, dan DELETE.
-  Dipakai PW73 untuk `PETA_AKSI` (278 endpoint per `ec32023`), dan dapat
-  dipakai PW77. Izin per ruang yang disaring service (`utils/izinRuang.js`)
+  Dipakai PW73 untuk `PETA_AKSI` (278 endpoint per `ec32023`) dan PW77
+  untuk `tests/helpers/izin-endpoint-backend.ts`; jalankan dari direktori
+  backend, karena dari frontend ia berhenti dengan FATAL env rahasia.
+  Izin per ruang yang disaring service (`utils/izinRuang.js`)
   tidak terlihat di keluarannya.
 - `galat-e2e.js`: membaca `/tmp/p.json` (atau berkas di argumen pertama)
   dan mencetak judul, berkas, baris, dan status setiap test yang gagal

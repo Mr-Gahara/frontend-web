@@ -34,7 +34,9 @@ keputusan baru.
   rute di peta (tombol, kartu, tab, dan alur tiap laman per peran) belum
   diuji; dikerjakan per kelompok modul di PW66 sampai PW77 (peta
   rute ke paket di `referensi/peta-uji-peran.md`), ditambah alur lintas
-  peran (PW76, selesai `3312679`) dan API (PW77); lokasi kerja selesai
+  peran (PW76, selesai `3312679`) dan API (PW77, selesai `15bc3d4`;
+  absensi aplikasi tidak dapat diuji dari web, butir 208 dan PW81);
+  lokasi kerja selesai
   PW75 (`7665b3c`). Tombol aksi di
   seluruh laman terbuka diuji PW73 (`f239e70`), kecuali empat aturan
   yang tidak teramati karena data uji: menu mesin kasir dan Tutup kasir

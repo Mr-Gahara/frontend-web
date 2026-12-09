@@ -41,7 +41,19 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW76)
+### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW77)
+
+PW77 selesai (`15bc3d4`), lewat dialog keputusan: uji per peran lewat
+API (`tests/peran/api.spec.ts`, `referensi/peta-uji-peran.md` Skenario
+PW77). Gerbang izin seluruh route backend `ec32023` dengan token setiap
+template, penyaringan milik sendiri dan ruang gudang, serta tujuh
+kelompok tulis jalur aplikasi sampai 2xx lalu dipulihkan. Tanpa temuan
+web. Per berkas 4 lolos dan 3 merah disengaja (Supervisor, Manajer, GM:
+butir backend 207, submit dan reject pengajuan stok 409 untuk id tidak
+ada). Butir backend baru 206 (master data tanpa izin baca) dan 208
+(absensi aplikasi untuk dokumentasi backend); paket baru PW81 (absensi
+di web, dialog keputusan). Vitest 1499 lolos dari 169 berkas.
+Berikutnya: PW81; PW63 atas izin pemilik proyek.
 
 PW76 selesai (`3312679`), lewat dialog keputusan: uji per peran alur
 lintas peran, satu test per alur (`tests/peran/lintas-peran.spec.ts`,
@@ -110,36 +122,6 @@ dari 169 berkas. Ringkasan PW48 sampai PW59 dipindah ke
 `arsip/catatan-putaran.md`. Berikutnya: PW71 dan PW74 sampai PW77; PW63
 atas izin pemilik proyek.
 
-PW69 selesai (`1bfef85`), lewat dialog keputusan: uji per peran ruang
-gudang, 20 rute (`tests/peran/gudang.spec.ts`,
-`referensi/peta-uji-peran.md` Skenario PW69). Ditemukan dan diperbaiki:
-Buat Draft Opname Gudang tidak memilih gudang tunggal otomatis bagi
-semua peran (spec lama menutupinya; kini diperketat), dan Masukkan
-Master Data tampil tanpa `create-inventory` (`modul/gudang.md`). Hapus
-barang gudang tidak dibuat; butir backend baru 203, tombolnya PW78
-(menunggu backend). Data uji yang menumpuk melewati batas ekspor 10000
-baris; `unduhBulan` menerima tolakan itu bila pesannya tampil, dan 97
-opname uji CANCELLED Desember dihapus dari Mongo lokal. Kelompok per
-peran utuh 47 lolos dan 1 gagal sekali (Kasir PW68, cari stok; diulang
-per berkas dua kali lolos) dalam 48,0 menit, 2549 pemeriksaan cocok.
-Vitest 1493 lolos dari 169 berkas. Berikutnya: PW70, PW71, dan PW74
-sampai PW77; PW63 atas izin pemilik proyek, dan PW73 serta PW66 sampai
-PW69 belum termasuk di dalamnya (suite penuh PW62 belum memuatnya;
-diputuskan saat PW63).
-
-PW68 selesai (`ce0f402`), lewat dialog keputusan: uji per peran produk,
-kategori, bahan baku, stok, jurnal stok, stock opname, dan stock
-adjustment outlet (`tests/peran/inventaris.spec.ts`,
-`referensi/peta-uji-peran.md` Skenario PW68). Ditemukan: rincian stock
-opname dan stock adjustment gudang yang dibuka Staff atau Kasir
-berlokasi kerja Outlet menyarankan muat ulang atas tolakan 403; kini
-"Dokumen ini di luar lokasi kerja Anda." (LK4a, `modul/inventaris.md`).
-Kelompok per peran utuh 42 lolos dalam 41,2 menit, 2336 pemeriksaan
-cocok. Vitest 1493 lolos dari 169 berkas. Berikutnya: PW69 sampai PW71
-dan PW74 sampai PW77; PW63 atas izin pemilik proyek, dan PW73, PW66,
-PW67, serta PW68 belum termasuk di dalamnya (suite penuh PW62 belum
-memuatnya; diputuskan saat PW63).
-
 PW72 selesai (`4eba5b1`): GR11a (Guest hanya Penjualan, Ringkasan
 Laba/Rugi, dan Profil) dan GR12a (Kasir: Dashboard outlet lengkap, Sesi
 Booking, master reservasi tanpa hapus, membership pelanggan, Laporan
@@ -184,23 +166,25 @@ Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
 berkas (PW75); image produksi belum memuat PW60, PW64, PW72, PW73,
 PW66 sampai PW71, PW74, dan PW75 (sidebar dan dialog pengguna, LK3b
 dan LK3c) (PW63).
-Ringkasan PW15 sampai PW59, PW62, PW66, PW67, dan PW73 dipindah ke
+Ringkasan PW15 sampai PW59, PW62, PW66 sampai PW69, dan PW73 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2, 7, dan
 9 Desember 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW80`, satu paket per sesi lewat
+`PW01` sampai `PW81`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** uji per peran lewat API PW77. PW01
-   sampai PW62, PW64 sampai PW76, dan PW79 selesai;
+1. **Sekarang:** tidak ada. PW01
+   sampai PW62, PW64 sampai PW77, dan PW79 selesai;
    hasil
    setiap paket di `referensi/antrean-web.md`.
-2. **Diawali dialog keputusan:** tidak ada.
+2. **Diawali dialog keputusan:** PW81 (absensi di web: uji monitoring
+   dan rekap per peran, keputusan riwayat dan koreksi absensi).
 3. **Menunggu izin pemilik proyek:** PW63 (kirim PW60, PW64, dan PW72
    ke produksi; suite penuhnya PW62).
 4. **Menunggu backend:** PW78 (hapus barang gudang yang salah
-   dimasukkan; butir 203). Langkah pertama setiap sesi tetap
+   dimasukkan; butir 203) dan PW80 (PDF arus kas; butir 204). Langkah
+   pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu
    petakan paket baru di `referensi/antrean-web.md`. Backend dijalankan

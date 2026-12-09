@@ -1817,6 +1817,41 @@ PW47 selesai 2 Desember 2026 (`4b1ec0f`). PW44 selesai
 spec `roles/level-bukan-owner`, diperbaiki dan dibuktikan dengan
 berkasnya.
 
+### Mulai di sini: PW68 dan PW69
+
+Dipindah dari `inti/status.md` pada 9 Desember 2026 (PW77), karena
+berkas itu kembali melewati sekitar 400 baris. Teksnya tidak diubah.
+
+PW69 selesai (`1bfef85`), lewat dialog keputusan: uji per peran ruang
+gudang, 20 rute (`tests/peran/gudang.spec.ts`,
+`referensi/peta-uji-peran.md` Skenario PW69). Ditemukan dan diperbaiki:
+Buat Draft Opname Gudang tidak memilih gudang tunggal otomatis bagi
+semua peran (spec lama menutupinya; kini diperketat), dan Masukkan
+Master Data tampil tanpa `create-inventory` (`modul/gudang.md`). Hapus
+barang gudang tidak dibuat; butir backend baru 203, tombolnya PW78
+(menunggu backend). Data uji yang menumpuk melewati batas ekspor 10000
+baris; `unduhBulan` menerima tolakan itu bila pesannya tampil, dan 97
+opname uji CANCELLED Desember dihapus dari Mongo lokal. Kelompok per
+peran utuh 47 lolos dan 1 gagal sekali (Kasir PW68, cari stok; diulang
+per berkas dua kali lolos) dalam 48,0 menit, 2549 pemeriksaan cocok.
+Vitest 1493 lolos dari 169 berkas. Berikutnya: PW70, PW71, dan PW74
+sampai PW77; PW63 atas izin pemilik proyek, dan PW73 serta PW66 sampai
+PW69 belum termasuk di dalamnya (suite penuh PW62 belum memuatnya;
+diputuskan saat PW63).
+
+PW68 selesai (`ce0f402`), lewat dialog keputusan: uji per peran produk,
+kategori, bahan baku, stok, jurnal stok, stock opname, dan stock
+adjustment outlet (`tests/peran/inventaris.spec.ts`,
+`referensi/peta-uji-peran.md` Skenario PW68). Ditemukan: rincian stock
+opname dan stock adjustment gudang yang dibuka Staff atau Kasir
+berlokasi kerja Outlet menyarankan muat ulang atas tolakan 403; kini
+"Dokumen ini di luar lokasi kerja Anda." (LK4a, `modul/inventaris.md`).
+Kelompok per peran utuh 42 lolos dalam 41,2 menit, 2336 pemeriksaan
+cocok. Vitest 1493 lolos dari 169 berkas. Berikutnya: PW69 sampai PW71
+dan PW74 sampai PW77; PW63 atas izin pemilik proyek, dan PW73, PW66,
+PW67, serta PW68 belum termasuk di dalamnya (suite penuh PW62 belum
+memuatnya; diputuskan saat PW63).
+
 ### Mulai di sini: PW62, PW73, PW66, dan PW67
 
 Dipindah dari `inti/status.md` pada 9 Desember 2026 (PW76), karena

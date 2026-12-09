@@ -321,6 +321,78 @@ Laporan (Ridho).
   meninjau. Sesudah backend memperbaikinya, web perlu keterangan
   pengganti tombol seperti `PESAN_PENGAJU_SENDIRI` pengajuan stok.
 
+### Butir 206 (laporan 9 Desember 2026): master data dibaca tanpa izin baca
+
+Laporan (Ridho).
+
+- **Bukti:** uji PW77 (`tests/peran/api.spec.ts`) terhadap backend
+  `ec32023`. `GET /aset` dan `/aset/:id` (`routes/asetRoute.js` baris 48
+  dan 62), `GET /tarif` dan `/tarif/:id` (`routes/tarifRoute.js` baris 46
+  dan 58), `GET /tipeaset` dan `/tipeaset/:id` (`routes/tipeAsetRoute.js`
+  baris 46 dan 58), serta `GET /metodepembayaran` dan
+  `/metodepembayaran/:id` (`routes/metodePembayaranRoute.js` baris 59
+  dan 76) hanya butuh login. `seeds/permissionSeed.js` tidak punya izin
+  baca untuk keempatnya. Template Guest dan Staff, yang tidak memegang
+  izin apa pun di modul ini, dijawab 200 berisi daftar.
+- **Kenapa penting:** sama dengan butir 200 (diskon): data induk harga
+  sewa, aset, dan metode pembayaran terbaca oleh pengguna mana pun di
+  toko, tanpa dapat dicabut lewat role.
+- **Saran:** putuskan sekalian dengan butir 200: tambahkan izin baca
+  (misalnya `read-aset`, `read-tarif`, `read-metode-pembayaran`, dengan
+  kasir tetap lewat `akses-pos`), atau catat di kontrak bahwa
+  pembacaannya sengaja terbuka bagi semua pengguna toko.
+- **Penanganan sementara di frontend:** tidak ada. Uji PW77 mencatat
+  status keempatnya tanpa harapan sampai diputuskan.
+
+### Butir 207 (laporan 9 Desember 2026): submit dan reject pengajuan stok menjawab 409 untuk id yang tidak ada
+
+Laporan (Ridho).
+
+- **Bukti:** uji PW77 dengan id palsu `000000000000000000000000`,
+  backend `ec32023`: `PATCH /pengajuanstok/:id/submit` dijawab 409
+  "Gagal: Data tidak ditemukan, atau sudah di-submit oleh pihak lain."
+  dan `PATCH /pengajuanstok/:id/reject` dijawab 409 "Gagal menolak: Data
+  tidak ditemukan atau sudah diproses oleh pihak lain.".
+  `services/pengajuanStokService.js` `submit` (baris 522 sampai 537) dan
+  `reject` (baris 547 sampai 567) menyaring `_id`, `tenantID`, dan status
+  dalam satu `findOneAndUpdate`, sehingga dokumen yang tidak ada dan
+  dokumen yang statusnya sudah berubah sama-sama dijawab 409. Tabel galat
+  `docs/api/endpoint/pengajuanStok.md` baris 171 menjanjikan 404 untuk
+  "Id tidak ada atau milik tenant lain".
+- **Kenapa penting:** klien tidak dapat membedakan pengajuan yang
+  dihapus dari pengajuan yang baru diproses orang lain, sehingga pesan
+  dan tindakan lanjutnya (muat ulang atau kembali ke daftar) bisa keliru.
+- **Saran:** bila `findOneAndUpdate` tidak menemukan dokumen, periksa
+  keberadaannya (`_id` dan `tenantID`): tidak ada dijawab 404, ada
+  dengan status lain dijawab 409. Atau ubah tabel galat kontrak bila 409
+  untuk keduanya memang disengaja.
+- **Penanganan sementara di frontend:** tidak ada; web hanya memanggil
+  keduanya atas pengajuan yang tampil di daftar. Uji gerbang PW77
+  Supervisor (submit), Manajer, dan General Manajer (submit dan reject)
+  merah disengaja sampai backend memperbaikinya atau kontrak diubah.
+
+### Butir 208 (laporan 9 Desember 2026): absensi aplikasi perlu diuji di mobile
+
+Laporan (Ridho), untuk dokumentasi backend.
+
+- **Bukti:** pemetaan PW77, backend `ec32023`. Web hanya memakai
+  `GET /absensi/monitoring` dan `GET /absensi/rekap`
+  (`routes/absensiRoute.js` baris 53 dan 55, izin `read-absensi`).
+  Masuk dan pulang (`POST /absensi` baris 48 dengan `uploadFotoMasuk`,
+  `PUT /absensi/:id` baris 61 dengan `uploadFotoSelesai`) membutuhkan
+  foto multipart, koordinat GPS (`validators/absensiValidator.js`), dan
+  perangkat aplikasi; keduanya hanya butuh login.
+- **Kenapa penting:** jalur yang dipakai karyawan setiap hari tidak
+  dapat diuji dari web, sehingga uji per peran web tidak menutupnya.
+  Uji PW77 hanya memastikan badan kosong ditolak 400.
+- **Saran:** catat di dokumentasi backend bahwa masuk dan pulang absensi
+  (foto, koordinat dan radius lokasi, perangkat terdaftar, satu sesi
+  terbuka per pengguna, pulang tanpa masuk) diuji lewat aplikasi mobile
+  atau uji integrasi backend, bukan e2e web.
+- **Penanganan sementara di frontend:** tidak ada. Apakah web perlu
+  menyediakan riwayat (`GET /absensi`) dan koreksi absensi bagi Manajer
+  dan General Manajer diputuskan di paket PW81 (`referensi/antrean-web.md`).
+
 ## Prioritas seluruh laporan terbuka
 
 | Prioritas | Butir | Modul | Isi |
@@ -332,3 +404,6 @@ Laporan (Ridho).
 | 5 | 203 | Inventaris (Ridho) | Hapus baris inventory tanpa penjaga stok dan riwayat; stok hilang tanpa jurnal |
 | 6 | 204 | Laporan (Ridho) | Kolom PDF arus kas saling menimpa; berkas cetak tidak terbaca |
 | 7 | 205 | Stock opname (Ridho) | Opname dapat disetujui atau ditolak pembuatnya sendiri, tidak seperti pengajuan stok (P20) |
+| 8 | 207 | Pengajuan stok (Ridho) | Submit dan reject menjawab 409 untuk id yang tidak ada; kontrak menjanjikan 404 |
+| 9 | 206 | Aset, tarif, tipe aset, metode pembayaran | Dibaca tanpa izin baca; putuskan bersama butir 200 |
+| 10 | 208 | Absensi (dokumentasi) | Masuk dan pulang absensi aplikasi diuji di mobile atau integrasi backend, bukan e2e web |

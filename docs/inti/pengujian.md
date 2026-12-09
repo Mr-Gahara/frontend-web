@@ -105,7 +105,11 @@ PW69; `tests/peran/reservasi.spec.ts`, PW70; `tests/peran/sdm.spec.ts`,
 PW71; `tests/peran/stok-outlet.spec.ts`, PW74), serta 12 varian lokasi
 kerja (`tests/peran/lokasi-kerja.spec.ts`, PW75) dan enam alur lintas
 peran (`tests/peran/lintas-peran.spec.ts`, PW76: per berkas 6 lolos
-dalam 5,7 menit, 91 pemeriksaan cocok). Dijalankan bila template bawaan,
+dalam 5,7 menit, 91 pemeriksaan cocok), serta uji lewat API
+(`tests/peran/api.spec.ts`, PW77: gerbang izin seluruh route backend per
+template dan 2xx jalur aplikasi; per berkas 4 lolos dan 3 merah
+disengaja karena butir backend 207, dalam 2,1 menit). Dijalankan
+bila template bawaan,
 `IZIN_HALAMAN`, atau aturan tombol berubah, dan sebelum kirim ke
 produksi; spec per peran boleh dijalankan sendiri saat menulis.
 Rekaman dan foto setiap pemeriksaan ditulis ke

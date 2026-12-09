@@ -811,6 +811,24 @@ bersyarat).
   (`input[value="<installationId>"]`), bukan nama: nama perangkat di DB
   bisa "Unknown Device" bila login aplikasi pertamanya tanpa nama (PW76).
 
+- Uji gerbang lewat API (PW77) mengisi parameter path dengan id palsu
+  `000000000000000000000000`, kecuali GET yang memang butuh id nyata.
+  Tulis ber-`:id` dengan id nyata dapat benar-benar mengubah data walau
+  badannya kosong: run pertama PW77 mengirim id pengguna uji sendiri ke
+  `DELETE /pengguna/:id`, dan pengguna uji GM terhapus (dibuat ulang
+  `masukPeran`). Sebelum memanggil tulis apa pun dengan id nyata,
+  pastikan dari kode backend bahwa validasi menolaknya sebelum tulis.
+- Jangan mengandalkan query penyaring yang belum dibuktikan dari kode
+  backend: `GET /pembayaran?status=PAID` mengabaikan `status`, dan 100
+  baris terbaru bisa seluruhnya VOID sisa uji. Cari sasaran dengan
+  menyaring di uji, halaman demi halaman (`jalur-aplikasi-uji.ts`).
+- Selisih uji API dengan kontrak dicek ke tabel galat
+  `docs/api/endpoint/<modul>.md` backend sebelum harapan diubah: 409
+  submit pengajuan stok untuk id palsu bertentangan dengan kontraknya
+  (butir 207, harapan tetap), sedangkan 200 `GET /produkpajak/:targetID`
+  sesuai kontrak (target tanpa relasi dijawab `data: []`, harapan
+  diubah).
+
 ## Spec rujukan
 
 - `tests/e2e/inventaris/kategori/crud-kategori.spec.ts`: spec pembanding yang
@@ -1336,3 +1354,7 @@ bersyarat).
   `npm run test:e2e:peran`. Harapan dihitung dari `IZIN_HALAMAN`, bukan
   ditulis tangan; setiap pemeriksaan dicatat dengan foto ke
   `test-results/peran-hasil`.
+- `tests/peran/api.spec.ts` dengan `tests/helpers/api-peran-uji.ts`,
+  `jalur-aplikasi-uji.ts`, dan `izin-endpoint-backend.ts` (PW77): uji
+  per peran lewat API. Peta izin route dibangkitkan dari backend, bukan
+  ditulis tangan; bangkitkan ulang sesudah setiap tarik backend.

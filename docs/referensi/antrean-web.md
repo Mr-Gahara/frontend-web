@@ -124,10 +124,11 @@ tetap `AR`, `B`, dan `P`.
 | PW74 | Uji per peran: alur stok outlet lintas dokumen (pengajuan, penerimaan, pengiriman, pembelian; 12 rute) | Sekarang | Selesai | `4530a9f` |
 | PW75 | Uji per peran: variasi lokasi kerja (Outlet dan Gudang untuk setiap template) | Sekarang | Selesai | `7665b3c` |
 | PW76 | Uji per peran: alur lintas peran (pengaju dan penyetuju) | Sekarang | Selesai | `3312679` |
-| PW77 | Uji per peran lewat API: endpoint yang tidak dijanjikan template dijawab backend | Sekarang | Belum | - |
+| PW77 | Uji per peran lewat API: endpoint yang tidak dijanjikan template dijawab backend | Sekarang | Selesai | `15bc3d4` |
 | PW78 | Hapus barang gudang yang salah dimasukkan, sesudah backend menjaga `DELETE /inventory/:id` (butir 203) | Menunggu backend | Belum | - |
 | PW79 | Kasir PW68 gagal di kelompok per peran utuh (cari stok sesudah Unduh) | Sekarang | Selesai | `eded55c` |
 | PW80 | Bukti PDF arus kas terbaca sesudah backend memperbaiki lebar kolom (butir 204) | Menunggu backend | Belum | - |
+| PW81 | Absensi di web: uji monitoring dan rekap per peran, dan keputusan riwayat serta koreksi absensi | Keputusan | Belum | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -162,8 +163,9 @@ skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
 Uji per peran menyeluruh: PW73, PW66, dan PW67 selesai 6 Desember 2026
 dan PW68 sampai PW70 selesai 7 Desember 2026, serta PW71 selesai
-8 Desember 2026, serta PW74, PW75, dan PW76 selesai 9 Desember 2026,
-lewat dialog keputusan; berikutnya PW77. PW78 (dialog PW69) menunggu
+8 Desember 2026, serta PW74 sampai PW77 selesai 9 Desember 2026,
+lewat dialog keputusan. PW81 (dialog PW77) dimulai dengan dialog
+keputusan. PW78 (dialog PW69) menunggu
 backend memasang penjaga butir 203. PW79 (laporan sisa 8 Desember
 2026) selesai. PW80 (temuan pemilik proyek 8 Desember 2026) menunggu
 backend memperbaiki butir 204.
@@ -1070,11 +1072,23 @@ Pembagian:
   dilaporkan sebagai butir backend 205 dan tidak diuji. Per berkas 6
   lolos dalam 5,7 menit, 91 pemeriksaan cocok. Rinciannya di
   `referensi/peta-uji-peran.md` (Skenario PW76).
-- PW77: uji per peran lewat API dengan token setiap template: endpoint
-  modul yang tidak dijanjikan template dijawab 403 oleh backend, dan
-  yang dijanjikan 2xx. Batasan GR11a dan GR12a hanya di web; selisih
-  dengan backend (misalnya butir 201) dicatat sebagai temuan backend,
-  bukan diubah di web.
+- PW77 selesai (`15bc3d4`, 9 Desember 2026): `tests/peran/api.spec.ts`,
+  satu test gerbang per template dan satu test jalur aplikasi. Peta izin
+  route backend `ec32023` dibangkitkan ke
+  `tests/helpers/izin-endpoint-backend.ts`. Tidak dijanjikan: 403
+  berpesan tanpa izin; dijanjikan: GET daftar 2xx, id palsu 404 atau
+  400, tulis berbadan kosong 400, tanpa data dibuat. Ditambah milik
+  sendiri (jadwal shift, absensi, izin cuti) dan ruang gudang bagi
+  Guest, Staff, Kasir berlokasi kerja Outlet. Jalur aplikasi: tujuh
+  kelompok tulis tanpa tombol web sampai 2xx, lalu dipulihkan Owner
+  (33 pemeriksaan cocok). Per berkas 4 lolos dan 3 merah disengaja
+  (Supervisor, Manajer, GM: butir backend 207, submit dan reject
+  pengajuan stok 409 untuk id tidak ada). Master data tanpa izin baca
+  dicatat sebagai butir 206 tanpa harapan; absensi aplikasi sebagai
+  butir 208 untuk dokumentasi backend. Rinciannya di
+  `referensi/peta-uji-peran.md` (Skenario PW77). Sesudah setiap tarik
+  backend: bangkitkan ulang `izin-endpoint-backend.ts` (perintah di
+  kepala berkasnya) dan jalankan spec ini.
 
 ### PW78: hapus barang gudang yang salah dimasukkan
 
@@ -1086,6 +1100,20 @@ stok 0 dan tanpa jurnal maupun dokumen untuk bahan itu di lokasi itu
 Hapus di `G/inventaris` bagi pemegang `delete-inventory`, dengan
 konfirmasi dan pesan tolakan backend, aturan di `PETA_AKSI`, dan uji
 per peran.
+
+### PW81: absensi di web
+
+Dari dialog PW77 (9 Desember 2026): absensi dijadikan paket sendiri,
+berfokus pada apa yang dapat dan seharusnya dilakukan web. Web kini
+hanya memakai `GET /absensi/monitoring` dan `GET /absensi/rekap`
+(`read-absensi`: Supervisor, Manajer, GM). Isi paket: uji per peran
+monitoring dan rekap dengan data absensi nyata (penyaringan lokasi
+kerja, pengguna, dan bulan), lalu dialog keputusan produk: apakah web
+menyediakan riwayat absensi (`GET /absensi`) dan koreksi absensi bagi
+Manajer dan GM yang memegang `create-absensi` dan `update-absensi`.
+Masuk dan pulang lewat aplikasi (foto, GPS, perangkat) adalah pekerjaan
+mobile, dicatat untuk dokumentasi backend sebagai butir 208
+(`referensi/laporan-untuk-backend.md`), bukan diuji di web.
 
 ### PW80: PDF arus kas terbaca
 
