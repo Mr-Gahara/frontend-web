@@ -1,8 +1,8 @@
 # Laporan untuk Backend
 
-Sifat perubahan: **Sering**: bertambah setiap ada temuan backend; butir yang diperbaiki dan dibuktikan web dipindah ke `arsip/laporan-backend.md`.
+Sifat perubahan: **Jarang**: riwayat sejak 9 Desember 2026; temuan backend baru ditulis sebagai tiket `backend-js` (`inti/tiket-dan-pr.md`).
 
-Lapis referensi: dibaca pemilik proyek saat bekerja di backend, bersama seluruh dokumentasi frontend; dikirim juga saat menyusun atau membuktikan perbaikan backend.
+Lapis referensi: riwayat laporan sampai 9 Desember 2026. Butir 199 sampai 210 dipindah ke tiket `backend-js#3` sampai `#14` beserta isi lengkapnya; berkas ini dibaca bila tiket atau butir lama merujuknya.
 
 Laporan lengkap temuan backend yang masih terbuka, ditulis di
 dokumentasi, bukan sebagai teks siap salin di percakapan (pemilik
