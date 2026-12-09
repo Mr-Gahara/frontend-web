@@ -48,7 +48,8 @@ langkah berikutnya. Kategori, urut:
 1. **Dapat dikerjakan sekarang**
 2. **Dikerjakan sesudah keputusan pemegang web** (sebut pertanyaannya)
 3. **Menunggu backend** (sebut tiket backend penahannya)
-4. **Menunggu izin** (misalnya suite e2e penuh, rilis)
+4. **Menunggu izin** (suite e2e penuh oleh pemegang web; rilis produksi hanya Ridho, tiket
+   `jenis:rilis` tidak direkomendasikan untuk dikerjakan pemegang web)
 5. **Ditunda** (multi-outlet, rilis aplikasi, VPS, pasca-MVP, dsb.) beserta syarat dibukanya
 6. **Dikecualikan / tidak dapat dibuktikan** (utang pengujian yang alasannya data atau lingkungan)
 7. **Temuan, bug, dan error terbuka** (frontend maupun backend)
