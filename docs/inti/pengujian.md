@@ -118,7 +118,9 @@ Peran <Template>" ber-PIN 864301 sampai 864306.
 
 ## Kredensial uji
 
-- Akun: `toko@gmail.com` / `Toko1234`
+- Akun: `toko@gmail.com` / `Toko1234`. Akun uji khusus lingkungan
+  development lokal, tidak ada di produksi, sehingga tercantumnya di
+  repo publik bukan risiko (pemilik proyek, 9 Desember 2026)
 - Pengguna: nama `Ridho`, PIN `123456` (berperan Owner)
 - Frontend `localhost:3000`, backend `localhost:4000`
 - Akun admin platform: tidak ditulis di sini (keputusan PA6a). Spec

@@ -311,8 +311,12 @@ sekitar 112 sampai 165 MB RAM, build memuncak sekitar 2 GB.
   tertinggal panel Contributors halaman repo dan commit `68cd7da` yang
   diganti `8b5ad0f` (`inti/cara-kerja.md`, Atribusi commit).
 - Folder `tests/` (319 berkas terlacak per 2 Desember 2026) masih ikut di repo publik GitHub, termasuk
-  kredensial uji. Rencananya (pemilik proyek, 7 November 2026, dicatat
-  sebagai utang): isi `tests/` dipindah ke repo privat terpisah, misalnya
+  kredensial uji. Ini kerapian repo, bukan risiko keamanan (pemilik
+  proyek, 9 Desember 2026): akun `toko@gmail.com` dan pengguna uji
+  "E2E ..." hanya ada di basis data development lokal dan tidak ada di
+  produksi, seluruh uji mengarah ke `localhost`, dan kredensial admin
+  platform tidak masuk git (`.env.e2e`, PA5a). Rencananya (pemilik
+  proyek, 7 November 2026, dicatat sebagai utang): isi `tests/` dipindah ke repo privat terpisah, misalnya
   `Mr-Gahara/frontend-web-tests`; di `frontend-web`, `tests/` masuk
   `.gitignore` dan dikeluarkan dari pelacakan (`git rm -r --cached
   tests`). Di laptop lain: `git clone` `frontend-web`, lalu `git clone`
