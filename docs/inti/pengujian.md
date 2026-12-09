@@ -274,8 +274,9 @@ satu putaran.
 
 ## Test yang ditandai fixme dan skip bersyarat
 
-Menunggu perbaikan backend: tidak ada sejak penyesuaian backend `ridho`
-`0024eb9`. Ke-12 `test.fixme` yang terhitung di baseline sebelumnya
+Menunggu perbaikan backend di suite penuh: tidak ada sejak penyesuaian
+backend `ridho` `0024eb9` (kelompok per peran: tiga merah disengaja
+butir 207, di bawah). Ke-12 `test.fixme` yang terhitung di baseline sebelumnya
 dilepas pada 30 dan 31 Oktober 2026: sembilan skenario lintas outlet
 (B142, `2eb668a`), shift dan pola roster yang dibuat di ruang outlet tidak
 tampil di ruang gudang (B168, `8b5ad0f`), dan ubah pola roster (B128,
@@ -297,6 +298,16 @@ Begitu backend memperbaikinya, skenario itu harus lolos tanpa diubah
 backend `6478d29` (B369, B370, B377) memperbaiki ketiganya, dan ketiga
 spec lolos tanpa diubah, dua kali berturut-turut, 14 dari 14 (PW02).
 Suite penuh 27 November 2026 (PW14) membuktikannya: tanpa kegagalan.
+
+Sejak 9 Desember 2026 (PW77) tiga test **merah tanpa `test.fixme`**
+kembali ada, hanya di kelompok uji per peran (`npm run test:e2e:peran`),
+bukan di suite penuh: gerbang API Supervisor, Manajer, dan General
+Manajer di `tests/peran/api.spec.ts`, karena `PATCH
+/pengajuanstok/:id/submit` dan `reject` dengan id palsu dijawab 409,
+bukan 404 seperti kontrak (butir 207). Kelompok per peran utuh karena
+itu mengharapkan tiga kegagalan tersebut; begitu backend memperbaikinya,
+ketiganya harus lolos tanpa diubah (`referensi/utang-pengujian.md`,
+Menunggu backend).
 
 Cara membuktikan sebuah fixme: lepas sementara, jalankan dua kali,
 kembalikan berkasnya dengan `git checkout`, lalu lepas dan commit per test

@@ -129,6 +129,7 @@ tetap `AR`, `B`, dan `P`.
 | PW79 | Kasir PW68 gagal di kelompok per peran utuh (cari stok sesudah Unduh) | Sekarang | Selesai | `eded55c` |
 | PW80 | Bukti PDF arus kas terbaca sesudah backend memperbaiki lebar kolom (butir 204) | Menunggu backend | Belum | - |
 | PW81 | Absensi di web: uji monitoring dan rekap per peran, dan keputusan riwayat serta koreksi absensi | Keputusan | Belum | - |
+| PW82 | Dokumen sinkron sesudah PW77: utang pengujian, merah disengaja butir 207, cakupan PW63, dan urutan rilis | Sekarang | Belum | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -170,7 +171,15 @@ backend memasang penjaga butir 203. PW79 (laporan sisa 8 Desember
 2026) selesai. PW80 (temuan pemilik proyek 8 Desember 2026) menunggu
 backend memperbaiki butir 204.
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
-pemilik proyek.
+pemilik proyek. PW82 dari laporan sisa 9 Desember 2026, dokumen saja.
+
+**Urutan rilis** (pemilik proyek, 9 Desember 2026): seluruh pekerjaan
+yang dapat dikerjakan di frontend (pengujian, temuan, bug dan error,
+kerapian dokumen) diselesaikan lebih dulu, baru PW63 (kirim ke
+produksi). Kode yang dikirim adalah keadaan web terbaru yang sudah
+disesuaikan dengan backend terbaru. PW63 karena itu dikerjakan sesudah
+PW81 dan paket frontend lain yang terbuka saat itu; paket berlabel
+Menunggu backend tidak menahannya kecuali backend sudah maju.
 
 ## Rincian paket
 
@@ -1124,6 +1133,16 @@ backend memperbaikinya: unduh PDF arus kas sebulan berisi angka besar,
 periksa berkasnya (teks tiap kolom tidak melewati batas kolom), lalu
 tutup butir 204. Bila perlu, tambah pemeriksaan ke spec unduh laporan.
 
+### PW82: dokumen sinkron sesudah PW77
+
+Dari laporan sisa 9 Desember 2026, dokumen saja.
+`referensi/utang-pengujian.md`: dua butir Dapat dikerjakan sekarang yang
+hanya merujuk paket selesai (PW79, PW66 sampai PW77) dipindah ke arsip,
+absensi PW81 masuk Menunggu keputusan, dan butir 203 sampai 207 masuk
+Menunggu backend. `inti/pengujian.md`: tiga merah disengaja butir 207 di
+kelompok per peran. Rincian PW63: commit kode sesudah suite penuh PW62.
+`kontrak/temuan.md` butir 195. Urutan rilis pemilik proyek dicatat.
+
 ### PW72: akses per peran sesudah tinjauan hasil uji
 
 Selesai 6 Desember 2026 (`4eba5b1`), atas permintaan pemilik proyek saat
@@ -1158,11 +1177,22 @@ ikut terkirim bila image dibangun dari `main`. PW73 dibuktikan spec
 terdampak (214 lolos) dan kelompok per peran utuh (1529 pemeriksaan
 cocok), bukan suite penuh: suite penuh PW62 berjalan pada `36f5757`.
 Perlu tidaknya suite penuh ulang sebelum kirim diputuskan pemilik proyek
-saat PW63. Hal yang sama berlaku untuk PW66 (`53219f4`, template Kasir
+saat PW63; urutannya sesudah seluruh pekerjaan frontend yang terbuka
+(Urutan rilis, di atas). Hal yang sama berlaku untuk PW66 (`53219f4`, template Kasir
 memegang `update-penjualan`), dibuktikan kelompok per peran utuh (1810
 pemeriksaan cocok) dan `akses/template-role`, serta PW67 (`2064666`,
 izin sesi kasir di template, TR8a), dibuktikan kelompok per peran utuh
 (2068 pemeriksaan cocok) dan spec terdampak (35 lolos).
+
+Diperiksa PW82 (9 Desember 2026) lewat `git log 36f5757..HEAD` di luar
+`docs` dan `tests`: selain PW73, PW66, dan PW67, kode aplikasi juga
+diubah PW68 (`ce0f402`, pesan 403 lokasi kerja di rincian opname dan
+adjustment, LK4a), PW69 (`1bfef85`, gudang tunggal terpilih otomatis di
+buat opname), dan PW75 (`7665b3c`, sidebar mengikuti lokasi kerja dan
+peringatan Gudang, LK3b dan LK3c), serta konfigurasi kelompok per peran
+oleh PW79 (`eded55c`, `playwright.peran.config.ts`). PW70, PW71, PW74,
+PW76, dan PW77 hanya menambah uji. Ketujuh commit itu belum dibuktikan
+suite penuh.
 
 ## Perubahan backend tanpa pekerjaan web
 

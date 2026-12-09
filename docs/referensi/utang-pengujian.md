@@ -17,71 +17,25 @@ kejadian sesekali yang tidak berulang ada di `arsip/riwayat-pengujian.md`.
 Hanya menyentuh frontend dan data uji; tidak menunggu backend maupun
 keputusan baru.
 
-- **Kasir PW68 gagal di kelompok per peran utuh** (sesudah PW69 dan
-  PW70; cari stok sesudah Unduh tanpa GET `/inventory?cari=` dalam 15
-  detik): PW79 (`eded55c`) tidak dapat mengulangnya di dua run kelompok
-  utuh dan dua run sebagian, sehingga penyebab pastinya belum terbukti.
-  Celah yang paling mungkin (isian diketik saat dialog Unduh masih
-  menutup) ditutup, trace kini tersimpan saat gagal, dan `cariDi`
-  menyebut isi kotak, dialog terbuka, dan GET yang terkirim. Bila
-  terulang: telusuri dari trace dan pesan itu, bukan run ulang.
-
-- **Skenario khusus per peran** (pemilik proyek, 5 Desember 2026;
-  dipetakan PW61 di `referensi/peta-uji-peran.md`): PW64 membuktikan
-  untuk keenam template matriks seluruh rute, tujuan sesudah login,
-  sidebar 1280 dan 390 px, lonceng, dan satu CRUD wakil per modul
-  (`npm run test:e2e:peran`, `inti/pengujian.md`). Skenario khusus per
-  rute di peta (tombol, kartu, tab, dan alur tiap laman per peran) belum
-  diuji; dikerjakan per kelompok modul di PW66 sampai PW77 (peta
-  rute ke paket di `referensi/peta-uji-peran.md`), ditambah alur lintas
-  peran (PW76, selesai `3312679`) dan API (PW77, selesai `15bc3d4`;
-  absensi aplikasi tidak dapat diuji dari web, butir 208 dan PW81);
-  lokasi kerja selesai
-  PW75 (`7665b3c`). Tombol aksi di
-  seluruh laman terbuka diuji PW73 (`f239e70`), kecuali empat aturan
-  yang tidak teramati karena data uji: menu mesin kasir dan Tutup kasir
-  dari web (daftar dan rincian sesi; diamati PW67), dan Non-Aktifkan
-  shift outlet (diamati dan dikerjakan PW71 pada shift fixture dan shift
-  uji) (`referensi/peta-uji-peran.md`, Tombol aksi per rute).
-  Run utuh PW67 menambah Buat Surat Jalan di rincian pengajuan
-  stok gudang yang tidak teramati karena status data (PW69).
-  Skenario penjualan, pelanggan, dan membership diuji PW66 (`53219f4`);
-  ubah Draft (izin `update-penjualan`) tidak diuji karena web tidak punya
-  form ubah penjualan.
-  Skenario keuangan, laporan, pajak, metode pembayaran, kategori beban,
-  dan sesi kasir diuji PW67, termasuk keempat aturan mesin kasir yang
-  dibawa PW73. Alur stok outlet (pengajuan, surat jalan, penerimaan, dan
-  catat, ubah, serta hapus pembelian) diuji PW74 (`4530a9f`); di gudang
-  PW69. Akun kas dan metode pembayaran uji
-  tidak dapat dihapus, sehingga setiap run Manajer dan General Manajer
-  menambah satu akun non-aktif dan satu metode non-aktif di toko uji;
-  batas 10 akun aktif tidak terdampak karena akun uji dinonaktifkan.
-  Skenario produk, kategori, bahan baku, stok, jurnal stok, stock
-  opname, dan stock adjustment outlet diuji PW68 (`ce0f402`). Jurnal stok
-  dan dokumen opname tidak dapat dihapus, sehingga setiap run menambah
-  di toko uji: 10 baris jurnal pada bahan fixture tetap "E2E Peran PW68
-  Stok" (dua per template non-Guest; stoknya dikembalikan ke 10), 2
-  opname APPROVED beserta 2 stock adjustment selisih 0 (Manajer dan
-  GM), dan 5 opname CANCELLED. Staff, Kasir, dan Supervisor tidak dapat
-  membatalkan opname yang mereka buat (Batalkan hanya bagi peninjau),
-  sehingga Owner membatalkannya lewat API. Ruang gudang diuji PW69
-  (`1bfef85`). Pengajuan, surat jalan, opname, dan
-  jurnal stok tidak dapat dihapus, sehingga setiap run Manajer dan GM
-  menambah tiga pengajuan, dua sampai tiga surat jalan (stok fixture
-  "E2E Peran PW69 Stok" tetap 10 di outlet dan gudang), satu opname
-  APPROVED beserta adjustment selisih 0, dan satu opname CANCELLED;
-  Supervisor satu opname dan satu pengajuan yang ditutup Owner.
-  Penumpukan sebulan melewati batas ekspor 10000 baris (opname outlet
-  Desember ditolak 400); `unduhBulan` menerima tolakan itu bila pesannya
-  tampil, dan 97 opname uji CANCELLED Desember dihapus dari Mongo lokal
-  (pemilik proyek, PW69).
-  Rincian dokumen yang dibuka pengguna berlokasi kerja Gudang diuji
-  PW75 (`7665b3c`, `tests/peran/lokasi-kerja.spec.ts`).
+Tidak ada sejak 9 Desember 2026 (PW82). Skenario khusus per peran
+PW66 sampai PW77 selesai, sisanya absensi menunggu keputusan PW81 (di
+bawah); kegagalan Kasir PW68 yang tidak terulang sesudah PW79 dicatat
+sebagai kejadian sesekali. Keduanya dipindah ke
+`arsip/riwayat-pengujian.md` beserta catatan data per runnya.
 
 ## Menunggu keputusan pemilik proyek
 
-Tidak ada sejak PW42 (1 Desember 2026: pil periode pada tanggal 1 dan 7
-mengikuti pilihan pengguna, FL21a `modul/ui-ux.md`). Isi berkas Excel ekspor
+- **Absensi di web per peran** (PW81, dari dialog PW77, 9 Desember
+  2026): Monitoring (`GET /absensi/monitoring`) dan Rekap
+  (`GET /absensi/rekap`) belum diuji per peran dengan data absensi nyata
+  (penyaringan lokasi kerja, pengguna, dan bulan); dikerjakan bersama
+  dialog keputusan riwayat absensi (`GET /absensi`) dan koreksi absensi
+  bagi pemegang `create-absensi` dan `update-absensi`. Masuk dan pulang
+  lewat aplikasi tidak diuji dari web (butir 208).
+
+Sebelumnya tidak ada sejak PW42 (1 Desember 2026: pil periode pada
+tanggal 1 dan 7 mengikuti pilihan pengguna, FL21a `modul/ui-ux.md`).
+Isi berkas Excel ekspor
 dibaca sejak 25 November 2026 lewat `exceljs` (dependency pengembangan,
 keputusan pemilik proyek): `unduh/ekspor-daftar` memeriksa judul kolom
 yang sama dengan CSV, lebar setiap baris, baris TOTAL, dan TOTAL yang
@@ -91,10 +45,30 @@ stok saat ini.
 
 ## Menunggu backend
 
-Tidak ada sejak backend `c4aae0d` (PW25, 28 November 2026). Ketiga
-skenario merah disengaja sebelumnya (butir 191, 192, 193) lolos sesudah
-backend `6478d29` (PW02, 26 November 2026;
-`arsip/riwayat-pengujian.md`).
+- **Tiga test gerbang API merah disengaja** (butir 207, PW77):
+  `tests/peran/api.spec.ts` untuk Supervisor, Manajer, dan General
+  Manajer gagal karena `PATCH /pengajuanstok/:id/submit` dan `reject`
+  dengan id palsu dijawab 409, padahal kontrak menjanjikan 404 (1, 2,
+  dan 2 selisih). Hanya di kelompok per peran, bukan suite penuh
+  (`inti/pengujian.md`, Test yang ditandai fixme). Begitu backend
+  memperbaikinya, ketiganya harus lolos tanpa diubah.
+- **Master data tanpa izin baca dicatat tanpa harapan** (butir 206,
+  PW77): `GET /aset`, `/tarif`, `/tipeaset`, dan `/metodepembayaran`
+  direkam statusnya di `api.spec.ts` tanpa dinilai. Harapannya ditulis
+  sesudah backend memutuskan izin bacanya, bersama butir 200 (diskon).
+- **Opname ditinjau pembuatnya sendiri tidak diuji** (butir 205, PW76):
+  alur opname PW76 memakai pengaju dan penyetuju berbeda. Sesudah backend
+  menolak peninjauan oleh pembuat, tambah skenario penolakannya.
+- **PDF arus kas terbaca** (butir 204, PW80): sesudah backend
+  memperbaiki lebar kolom `kePdf`, periksa isi berkas PDF sebulan.
+- **Hapus barang gudang** (butir 203, PW78): menu Hapus di
+  `G/inventaris` beserta uji per perannya baru dibuat sesudah backend
+  memasang penjaga `DELETE /inventory/:id`.
+
+Sebelumnya tidak ada sejak backend `c4aae0d` (PW25, 28 November 2026)
+sampai PW76 dan PW77 (9 Desember 2026). Ketiga skenario merah disengaja
+sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
+26 November 2026; `arsip/riwayat-pengujian.md`).
 
 ## Tidak dapat dibuktikan dengan data atau lingkungan sekarang
 
@@ -327,6 +301,15 @@ tanggal di butir di bawah adalah pembersihan sebelumnya.
   Owner atau selesai), surat jalan DITERIMA dan BATAL, serta opname
   pemulihan fixture "E2E Peran PW74 Stok"; pembelian uji dihapus, dan
   stok fixture kembali 10 di outlet dan gudang.
+- **Data per run kelompok per peran PW67 sampai PW69** (dipindah dari
+  Skenario khusus per peran, PW82; rinciannya di
+  `arsip/riwayat-pengujian.md`, Utang yang dilunasi 9 Desember 2026):
+  setiap run Manajer dan GM menambah satu akun kas dan satu metode
+  pembayaran non-aktif (PW67), jurnal stok dan opname pada fixture
+  "E2E Peran PW68 Stok" (PW68), serta pengajuan, surat jalan, dan opname
+  pada fixture "E2E Peran PW69 Stok" (PW69), karena dokumen itu tidak
+  dapat dihapus. Penumpukan sebulan dapat melewati batas ekspor 10000
+  baris; `unduhBulan` menerima tolakan 400 itu bila pesannya tampil.
 - **Terima penerimaan yang berhasil** diuji sungguhan lewat UI sejak
   `6e314ae` (keputusan PB12a), termasuk jumlah 0. Setiap run menambah stok
   outlet secara permanen, dan surat jalan DITERIMA tidak dapat dibatalkan.

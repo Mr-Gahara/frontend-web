@@ -41,7 +41,17 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW77)
+### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW82)
+
+PW82 selesai, dokumen saja, dari laporan sisa 9 Desember 2026:
+`referensi/utang-pengujian.md` disinkronkan (butir lunas ke arsip,
+absensi PW81 di Menunggu keputusan, butir 203 sampai 207 di Menunggu
+backend), tiga merah disengaja butir 207 dicatat di `inti/pengujian.md`,
+dan rincian PW63 menyebut seluruh commit kode sesudah suite penuh PW62.
+Urutan rilis (pemilik proyek, 9 Desember 2026): seluruh pekerjaan
+frontend yang terbuka diselesaikan lebih dulu, baru PW63, agar yang
+dikirim keadaan web terbaru (`referensi/antrean-web.md`, Urutan rilis).
+Berikutnya: PW81, lalu PW63.
 
 PW77 selesai (`15bc3d4`), lewat dialog keputusan: uji per peran lewat
 API (`tests/peran/api.spec.ts`, `referensi/peta-uji-peran.md` Skenario
@@ -163,25 +173,26 @@ template Supervisor agar Jadwal terbuka (TR6a). Vitest 1414 lolos dari
 Produksi di VPS, di bawah), memuat sampai PW56.
 Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
 `origin/ridho` dan `origin/main` (PW60). Vitest 1499 lolos dari 169
-berkas (PW75); image produksi belum memuat PW60, PW64, PW72, PW73,
-PW66 sampai PW71, PW74, dan PW75 (sidebar dan dialog pengguna, LK3b
-dan LK3c) (PW63).
+berkas (PW75); image produksi belum memuat kode PW60, PW64, PW72, PW73,
+PW66 sampai PW69, dan PW75 (sidebar dan dialog pengguna, LK3b dan
+LK3c) (PW63); PW70, PW71, PW74, PW76, dan PW77 hanya menambah uji.
 Ringkasan PW15 sampai PW59, PW62, PW66 sampai PW69, dan PW73 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2, 7, dan
 9 Desember 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW81`, satu paket per sesi lewat
+`PW01` sampai `PW82`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada. PW01
-   sampai PW62, PW64 sampai PW77, dan PW79 selesai;
+   sampai PW62, PW64 sampai PW77, PW79, dan PW82 selesai;
    hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** PW81 (absensi di web: uji monitoring
    dan rekap per peran, keputusan riwayat dan koreksi absensi).
-3. **Menunggu izin pemilik proyek:** PW63 (kirim PW60, PW64, dan PW72
-   ke produksi; suite penuhnya PW62).
+3. **Menunggu izin pemilik proyek:** PW63 (kirim ke produksi; suite
+   penuhnya PW62), dikerjakan sesudah seluruh pekerjaan frontend yang
+   terbuka (Urutan rilis di `referensi/antrean-web.md`).
 4. **Menunggu backend:** PW78 (hapus barang gudang yang salah
    dimasukkan; butir 203) dan PW80 (PDF arus kas; butir 204). Langkah
    pertama setiap sesi tetap
@@ -287,7 +298,8 @@ sebelumnya `405efbe` dari PW50, tersimpan sebagai
 per 3 Desember 2026 masih `d4b8967` (dicek PW55), dan sejak 4 Desember
 2026 `d96b005` (catatan backend `docs/klien/web.md` W1, dicek dari VPS
 5 Desember 2026, PW57), lalu `3a307c5` (AR97, B397; klaim backend,
-belum dicek dari VPS). Web produksi belum memuat PW60 (PW63). Rilis
+belum dicek dari VPS). Web produksi belum memuat PW60 dan perubahan
+kode sesudahnya (PW63, rinciannya di `referensi/antrean-web.md`). Rilis
 backend dikerjakan dari repo backend.
 Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
 backend (`deploy/RUNBOOK.md`).
@@ -316,7 +328,8 @@ sekitar 112 sampai 165 MB RAM, build memuncak sekitar 2 GB.
   "E2E ..." hanya ada di basis data development lokal dan tidak ada di
   produksi, seluruh uji mengarah ke `localhost`, dan kredensial admin
   platform tidak masuk git (`.env.e2e`, PA5a). Rencananya (pemilik
-  proyek, 7 November 2026, dicatat sebagai utang): isi `tests/` dipindah ke repo privat terpisah, misalnya
+  proyek, 7 November 2026, dicatat sebagai utang): isi `tests/`
+  dipindah ke repo privat terpisah, misalnya
   `Mr-Gahara/frontend-web-tests`; di `frontend-web`, `tests/` masuk
   `.gitignore` dan dikeluarkan dari pelacakan (`git rm -r --cached
   tests`). Di laptop lain: `git clone` `frontend-web`, lalu `git clone`
