@@ -98,7 +98,7 @@ export class Rekaman {
   private urut = 0;
 
   constructor(
-    readonly peran: { id: IdTemplate | "owner"; nama: string },
+    readonly peran: { id: IdTemplate | "owner" | "lintas"; nama: string },
     private readonly berkas: string,
   ) {
     this.dir = path.join(DIR_HASIL, peran.id);
