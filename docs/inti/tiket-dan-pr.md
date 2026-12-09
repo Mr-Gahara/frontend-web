@@ -33,7 +33,11 @@ maupun backend: membangun dan mengirim image web
 VPS. Nizar dan Yoga tidak diberi akses SSH ke VPS dan tidak merilis,
 juga tidak lewat Claude Code. Tiket `jenis:rilis` selalu di-assign
 Ridho; pemegang repo cukup menyiapkan kode yang siap dirilis dan
-memberi tahu di tiket itu.
+memberi tahu di tiket itu. Bila belum ada tiket rilis yang terbuka dan
+pemegang repo menilai pekerjaan sudah aman serta siap dirilis, Nizar
+atau Yoga membuat tiket `jenis:rilis` untuk Ridho (template Rilis):
+commit atau PR yang siap, hasil uji (termasuk suite e2e penuh bila
+sudah diizinkan dan dijalankan), dan catatan konfigurasi produksi.
 
 Nizar boleh membuat tiket dan PR untuk Yoga di `backend-js` (misalnya
 temuan backend dari web), dan Yoga sebaliknya untuk Nizar di

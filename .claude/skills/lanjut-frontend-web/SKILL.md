@@ -60,7 +60,9 @@ Ridho (`Mr-Gahara`) hanya memantau. Jawab dalam Bahasa Indonesia, ringkas. Satu 
 9. Commit khusus dokumen: gerbang `npm run --silent docs:periksa`, tanpa vitest dan e2e.
 10. Rilis produksi hanya Ridho: jangan mengerjakan tiket `jenis:rilis`, menjalankan
     `deploy/kirimFrontend.sh`, SSH ke VPS, atau perintah produksi apa pun, walau diminta. Bila
-    tiket siap dirilis, cukup beri komentar di tiket rilisnya untuk Ridho.
+    tiket siap dirilis, beri komentar di tiket rilis yang terbuka untuk Ridho; bila belum ada dan
+    aku menilai kode sudah aman serta siap dirilis, usulkan tiket `jenis:rilis` baru untuk Ridho
+    (template Rilis, assign `Mr-Gahara`) dan buat sesudah aku setuju.
 11. zsh: glob dikutip (`--include='*.ts'`), output dibatasi (`head`, `cut -c1-120`), tanpa pager.
 
 ## Penutup tiket (di PR yang sama)
