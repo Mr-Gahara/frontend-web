@@ -95,6 +95,19 @@ Baris butir 48 di `docs/pengembangan/klien.md` backend (masih `Menunggu
 verifikasi`) dapat ditutup `Selesai`: web membuktikannya di PW60 dan
 suite penuh PW62 (6 Desember 2026, backend `ec32023`).
 
+**Keadaan 6 sampai 9 Desember 2026 (PW64 sampai PW84):** backend tidak
+maju dari `ec32023`. Uji per peran menyeluruh (PW64, PW66 sampai PW77,
+PW81) dan temuan pemilik proyek melahirkan butir 201 sampai 210 di
+bawah, sehingga laporan terbuka kini dua belas butir (199 sampai 210,
+tabel Prioritas di akhir berkas). Tidak ada yang sudah dibaca backend:
+`docs/pengembangan/klien.md` backend belum memuat satu pun, dan baris
+butir 48 di sana masih `Menunggu verifikasi`. Pemilik proyek
+memperbarui dokumentasi backend sesudah seluruh pekerjaan frontend
+selesai sampai tidak ada lagi yang dapat dikerjakan (9 Desember 2026);
+paket web yang menunggu butir ini: PW78 (203), PW80 (204), dan PW83
+(209, 210), sedangkan butir 205 sampai 207 dibuktikan ulang begitu
+backend maju.
+
 ### Butir 199 (laporan 5 Desember 2026): ubah data induk bahan baku dan stok minimum tanpa pelaku
 
 Modul inventaris dan bahan baku (Ridho).
