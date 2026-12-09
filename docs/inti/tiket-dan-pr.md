@@ -69,8 +69,13 @@ Judul tiket web tetap memakai kode paket agar rujukan lama tersambung:
    PR yang sama, bukan commit terpisah di `main`.
 5. Push branch, buka PR ke `main` berisi `Closes #<nomor>`, minta
    tinjauan Yoga, pindah ke Ditinjau.
-6. `main` dilindungi: wajib PR, CI hijau, dan 1 approval. Nizar merge
-   (squash atau merge biasa, satu PR satu tiket), lalu hapus branch.
+6. Yoga meninjau dengan `/tinjau-pr-web <nomor PR>`. `main` dilindungi:
+   wajib PR, CI hijau, dan 1 approval.
+7. Sesudah disetujui, Nizar merge dengan `/gabung-pr-web <nomor PR>`
+   sebelum mengambil tiket berikutnya. Selalu merge commit, bukan
+   squash atau rebase: dokumen penutup mengutip hash commit dari branch
+   tiket, dan `docs:periksa` menolak hash yang hilang dari riwayat.
+   Branch dihapus, tiket tertutup lewat `Closes`, kartu ke Selesai.
 
 Temuan backend yang muncul saat mengerjakan tiket web: verifikasi dari
 kode backend, lalu buat tiket di `backend-js` berlabel `jenis:temuan`
@@ -131,7 +136,15 @@ Berlaku untuk siapa pun yang bekerja dengan Claude Code di repo ini:
 
 ## Skill Claude Code
 
-`/sisa-frontend-web` (laporan sisa pekerjaan, baca saja) dan
-`/lanjut-frontend-web <nomor issue>` (kerjakan satu tiket sampai PR)
-ada di `.claude/skills/`. Cara membuat, memasang, dan mengubahnya di
-`referensi/skill-claude-code.md`.
+Di `.claude/skills/`:
+
+| Skill | Pemakai | Gunanya |
+|---|---|---|
+| `/sisa-frontend-web` | Nizar | Laporan sisa pekerjaan web, baca saja |
+| `/lanjut-frontend-web <nomor issue>` | Nizar | Kerjakan satu tiket sampai PR |
+| `/gabung-pr-web <nomor PR>` | Nizar | Merge PR yang sudah disetujui, lalu rapikan branch, tiket, dan papan |
+| `/tinjau-pr-web <nomor PR>` | Yoga | Tinjau PR web; approve atau minta perubahan sesudah dipilih peninjau |
+
+Pasangannya di `backend-js`: `/sisa-backend-js`, `/lanjut`,
+`/gabung-pr-backend` (Yoga), dan `/tinjau-pr-backend` (Nizar). Cara
+membuat, memasang, dan mengubahnya di `referensi/skill-claude-code.md`.
