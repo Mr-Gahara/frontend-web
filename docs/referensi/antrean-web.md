@@ -131,7 +131,7 @@ tetap `AR`, `B`, dan `P`.
 | PW81 | Absensi di web: uji monitoring dan rekap per peran, dan keputusan riwayat serta koreksi absensi | Keputusan | Selesai | `dbea3eb` |
 | PW82 | Dokumen sinkron sesudah PW77: utang pengujian, merah disengaja butir 207, cakupan PW63, dan urutan rilis | Sekarang | Selesai | `89cd05f` |
 | PW83 | Riwayat dan koreksi absensi di web, sesudah backend menyediakan saring dan alur koreksi (butir 209 dan 210) | Menunggu backend | Belum | - |
-| PW84 | Dokumen sinkron sesudah PW81: ringkasan status ke arsip, cakupan PW63, dan PW81 hanya uji | Sekarang | Selesai | - |
+| PW84 | Dokumen sinkron sesudah PW81: ringkasan status ke arsip, cakupan PW63, dan PW81 hanya uji | Sekarang | Selesai | `9f8a7ae` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -1157,7 +1157,7 @@ kelompok per peran. Rincian PW63: commit kode sesudah suite penuh PW62.
 
 ### PW84: dokumen sinkron sesudah PW81
 
-Selesai 9 Desember 2026, dari laporan sisa hari itu, dokumen saja.
+Selesai 9 Desember 2026 (`9f8a7ae`), dari laporan sisa hari itu, dokumen saja.
 Ringkasan PW70, PW71, PW74 sampai PW77, dan PW79 di `inti/status.md`
 dipindah ke `arsip/catatan-putaran.md` lewat skrip pemindah (78 baris,
 teks tidak diubah), kalimat Keadaan menyebut PW81 (uji saja) dan PW79

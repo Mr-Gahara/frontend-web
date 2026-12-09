@@ -43,7 +43,7 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW84)
 
-PW84 selesai, dokumen saja, dari laporan sisa 9 Desember 2026 sesudah
+PW84 selesai (`9f8a7ae`), dokumen saja, dari laporan sisa 9 Desember 2026 sesudah
 PW81: ringkasan PW70, PW71, PW74 sampai PW77, dan PW79 dipindah ke
 `arsip/catatan-putaran.md` lewat skrip pemindah, kalimat Keadaan di
 bawah menyebut PW81 (uji saja) dan PW79 (konfigurasi kelompok per peran
