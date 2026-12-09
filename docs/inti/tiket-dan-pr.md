@@ -1,0 +1,135 @@
+# Tiket dan PR
+
+Sifat perubahan: **Jarang**: bertambah saat alur tiket atau peran berubah.
+
+Lapis inti: kirim di setiap chat baru. Ditulis 9 Desember 2026 saat
+serah terima pekerjaan ke sistem tiket.
+
+Sejak 9 Desember 2026 malam Ridho membantu Ajis merilis aplikasi mobile
+ke Play Store, sehingga pekerjaan web dan backend diserahkan ke sistem
+tiket GitHub. Berkas ini mengalahkan kalimat lain di dokumentasi yang
+menganggap Ridho satu-satunya pelaku (push langsung ke `main`, izin
+pemilik proyek), untuk pekerjaan sejak tanggal itu.
+
+## Peran
+
+| Orang | GitHub | Peran |
+|---|---|---|
+| Nizar | `BucinBatagor` | Pemegang web: mengerjakan dan memutuskan tiket web, merge PR web, meninjau PR backend |
+| Yoga | `Yanaez` | Pemegang backend: mengerjakan dan memutuskan tiket backend, merge PR backend, meninjau PR web |
+| Ridho | `Mr-Gahara` | Memantau progres; boleh membuat dan meng-assign tiket atau PR bila ada yang menyimpang |
+| Ajis | `Deterlicious` | Aplikasi mobile (di luar repo ini) |
+
+"Pemilik proyek" di dokumen ini, untuk keputusan sejak 9 Desember
+2026, berarti Nizar untuk web dan Yoga untuk backend: keputusan
+produk, membuang skenario uji, izin suite e2e penuh, dan izin rilis
+produksi. Keputusan yang sudah tercatat atas nama pemilik proyek
+sebelum tanggal itu tetap berlaku dan tidak dibalik tanpa pembahasan
+dengan pemegang repo (`inti/keputusan-rancangan.md`).
+
+Nizar boleh membuat tiket dan PR untuk Yoga di `backend-js` (misalnya
+temuan backend dari web), dan Yoga sebaliknya untuk Nizar di
+`frontend-web`.
+
+## Tempat tiket
+
+- Tiket web: Issues repo `Mr-Gahara/frontend-web`.
+- Tiket backend: Issues repo `Mr-Gahara/backend-js`.
+- Papan bersama: GitHub Project "Tachyon POS"
+  (`https://github.com/users/Mr-Gahara/projects/2`), kolom Status:
+  Baru, Siap, Menunggu, Dikerjakan, Ditinjau, Selesai.
+
+Label yang sama di kedua repo:
+
+| Label | Arti |
+|---|---|
+| `jenis:paket` | Pekerjaan terencana (dulu paket PW di web, AR di backend) |
+| `jenis:temuan` | Ketidakselarasan atau bug terverifikasi (dulu butir `kontrak/temuan.md`) |
+| `jenis:keputusan` | Harus diputuskan pemegang repo sebelum dikerjakan |
+| `jenis:rilis` | Kirim ke produksi |
+| `jenis:dokumen` | Dokumentasi saja |
+| `menunggu:backend`, `menunggu:web` | Tertahan tiket di repo lain; tiket penahannya ditautkan di isi |
+| `menunggu:izin` | Tertahan sampai pemegang repo mengizinkan (suite penuh, rilis) |
+| `prioritas:tinggi`, `prioritas:sedang`, `prioritas:rendah` | Urutan kerja |
+
+Judul tiket web tetap memakai kode paket agar rujukan lama tersambung:
+`PWnn: <isi>`. Kode berikutnya PW86. Kode yang sudah ada di
+`referensi/antrean-web.md` tidak dipakai ulang.
+
+## Alur satu tiket web
+
+1. Ambil tiket berstatus Siap, assign diri sendiri, pindah ke
+   Dikerjakan.
+2. Branch dari `main` terbaru: `pw/<nomor issue>-<ringkas>`, misalnya
+   `pw/3-hapus-barang-gudang`.
+3. Kerjakan menurut `inti/cara-kerja.md` (Alur setiap perubahan):
+   rencana, keputusan lewat dialog, tsc, ESLint, vitest penuh, spec e2e
+   terdampak.
+4. Dokumen penutup (status, pengujian, modul, utang pengujian) masuk
+   PR yang sama, bukan commit terpisah di `main`.
+5. Push branch, buka PR ke `main` berisi `Closes #<nomor>`, minta
+   tinjauan Yoga, pindah ke Ditinjau.
+6. `main` dilindungi: wajib PR, CI hijau, dan 1 approval. Nizar merge
+   (squash atau merge biasa, satu PR satu tiket), lalu hapus branch.
+
+Temuan backend yang muncul saat mengerjakan tiket web: verifikasi dari
+kode backend, lalu buat tiket di `backend-js` berlabel `jenis:temuan`
+dan assign Yoga, berisi bukti, penyebab, kenapa penting, saran, dan
+penanganan sementara di web (`inti/backend.md`, Bila menemukan bug
+backend). Tiket web yang tertahan diberi `menunggu:backend` dan tautan
+tiket itu. Nomor butir baru tetap dicatat di `kontrak/temuan.md`.
+
+## Alur backend (ringkas)
+
+Setiap tiket atau PR backend memakai branch sendiri dan di-merge ke
+cabang `yoga`, yang kini menjadi cabang integrasi. Rinciannya di
+dokumentasi repo backend. Web membandingkan backend lokal dengan
+`origin/yoga` (selain `ridho`, `nizar`, dan `main`) setiap memulai
+sesi.
+
+## Antrean lama
+
+`referensi/antrean-web.md` (PW01 sampai PW85) dan
+`referensi/laporan-untuk-backend.md` (butir 199 sampai 210) menjadi
+riwayat sejak 9 Desember 2026. Isinya yang masih terbuka dipindah ke
+tiket:
+
+| Asal | Tiket |
+|---|---|
+| PW80 | `frontend-web#1` |
+| PW63 | `frontend-web#2` |
+| PW78 | `frontend-web#3` |
+| PW83 | `frontend-web#4` |
+| PW85 (baru) | `frontend-web#5` |
+| Pasang skill dan keluarkan `.claude/skills` | `frontend-web#6` |
+| Butir 199 sampai 210 | `backend-js#3` sampai `backend-js#14` (urut tabel Prioritas: 199, 200, 201, 202, 203, 204, 205, 207, 206, 209, 210, 208) |
+| Catatan backend `docs/pengembangan/klien.md`: butir 48 dan 199 sampai 210 | `backend-js#15` |
+
+## Aturan yang dulu hanya di catatan lokal Ridho
+
+Berlaku untuk siapa pun yang bekerja dengan Claude Code di repo ini:
+
+- Tanpa atribusi Claude (`Co-Authored-By`, "Generated with") di commit,
+  PR, maupun berkas repo; penulis commit adalah orangnya sendiri
+  (`inti/cara-kerja.md`, Atribusi commit).
+- Claude menjalankan sendiri seluruh langkah, termasuk push branch dan
+  membuka PR; keputusan penting tetap lewat dialog.
+- Suite e2e penuh hanya atas izin pemegang web; spec per berkas boleh
+  ditulis dan dijalankan kapan saja. Spec ber-OTP hanya di suite penuh
+  (`inti/pengujian.md`).
+- Run panjang (suite penuh, kelompok per peran) dijalankan langsung di
+  latar, bukan dipantau dengan loop `pgrep`, `sleep`, atau Monitor;
+  begitu selesai, langsung lanjut (`referensi/helper-dan-shell.md`).
+- Rilis produksi paling akhir, sesudah pekerjaan web yang dapat
+  dikerjakan selesai (`referensi/antrean-web.md`, Urutan rilis).
+- Nomor WhatsApp admin (LG1a) dan data kontak sejenis tidak ditulis di
+  dokumentasi, tiket, maupun pesan commit.
+- Laporan temuan backend ditulis lengkap di tiket `backend-js`, bukan
+  teks siap salin di percakapan.
+
+## Skill Claude Code
+
+`/sisa-frontend-web` (laporan sisa pekerjaan, baca saja) dan
+`/lanjut-frontend-web <nomor issue>` (kerjakan satu tiket sampai PR)
+ada di `.claude/skills/`. Cara membuat, memasang, dan mengubahnya di
+`referensi/skill-claude-code.md`.

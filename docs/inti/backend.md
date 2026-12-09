@@ -196,6 +196,13 @@ lewat awalan `!`, atau tulis commit produksi sebagai klaim backend
 Backend lokal `ridho` `ec32023`, sama dengan `origin/ridho` dan
 `origin/main`, dipetakan
 5 Desember 2026 (PW60).
+Sejak 9 Desember 2026 (serah terima, `inti/tiket-dan-pr.md`) Yoga
+memegang backend dan `yoga` menjadi cabang integrasi: setiap tiket
+backend di branch sendiri yang di-merge ke `yoga` lewat PR yang
+ditinjau Nizar, dan Yoga lebih dulu menggabungkan `ridho` ke `yoga`.
+Web menarik backend dari `origin/yoga` sejak itu; temuan backend baru
+dibuat sebagai tiket `backend-js`, bukan bagian baru di
+`referensi/laporan-untuk-backend.md`.
 Kronologi tarik 8 Oktober sampai 30 November 2026 ada di
 `arsip/catatan-putaran.md` (Kronologi tarik backend, dipindah 2 Desember
 2026), dan pemetaan setiap tarikan di

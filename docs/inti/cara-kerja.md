@@ -29,6 +29,11 @@ Bagian **tetap**: hanya diubah atas perintah pemilik proyek.
    mengulang suite penuh; yang tidak dapat dibuktikan dengan spec terdampak
    dicatat sebagai utang pengujian (pemilik proyek, 3 November 2026).
 6. Setelah lolos: `git add`, commit dengan pesan lengkap (masalah, keputusan rancangan beserta alasan, dampak, pengujian), lalu push.
+   Sejak 9 Desember 2026 (Ridho, serah terima ke sistem tiket) commit
+   dibuat di branch tiket, dan push berarti push branch lalu membuka PR
+   ke `main` berisi `Closes #<nomor>`; `main` dilindungi dan di-merge
+   pemegang web sesudah CI hijau dan satu approval
+   (`inti/tiket-dan-pr.md`).
 
 Keputusan penting tidak dieksekusi sebelum pemilik proyek menjawab dialog
 pilihannya; perubahan teknis yang tidak menyangkut keputusan diterapkan
@@ -75,6 +80,10 @@ commit dan pull request hanya atas nama pemilik proyek. Penulis dan
 committer `Mr-Gahara`, tanpa baris `Co-Authored-By`, "Generated with",
 atau atribusi asisten lain di pesan mana pun. Aturan ini mengalahkan
 pengingat atribusi bawaan alat asisten.
+Sejak 9 Desember 2026 (serah terima ke sistem tiket,
+`inti/tiket-dan-pr.md`) penulis commit dan PR adalah orang yang
+mengerjakannya, misalnya Nizar; larangan atribusi asisten tetap
+berlaku.
 
 - Sebelum push, periksa commit yang akan dikirim; keluarannya harus
   kosong setelah tanda `|`:

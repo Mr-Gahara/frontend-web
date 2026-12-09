@@ -1,8 +1,8 @@
 # Antrean Web
 
-Sifat perubahan: **Sering**: status paket berubah setiap paket selesai; paket baru ditambahkan saat backend maju atau pemilik proyek menambah pekerjaan.
+Sifat perubahan: **Jarang**: riwayat sejak 9 Desember 2026; hanya dilengkapi bila rincian paket lama perlu.
 
-Lapis referensi: dibaca setiap sesi lewat `/lanjut-frontend-web`, bersama lapis inti.
+Lapis referensi: dibaca bila tiket menyebut kode PW lama. Sejak 9 Desember 2026 antrean berupa tiket GitHub (`inti/tiket-dan-pr.md`); berkas ini menjadi riwayat.
 
 Antrean pekerjaan web yang dipecah menjadi paket kecil berkode `PWnn`,
 satu paket per sesi. Disusun 26 November 2026 sesudah backend `ridho`
@@ -29,6 +29,13 @@ tetap memakai kode keputusan modulnya (misalnya LN22a), dan kode backend
 tetap `AR`, `B`, dan `P`.
 
 ## Cara memakai
+
+Sejak 9 Desember 2026 malam (serah terima ke sistem tiket,
+`inti/tiket-dan-pr.md`) paket yang masih terbuka dipindah ke tiket
+GitHub: PW63 `frontend-web#2`, PW78 `#3`, PW80 `#1`, PW83 `#4`, dan
+PW85 `#5`. Status di tabel di bawah tidak lagi diperbarui; keadaan
+terkini ada di tiket dan papan Project. Butir di bawah ini menjelaskan
+cara lama, untuk menelusuri riwayat.
 
 - Sesi baru: `/lanjut-frontend-web PW03`, atau tanpa kode untuk paket
   teratas berstatus Belum di kelompok Sekarang.
@@ -132,6 +139,7 @@ tetap `AR`, `B`, dan `P`.
 | PW82 | Dokumen sinkron sesudah PW77: utang pengujian, merah disengaja butir 207, cakupan PW63, dan urutan rilis | Sekarang | Selesai | `89cd05f` |
 | PW83 | Riwayat dan koreksi absensi di web, sesudah backend menyediakan saring dan alur koreksi (butir 209 dan 210) | Menunggu backend | Belum | - |
 | PW84 | Dokumen sinkron sesudah PW81: ringkasan status ke arsip, cakupan PW63, dan PW81 hanya uji | Sekarang | Selesai | `9f8a7ae` |
+| PW85 | Langkah sesudah backend maju, bukti ulang butir 205 sampai 207 (tiket `frontend-web#5`) | Menunggu backend | Belum | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;

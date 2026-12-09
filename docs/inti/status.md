@@ -41,7 +41,23 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW84)
+### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
+
+**Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis
+aplikasi mobile, sehingga web dipegang Nizar dan backend Yoga, lewat
+tiket GitHub dan PR; Ridho hanya memantau. Peran, label, papan
+Project, alur branch dan PR, serta peta paket lama ke tiket ada di
+`inti/tiket-dan-pr.md`. Antrean kerja kini tiket web terbuka:
+`frontend-web#1` (PW80), `#2` (PW63), `#3` (PW78), `#4` (PW83), `#5`
+(PW85), dan `#6` (pasang skill lalu keluarkan `.claude/skills`).
+Laporan backend butir 199 sampai 210 menjadi tiket `backend-js#3`
+sampai `#14` untuk Yoga. Sekalian dibuat: CI web (tsc, ESLint, vitest,
+pemeriksa dokumen) di `.github/workflows/ci.yml`, template tiket dan
+PR, `main` dilindungi (wajib PR, CI hijau, satu approval), dan skill
+`/sisa-frontend-web` serta `/lanjut-frontend-web` di `.claude/skills/`
+(`referensi/skill-claude-code.md`). PW63 dibatalkan sebelum kirim:
+suite penuh terhenti di skenario 46 dari 890, sehingga belum ada hasil
+uji untuk rilis (`frontend-web#2`). Pertama bagi Nizar: `frontend-web#6`.
 
 PW84 selesai (`9f8a7ae`), dokumen saja, dari laporan sisa 9 Desember 2026 sesudah
 PW81: ringkasan PW70, PW71, PW74 sampai PW77, dan PW79 dipindah ke
@@ -92,9 +108,11 @@ dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2, 7, dan
 9 Desember 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
-**Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW84`, satu paket per sesi lewat
-`/lanjut-frontend-web <kode>`. Ringkasnya:
+**Antrean pekerjaan:** sejak 9 Desember 2026 tiket GitHub
+(`inti/tiket-dan-pr.md`), satu tiket per sesi lewat
+`/lanjut-frontend-web <nomor issue>`. Sebelumnya
+`referensi/antrean-web.md`, paket kecil berkode `PW01` sampai `PW85`.
+Ringkasan keadaan saat serah terima:
 
 1. **Sekarang:** tidak ada. PW01
    sampai PW62, PW64 sampai PW77, dan PW79 sampai PW82, serta PW84 selesai;

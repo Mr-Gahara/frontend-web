@@ -77,6 +77,7 @@ cd ~/Documents/frontend-web && cat docs/modul/gudang.md docs/referensi/arsitektu
 | `inti/cara-kerja.md` | Alur setiap perubahan, aturan blok perintah, cara berbagi konteks, kapan berhenti, belajar dari setiap putaran | **Jarang**: bertambah saat ada pelajaran. Alur dan aturan blok perintah **tetap** |
 | `inti/pengujian.md` | Kredensial uji, baseline, urutan debug e2e, fixme dan skip | **Sering**: baseline setiap modul |
 | `inti/backend.md` | Membaca backend, cache kontrak, penyelarasan permission, bug backend, pemilik modul, bentuk laporan | **Jarang**: bertambah saat prosedurnya berubah |
+| `inti/tiket-dan-pr.md` | Peran sejak serah terima 9 Desember 2026, tiket GitHub, label, papan Project, alur branch dan PR, peta antrean lama ke tiket | **Jarang**: bertambah saat alur tiket atau peran berubah |
 
 ### Per modul
 
@@ -117,7 +118,8 @@ Semua dokumen modul berlabel **Jarang**: bertambah saat modulnya dikerjakan.
 | `referensi/laporan-untuk-backend.md` | Laporan lengkap temuan backend yang masih terbuka: bukti, penyebab, kenapa penting, saran, penanganan sementara, dan prioritas | **Sering**: bertambah setiap ada temuan backend; yang dibuktikan diperbaiki dipindah ke arsip |
 | `referensi/rencana-struk-tutup-kasir.md` | Rencana struk laporan tutup kasir (wajib MVP): susunan struk, modal awal, peta data, serta bagian backend, mobile, dan web | **Jarang**: bagian backend dan mobile dipindah ke backend lalu dihapus |
 | `referensi/rencana-struk-dapur.md` | Rencana fitur struk dapur pasca-MVP: tujuan, alur, data, serta bagian backend, mobile, dan web | **Jarang**: bagian backend dan mobile dipindah ke backend lalu dihapus |
-| `referensi/antrean-web.md` | Antrean paket pekerjaan web berkode `PWnn` (dibaca `/lanjut-frontend-web`): rincian tiap paket, perubahan backend tanpa pekerjaan web, dan yang ditunda | **Sering**: status paket setiap paket selesai |
+| `referensi/antrean-web.md` | Riwayat paket pekerjaan web berkode `PWnn` sampai 9 Desember 2026: rincian tiap paket, perubahan backend tanpa pekerjaan web, dan yang ditunda. Sejak itu antrean berupa tiket GitHub (`inti/tiket-dan-pr.md`) | **Jarang**: hanya bila rincian paket lama perlu dilengkapi |
+| `referensi/skill-claude-code.md` | Skill `/sisa-frontend-web` dan `/lanjut-frontend-web`: gunanya, letak, cara memasang di mesin baru, bentuk `SKILL.md`, dan cara membuat skill baru | **Jarang**: saat skill atau cara memasangnya berubah |
 
 ### Kontrak
 

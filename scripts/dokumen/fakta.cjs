@@ -25,7 +25,10 @@ function periksaPath(berkas, temuan) {
 
 function adaCommit(hash) {
   if (cobaJalankan(`git cat-file -e ${hash}^{commit}`) !== null) return true;
-  return fs.existsSync(BACKEND) && cobaJalankan(`git -C "${BACKEND}" cat-file -e ${hash}^{commit}`) !== null;
+  // Tanpa repo backend (CI GitHub), hash yang bukan milik web tidak dapat dinilai: dilewati,
+  // dan tetap diperiksa di mesin pengembang yang punya ~/Documents/backend-js.
+  if (!fs.existsSync(BACKEND)) return true;
+  return cobaJalankan(`git -C "${BACKEND}" cat-file -e ${hash}^{commit}`) !== null;
 }
 
 /** Hash yang disebut harus ada; judul commit sementara harus diganti hash bila commitnya sudah ada. */

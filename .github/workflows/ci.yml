@@ -1,0 +1,45 @@
+name: CI web
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  periksa:
+    name: tsc, ESLint, vitest, dokumen
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # docs:periksa mencocokkan hash commit dan bagian Tetap dengan riwayat git.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: TypeScript
+        run: |
+          npx next typegen
+          npx tsc --noEmit
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Vitest
+        run: npx vitest run
+
+      - name: Pemeriksa dokumen
+        # Repo backend tidak tersedia di CI; hash commit backend diperiksa di mesin pengembang.
+        run: npm run --silent docs:periksa
