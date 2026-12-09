@@ -769,7 +769,7 @@ menyiapkan surat jalan Gudang ke Outlet yang sudah dikirim. Sesudahnya
 Owner mengajukan lalu menolak pengajuan berawalan "E2E Peran PW74" yang
 tersisa Draft atau Diajukan, membatalkan surat jalan PENDING, menerima
 yang DIKIRIM, dan menghapus pembelian uji; dokumen menumpuk. Alur
-pengaju dan penyetuju antarperan tetap PW76. Harapan dihitung dari
+pengaju dan penyetuju antarperan diuji PW76 (Skenario PW76). Harapan dihitung dari
 `bolehUbahPengajuan`, `bolehBuatSuratJalan`, `aksiSuratJalan`,
 `aksiPembelianStok`, `IZIN.buatPengajuanStok`, dan `harapanTerbuka`.
 
@@ -843,6 +843,30 @@ ulang) dalam 118 menit, 5467 dari 5470 pemeriksaan cocok; rekaman varian
 116 dan 157; Kasir 116 dan 187; Supervisor Outlet 205, Gudang 148;
 Manajer 274 dan 166; GM 333 dan 333).
 
+## Skenario PW76: alur lintas peran
+
+`tests/peran/lintas-peran.spec.ts` (helper
+`tests/helpers/lintas-peran-uji.ts`), satu test per alur karena satu
+alur melibatkan beberapa template (dialog PW76, 9 Desember 2026).
+Setiap perpindahan pengguna login ulang sebagai Owner (pola RG4a), lalu
+menyiapkan pengguna "E2E Peran <Template>" dengan lokasi kerja yang
+diminta; lokasi kerja yang divariasikan dipulihkan di akhir. Rekaman di
+`test-results/peran-hasil/lintas/hasil-pw76-<alur>.json`.
+
+| Alur | Pengaju | Penyetuju dan pelaku lanjutan | Yang dibuktikan |
+|---|---|---|---|
+| Permintaan dan pengembalian | Supervisor (Outlet): dua permintaan dan satu pengembalian lewat UI | Manajer (Gudang, lokasi lain): lonceng menunggu persetujuan, setujui permintaan, buat dan kirim surat jalan, setujui pengembalian; GM: tolak permintaan kedua, terima kiriman di outlet, buat dan kirim surat jalan pengembalian dari outlet; Manajer: lonceng dan terima di gudang | Supervisor tanpa Setujui dan Tolak di rinciannya; stok bergerak 1 per langkah lalu net nol; lonceng Supervisor "Pengajuan stok Anda sudah diputuskan" menyebut yang disetujui dan ditolak |
+| Lokasi lain dan pengaju sendiri | Supervisor (Gudang) lewat API aplikasi; Manajer tanpa lokasi kerja lewat UI (pengembalian) | Manajer (Gudang): Setujui diganti `PESAN_REKAN_SELOKASI`, approve lewat API 403 (P66), laman tidak mengirim approve; Manajer pengaju: `PESAN_PENGAJU_SENDIRI` (P20); GM (Outlet, lintas outlet) menyetujui keduanya | Owner menuntaskan kedua surat jalan; stok net nol |
+| Opname | Staff (outlet) dan Supervisor (gudang) menghitung, menyimpan, mengajukan | Manajer: kedua kartu lonceng, tolak opname Staff dengan catatan, setujui opname Supervisor; Staff melihat catatan dan mengajukan ulang; GM menyetujui | Penghitung tanpa tombol peninjau (1280 dan 390 px); stok tetap; Staff membuka adjustment hasil persetujuan GM |
+| Izin cuti | Staff lewat `POST /izincuti/pengguna` (tanggal jauh ke depan) | Manajer menolak lewat `PUT /izincuti/:id` | Lonceng "Izin dan cuti menunggu persetujuan" menyebut Staff bagi Manajer dan GM, tidak bagi Supervisor, dan hilang sesudah ditolak; satu catatan ditolak menumpuk per run |
+| Perangkat menunggu izin | Kasir login aplikasi dari HP kedua: `DEVICE_PENDING_APPROVAL` | GM menyetujui lewat `POST /device/approve` | Lonceng "Perangkat menunggu izin" hanya bagi GM (`update-pengguna`), hilang sesudah disetujui; Kasir dapat login dari HP itu; Owner mencabutnya lagi |
+| Mesin kasir | Manajer memasang HP Kasir sebagai mesin kasir di web | Kasir membuka kasir dan menjual lewat aplikasi; Supervisor melihat kartu kasir buka tanpa Tutup kasir dari web dan Tambah mesin kasir; Manajer menutup dari web | Sesi TUTUP dari web, penjualan Kasir sesudahnya 403, struk laporan periode tampil |
+
+Tidak diuji: opname yang ditinjau pembuatnya sendiri (backend
+membolehkannya, butir 205; dialog PW76), dan Manajer berlokasi Outlet
+di ruang gudang (tidak berlaku, LK3a). Hasil: per berkas 6 lolos dalam
+5,7 menit, 91 pemeriksaan cocok; tanpa temuan web.
+
 ## Tombol aksi per rute
 
 Pemindai PW73 (6 Desember 2026, `f239e70`), dalam kelompok per peran:
@@ -897,8 +921,8 @@ Setiap rute `IZIN_HALAMAN` masuk tepat satu paket uji per peran
 (pemilik proyek, 6 Desember 2026; definisi selesai di
 `referensi/antrean-web.md`, PW66 sampai PW77). Dihitung dari
 `IZIN_HALAMAN` saat dipetakan: 106 rute. PW73 (tombol aksi), PW75
-(lokasi kerja), PW76 (alur lintas peran), dan PW77 (API) melintasi
-seluruh rute.
+(lokasi kerja), PW76 (alur lintas peran, selesai), dan PW77 (API)
+melintasi seluruh rute.
 
 | Paket | Rute | Daftar |
 |---|---|---|

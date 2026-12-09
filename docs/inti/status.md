@@ -41,7 +41,17 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW75)
+### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW76)
+
+PW76 selesai (`3312679`), lewat dialog keputusan: uji per peran alur
+lintas peran, satu test per alur (`tests/peran/lintas-peran.spec.ts`,
+`referensi/peta-uji-peran.md` Skenario PW76): permintaan dan
+pengembalian, lokasi lain (P66) dan pengaju sendiri (P20), opname,
+izin cuti, HP baru Kasir menunggu izin, dan rantai mesin kasir, dengan
+pengaju dan penyetuju dari template berbeda. Tanpa temuan web; opname
+yang ditinjau pembuatnya sendiri dilaporkan sebagai butir backend 205.
+Per berkas 6 lolos dalam 5,7 menit, 91 pemeriksaan cocok. Vitest 1499
+lolos dari 169 berkas. Berikutnya: PW77; PW63 atas izin pemilik proyek.
 
 PW75 selesai (`7665b3c`), lewat dialog keputusan: uji per peran variasi
 lokasi kerja, 12 varian (`tests/peran/lokasi-kerja.spec.ts`,
@@ -130,53 +140,6 @@ dan PW74 sampai PW77; PW63 atas izin pemilik proyek, dan PW73, PW66,
 PW67, serta PW68 belum termasuk di dalamnya (suite penuh PW62 belum
 memuatnya; diputuskan saat PW63).
 
-PW67 selesai (`2064666`), lewat dialog keputusan: uji per peran
-keuangan, laporan, pajak, metode pembayaran, kategori beban, Mesin
-Kasir, dan Laporan Tutup Kasir (`tests/peran/keuangan.spec.ts`,
-`referensi/peta-uji-peran.md` Skenario PW67). Ditemukan: izin sesi kasir
-tidak dipegang template mana pun; kini Kasir memegang
-`buka-tutup-kasir` (wajib membuka kasir di aplikasi), Supervisor ke atas
-`read-sesi-kasir`, Manajer dan General Manajer juga
-`kelola-perangkat-kasir` (TR8a, `modul/akses.md`). Tautan Kembali ke
-Daftar Akun Kas di Pindah Dana tidak lagi tampil bagi yang tidak dapat
-membukanya. Butir backend baru 202 (container produksi tanpa batas
-memori). Kelompok per peran utuh 36 lolos dalam 32,4 menit, 2068
-pemeriksaan cocok. Vitest 1490 lolos dari 169 berkas. Berikutnya: PW68
-sampai PW71 dan PW74 sampai PW77; PW63 atas izin pemilik proyek, dan
-PW73, PW66, serta PW67 belum termasuk di dalamnya (suite penuh PW62
-belum memuatnya; diputuskan saat PW63).
-
-PW66 selesai (`53219f4`), lewat dialog keputusan: uji per peran
-penjualan, pembayaran, pelanggan, dan membership
-(`tests/peran/penjualan.spec.ts`, `referensi/peta-uji-peran.md`
-Skenario PW66). Ditemukan dan diperbaiki: penjualan Kasir di web
-berhenti di Draft; template Kasir kini memegang `update-penjualan`
-(TR7a, `modul/akses.md`). Rincian booking di detail penjualan tetap bagi
-setiap pembaca penjualan. Kelompok per peran utuh 30 lolos dalam 34,3
-menit, 1810 pemeriksaan cocok. Vitest 1481 lolos dari 168 berkas.
-Berikutnya: PW67 sampai PW71 dan PW74 sampai PW77; PW63 atas izin
-pemilik proyek, dan PW73 serta PW66 belum termasuk di dalamnya (suite
-penuh PW62 belum memuatnya; diputuskan saat PW63).
-
-PW73 selesai (`f239e70`), lewat dialog keputusan: pemindai tombol aksi
-per peran (`tests/helpers/aksi-peran-uji.ts`, `tests/peran/owner.spec.ts`)
-dengan harapan dari izin route backend `ec32023`, di 1280 dan 390 px.
-Diperbaiki empat tombol tanpa izin: Tambah, Edit, dan Hapus Produk dan
-Kategori (Staff, Kasir, Supervisor), Tambah Posisi, Edit, dan Hapus
-(Manajer), dan Buat Reservasi Baru di master reservasi (Staff,
-Supervisor) (`modul/akses.md`). Kelompok per peran utuh 24 lolos dalam
-28,3 menit, 1529 pemeriksaan cocok; spec terdampak 214 lolos. Vitest 1476
-lolos dari 167 berkas. Berikutnya: PW66 sampai PW71 dan PW74 sampai PW77;
-PW63 atas izin pemilik proyek, dan PW73 belum termasuk di dalamnya
-(suite penuh PW62 belum memuatnya; diputuskan saat PW63).
-
-PW62 selesai (`c964cfc`, dokumen saja): suite penuh utuh terhadap backend
-`ec32023`, web `36f5757` (sesudah PW60, PW64, dan PW72), 887 lolos dan 2
-dilewati bersyarat data dari 889 dalam 82,0 menit, tanpa gagal maupun
-flaky (Baseline `inti/pengujian.md`). Berikutnya: PW73 (pemindai tombol
-aksi per peran), lalu PW66 sampai PW71 dan PW74 sampai PW77; PW63 (kirim
-PW60, PW64, dan PW72 ke produksi) atas izin pemilik proyek.
-
 PW72 selesai (`4eba5b1`): GR11a (Guest hanya Penjualan, Ringkasan
 Laba/Rugi, dan Profil) dan GR12a (Kasir: Dashboard outlet lengkap, Sesi
 Booking, master reservasi tanpa hapus, membership pelanggan, Laporan
@@ -221,16 +184,16 @@ Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
 berkas (PW75); image produksi belum memuat PW60, PW64, PW72, PW73,
 PW66 sampai PW71, PW74, dan PW75 (sidebar dan dialog pengguna, LK3b
 dan LK3c) (PW63).
-Ringkasan PW15 sampai PW59 dipindah ke
-`arsip/catatan-putaran.md` (Status yang selesai, dipindah 2 dan
-7 Desember 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
+Ringkasan PW15 sampai PW59, PW62, PW66, PW67, dan PW73 dipindah ke
+`arsip/catatan-putaran.md` (Status yang selesai, dipindah 2, 7, dan
+9 Desember 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
 `PW01` sampai `PW80`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** uji per peran menyeluruh PW76 dan PW77. PW01
-   sampai PW62, PW64 sampai PW75, dan PW79 selesai;
+1. **Sekarang:** uji per peran lewat API PW77. PW01
+   sampai PW62, PW64 sampai PW76, dan PW79 selesai;
    hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.

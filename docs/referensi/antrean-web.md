@@ -123,7 +123,7 @@ tetap `AR`, `B`, dan `P`.
 | PW73 | Uji per peran: pemindai tombol aksi di seluruh laman terbuka (sebelum PW66) | Sekarang | Selesai | `f239e70` |
 | PW74 | Uji per peran: alur stok outlet lintas dokumen (pengajuan, penerimaan, pengiriman, pembelian; 12 rute) | Sekarang | Selesai | `4530a9f` |
 | PW75 | Uji per peran: variasi lokasi kerja (Outlet dan Gudang untuk setiap template) | Sekarang | Selesai | `7665b3c` |
-| PW76 | Uji per peran: alur lintas peran (pengaju dan penyetuju) | Sekarang | Belum | - |
+| PW76 | Uji per peran: alur lintas peran (pengaju dan penyetuju) | Sekarang | Selesai | `3312679` |
 | PW77 | Uji per peran lewat API: endpoint yang tidak dijanjikan template dijawab backend | Sekarang | Belum | - |
 | PW78 | Hapus barang gudang yang salah dimasukkan, sesudah backend menjaga `DELETE /inventory/:id` (butir 203) | Menunggu backend | Belum | - |
 | PW79 | Kasir PW68 gagal di kelompok per peran utuh (cari stok sesudah Unduh) | Sekarang | Selesai | `eded55c` |
@@ -162,11 +162,11 @@ skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
 Uji per peran menyeluruh: PW73, PW66, dan PW67 selesai 6 Desember 2026
 dan PW68 sampai PW70 selesai 7 Desember 2026, serta PW71 selesai
-8 Desember 2026, serta PW74 dan PW75 selesai 9 Desember 2026, lewat
-dialog keputusan; berikutnya PW76 dan PW77 (urutan bebas, satu
-paket per sesi). PW78 (dialog PW69) menunggu backend memasang penjaga
-butir 203. PW79 (laporan sisa 8 Desember 2026) selesai. PW80 (temuan
-pemilik proyek 8 Desember 2026) menunggu backend memperbaiki butir 204.
+8 Desember 2026, serta PW74, PW75, dan PW76 selesai 9 Desember 2026,
+lewat dialog keputusan; berikutnya PW77. PW78 (dialog PW69) menunggu
+backend memasang penjaga butir 203. PW79 (laporan sisa 8 Desember
+2026) selesai. PW80 (temuan pemilik proyek 8 Desember 2026) menunggu
+backend memperbaiki butir 204.
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
 pemilik proyek.
 
@@ -1055,9 +1055,21 @@ Pembagian:
   dan 1 flake (dibetulkan, lolos ulang) dalam 118 menit; rekaman varian
   2271 baris cocok. Rinciannya di `referensi/peta-uji-peran.md`
   (Skenario PW75).
-- PW76: alur lintas peran: pengajuan stok (pengaju dan penyetuju),
-  opname (submit dan setujui), transfer dan surat jalan, izin cuti, dan
-  perangkat kasir; termasuk aturan "disetujui pengguna lokasi lain".
+- PW76 selesai (`3312679`, 9 Desember 2026): `tests/peran/lintas-peran.spec.ts`,
+  satu test per alur dengan pengaju dan penyetuju dari template berbeda:
+  permintaan dan pengembalian (Supervisor Outlet mengajukan, Manajer
+  Gudang dan GM menyetujui, menolak, membuat, mengirim, dan menerima
+  surat jalan, lonceng hasil pengajuan Supervisor); lokasi lain (P66:
+  Manajer Gudang tanpa Setujui dan approve 403, GM menyetujui) dan
+  pengaju sendiri (P20); opname (Staff dan Supervisor menghitung,
+  Manajer menolak dan menyetujui, Staff mengajukan ulang, GM
+  menyetujui); izin cuti dan HP baru Kasir lewat API aplikasi dengan
+  lonceng Manajer dan GM; rantai mesin kasir (Manajer memasang dan
+  menutup dari web, Kasir membuka dan menjual lewat aplikasi, Supervisor
+  membaca). Tanpa temuan web; opname yang ditinjau pembuatnya sendiri
+  dilaporkan sebagai butir backend 205 dan tidak diuji. Per berkas 6
+  lolos dalam 5,7 menit, 91 pemeriksaan cocok. Rinciannya di
+  `referensi/peta-uji-peran.md` (Skenario PW76).
 - PW77: uji per peran lewat API dengan token setiap template: endpoint
   modul yang tidak dijanjikan template dijawab 403 oleh backend, dan
   yang dijanjikan 2xx. Batasan GR11a dan GR12a hanya di web; selisih

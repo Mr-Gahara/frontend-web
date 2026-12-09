@@ -801,6 +801,15 @@ bersyarat).
 - `npx playwright test` membersihkan `test-results` di awal run, termasuk
   `peran-hasil`: hitung pemeriksaan kelompok utuh sebelum menjalankan
   spec lain (PW70 kehilangan rekaman kelompok utuhnya karena ini).
+- `isVisible()` dan `count()` menjawab seketika tanpa menunggu. Cabang
+  "pilih bila pemicu tampil" (`pilihBila`) langsung sesudah `goto`
+  melewatkan pilihan yang belum termuat, lalu Simpan tidak mengirim
+  apa pun dan `waitForResponse` habis waktu. Tunggu dulu satu elemen form
+  yang pasti ada dan `networkidle` (PW76, form pengajuan outlet; di PW74
+  klik mode pengembalian kebetulan menjadi penunggunya).
+- Pilih perangkat di dialog mesin kasir lewat nilai radio
+  (`input[value="<installationId>"]`), bukan nama: nama perangkat di DB
+  bisa "Unknown Device" bila login aplikasi pertamanya tanpa nama (PW76).
 
 ## Spec rujukan
 

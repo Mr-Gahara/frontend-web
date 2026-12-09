@@ -34,7 +34,8 @@ keputusan baru.
   rute di peta (tombol, kartu, tab, dan alur tiap laman per peran) belum
   diuji; dikerjakan per kelompok modul di PW66 sampai PW77 (peta
   rute ke paket di `referensi/peta-uji-peran.md`), ditambah alur lintas
-  peran (PW76) dan API (PW77); lokasi kerja selesai PW75 (`7665b3c`). Tombol aksi di
+  peran (PW76, selesai `3312679`) dan API (PW77); lokasi kerja selesai
+  PW75 (`7665b3c`). Tombol aksi di
   seluruh laman terbuka diuji PW73 (`f239e70`), kecuali empat aturan
   yang tidak teramati karena data uji: menu mesin kasir dan Tutup kasir
   dari web (daftar dan rincian sesi; diamati PW67), dan Non-Aktifkan
@@ -248,9 +249,11 @@ skip bersyarat data, dan catatan proses.
 - **Sumber lonceng yang datanya dibuat aplikasi atau bergantung hari
   hanya teruji di unit test** (`tests/unit/features/notifikasi`): kasir
   lupa ditutup (sesi dibuka aplikasi kemarin), kehadiran (absen dibuat
-  aplikasi), jadwal minggu depan (hanya Kamis sampai Minggu), izin cuti
-  diajukan (dibuat aplikasi), hasil pengajuan dalam 24 jam, dan booking
-  lewat jam belum lunas. E2E `dashboard/lonceng-pemberitahuan`
+  aplikasi), jadwal minggu depan (hanya Kamis sampai Minggu), dan
+  booking lewat jam belum lunas. Izin cuti diajukan, hasil pengajuan
+  dalam 24 jam, dan perangkat menunggu izin terbukti e2e sejak PW76
+  (`tests/peran/lintas-peran.spec.ts`: kartu tampil bagi template yang
+  tepat dan hilang sesudah diputuskan). E2E `dashboard/lonceng-pemberitahuan`
   membuktikan jumlah lencana sama dengan kartu dan urutan per tingkat
   terhadap data nyata, serta pemicu stok LN1a lewat akun klien sekali
   pakai.
@@ -262,6 +265,10 @@ skip bersyarat data, dan catatan proses.
   uji "E2E Lokasi Gudang" hanya memegang izin baca. Pembuktian e2e butuh
   peran uji gudang berizin terima dan surat jalan pengembalian yang
   dikirim lewat UI (stok outlet berpindah ke gudang setiap run).
+  Terbukti e2e sejak PW76: Manajer berlokasi kerja Gudang melihat kartu
+  "Pengembalian dalam perjalanan ke gudang" lalu menerima surat jalan
+  pengembalian yang dikirim GM lewat UI (`tests/peran/lintas-peran.spec.ts`);
+  stok fixture PW76 net nol.
 - **Cetak struk ke printer sungguhan tidak diuji** (PW11): dialog cetak
   browser tidak dapat dikendalikan Playwright, sehingga `window.print`
   dicatat lewat pengganti, tampilan cetak dibuktikan dengan

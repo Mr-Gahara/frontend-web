@@ -289,6 +289,38 @@ Laporan (Ridho).
   terdampak. Pembuktian sesudah perbaikan di paket PW80
   (`referensi/antrean-web.md`).
 
+### Butir 205 (laporan 9 Desember 2026): opname dapat ditinjau pembuatnya sendiri
+
+Laporan (Ridho).
+
+- **Bukti:** ditemukan saat memetakan PW76 (alur lintas peran),
+  backend `ec32023`. `services/stockOpnameService.js` `reject` (baris
+  361) dan `approve` (baris 413) hanya memeriksa format id, ruang gudang
+  (`#tolakOpnameGudang`), validasi isian, dan status SUBMITTED; `picID`
+  opname (pembuat dan penghitung) tidak dibandingkan dengan peninjau.
+  Rute `PATCH /stockopname/:id/approve` dan `/reject` cukup
+  `review-stock-opname`. Template Manajer dan General Manajer memegang
+  `create-stock-opname`, `submit-stock-opname`, dan `review-stock-opname`
+  sekaligus, sehingga keduanya dapat menghitung, mengajukan, lalu
+  menyetujui penyesuaian stoknya sendiri. Pengajuan stok menolak hal
+  serupa (`services/pengajuanStokService.js` baris 440 sampai 452:
+  "Pengajuan tidak dapat disetujui oleh pengajunya sendiri." kecuali
+  Owner, P20).
+- **Kenapa penting:** persetujuan opname mengubah stok tanpa dokumen
+  lain; pemisahan penghitung dan peninjau adalah kendali utamanya.
+  Tanpa penjaga, selisih stok dapat disahkan oleh orang yang sama yang
+  menghitungnya.
+- **Saran:** samakan dengan P20: `approve` dan `reject` menolak 403 bila
+  `picID` sama dengan peninjau, kecuali Owner (dikenali dari level role,
+  G7), agar toko satu pengelola tetap dapat beropname. Bila pemilik
+  proyek ingin aturan lokasi kerja seperti P66, putuskan sekalian.
+- **Penanganan sementara di frontend:** tidak ada; web tetap menampilkan
+  Setujui dan Tolak bagi pemegang `review-stock-opname`. Uji PW76 tidak
+  menguji harapan apa pun tentang opname yang ditinjau pembuatnya
+  (dialog PW76): Staff dan Supervisor menghitung, Manajer dan GM
+  meninjau. Sesudah backend memperbaikinya, web perlu keterangan
+  pengganti tombol seperti `PESAN_PENGAJU_SENDIRI` pengajuan stok.
+
 ## Prioritas seluruh laporan terbuka
 
 | Prioritas | Butir | Modul | Isi |
@@ -299,3 +331,4 @@ Laporan (Ridho).
 | 4 | 202 | Deploy produksi (Ridho) | Container produksi tanpa batas memori; satu proses bocor dapat menjatuhkan MongoDB |
 | 5 | 203 | Inventaris (Ridho) | Hapus baris inventory tanpa penjaga stok dan riwayat; stok hilang tanpa jurnal |
 | 6 | 204 | Laporan (Ridho) | Kolom PDF arus kas saling menimpa; berkas cetak tidak terbaca |
+| 7 | 205 | Stock opname (Ridho) | Opname dapat disetujui atau ditolak pembuatnya sendiri, tidak seperti pengajuan stok (P20) |

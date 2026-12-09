@@ -103,7 +103,9 @@ menjaga peta tombol tetap lengkap, dan skenario khusus per paket modul
 PW67; `tests/peran/inventaris.spec.ts`, PW68; `tests/peran/gudang.spec.ts`,
 PW69; `tests/peran/reservasi.spec.ts`, PW70; `tests/peran/sdm.spec.ts`,
 PW71; `tests/peran/stok-outlet.spec.ts`, PW74), serta 12 varian lokasi
-kerja (`tests/peran/lokasi-kerja.spec.ts`, PW75). Dijalankan bila template bawaan,
+kerja (`tests/peran/lokasi-kerja.spec.ts`, PW75) dan enam alur lintas
+peran (`tests/peran/lintas-peran.spec.ts`, PW76: per berkas 6 lolos
+dalam 5,7 menit, 91 pemeriksaan cocok). Dijalankan bila template bawaan,
 `IZIN_HALAMAN`, atau aturan tombol berubah, dan sebelum kirim ke
 produksi; spec per peran boleh dijalankan sendiri saat menulis.
 Rekaman dan foto setiap pemeriksaan ditulis ke

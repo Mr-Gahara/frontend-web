@@ -448,8 +448,10 @@ Diputuskan pemilik proyek pada 5 Desember 2026, sesudah backend B397
 - Seluruh sumber LN4a terpasang sejak PW08 (27 November 2026); tidak ada
   kelompok sumber yang tertunda.
 - Sumber yang datanya hanya dibuat aplikasi atau bergantung hari (kasir
-  lupa ditutup, kehadiran, jadwal minggu depan, izin cuti diajukan, hasil
-  pengajuan dalam 24 jam, booking lewat jam) hanya teruji di unit test;
+  lupa ditutup, kehadiran, jadwal minggu depan, booking lewat jam) hanya
+  teruji di unit test; izin cuti diajukan, hasil pengajuan dalam 24 jam,
+  perangkat menunggu izin, dan pengembalian menunggu diterima di gudang
+  terbukti e2e per template sejak PW76 (`tests/peran/lintas-peran.spec.ts`);
   e2e lonceng membuktikan jumlah lencana sama dengan kartu dan urutan per
   tingkat terhadap data nyata (`referensi/utang-pengujian.md`).
 - Akun uji utama tidak punya pemberitahuan per 25 November 2026, sehingga
