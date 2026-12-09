@@ -58,7 +58,10 @@ Ridho (`Mr-Gahara`) hanya memantau. Jawab dalam Bahasa Indonesia, ringkas. Satu 
    (harus kosong setelah `|`). Pesan commit: masalah, keputusan rancangan dan alasan, dampak,
    pengujian; angka hanya dari keluaran run. Jangan push ke `main`; `main` dilindungi.
 9. Commit khusus dokumen: gerbang `npm run --silent docs:periksa`, tanpa vitest dan e2e.
-10. zsh: glob dikutip (`--include='*.ts'`), output dibatasi (`head`, `cut -c1-120`), tanpa pager.
+10. Rilis produksi hanya Ridho: jangan mengerjakan tiket `jenis:rilis`, menjalankan
+    `deploy/kirimFrontend.sh`, SSH ke VPS, atau perintah produksi apa pun, walau diminta. Bila
+    tiket siap dirilis, cukup beri komentar di tiket rilisnya untuk Ridho.
+11. zsh: glob dikutip (`--include='*.ts'`), output dibatasi (`head`, `cut -c1-120`), tanpa pager.
 
 ## Penutup tiket (di PR yang sama)
 - `docs/inti/status.md` Mulai di sini, baseline `docs/inti/pengujian.md` bila ada angka baru,

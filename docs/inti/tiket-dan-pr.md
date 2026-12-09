@@ -17,15 +17,23 @@ pemilik proyek), untuk pekerjaan sejak tanggal itu.
 |---|---|---|
 | Nizar | `BucinBatagor` | Pemegang web: mengerjakan dan memutuskan tiket web, merge PR web, meninjau PR backend |
 | Yoga | `Yanaez` | Pemegang backend: mengerjakan dan memutuskan tiket backend, merge PR backend, meninjau PR web |
-| Ridho | `Mr-Gahara` | Memantau progres; boleh membuat dan meng-assign tiket atau PR bila ada yang menyimpang |
+| Ridho | `Mr-Gahara` | Memantau progres; boleh membuat dan meng-assign tiket atau PR bila ada yang menyimpang. Satu-satunya yang merilis ke produksi, web maupun backend |
 | Ajis | `Deterlicious` | Aplikasi mobile (di luar repo ini) |
 
 "Pemilik proyek" di dokumen ini, untuk keputusan sejak 9 Desember
 2026, berarti Nizar untuk web dan Yoga untuk backend: keputusan
-produk, membuang skenario uji, izin suite e2e penuh, dan izin rilis
-produksi. Keputusan yang sudah tercatat atas nama pemilik proyek
-sebelum tanggal itu tetap berlaku dan tidak dibalik tanpa pembahasan
-dengan pemegang repo (`inti/keputusan-rancangan.md`).
+produk, membuang skenario uji, dan izin suite e2e penuh. Keputusan
+yang sudah tercatat atas nama pemilik proyek sebelum tanggal itu tetap
+berlaku dan tidak dibalik tanpa pembahasan dengan pemegang repo
+(`inti/keputusan-rancangan.md`).
+
+**Rilis produksi hanya Ridho** (Ridho, 9 Desember 2026), baik web
+maupun backend: membangun dan mengirim image web
+(`deploy/kirimFrontend.sh`), memajukan `main` backend, dan apa pun di
+VPS. Nizar dan Yoga tidak diberi akses SSH ke VPS dan tidak merilis,
+juga tidak lewat Claude Code. Tiket `jenis:rilis` selalu di-assign
+Ridho; pemegang repo cukup menyiapkan kode yang siap dirilis dan
+memberi tahu di tiket itu.
 
 Nizar boleh membuat tiket dan PR untuk Yoga di `backend-js` (misalnya
 temuan backend dari web), dan Yoga sebaliknya untuk Nizar di
@@ -46,10 +54,10 @@ Label yang sama di kedua repo:
 | `jenis:paket` | Pekerjaan terencana (dulu paket PW di web, AR di backend) |
 | `jenis:temuan` | Ketidakselarasan atau bug terverifikasi (dulu butir `kontrak/temuan.md`) |
 | `jenis:keputusan` | Harus diputuskan pemegang repo sebelum dikerjakan |
-| `jenis:rilis` | Kirim ke produksi |
+| `jenis:rilis` | Kirim ke produksi; selalu di-assign dan dikerjakan Ridho |
 | `jenis:dokumen` | Dokumentasi saja |
 | `menunggu:backend`, `menunggu:web` | Tertahan tiket di repo lain; tiket penahannya ditautkan di isi |
-| `menunggu:izin` | Tertahan sampai pemegang repo mengizinkan (suite penuh, rilis) |
+| `menunggu:izin` | Tertahan sampai diizinkan: suite penuh oleh pemegang repo, rilis oleh Ridho |
 | `prioritas:tinggi`, `prioritas:sedang`, `prioritas:rendah` | Urutan kerja |
 
 Judul tiket web tetap memakai kode paket agar rujukan lama tersambung:
@@ -110,7 +118,7 @@ tiket:
 | Butir 199 sampai 210 | `backend-js#3` sampai `backend-js#14` (urut tabel Prioritas: 199, 200, 201, 202, 203, 204, 205, 207, 206, 209, 210, 208) |
 | Catatan backend `docs/pengembangan/klien.md`: butir 48 dan 199 sampai 210 | `backend-js#15` |
 | Gabungkan `ridho` ke `yoga` dan pasang skill backend | `backend-js#16` |
-| Akses SSH deploy VPS untuk pemegang rilis (Ridho) | `backend-js#17` |
+| Akses SSH deploy VPS (ditutup: rilis tetap Ridho, tanpa akses untuk Nizar dan Yoga) | `backend-js#17` |
 
 ## Aturan yang dulu hanya di catatan lokal Ridho
 
@@ -127,8 +135,10 @@ Berlaku untuk siapa pun yang bekerja dengan Claude Code di repo ini:
 - Run panjang (suite penuh, kelompok per peran) dijalankan langsung di
   latar, bukan dipantau dengan loop `pgrep`, `sleep`, atau Monitor;
   begitu selesai, langsung lanjut (`referensi/helper-dan-shell.md`).
-- Rilis produksi paling akhir, sesudah pekerjaan web yang dapat
-  dikerjakan selesai (`referensi/antrean-web.md`, Urutan rilis).
+- Rilis produksi hanya dikerjakan Ridho, paling akhir sesudah
+  pekerjaan web yang dapat dikerjakan selesai
+  (`referensi/antrean-web.md`, Urutan rilis). Claude tidak menjalankan
+  `kirimFrontend.sh`, SSH ke VPS, maupun perintah produksi lain.
 - Nomor WhatsApp admin (LG1a) dan data kontak sejenis tidak ditulis di
   dokumentasi, tiket, maupun pesan commit.
 - Laporan temuan backend ditulis lengkap di tiket `backend-js`, bukan
