@@ -104,6 +104,8 @@ tiket:
 | Pasang skill dan keluarkan `.claude/skills` | `frontend-web#6` |
 | Butir 199 sampai 210 | `backend-js#3` sampai `backend-js#14` (urut tabel Prioritas: 199, 200, 201, 202, 203, 204, 205, 207, 206, 209, 210, 208) |
 | Catatan backend `docs/pengembangan/klien.md`: butir 48 dan 199 sampai 210 | `backend-js#15` |
+| Gabungkan `ridho` ke `yoga` dan pasang skill backend | `backend-js#16` |
+| Akses SSH deploy VPS untuk pemegang rilis (Ridho) | `backend-js#17` |
 
 ## Aturan yang dulu hanya di catatan lokal Ridho
 
