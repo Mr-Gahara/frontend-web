@@ -41,7 +41,17 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW81)
+### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW84)
+
+PW84 selesai, dokumen saja, dari laporan sisa 9 Desember 2026 sesudah
+PW81: ringkasan PW70, PW71, PW74 sampai PW77, dan PW79 dipindah ke
+`arsip/catatan-putaran.md` lewat skrip pemindah, kalimat Keadaan di
+bawah menyebut PW81 (uji saja) dan PW79 (konfigurasi kelompok per peran
+saja), dan PW63 di `referensi/antrean-web.md` dinamai menurut isi
+kodenya serta menyebut PW81. Backend tidak maju (`ec32023`). Tidak ada
+lagi paket frontend Sekarang maupun Keputusan. Berikutnya: PW63 atas
+izin pemilik proyek, diawali keputusan suite penuh ulang sebelum kirim
+dan pemeriksaan commit backend yang berjalan di VPS.
 
 PW81 selesai (`dbea3eb`), lewat dialog keputusan: web belum menyediakan
 riwayat maupun koreksi absensi (AB7a, AB8a `modul/jadwal-shift.md`),
@@ -67,85 +77,6 @@ frontend yang terbuka diselesaikan lebih dulu, baru PW63, agar yang
 dikirim keadaan web terbaru (`referensi/antrean-web.md`, Urutan rilis).
 Berikutnya: PW81, lalu PW63.
 
-PW77 selesai (`15bc3d4`), lewat dialog keputusan: uji per peran lewat
-API (`tests/peran/api.spec.ts`, `referensi/peta-uji-peran.md` Skenario
-PW77). Gerbang izin seluruh route backend `ec32023` dengan token setiap
-template, penyaringan milik sendiri dan ruang gudang, serta tujuh
-kelompok tulis jalur aplikasi sampai 2xx lalu dipulihkan. Tanpa temuan
-web. Per berkas 4 lolos dan 3 merah disengaja (Supervisor, Manajer, GM:
-butir backend 207, submit dan reject pengajuan stok 409 untuk id tidak
-ada). Butir backend baru 206 (master data tanpa izin baca) dan 208
-(absensi aplikasi untuk dokumentasi backend); paket baru PW81 (absensi
-di web, dialog keputusan). Vitest 1499 lolos dari 169 berkas.
-Berikutnya: PW81; PW63 atas izin pemilik proyek.
-
-PW76 selesai (`3312679`), lewat dialog keputusan: uji per peran alur
-lintas peran, satu test per alur (`tests/peran/lintas-peran.spec.ts`,
-`referensi/peta-uji-peran.md` Skenario PW76): permintaan dan
-pengembalian, lokasi lain (P66) dan pengaju sendiri (P20), opname,
-izin cuti, HP baru Kasir menunggu izin, dan rantai mesin kasir, dengan
-pengaju dan penyetuju dari template berbeda. Tanpa temuan web; opname
-yang ditinjau pembuatnya sendiri dilaporkan sebagai butir backend 205.
-Per berkas 6 lolos dalam 5,7 menit, 91 pemeriksaan cocok. Vitest 1499
-lolos dari 169 berkas. Berikutnya: PW77; PW63 atas izin pemilik proyek.
-
-PW75 selesai (`7665b3c`), lewat dialog keputusan: uji per peran variasi
-lokasi kerja, 12 varian (`tests/peran/lokasi-kerja.spec.ts`,
-`referensi/peta-uji-peran.md` Skenario PW75): Guest, Staff, Kasir dengan
-Gudang dan tanpa lokasi; Supervisor, Manajer, GM dengan Outlet dan
-Gudang; matriks, tujuan login, sidebar, lonceng, tombol aksi, dan CRUD
-wakil. Dua perubahan aplikasi: menu sidebar mengikuti lokasi kerja
-(LK3b) dan peringatan lokasi kerja Gudang di dialog pengguna (LK3c),
-keduanya di `modul/jadwal-shift.md`. Kelompok per peran utuh 111 lolos
-dan 1 flake (jangkar penolakan ditambahkan, lolos ulang) dalam 118
-menit, 5467 dari 5470 pemeriksaan cocok. Vitest 1499 lolos dari 169
-berkas. Berikutnya: PW76 dan PW77; PW63 atas izin pemilik proyek.
-
-PW74 selesai (`4530a9f`), lewat dialog keputusan: uji per peran alur
-stok outlet lintas dokumen, 12 rute (`tests/peran/stok-outlet.spec.ts`,
-`referensi/peta-uji-peran.md` Skenario PW74). Pengembalian, surat jalan,
-penerimaan, dan pembelian dikerjakan lewat UI sampai data dan stok
-terbaca ulang; langkah yang menuntut peran lain disiapkan Owner lewat
-API. Tidak ada temuan di kode aplikasi; peta PW61 dikoreksi (rincian
-pengajuan outlet tanpa Setujui dan Tolak). Per berkas 6 lolos, 118
-pemeriksaan cocok. Kelompok per peran utuh 66 lolos dalam 60,8 menit,
-3199 pemeriksaan cocok. Vitest 1493 lolos dari 169 berkas. Berikutnya:
-PW75 sampai PW77; PW63 atas izin pemilik proyek.
-
-PW71 selesai (`90c66fd`), lewat dialog keputusan: uji per peran SDM dan
-akses (posisi, pengguna, shift, pola roster, jadwal, generate, rekap
-absensi di outlet dan gudang), Dashboard, Dashboard outlet, Profil, dan
-Ganti pengguna (`tests/peran/sdm.spec.ts`,
-`referensi/peta-uji-peran.md` Skenario PW71). Tidak ada temuan di kode
-aplikasi; run pertama gagal 5 karena kode uji (permintaan lonceng di
-rute yang ditolak, booking venue berkunci sama dengan lonceng, judul
-login diperiksa terlalu cepat, kartu posisi Guest), sesudah diperbaiki
-per berkas 6 lolos, 286 pemeriksaan cocok. Kelompok per peran utuh 60
-lolos dalam 70,9 menit, 3081 pemeriksaan cocok. Vitest 1493 lolos dari
-169 berkas. Temuan pemilik proyek: kolom PDF arus kas saling menimpa
-(butir 204, PW80 menunggu backend). Berikutnya: PW74 sampai PW77; PW63
-atas izin pemilik proyek.
-
-PW79 selesai (`eded55c`): kegagalan Kasir PW68 di kelompok per peran
-utuh tidak terulang di dua run kelompok utuh dengan trace (54 lolos
-dalam 54,3 menit, lalu 54 lolos dalam 59,2 menit sesudah penguatan);
-penyebab pastinya belum terbukti. Diperkuat hanya di uji: trace
-tersimpan saat gagal, `unduhBulan` menunggu dialog tertutup, dan
-`cariDi` menjelaskan diri bila permintaan tidak datang. Vitest 1493
-lolos dari 169 berkas. Berikutnya: PW71 dan PW74 sampai PW77; PW63
-atas izin pemilik proyek.
-
-PW70 selesai (`a8bc0a4`), lewat dialog keputusan: uji per peran
-reservasi, master reservasi, promo dan diskon, indeks Pengaturan, Profil
-Toko, Langganan, dan Akun toko, 16 rute (`tests/peran/reservasi.spec.ts`,
-`referensi/peta-uji-peran.md` Skenario PW70). Tidak ada temuan di kode
-aplikasi; per berkas 6 lolos, 223 pemeriksaan cocok. Kelompok per peran
-utuh 53 lolos dan 1 gagal (Kasir PW68, cari stok; kegagalan yang sama
-dengan run PW69, lolos per berkas) dalam 59,4 menit. Vitest 1493 lolos
-dari 169 berkas. Ringkasan PW48 sampai PW59 dipindah ke
-`arsip/catatan-putaran.md`. Berikutnya: PW71 dan PW74 sampai PW77; PW63
-atas izin pemilik proyek.
-
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026; image web `3d06c8f` sejak 3 Desember 2026 (PW55,
 Produksi di VPS, di bawah), memuat sampai PW56.
@@ -153,18 +84,20 @@ Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
 `origin/ridho` dan `origin/main` (PW60). Vitest 1499 lolos dari 169
 berkas (PW75); image produksi belum memuat kode PW60, PW64, PW72, PW73,
 PW66 sampai PW69, dan PW75 (sidebar dan dialog pengguna, LK3b dan
-LK3c) (PW63); PW70, PW71, PW74, PW76, dan PW77 hanya menambah uji.
-Ringkasan PW15 sampai PW60, PW62, PW64, PW66 sampai PW69, PW72, dan PW73
+LK3c) (PW63); PW70, PW71, PW74, PW76, PW77, dan PW81 hanya menambah
+uji, dan PW79 hanya mengubah konfigurasi kelompok per peran
+(`playwright.peran.config.ts`).
+Ringkasan PW15 sampai PW60, PW62, PW64, PW66 sampai PW77, dan PW79
 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2, 7, dan
 9 Desember 2026); hasil setiap paket juga tercatat di `referensi/antrean-web.md`.
 
 **Antrean pekerjaan:** `referensi/antrean-web.md`, paket kecil berkode
-`PW01` sampai `PW83`, satu paket per sesi lewat
+`PW01` sampai `PW84`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
 1. **Sekarang:** tidak ada. PW01
-   sampai PW62, PW64 sampai PW77, dan PW79 sampai PW82 selesai;
+   sampai PW62, PW64 sampai PW77, dan PW79 sampai PW82, serta PW84 selesai;
    hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada (PW81 selesai).

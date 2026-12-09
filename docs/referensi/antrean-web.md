@@ -110,7 +110,7 @@ tetap `AR`, `B`, dan `P`.
 | PW60 | Langkah sesudah tarik backend `ec32023` (B397): ruang outlet tanpa `read-location`, template sesuai peran, Guest tidak terpental | Keputusan | Selesai | `9a45e39` |
 | PW61 | Peta uji per peran template bawaan: rute dan skenario per rute | Keputusan | Selesai | `57a3f1d` |
 | PW62 | Suite e2e penuh terhadap backend `ec32023` sesudah PW60 | Menunggu izin | Selesai | `c964cfc` |
-| PW63 | Kirim PW60, PW64, dan PW72 ke produksi | Menunggu izin | Belum | - |
+| PW63 | Kirim kode PW60, PW64, PW66 sampai PW69, PW72, PW73, dan PW75 ke produksi | Menunggu izin | Belum | - |
 | PW64 | Kelompok pengujian per peran menurut peta PW61, terpisah dari suite penuh | Keputusan | Selesai | `37172fd` |
 | PW65 | Template Supervisor membuka Jadwal (`read-pengguna`, TR6a) | Sekarang | Selesai | `d29e839` |
 | PW66 | Uji per peran: penjualan, pembayaran, pelanggan, dan membership (6 rute) | Sekarang | Selesai | `53219f4` |
@@ -131,6 +131,7 @@ tetap `AR`, `B`, dan `P`.
 | PW81 | Absensi di web: uji monitoring dan rekap per peran, dan keputusan riwayat serta koreksi absensi | Keputusan | Selesai | `dbea3eb` |
 | PW82 | Dokumen sinkron sesudah PW77: utang pengujian, merah disengaja butir 207, cakupan PW63, dan urutan rilis | Sekarang | Selesai | `89cd05f` |
 | PW83 | Riwayat dan koreksi absensi di web, sesudah backend menyediakan saring dan alur koreksi (butir 209 dan 210) | Menunggu backend | Belum | - |
+| PW84 | Dokumen sinkron sesudah PW81: ringkasan status ke arsip, cakupan PW63, dan PW81 hanya uji | Sekarang | Selesai | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -174,7 +175,8 @@ backend memasang penjaga butir 203. PW79 (laporan sisa 8 Desember
 backend memperbaiki butir 204.
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
 pemilik proyek. PW82 dari laporan sisa 9 Desember 2026, dokumen saja;
-selesai.
+selesai. PW84 dari laporan sisa 9 Desember 2026 sesudah PW81, dokumen
+saja; selesai.
 
 **Urutan rilis** (pemilik proyek, 9 Desember 2026): seluruh pekerjaan
 yang dapat dikerjakan di frontend (pengujian, temuan, bug dan error,
@@ -1153,6 +1155,15 @@ Menunggu backend. `inti/pengujian.md`: tiga merah disengaja butir 207 di
 kelompok per peran. Rincian PW63: commit kode sesudah suite penuh PW62.
 `kontrak/temuan.md` butir 195. Urutan rilis pemilik proyek dicatat.
 
+### PW84: dokumen sinkron sesudah PW81
+
+Selesai 9 Desember 2026, dari laporan sisa hari itu, dokumen saja.
+Ringkasan PW70, PW71, PW74 sampai PW77, dan PW79 di `inti/status.md`
+dipindah ke `arsip/catatan-putaran.md` lewat skrip pemindah (78 baris,
+teks tidak diubah), kalimat Keadaan menyebut PW81 (uji saja) dan PW79
+(konfigurasi saja), dan PW63 dinamai menurut kode yang akan terkirim
+serta menyebut PW81. Backend tidak maju (`ec32023`).
+
 ### PW72: akses per peran sesudah tinjauan hasil uji
 
 Selesai 6 Desember 2026 (`4eba5b1`), atas permintaan pemilik proyek saat
@@ -1175,7 +1186,7 @@ PW72), 887 lolos dan 2 dilewati bersyarat data dari 889 dalam 82,0
 menit, tanpa gagal maupun flaky, termasuk spec ber-OTP. Baseline di
 `inti/pengujian.md`; tanpa perubahan kode.
 
-### PW63: kirim PW60, PW64, dan PW72 ke produksi
+### PW63: kirim kode PW60, PW64, PW66 sampai PW69, PW72, PW73, dan PW75 ke produksi
 
 Atas izin pemilik proyek. Backend produksi sudah `3a307c5` (B397, AR97),
 sehingga PW60 dapat dikirim tanpa menunggu backend. Perbaikan kode PW64
@@ -1202,7 +1213,10 @@ buat opname), dan PW75 (`7665b3c`, sidebar mengikuti lokasi kerja dan
 peringatan Gudang, LK3b dan LK3c), serta konfigurasi kelompok per peran
 oleh PW79 (`eded55c`, `playwright.peran.config.ts`). PW70, PW71, PW74,
 PW76, dan PW77 hanya menambah uji. Ketujuh commit itu belum dibuktikan
-suite penuh.
+suite penuh. Diperiksa ulang PW84 (9 Desember 2026): sesudah PW79 tidak
+ada lagi commit di luar `docs` dan `tests`; PW81 (`dbea3eb`) hanya
+menambah uji. Judul paket ini semula "Kirim PW60, PW64, dan PW72 ke
+produksi", dinamai ulang PW84 menurut kode yang akan terkirim.
 
 ## Perubahan backend tanpa pekerjaan web
 
