@@ -43,7 +43,8 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW82)
 
-PW82 selesai, dokumen saja, dari laporan sisa 9 Desember 2026:
+PW82 selesai (`89cd05f`), dokumen saja, dari laporan sisa 9 Desember
+2026:
 `referensi/utang-pengujian.md` disinkronkan (butir lunas ke arsip,
 absensi PW81 di Menunggu keputusan, butir 203 sampai 207 di Menunggu
 backend), tiga merah disengaja butir 207 dicatat di `inti/pengujian.md`,

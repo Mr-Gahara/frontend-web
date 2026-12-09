@@ -129,7 +129,7 @@ tetap `AR`, `B`, dan `P`.
 | PW79 | Kasir PW68 gagal di kelompok per peran utuh (cari stok sesudah Unduh) | Sekarang | Selesai | `eded55c` |
 | PW80 | Bukti PDF arus kas terbaca sesudah backend memperbaiki lebar kolom (butir 204) | Menunggu backend | Belum | - |
 | PW81 | Absensi di web: uji monitoring dan rekap per peran, dan keputusan riwayat serta koreksi absensi | Keputusan | Belum | - |
-| PW82 | Dokumen sinkron sesudah PW77: utang pengujian, merah disengaja butir 207, cakupan PW63, dan urutan rilis | Sekarang | Belum | - |
+| PW82 | Dokumen sinkron sesudah PW77: utang pengujian, merah disengaja butir 207, cakupan PW63, dan urutan rilis | Sekarang | Selesai | `89cd05f` |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -171,7 +171,8 @@ backend memasang penjaga butir 203. PW79 (laporan sisa 8 Desember
 2026) selesai. PW80 (temuan pemilik proyek 8 Desember 2026) menunggu
 backend memperbaiki butir 204.
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
-pemilik proyek. PW82 dari laporan sisa 9 Desember 2026, dokumen saja.
+pemilik proyek. PW82 dari laporan sisa 9 Desember 2026, dokumen saja;
+selesai.
 
 **Urutan rilis** (pemilik proyek, 9 Desember 2026): seluruh pekerjaan
 yang dapat dikerjakan di frontend (pengujian, temuan, bug dan error,
@@ -1135,7 +1136,8 @@ tutup butir 204. Bila perlu, tambah pemeriksaan ke spec unduh laporan.
 
 ### PW82: dokumen sinkron sesudah PW77
 
-Dari laporan sisa 9 Desember 2026, dokumen saja.
+Selesai 9 Desember 2026 (`89cd05f`), dari laporan sisa hari itu,
+dokumen saja.
 `referensi/utang-pengujian.md`: dua butir Dapat dikerjakan sekarang yang
 hanya merujuk paket selesai (PW79, PW66 sampai PW77) dipindah ke arsip,
 absensi PW81 masuk Menunggu keputusan, dan butir 203 sampai 207 masuk

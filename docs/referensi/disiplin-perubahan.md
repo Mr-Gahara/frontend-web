@@ -999,3 +999,10 @@ Kesalahan yang pernah terjadi dan cara menghindarinya:
   penghapusan di dalam skrip shell yang tidak dapat diperiksanya; salin
   ke folder baru bernama unik, dan hapus dengan perintah terpisah
   berjalur tetap bila perlu.
+- **Edit dokumen yang berhenti di tengah baris tetap menyambung sisa
+  baris itu.** Teks baru yang diakhiri kata lepas lalu dilanjutkan sisa
+  baris lama menghasilkan baris kepanjangan; terjadi tiga kali di PW82
+  dan sekali di `dc61550`, yang di-commit tanpa `docs:periksa` sehingga
+  lolos ke `main`. Ambil `old_string` sampai akhir baris, dan jalankan
+  `npm run --silent docs:periksa` sebelum setiap commit dokumen, juga
+  commit kecil di luar paket.
