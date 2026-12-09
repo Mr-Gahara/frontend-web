@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page, type Response } from "@playwright/test";
+import { expect, type Locator, type Page, type Request, type Response } from "@playwright/test";
 import { bolehBukaRute } from "../../lib/auth/permissions";
 import { dariLonceng } from "./lonceng-uji";
 import type { PeranTemplate, Rekaman } from "./peran-uji";
@@ -169,4 +169,31 @@ export async function unduhBulan(page: Page, c: Catatan, rute: string, namaData:
   // Langkah berikutnya menunggu tutupnya selesai: selama animasi tutup, perangkap
   // fokus Radix masih aktif dan isian di luar dialog dapat kehilangan ketikan (PW79).
   await expect(dialog).toBeHidden();
+}
+
+/** Tanda permintaan: metode, path, dan query terurut. */
+export function tandaPermintaan(r: Request): string {
+  const u = new URL(r.url());
+  const q = [...u.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}=${v}`).join("&");
+  return `${r.method()} ${u.pathname}?${q}`;
+}
+
+/**
+ * Tanda permintaan berpola `pola` yang dikirim di setiap laman oleh komponen
+ * global (lonceng: sumber kesiapan, staf, dan stok; features/notifikasi/hooks.ts),
+ * yang kuerinya tidak selalu dapat dibedakan lewat dariLonceng. Diambil dari
+ * laman Profil, yang tidak meminta data modul sendiri; laman yang ditolak
+ * hanya dinilai atas permintaan di luar tanda ini (PW71).
+ */
+export async function tandaGlobal(page: Page, pola: RegExp): Promise<Set<string>> {
+  const hasil = new Set<string>();
+  const catat = (r: Request) => {
+    if (pola.test(r.url())) hasil.add(tandaPermintaan(r));
+  };
+  await page.goto("/dashboard/profil", { waitUntil: "commit" });
+  page.on("request", catat);
+  await expect(page.getByLabel(/Nama Lengkap/)).toBeVisible({ timeout: 20_000 });
+  await page.waitForLoadState("networkidle");
+  page.off("request", catat);
+  return hasil;
 }

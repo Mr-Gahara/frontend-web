@@ -31,7 +31,7 @@ import { dariLonceng } from "./lonceng-uji";
 import { isiLoginPengguna, masukUlang } from "./masuk-uji";
 import { TUJUAN_LOGIN, harapanTerbuka, masukPeran, type IdTemplate, type PeranTemplate, type Rekaman } from "./peran-uji";
 import { unik } from "./reservasi-uji";
-import { Catatan, aturLebar, menuPerLebar, tombolPerLebar, tunggu } from "./skenario-peran-uji";
+import { Catatan, aturLebar, menuPerLebar, tandaGlobal, tandaPermintaan, tombolPerLebar, tunggu } from "./skenario-peran-uji";
 import { api, bukaDenganAuth, type Auth } from "./transfer-uji";
 
 /*
@@ -179,39 +179,11 @@ async function bersihkanSisa(page: Page, owner: Auth, peran: PeranTemplate, d: P
 const ditolak = (page: Page) =>
   page.getByRole("heading", { name: "Akses ditolak" }).or(page.getByText("Ruang ini di luar lokasi kerja Anda.", { exact: true }));
 
-/** Tanda permintaan: metode, path, dan query terurut. */
-function tanda(r: Request): string {
-  const u = new URL(r.url());
-  const q = [...u.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}=${v}`).join("&");
-  return `${r.method()} ${u.pathname}?${q}`;
-}
-
-/**
- * Permintaan data SDM yang dikirim lonceng di setiap laman (sumber kesiapan
- * dan staf, features/notifikasi/hooks.ts: pengguna, shift, pola roster,
- * jadwal, monitoring absensi, posisi). Kuerinya tidak dapat dibedakan lewat
- * dariLonceng, sehingga tandanya diambil dari laman Profil, yang tidak
- * meminta data SDM sendiri; laman yang ditolak hanya dinilai atas permintaan
- * di luar tanda ini.
- */
-async function tandaGlobal(page: Page): Promise<Set<string>> {
-  const hasil = new Set<string>();
-  const catat = (r: Request) => {
-    if (DATA_LAMAN.test(r.url())) hasil.add(tanda(r));
-  };
-  await page.goto(R.profil, { waitUntil: "commit" });
-  page.on("request", catat);
-  await expect(page.getByLabel(/Nama Lengkap/)).toBeVisible({ timeout: 20_000 });
-  await page.waitForLoadState("networkidle");
-  page.off("request", catat);
-  return hasil;
-}
-
 async function ujiDitolak(page: Page, peran: PeranTemplate, rute: string, idNyata: Map<string, string>, global: Set<string>, c: Catatan) {
   const alamat = rute.replace("[id]", idNyata.get(rute) ?? "000000000000000000000000");
   const diminta: string[] = [];
   const catat = (r: Request) => {
-    if (DATA_LAMAN.test(r.url()) && !dariLonceng(r.url()) && !global.has(tanda(r))) diminta.push(`${r.method()} ${new URL(r.url()).pathname}`);
+    if (DATA_LAMAN.test(r.url()) && !dariLonceng(r.url()) && !global.has(tandaPermintaan(r))) diminta.push(`${r.method()} ${new URL(r.url()).pathname}`);
   };
   await page.goto(alamat, { waitUntil: "commit" });
   page.on("request", catat);
@@ -857,7 +829,7 @@ export async function jalankanPw71(page: Page, peran: PeranTemplate, rekaman: Re
   const { owner, idNyata } = await masukPeran(page, peran);
   try {
     const terbuka = (rute: string) => harapanTerbuka(peran, rute);
-    const global = await tandaGlobal(page);
+    const global = await tandaGlobal(page, DATA_LAMAN);
     for (const rute of Object.values(R)) {
       if (!terbuka(rute)) await ujiDitolak(page, peran, rute, idNyata, global, c);
     }
