@@ -213,6 +213,14 @@ lebih dulu; harapan spec hanya diubah bila terbukti keliru dari kode,
 kontrak, atau keputusan, dan perubahannya disebut di laporan beserta
 buktinya.
 
+Data uji mengikuti prinsip reuse, reduce, dan recycle (pemilik proyek,
+9 Desember 2026): pakai ulang fixture dan pengguna uji yang sudah ada,
+buat sesedikit mungkin, dan pulihkan atau bersihkan data sesudah run bila
+backend mengizinkan. Prinsip ini tidak boleh mengurangi cakupan: bila
+sebuah skenario menuntut data baru (misalnya keadaan yang hanya muncul
+dari data yang baru dibuat), buat data itu, lalu catat penumpukannya di
+`referensi/utang-pengujian.md` (Data uji yang menetap dan data per run).
+
 ## Kanvas desain
 
 Dicatat 24 November 2026 (rombak panel admin):
