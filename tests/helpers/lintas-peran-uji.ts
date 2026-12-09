@@ -67,7 +67,7 @@ const NAMA_MESIN = `${AWALAN} Mesin`;
 
 /** Perangkat aplikasi Kasir: pertama (trusted, dipakai PW67) dan kedua (menunggu izin). */
 const HP_KASIR = { installationId: "E2E-PERAN-KASIR-DEVICE-001", nama: "E2E HP Peran Kasir" } as const;
-const HP_KASIR_BARU = { installationId: "E2E-PERAN-KASIR-DEVICE-002", nama: "E2E HP Baru Peran Kasir" } as const;
+export const HP_KASIR_BARU = { installationId: "E2E-PERAN-KASIR-DEVICE-002", nama: "E2E HP Baru Peran Kasir" } as const;
 
 type Mentah = { id?: string; _id?: string };
 const idDari = (x: Mentah | null | undefined) => String(x?.id ?? x?._id ?? "");
@@ -746,18 +746,18 @@ export async function alurIzinCuti(page: Page, c: Catatan): Promise<void> {
 
 // --- Alur 5: perangkat menunggu izin dan mesin kasir ---
 
-async function idPengguna(page: Page, owner: Auth, nama: string) {
+export async function idPengguna(page: Page, owner: Auth, nama: string) {
   const r = await api<(Mentah & { nama: string })[]>(page, owner, "GET", "/pengguna");
   return idDari((r.data ?? []).find((p) => p.nama === nama));
 }
 
-async function aksesAplikasi(page: Page, owner: Auth, id: string, aktif: boolean) {
+export async function aksesAplikasi(page: Page, owner: Auth, id: string, aktif: boolean) {
   const r = await api(page, owner, "PUT", "/pengguna/" + id, { aksesType: aktif ? ["web", "app"] : ["web"] });
   expect.soft(r.status, `akses ${aktif ? "aplikasi dibuka" : "kembali web saja"}: ${r.pesan}`).toBe(200);
 }
 
 /** Login aplikasi mentah: mengembalikan status dan kode, tanpa memaksa sukses. */
-async function loginAplikasiMentah(pengguna: { nama: string; pin: string }, perangkat: { installationId: string; nama: string }) {
+export async function loginAplikasiMentah(pengguna: { nama: string; pin: string }, perangkat: { installationId: string; nama: string }) {
   const ctx = await request.newContext({ baseURL: BASIS });
   try {
     const akun = await ctx.post("/api/akun/auth/login", { data: AKUN_UJI });

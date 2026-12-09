@@ -82,7 +82,7 @@ export const DIR_HASIL = process.env.PERAN_HASIL ?? path.join("test-results", "p
 
 export interface BarisHasil {
   peran: string;
-  jenis: "rute" | "tujuan-login" | "sidebar" | "lonceng" | "crud" | "aksi" | "skenario";
+  jenis: "rute" | "tujuan-login" | "sidebar" | "lonceng" | "crud" | "aksi" | "skenario" | "api";
   rute: string;
   alamat: string;
   harapan: string;
@@ -98,7 +98,7 @@ export class Rekaman {
   private urut = 0;
 
   constructor(
-    readonly peran: { id: IdTemplate | "owner" | "lintas"; nama: string },
+    readonly peran: { id: IdTemplate | "owner" | "lintas" | "api"; nama: string },
     private readonly berkas: string,
   ) {
     this.dir = path.join(DIR_HASIL, peran.id);
