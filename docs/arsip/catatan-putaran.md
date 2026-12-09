@@ -1904,6 +1904,47 @@ flaky (Baseline `inti/pengujian.md`). Berikutnya: PW73 (pemindai tombol
 aksi per peran), lalu PW66 sampai PW71 dan PW74 sampai PW77; PW63 (kirim
 PW60, PW64, dan PW72 ke produksi) atas izin pemilik proyek.
 
+### Mulai di sini: PW72, PW64, dan PW60
+
+Dipindah dari `inti/status.md` pada 9 Desember 2026 (PW81), karena
+berkas itu kembali melewati sekitar 400 baris. Teksnya tidak diubah.
+
+PW72 selesai (`4eba5b1`): GR11a (Guest hanya Penjualan, Ringkasan
+Laba/Rugi, dan Profil) dan GR12a (Kasir: Dashboard outlet lengkap, Sesi
+Booking, master reservasi tanpa hapus, membership pelanggan, Laporan
+ditolak; Supervisor ke atas: membership pelanggan penuh), di
+`modul/akses.md`. Tombol Buat Penjualan dan aksi master reservasi kini
+mengikuti izin. Kelompok per peran 17 lolos, 701 pemeriksaan cocok.
+Vitest 1455 lolos dari 165 berkas. Uji per peran menyeluruh dipetakan ke
+PW66 sampai PW77 (PW73 lebih dulu; peta rute ke paket di
+`referensi/peta-uji-peran.md`).
+
+PW64 selesai (`2d978d9`, `37172fd`): kelompok uji per peran template
+bawaan, `npm run test:e2e:peran`, terpisah dari suite penuh (matriks
+106 rute, tujuan login, sidebar 1280 dan 390 px, lonceng, satu CRUD
+wakil per modul; `inti/pengujian.md`). Run akhir 17 lolos dalam 14,4
+menit, 696 pemeriksaan cocok. Perbaikan sebelum run: sidebar outlet di
+laman gudang yang ditolak, rute jadwal outlet tanpa `read-location`,
+Pindah Dana tanpa `/akunkas` yang pasti 403, Arus Kas bagi staf
+berlokasi kerja (LR7a, `modul/keuangan.md`), dan h1 tersembunyi
+Dashboard outlet. Butir backend baru 201. Vitest 1415 lolos dari 163
+berkas. Berikutnya: PW66 sampai PW71 (skenario khusus per peran per
+kelompok modul), lalu PW62 (suite penuh) dan PW63 (kirim ke produksi)
+atas izin pemilik proyek.
+
+PW60 selesai (`9a45e39`): backend `ridho` maju 5 commit dari `ad0379a`
+ke `ec32023` (AR95 sampai AR99); B397 membuka `/location/current` cukup
+login (butir 48 tertutup). Ruang outlet tidak lagi butuh `read-location`
+untuk penjualan, stok, dan lonceng; template Kasir dan Staff mengelola
+stok outlet dengan peringatan lokasi kerja di dialog pengguna; Guest
+tidak lagi terpental ke Profil; Promo & Diskon hanya bagi pengelola
+diskon (`modul/akses.md` TR2a sampai TR5a dan GR10a, PD10a, LN24a). Dua
+butir backend baru, 199 dan 200 (`referensi/laporan-untuk-backend.md`).
+PW61 memetakan uji per peran template bawaan tanpa menguji
+(`referensi/peta-uji-peran.md`); PW65 menambah `read-pengguna` ke
+template Supervisor agar Jadwal terbuka (TR6a). Vitest 1414 lolos dari
+163 berkas.
+
 ## Kronologi tarik backend, dipindah 2 Desember 2026
 
 Dipindah dari `inti/backend.md` (Pemilik modul backend) pada 2 Desember

@@ -902,6 +902,35 @@ baris dengan 1, 2, dan 2 selisih, seluruhnya `PATCH
 /pengajuanstok/:id/submit` dan `reject` id palsu dijawab 409 (butir
 207); jalur aplikasi 33 pemeriksaan cocok. Tanpa temuan web.
 
+## Skenario PW81: absensi dengan data nyata
+
+`tests/peran/absensi.spec.ts` (helper `tests/helpers/absensi-peran-uji.ts`),
+dialog PW81 (9 Desember 2026, AB7a sampai AB9a `modul/jadwal-shift.md`).
+Satu test: Owner mengabsenkan masuk "E2E Peran Staff" di koordinat outlet
+dan "E2E Lokasi Gudang" di koordinat gudang (`POST /absensi`, foto JPEG
+kecil, jalur aplikasi), sembilan penonton memeriksa, Owner mengabsenkan
+pulang (`PUT /absensi/:id`), lalu sembilan penonton memeriksa lagi.
+Penonton: Supervisor, Manajer, dan General Manajer, masing-masing tanpa
+lokasi kerja, berlokasi kerja Outlet, dan Gudang; permukaan yang dibuka
+mengikuti `harapanTerbuka`. Rekaman di `lintas/hasil-pw81.json`.
+
+| Permukaan | Sesudah masuk | Sesudah pulang |
+|---|---|---|
+| `O` panel Status Staf | Staf outlet berlabel Masuk; staf gudang tidak tampil | Staf outlet berlabel Pulang; staf gudang tidak tampil |
+| `O/pengguna` widget Aktif Bekerja | Staf outlet tercantum; staf gudang tidak | Keduanya tidak tercantum |
+| `G/pengguna` widget Aktif Bekerja | Staf gudang tercantum; staf outlet tidak | Keduanya tidak tercantum |
+| `O/rekap-absensi` | - | Bulan berjalan per lokasi outlet: sesi hadir staf outlet bertambah satu, staf gudang tidak dimuat, baris tampil sama dengan respons; bulan lalu sama dengan responsnya |
+
+Supervisor berlokasi kerja Gudang tidak membuka permukaan mana pun (ruang
+outlet di luar lokasi kerjanya, tanpa dashboard gudang); dicatat sebagai
+satu baris tanpa permukaan. General Manajer memegang
+`akses-lintas-outlet`, sehingga lokasi kerjanya tidak membatasi. Guest,
+Staff, dan Kasir tidak memegang `read-absensi` (PW64, PW71, PW77).
+
+Hasil: per berkas dua kali lolos (2,8 dan 2,2 menit), run kedua 123
+pemeriksaan cocok. Tanpa temuan web; riwayat dan koreksi absensi
+dilaporkan sebagai butir 209 dan 210.
+
 ## Tombol aksi per rute
 
 Pemindai PW73 (6 Desember 2026, `f239e70`), dalam kelompok per peran:

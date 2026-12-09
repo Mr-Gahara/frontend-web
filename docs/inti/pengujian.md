@@ -108,7 +108,9 @@ peran (`tests/peran/lintas-peran.spec.ts`, PW76: per berkas 6 lolos
 dalam 5,7 menit, 91 pemeriksaan cocok), serta uji lewat API
 (`tests/peran/api.spec.ts`, PW77: gerbang izin seluruh route backend per
 template dan 2xx jalur aplikasi; per berkas 4 lolos dan 3 merah
-disengaja karena butir backend 207, dalam 2,1 menit). Dijalankan
+disengaja karena butir backend 207, dalam 2,1 menit), serta absensi
+dengan data nyata (`tests/peran/absensi.spec.ts`, PW81: per berkas dua
+kali lolos dalam 2,8 dan 2,2 menit, 123 pemeriksaan cocok). Dijalankan
 bila template bawaan,
 `IZIN_HALAMAN`, atau aturan tombol berubah, dan sebelum kirim ke
 produksi; spec per peran boleh dijalankan sendiri saat menulis.

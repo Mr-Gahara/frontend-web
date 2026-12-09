@@ -201,6 +201,14 @@ disebut dicocokkan dengan rute dan menu sidebar (`grep` komponen di
 `app/` dan `components/sidebar-menu.ts`), bukan hanya dengan nama
 komponen.
 
+Kejadian keempat (9 Desember 2026, PW81): deskripsi opsi data uji
+menyebut "saring staf ikut diperiksa", padahal Rekap Absensi, Status
+Staf, dan widget Aktif Bekerja tidak punya kotak cari maupun saring
+staf. Ditemukan sebelum menulis kode dan diajukan sebagai dialog kedua
+(staf tersaring per lokasi). Setiap kontrol yang disebut deskripsi opsi
+(saring, cari, tombol) dicocokkan dulu dengan `grep` di komponen
+lamannya.
+
 ## Tujuan pengujian
 
 Ditetapkan pemilik proyek pada 23 November 2026. Pengujian bukan untuk

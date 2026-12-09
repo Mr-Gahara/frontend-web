@@ -318,6 +318,28 @@ tipenya tidak diketahui pengelola tanpa `read-location` dilewati ke izin
 dashboard; backend membaca tipenya sendiri, sehingga staf berlokasi kerja
 Gudang kini hanya di ruang gudang bagi siapa pun.
 
+### Absensi di web (9 Desember 2026)
+
+Diputuskan pemilik proyek lewat dialog PW81 (`dbea3eb`). Web tetap hanya
+memantau absensi: monitoring harian (Status Staf, widget Aktif Bekerja
+laman Pengguna) dan Rekap Absensi bulanan.
+
+- **AB7a: riwayat absensi belum di web.** `GET /absensi` hanya
+  berhalaman, tanpa saring staf, tanggal, maupun lokasi, dan tidak
+  dibatasi lokasi kerja pembaca; dilaporkan sebagai
+  `kontrak/temuan.md` butir 209. Laman riwayat dibuat sesudah backend
+  menyediakan saring dan pembatasannya (PW83).
+- **AB8a: koreksi absensi belum di web.** Backend hanya mengizinkan
+  pemegang `update-absensi` mengubah sesi yang belum pulang, dan absen
+  atas nama staf lain wajib foto dan GPS; kebutuhan koreksi penuh
+  dilaporkan sebagai butir 210. Staf yang lupa absen pulang tetap ditutup
+  lewat aplikasi.
+- **AB9a: uji per peran absensi memakai data nyata setiap run.** Owner
+  mengabsenkan masuk lalu pulang dua pengguna uji yang dipakai ulang
+  ("E2E Peran Staff" di outlet, "E2E Lokasi Gudang" di gudang), dan
+  staf tersaring diuji sebagai penyaringan per lokasi, tanpa fitur cari
+  staf baru (`referensi/peta-uji-peran.md`, Skenario PW81).
+
 ## Catatan
 
 - Sejak PW18 (`041238b`, KS12a di `modul/pemberitahuan.md`): dialog Pola
@@ -375,5 +397,8 @@ modul ini yang memakai `apiClient`.
 
 ## Utang terbuka
 
-Tidak ada utang terbuka per 24 November 2026; utang yang selesai dipindah ke
-`arsip/catatan-putaran.md` (Utang modul yang selesai, dipindah 24 November 2026).
+- Riwayat dan koreksi absensi di web menunggu backend (AB7a, AB8a; butir
+  209 dan 210, PW83).
+
+Utang lain yang selesai dipindah ke `arsip/catatan-putaran.md` (Utang
+modul yang selesai, dipindah 24 November 2026).

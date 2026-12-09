@@ -393,6 +393,63 @@ Laporan (Ridho), untuk dokumentasi backend.
   menyediakan riwayat (`GET /absensi`) dan koreksi absensi bagi Manajer
   dan General Manajer diputuskan di paket PW81 (`referensi/antrean-web.md`).
 
+### Butir 209 (laporan 9 Desember 2026): riwayat absensi tanpa saring dan tanpa batas lokasi kerja
+
+Laporan (Ridho), perlu diputuskan backend.
+
+- **Bukti:** backend `ec32023`. `GET /absensi` bagi pemegang
+  `read-absensi` (`controllers/absensiController.js` baris 48 sampai 89)
+  memanggil `absensiService.getAll(tenantID, page, limit)`
+  (`services/absensiService.js` baris 143): hanya `page` dan `limit`,
+  tanpa saring staf, tanggal atau rentang, maupun lokasi, dan tanpa
+  `req.pengguna`, sehingga lokasi kerja pembaca (P61, P67) tidak
+  membatasinya. Monitoring dan rekap absensi membatasinya
+  (`tolakLuarLokasi` dan `lokasiKerja` di
+  `services/absensi/rekapAbsensiService.js` baris 73 dan 74, dan
+  `getMonitoringHarian`).
+- **Kenapa penting:** Supervisor atau Manajer berlokasi kerja Gudang dapat
+  membaca absensi seluruh outlet lewat `GET /absensi`, padahal monitoring
+  dan rekap menolaknya (403 "Lokasi di luar lokasi kerja Anda."). Tanpa
+  saring, riwayat absensi tidak dapat ditampilkan di web secara berguna
+  (rincian per hari per staf); karena itu web belum menyediakan laman
+  riwayat (keputusan pemilik proyek, PW81).
+- **Saran:** tambah saring `penggunaID`, `tanggalMulai` dan
+  `tanggalSelesai` (atau `bulan`), dan `locationID` di `GET /absensi`, dan
+  batasi hasilnya dengan lokasi kerja pembaca seperti monitoring dan
+  rekap (`tolakLuarLokasi` untuk `locationID` di luar lokasi kerja,
+  `lokasiKerja` sebagai bawaan).
+- **Penanganan sementara di frontend:** tidak ada; web tidak memanggil
+  `GET /absensi`. Laman riwayat absensi dibuat sesudah backend
+  menyediakannya (paket web baru, Menunggu backend).
+
+### Butir 210 (laporan 9 Desember 2026): koreksi absensi hanya untuk sesi yang belum pulang
+
+Laporan (Ridho), perlu diputuskan backend.
+
+- **Bukti:** backend `ec32023`. `PUT /absensi/:id` dengan
+  `update-absensi` (`controllers/absensiController.js` baris 257) boleh
+  mengubah `waktuMasuk`, `waktuSelesai`, `durasiKerja`, dan `keterangan`
+  tanpa foto, tetapi `absensiService.update` menolak sesi yang sudah
+  ditutup ("Sesi absensi sudah ditutup dan tidak dapat diperbarui.",
+  `services/absensiService.js` baris 537). `POST /absensi` atas nama staf
+  lain (`create-absensi`) tetap wajib foto dan koordinat dalam radius
+  lokasi (`controllers/absensiController.js` baris 204, geofencing di
+  `create`).
+- **Kenapa penting:** Manajer dan General Manajer memegang
+  `create-absensi` dan `update-absensi`, tetapi tidak dapat membetulkan
+  absen yang keliru sesudah staf pulang, dan tidak dapat mencatat
+  kehadiran staf yang tidak sempat absen (misalnya HP rusak) tanpa
+  berada di lokasi dengan foto. Koreksi juga tidak mencatat pelaku dan
+  alasan terpisah dari `keterangan`.
+- **Saran:** putuskan alur koreksi: ubah sesi tertutup dan tambah absen
+  manual tanpa foto dan GPS bagi pemegang `update-absensi` dan
+  `create-absensi`, dengan jejak pelaku dan alasan, serta rekap dan
+  monitoring yang menghitung ulang. Sesudah itu web dapat menyediakan
+  koreksi di laman absensi.
+- **Penanganan sementara di frontend:** tidak ada; web belum menyediakan
+  koreksi absensi (keputusan pemilik proyek, PW81). Staf yang lupa absen
+  pulang tetap ditutup lewat aplikasi.
+
 ## Prioritas seluruh laporan terbuka
 
 | Prioritas | Butir | Modul | Isi |
@@ -406,4 +463,6 @@ Laporan (Ridho), untuk dokumentasi backend.
 | 7 | 205 | Stock opname (Ridho) | Opname dapat disetujui atau ditolak pembuatnya sendiri, tidak seperti pengajuan stok (P20) |
 | 8 | 207 | Pengajuan stok (Ridho) | Submit dan reject menjawab 409 untuk id yang tidak ada; kontrak menjanjikan 404 |
 | 9 | 206 | Aset, tarif, tipe aset, metode pembayaran | Dibaca tanpa izin baca; putuskan bersama butir 200 |
-| 10 | 208 | Absensi (dokumentasi) | Masuk dan pulang absensi aplikasi diuji di mobile atau integrasi backend, bukan e2e web |
+| 10 | 209 | Absensi (Ridho) | Riwayat absensi tanpa saring dan tanpa batas lokasi kerja; perlu keputusan backend |
+| 11 | 210 | Absensi (Ridho) | Koreksi absensi hanya untuk sesi yang belum pulang; perlu alur koreksi |
+| 12 | 208 | Absensi (dokumentasi) | Masuk dan pulang absensi aplikasi diuji di mobile atau integrasi backend, bukan e2e web |

@@ -25,16 +25,12 @@ sebagai kejadian sesekali. Keduanya dipindah ke
 
 ## Menunggu keputusan pemilik proyek
 
-- **Absensi di web per peran** (PW81, dari dialog PW77, 9 Desember
-  2026): Monitoring (`GET /absensi/monitoring`) dan Rekap
-  (`GET /absensi/rekap`) belum diuji per peran dengan data absensi nyata
-  (penyaringan lokasi kerja, pengguna, dan bulan); dikerjakan bersama
-  dialog keputusan riwayat absensi (`GET /absensi`) dan koreksi absensi
-  bagi pemegang `create-absensi` dan `update-absensi`. Masuk dan pulang
-  lewat aplikasi tidak diuji dari web (butir 208).
-
-Sebelumnya tidak ada sejak PW42 (1 Desember 2026: pil periode pada
-tanggal 1 dan 7 mengikuti pilihan pengguna, FL21a `modul/ui-ux.md`).
+Tidak ada sejak PW81 (9 Desember 2026, `dbea3eb`): monitoring dan rekap
+absensi diuji per peran dengan data nyata, dan keputusan riwayat serta
+koreksi absensi diambil (AB7a dan AB8a `modul/jadwal-shift.md`; uji
+keduanya menunggu backend, di bawah). Sebelumnya tidak ada sejak PW42
+(1 Desember 2026: pil periode pada tanggal 1 dan 7 mengikuti pilihan
+pengguna, FL21a `modul/ui-ux.md`).
 Isi berkas Excel ekspor
 dibaca sejak 25 November 2026 lewat `exceljs` (dependency pengembangan,
 keputusan pemilik proyek): `unduh/ekspor-daftar` memeriksa judul kolom
@@ -61,6 +57,11 @@ stok saat ini.
   menolak peninjauan oleh pembuat, tambah skenario penolakannya.
 - **PDF arus kas terbaca** (butir 204, PW80): sesudah backend
   memperbaiki lebar kolom `kePdf`, periksa isi berkas PDF sebulan.
+- **Riwayat dan koreksi absensi** (butir 209 dan 210, PW83): laman dan
+  ujinya dibuat sesudah backend menyediakan saring dan pembatasan lokasi
+  kerja di `GET /absensi` dan alur koreksi sesi tertutup. Masuk dan
+  pulang lewat aplikasi tidak diuji dari web (butir 208); uji PW81 hanya
+  memakainya untuk menyiapkan data.
 - **Hapus barang gudang** (butir 203, PW78): menu Hapus di
   `G/inventaris` beserta uji per perannya baru dibuat sesudah backend
   memasang penjaga `DELETE /inventory/:id`.
@@ -301,6 +302,11 @@ tanggal di butir di bawah adalah pembersihan sebelumnya.
   Owner atau selesai), surat jalan DITERIMA dan BATAL, serta opname
   pemulihan fixture "E2E Peran PW74 Stok"; pembelian uji dihapus, dan
   stok fixture kembali 10 di outlet dan gudang.
+- **Absensi uji menumpuk** (PW81, AB9a): setiap run
+  `tests/peran/absensi.spec.ts` menambah dua absensi permanen (masuk lalu
+  pulang) untuk "E2E Peran Staff" di outlet dan "E2E Lokasi Gudang" di
+  gudang, karena absensi tidak dapat dihapus. Sesi yang tertinggal
+  terbuka oleh run gagal ditutup di awal run berikutnya.
 - **Data per run kelompok per peran PW67 sampai PW69** (dipindah dari
   Skenario khusus per peran, PW82; rinciannya di
   `arsip/riwayat-pengujian.md`, Utang yang dilunasi 9 Desember 2026):

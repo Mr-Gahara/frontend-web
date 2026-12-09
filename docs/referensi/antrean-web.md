@@ -128,8 +128,9 @@ tetap `AR`, `B`, dan `P`.
 | PW78 | Hapus barang gudang yang salah dimasukkan, sesudah backend menjaga `DELETE /inventory/:id` (butir 203) | Menunggu backend | Belum | - |
 | PW79 | Kasir PW68 gagal di kelompok per peran utuh (cari stok sesudah Unduh) | Sekarang | Selesai | `eded55c` |
 | PW80 | Bukti PDF arus kas terbaca sesudah backend memperbaiki lebar kolom (butir 204) | Menunggu backend | Belum | - |
-| PW81 | Absensi di web: uji monitoring dan rekap per peran, dan keputusan riwayat serta koreksi absensi | Keputusan | Belum | - |
+| PW81 | Absensi di web: uji monitoring dan rekap per peran, dan keputusan riwayat serta koreksi absensi | Keputusan | Selesai | `dbea3eb` |
 | PW82 | Dokumen sinkron sesudah PW77: utang pengujian, merah disengaja butir 207, cakupan PW63, dan urutan rilis | Sekarang | Selesai | `89cd05f` |
+| PW83 | Riwayat dan koreksi absensi di web, sesudah backend menyediakan saring dan alur koreksi (butir 209 dan 210) | Menunggu backend | Belum | - |
 
 Kelompok: **Sekarang** dapat langsung dikerjakan; **Keputusan** dapat
 dikerjakan sekarang tetapi dimulai dengan dialog keputusan;
@@ -165,8 +166,9 @@ PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
 Uji per peran menyeluruh: PW73, PW66, dan PW67 selesai 6 Desember 2026
 dan PW68 sampai PW70 selesai 7 Desember 2026, serta PW71 selesai
 8 Desember 2026, serta PW74 sampai PW77 selesai 9 Desember 2026,
-lewat dialog keputusan. PW81 (dialog PW77) dimulai dengan dialog
-keputusan. PW78 (dialog PW69) menunggu
+lewat dialog keputusan. PW81 (dialog PW77) selesai 9 Desember 2026
+lewat dialog keputusan; PW83 (dialog PW81) menunggu backend butir 209
+dan 210. PW78 (dialog PW69) menunggu
 backend memasang penjaga butir 203. PW79 (laporan sisa 8 Desember
 2026) selesai. PW80 (temuan pemilik proyek 8 Desember 2026) menunggu
 backend memperbaiki butir 204.
@@ -1113,17 +1115,23 @@ per peran.
 
 ### PW81: absensi di web
 
-Dari dialog PW77 (9 Desember 2026): absensi dijadikan paket sendiri,
-berfokus pada apa yang dapat dan seharusnya dilakukan web. Web kini
-hanya memakai `GET /absensi/monitoring` dan `GET /absensi/rekap`
-(`read-absensi`: Supervisor, Manajer, GM). Isi paket: uji per peran
-monitoring dan rekap dengan data absensi nyata (penyaringan lokasi
-kerja, pengguna, dan bulan), lalu dialog keputusan produk: apakah web
-menyediakan riwayat absensi (`GET /absensi`) dan koreksi absensi bagi
-Manajer dan GM yang memegang `create-absensi` dan `update-absensi`.
-Masuk dan pulang lewat aplikasi (foto, GPS, perangkat) adalah pekerjaan
-mobile, dicatat untuk dokumentasi backend sebagai butir 208
-(`referensi/laporan-untuk-backend.md`), bukan diuji di web.
+Selesai 9 Desember 2026 (`dbea3eb`), lewat dialog keputusan: web belum
+menyediakan riwayat (AB7a) maupun koreksi absensi (AB8a), keduanya
+dilaporkan ke backend (butir 209 dan 210) dan menjadi PW83. Uji per
+peran `tests/peran/absensi.spec.ts` dengan data nyata setiap run (AB9a,
+`referensi/peta-uji-peran.md` Skenario PW81): Owner mengabsenkan masuk
+dan pulang staf uji outlet dan gudang, dan Supervisor, Manajer, serta
+General Manajer (tanpa lokasi kerja, Outlet, Gudang) memeriksa Status
+Staf, widget Aktif Bekerja, dan Rekap Absensi. Per berkas dua kali lolos
+(2,8 dan 2,2 menit), 123 pemeriksaan cocok. Tanpa temuan web.
+
+### PW83: riwayat dan koreksi absensi di web
+
+Dari dialog PW81 (9 Desember 2026). Menunggu backend menyediakan saring
+staf, tanggal, dan lokasi serta pembatasan lokasi kerja di `GET /absensi`
+(butir 209), dan alur koreksi sesi tertutup serta absen manual oleh
+Manajer dan General Manajer (butir 210). Sesudahnya: dialog rancangan
+laman riwayat dan koreksi, lalu uji per peran.
 
 ### PW80: PDF arus kas terbaca
 
