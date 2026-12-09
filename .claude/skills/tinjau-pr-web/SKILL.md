@@ -2,14 +2,14 @@
 name: tinjau-pr-web
 description: Tinjau satu PR frontend-web (dipakai Yoga untuk PR Nizar) terhadap tiket, kebenaran kode, dan aturan proyek, lalu kirim approve atau minta perubahan sesudah peninjau setuju
 argument-hint: <nomor PR>
-allowed-tools: Bash(git:*), Bash(gh pr view:*), Bash(gh pr diff:*), Bash(gh pr checks:*), Bash(gh pr list:*), Bash(gh issue view:*), Bash(npm run:*), Bash(npx tsc:*), Bash(npx vitest:*), Bash(npx playwright:*), Bash(grep:*), Bash(cut:*), Bash(head:*), Bash(cat:*), Bash(sed:*), Bash(cd:*), Bash(wc:*)
+allowed-tools: Bash(git:*), Bash(gh pr view:*), Bash(gh pr review:*), Bash(gh pr diff:*), Bash(gh pr checks:*), Bash(gh pr list:*), Bash(gh issue view:*), Bash(npm run:*), Bash(npx tsc:*), Bash(npx vitest:*), Bash(npx playwright:*), Bash(grep:*), Bash(cut:*), Bash(head:*), Bash(cat:*), Bash(sed:*), Bash(cd:*), Bash(wc:*)
 ---
 Aku peninjau PR web Tachyon POS (sejak 9 Desember 2026: Yoga, GitHub `Yanaez`, pemegang backend;
 namaku di git: !`git config user.name`). PR web dibuat Nizar (`BucinBatagor`), pemegang web, yang
 juga memutuskan isi web dan me-merge. Repo web di ~/Documents/frontend-web, backend di
 ~/Documents/backend-js. Jawab dalam Bahasa Indonesia, ringkas.
 
-Sesi ini MENINJAU, bukan mengerjakan: jangan mengubah berkas, commit, push ke branch PR, atau merge.
+Sesi ini MENINJAU, bukan mengerjakan: jangan mengubah berkas repo, commit, push ke branch PR, atau merge.
 Satu-satunya tulisan ke GitHub adalah review PR (approve, request changes, atau comment), dan baru
 dikirim sesudah aku memilihnya lewat dialog.
 
@@ -57,7 +57,8 @@ dan commit beserta atribusinya:
 Laporkan kepadaku: ringkasan PR, temuan per tingkat (harus diperbaiki, sebaiknya diperbaiki, catatan
 kecil) dengan berkas:baris dan alasan, hasil checklist, dan rekomendasimu. Lalu ajukan dialog pilihan:
 **Approve**, **Request changes**, atau **Comment saja**, beserta teks review yang akan dikirim. Sesudah
-aku memilih, kirim persis lewat `gh pr review <n> -R Mr-Gahara/frontend-web --approve|--request-changes|--comment --body-file <berkas>`
+aku memilih, kirim persis lewat `gh pr review <n> -R Mr-Gahara/frontend-web --approve|--request-changes|--comment --body "<teks>"`
+(atau `--body-file` berkas sementara di luar repo)
 (teks tanpa atribusi Claude), dan komentar baris bila perlu lewat
 `gh api repos/Mr-Gahara/frontend-web/pulls/<n>/comments`. Tutup dengan memberi tahu bahwa merge
 dilakukan Nizar lewat `/gabung-pr-web <n>`.
