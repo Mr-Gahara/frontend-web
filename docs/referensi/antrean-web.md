@@ -121,7 +121,7 @@ tetap `AR`, `B`, dan `P`.
 | PW71 | Uji per peran: SDM dan akses (jadwal, shift, absensi, pengguna, posisi), dashboard, profil, dan Ganti pengguna (18 rute) | Sekarang | Selesai | `90c66fd` |
 | PW72 | Akses per peran sesudah tinjauan hasil uji: Guest baca keuangan (GR11a), Kasir lengkap dan membership per peran (GR12a) | Keputusan | Selesai | `4eba5b1` |
 | PW73 | Uji per peran: pemindai tombol aksi di seluruh laman terbuka (sebelum PW66) | Sekarang | Selesai | `f239e70` |
-| PW74 | Uji per peran: alur stok outlet lintas dokumen (pengajuan, penerimaan, pengiriman, pembelian; 12 rute) | Sekarang | Belum | - |
+| PW74 | Uji per peran: alur stok outlet lintas dokumen (pengajuan, penerimaan, pengiriman, pembelian; 12 rute) | Sekarang | Selesai | `4530a9f` |
 | PW75 | Uji per peran: variasi lokasi kerja (Outlet dan Gudang untuk setiap template) | Sekarang | Belum | - |
 | PW76 | Uji per peran: alur lintas peran (pengaju dan penyetuju) | Sekarang | Belum | - |
 | PW77 | Uji per peran lewat API: endpoint yang tidak dijanjikan template dijawab backend | Sekarang | Belum | - |
@@ -162,8 +162,8 @@ skenario khusus per peran dipecah ke PW66 sampai PW71 (berurutan bebas).
 PW72 (tinjauan hasil uji, pemilik proyek 6 Desember 2026) selesai.
 Uji per peran menyeluruh: PW73, PW66, dan PW67 selesai 6 Desember 2026
 dan PW68 sampai PW70 selesai 7 Desember 2026, serta PW71 selesai
-8 Desember 2026, lewat dialog keputusan; berikutnya PW74, PW75, PW76,
-dan PW77 (urutan bebas, satu
+8 Desember 2026, serta PW74 selesai 9 Desember 2026, lewat dialog
+keputusan; berikutnya PW75, PW76, dan PW77 (urutan bebas, satu
 paket per sesi). PW78 (dialog PW69) menunggu backend memasang penjaga
 butir 203. PW79 (laporan sisa 8 Desember 2026) selesai. PW80 (temuan
 pemilik proyek 8 Desember 2026) menunggu backend memperbaiki butir 204.
@@ -994,8 +994,15 @@ Pembagian:
   ditolak tanpa permintaan data. Kelompok per peran utuh 42 lolos,
   2336 pemeriksaan cocok; rinciannya di `referensi/peta-uji-peran.md`
   (Skenario PW68).
-- PW74: pengajuan stok, penerimaan barang, pengiriman barang, dan
-  pembelian stok outlet (12 rute).
+- PW74 selesai (`4530a9f`, 9 Desember 2026): `tests/peran/stok-outlet.spec.ts`,
+  12 rute. Supervisor ke atas membuat, merevisi, dan mengajukan
+  pengembalian lewat UI; Manajer dan GM membuat, merevisi, dan mengirim
+  surat jalannya sesudah Owner menyetujui, mengonfirmasi penerimaan, dan
+  mencatat, mengubah, serta menghapus pembelian Rp1; GM membatalkan
+  surat jalan PENDING. Rincian pengajuan outlet tanpa Setujui dan Tolak
+  (koreksi peta PW61). Tanpa temuan aplikasi. Per berkas 6 lolos (118
+  pemeriksaan); kelompok utuh 66 lolos dalam 60,8 menit, 3199
+  pemeriksaan cocok.
 - PW69 (selesai 7 Desember 2026, `1bfef85`, lewat dialog keputusan): ruang
   gudang selain jadwal, shift, pola roster, dan pengguna gudang (20
   rute), `tests/peran/gudang.spec.ts`. Ditemukan: Buat Draft Opname

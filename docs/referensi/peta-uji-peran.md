@@ -72,7 +72,8 @@ masih isi PW61, dengan perubahan berikut yang berlaku di atasnya:
   berlaku menurut bagian Skenario PW66 di bawah, yang mengoreksi baris
   tabel per peran untuk rute itu; reservasi, diskon, dan pengaturan
   toko menurut bagian Skenario PW70; SDM dan akses, Dashboard outlet,
-  Profil, dan Ganti pengguna menurut bagian Skenario PW71.
+  Profil, dan Ganti pengguna menurut bagian Skenario PW71; alur stok
+  outlet lintas dokumen menurut bagian Skenario PW74.
 - TR8a (PW67): Kasir memegang `buka-tutup-kasir` (wajib membuka kasir
   di aplikasi; rute Mesin Kasir dan Laporan Tutup Kasir tetap ditolak
   baginya). Supervisor memegang `read-sesi-kasir`, Manajer dan General
@@ -753,6 +754,51 @@ Koreksi atas peta PW61 untuk rute ini:
   (sumber kesiapan dan staf, `modul/pemberitahuan.md`), sehingga
   "tanpa permintaan data laman" di rute yang ditolak dinilai di luar
   tanda permintaan lonceng yang diambil dari laman Profil.
+
+## Skenario PW74: alur stok outlet lintas dokumen
+
+Diuji `tests/peran/stok-outlet.spec.ts` (PW74, `4530a9f`, 9 Desember
+2026), satu
+test per template, di 1280 dan 390 px. Setiap aksi dikerjakan peran uji
+lewat UI sampai backend menjawab sukses dan datanya terbaca ulang lewat
+API Owner. Fixture tetap "E2E Peran PW74 Stok" (pcs, stok 10 di outlet
+dan gudang) dipulihkan sebelum dan sesudah test. Owner menyiapkan data
+yang menuntut peran lain lewat API (dialog PW74): menyetujui
+pengembalian peran uji, menerima surat jalannya di gudang, dan
+menyiapkan surat jalan Gudang ke Outlet yang sudah dikirim. Sesudahnya
+Owner mengajukan lalu menolak pengajuan berawalan "E2E Peran PW74" yang
+tersisa Draft atau Diajukan, membatalkan surat jalan PENDING, menerima
+yang DIKIRIM, dan menghapus pembelian uji; dokumen menumpuk. Alur
+pengaju dan penyetuju antarperan tetap PW76. Harapan dihitung dari
+`bolehUbahPengajuan`, `bolehBuatSuratJalan`, `aksiSuratJalan`,
+`aksiPembelianStok`, `IZIN.buatPengajuanStok`, dan `harapanTerbuka`.
+
+| Rute | Skenario | Guest | Staff | Kasir | Supervisor | Manajer | GM |
+|---|---|---|---|---|---|---|---|
+| Rute yang tidak terbuka | Akses ditolak tanpa permintaan data laman (di luar permintaan lonceng) | ya | ya | ya | ya | - | - |
+| `O/inventaris/pengajuanStok` | Daftar; Buat Pengajuan Baru sesuai `create-pengajuan-stok` | - | - | - | ya | ya | ya |
+| `buatPengajuan`, `[id]`, `[id]/edit` | Pengembalian ke gudang Draft berjumlah 3 (asal outlet, tujuan gudang); Revisi Draft menjadi 2; Ajukan ke Gudang (SUBMITTED) | - | - | - | ya | ya | ya |
+| `O/inventaris/pengajuanStok/[id]` | Draft: Revisi Draft dan Ajukan ke Gudang; Diajukan: tanpa tombol; Setujui dan Tolak tidak pernah tampil | - | - | - | ya | ya | ya |
+| `O/inventaris/pengajuanStok/[id]`, `pengirimanBarang/[id]`, `[id]/edit` | Sesudah disetujui Owner: Buat Surat Jalan (PENDING, 2); aksi PENDING sesuai `aksiSuratJalan`; revisi 2 menjadi 1; kirim (stok outlet berkurang 1) | - | - | - | - | ya | ya |
+| `O/inventaris/pengirimanBarang` | Daftar pengiriman outlet | - | - | - | - | ya | ya |
+| `O/inventaris/pengirimanBarang/[id]` | Batalkan Pengiriman surat jalan pengembalian PENDING sampai BATAL | - | - | - | - | - | ya |
+| `O/inventaris/penerimaanBarang`, `[id]` | Daftar; Konfirmasi Terima Barang surat jalan Gudang ke Outlet sampai DITERIMA dan stok outlet bertambah 1 | - | - | - | - | ya | ya |
+| `O/inventaris/pembelianStok`, `[id]` | Daftar (`locationID` outlet); Catat Pembelian, Ubah Info, dan Hapus sesuai `aksiPembelianStok` | - | - | - | ya | ya | ya |
+| `O/inventaris/pembelianStok/catatPembelian`, `[id]` | Catat Rp1 ke outlet (stok outlet +1, saldo akun kas -1); ubah supplier; hapus (stok dan saldo kembali) | - | - | - | - | ya | ya |
+
+Koreksi atas peta PW61 untuk rute ini:
+
+- Rincian pengajuan ruang outlet tidak punya Setujui dan Tolak bagi
+  Manajer dan GM; keduanya hanya di ruang gudang (diuji PW69), dan
+  rincian outlet hanya menawarkan Revisi Draft, Ajukan ke Gudang, dan
+  Buat Surat Jalan untuk pengembalian yang disetujui (dialog PW74).
+- Rincian dokumen outlet lain tidak dapat diuji: toko uji MVP hanya
+  punya satu outlet (`referensi/utang-pengujian.md`).
+
+Hasil: per berkas 6 lolos dalam 2,9 menit, 118 pemeriksaan cocok (Guest,
+Staff, dan Kasir 12; Supervisor 21; Manajer 30; GM 31). Kelompok per
+peran utuh 66 lolos dalam 60,8 menit, 3199 pemeriksaan cocok. Tidak ada
+temuan di kode aplikasi.
 
 ## Tombol aksi per rute
 

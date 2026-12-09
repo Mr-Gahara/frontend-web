@@ -41,7 +41,18 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ## Pekerjaan berikutnya
 
-### Mulai di sini (keadaan akhir 8 Desember 2026, sesudah PW71)
+### Mulai di sini (keadaan akhir 9 Desember 2026, sesudah PW74)
+
+PW74 selesai (`4530a9f`), lewat dialog keputusan: uji per peran alur
+stok outlet lintas dokumen, 12 rute (`tests/peran/stok-outlet.spec.ts`,
+`referensi/peta-uji-peran.md` Skenario PW74). Pengembalian, surat jalan,
+penerimaan, dan pembelian dikerjakan lewat UI sampai data dan stok
+terbaca ulang; langkah yang menuntut peran lain disiapkan Owner lewat
+API. Tidak ada temuan di kode aplikasi; peta PW61 dikoreksi (rincian
+pengajuan outlet tanpa Setujui dan Tolak). Per berkas 6 lolos, 118
+pemeriksaan cocok. Kelompok per peran utuh 66 lolos dalam 60,8 menit,
+3199 pemeriksaan cocok. Vitest 1493 lolos dari 169 berkas. Berikutnya:
+PW75 sampai PW77; PW63 atas izin pemilik proyek.
 
 PW71 selesai (`90c66fd`), lewat dialog keputusan: uji per peran SDM dan
 akses (posisi, pengguna, shift, pola roster, jadwal, generate, rekap
@@ -205,8 +216,8 @@ Ringkasan PW15 sampai PW59 dipindah ke
 `PW01` sampai `PW80`, satu paket per sesi lewat
 `/lanjut-frontend-web <kode>`. Ringkasnya:
 
-1. **Sekarang:** uji per peran menyeluruh PW74 sampai PW77. PW01
-   sampai PW62, PW64 sampai PW73, dan PW79 selesai;
+1. **Sekarang:** uji per peran menyeluruh PW75 sampai PW77. PW01
+   sampai PW62, PW64 sampai PW74, dan PW79 selesai;
    hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada.

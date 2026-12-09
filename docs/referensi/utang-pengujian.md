@@ -47,8 +47,9 @@ keputusan baru.
   form ubah penjualan.
   Skenario keuangan, laporan, pajak, metode pembayaran, kategori beban,
   dan sesi kasir diuji PW67, termasuk keempat aturan mesin kasir yang
-  dibawa PW73. Catat pembelian dari Belanja Stok hanya diuji sampai form
-  terbuka (alurnya PW74 dan PW69). Akun kas dan metode pembayaran uji
+  dibawa PW73. Alur stok outlet (pengajuan, surat jalan, penerimaan, dan
+  catat, ubah, serta hapus pembelian) diuji PW74 (`4530a9f`); di gudang
+  PW69. Akun kas dan metode pembayaran uji
   tidak dapat dihapus, sehingga setiap run Manajer dan General Manajer
   menambah satu akun non-aktif dan satu metode non-aktif di toko uji;
   batas 10 akun aktif tidak terdampak karena akun uji dinonaktifkan.
@@ -140,6 +141,9 @@ skip bersyarat data, dan catatan proses.
   sehingga keduanya memberi hasil yang sama; bedanya terbukti dari kode
   (`kontrak/temuan.md` butir 33). Lingkup satu lokasi tujuan hanya teruji
   di unit test (`paramHalamanPemantauan` sejak TS2a).
+- **Rincian dokumen stok outlet lain** (pengajuan, surat jalan, dan
+  pembelian milik outlet yang bukan lokasi kerja pengguna) tidak diuji
+  PW74, karena tenant uji punya satu outlet.
 - **Semua Outlet dengan beberapa outlet di jurnal stok** (meminta
   memilih satu outlet) hanya teruji di unit test (`lokasiSatuOutlet`),
   karena tenant uji punya satu outlet.
@@ -309,6 +313,11 @@ tanggal di butir di bawah adalah pembersihan sebelumnya.
 - **Peran dan pengguna uji template bawaan** (PW60): `akses/template-bawaan`
   membuat "E2E Bawaan Guest" dan "E2E Bawaan Kasir" sekali, lalu
   menyelaraskan izinnya dengan template di setiap run.
+- **Dokumen stok uji per peran menumpuk** (PW74): setiap run kelompok
+  per peran meninggalkan pengajuan berawalan "E2E Peran PW74" (ditolak
+  Owner atau selesai), surat jalan DITERIMA dan BATAL, serta opname
+  pemulihan fixture "E2E Peran PW74 Stok"; pembelian uji dihapus, dan
+  stok fixture kembali 10 di outlet dan gudang.
 - **Terima penerimaan yang berhasil** diuji sungguhan lewat UI sejak
   `6e314ae` (keputusan PB12a), termasuk jumlah 0. Setiap run menambah stok
   outlet secara permanen, dan surat jalan DITERIMA tidak dapat dibatalkan.

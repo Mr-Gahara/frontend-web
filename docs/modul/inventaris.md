@@ -175,7 +175,8 @@ Diputuskan pemilik proyek pada 12 November 2026 (penyesuaian backend
   `lib/api/error.ts`. Di ruang gudang, pengguna berlokasi kerja Outlet
   sudah ditolak penjaga
   lokasi kerja sebelum rincian dibuka (PW69); rincian dokumen outlet lain
-  dinilai di PW74.
+  tidak dapat diuji karena toko uji MVP hanya punya satu outlet (PW74,
+  `referensi/utang-pengujian.md`).
 - **PIC di form buat menampilkan nama pengguna dari server** (`eb0181f`),
   lewat `usePenggunaSaya`. `picID` tetap dari sesi; selama nama dimuat
   tampil "Memuat data Anda...", dan bila gagal dimuat kembali ke teks

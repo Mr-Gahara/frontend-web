@@ -76,7 +76,9 @@ cocok. Ditelusuri di PW79 (web `a8bc0a4`, backend sama, trace saat
 gagal): 54 lolos dalam 54,3 menit; sesudah penguatan (web `eded55c`):
 54 lolos dalam 59,2 menit, keduanya tanpa gagal maupun flaky. Sesudah
 PW71 (web `90c66fd`, backend sama): 60 lolos dalam 70,9 menit, 3081
-pemeriksaan cocok, 286 di antaranya PW71. Sejak
+pemeriksaan cocok, 286 di antaranya PW71. Sesudah PW74 (web `4530a9f`,
+backend sama): 66 lolos dalam 60,8 menit, tanpa gagal maupun flaky,
+3199 pemeriksaan cocok, 118 di antaranya PW74. Sejak
 PW79 konfigurasi kelompok menyimpan trace saat gagal, sehingga
 kegagalan selang-seling ditelusuri dari trace run itu, bukan dengan
 mengulang run sampai terulang. Kelompok ini terpisah
@@ -96,7 +98,7 @@ menjaga peta tombol tetap lengkap, dan skenario khusus per paket modul
 (`tests/peran/penjualan.spec.ts`, PW66; `tests/peran/keuangan.spec.ts`,
 PW67; `tests/peran/inventaris.spec.ts`, PW68; `tests/peran/gudang.spec.ts`,
 PW69; `tests/peran/reservasi.spec.ts`, PW70; `tests/peran/sdm.spec.ts`,
-PW71). Dijalankan bila template bawaan,
+PW71; `tests/peran/stok-outlet.spec.ts`, PW74). Dijalankan bila template bawaan,
 `IZIN_HALAMAN`, atau aturan tombol berubah, dan sebelum kirim ke
 produksi; spec per peran boleh dijalankan sendiri saat menulis.
 Rekaman dan foto setiap pemeriksaan ditulis ke
@@ -246,7 +248,7 @@ Pola kegagalan yang berulang:
 | Kartu di mode kartu `DataTable` lebih sempit dari wadah, padahal kartu baris data selebar wadah | Elemen tabel (`tr`, `td`) yang tidak diberi varian `kartu:` tetap `table-row` dan `table-cell` di dalam `tbody` yang sudah blok, sehingga dibungkus tabel anonim selebar isinya. Ukur `getComputedStyle(...).display` dan lebar sel, baris, dan `[data-slot="table-container"]` lebih dulu; baris baru di `DataTable` memakai `kartu:block` seperti baris pesan (PW48, KP1a) |
 | Tombol terpotong atau keluar halaman di lebar meja, padahal spec tampilannya lolos | Spec hanya memeriksa sebaris dan urutan, tidak memeriksa tepi wadah; `overflow` tersembunyi membuat `scrollWidth` dokumen tidak bertambah. Bandingkan tepi kanan elemen terakhir dengan tepi isi pembanding (judul layout) di beberapa lebar, dan lebar tombol dengan isinya (PW49, `keuangan/tampilan-hp`) |
 | Dua tombol berdampingan `flex-1` berbeda lebar 2 px sesudah tautan menjadi item flex | Basis flex 0 tidak dapat lebih kecil dari border, sehingga tautan berborder 1 px melebar dari tautan `border-none`. Beri border yang sama, berwarna latar (`border-navy`, BT1a) |
-| Laman yang ditolak tampak meminta `/pengguna`, `/shift`, `/polaroster`, `/jadwalshift`, `/absensi/monitoring`, atau `/role`, di setiap rute yang diperiksa | Lonceng memuat sumber kesiapan dan staf di setiap laman bagi pemegang izinnya (`features/notifikasi/hooks.ts`), dengan kueri yang tidak dapat dibedakan lewat `dariLonceng`. Ambil tanda permintaan (metode, path, query terurut) dari laman yang tidak meminta data itu sendiri, misalnya Profil, lalu nilai hanya permintaan di luar tanda itu (`tandaGlobal`, `tests/helpers/sdm-peran-uji.ts`, PW71). Kueri booking hari ini panel venue dan lonceng berkunci sama, sehingga hanya satu permintaan: nilai panel venue dari GET `/sesibooking` apa pun |
+| Laman yang ditolak tampak meminta `/pengguna`, `/shift`, `/polaroster`, `/jadwalshift`, `/absensi/monitoring`, atau `/role`, di setiap rute yang diperiksa | Lonceng memuat sumber kesiapan dan staf di setiap laman bagi pemegang izinnya (`features/notifikasi/hooks.ts`), dengan kueri yang tidak dapat dibedakan lewat `dariLonceng`. Ambil tanda permintaan (metode, path, query terurut) dari laman yang tidak meminta data itu sendiri, misalnya Profil, lalu nilai hanya permintaan di luar tanda itu (`tandaGlobal(page, pola)` dan `tandaPermintaan` di `tests/helpers/skenario-peran-uji.ts`, dipakai bersama sejak PW74; pola berisi path data laman modul itu). Kueri booking hari ini panel venue dan lonceng berkunci sama, sehingga hanya satu permintaan: nilai panel venue dari GET `/sesibooking` apa pun |
 | Tombol di kartu tidak ditemukan padahal kartunya tampil, hanya untuk satu nama | Penanda kartu berupa kata yang juga muncul di teks isi (misalnya `hasText: /Akses/` dan deskripsi template Guest "Akses terbatas ..."), sehingga `.last()` mengambil div teks, bukan kartu. Kenali kartu dari elemen khasnya yang tepat, misalnya penghitung `/^\d+ \/ \d+ Akses$/` (`kartuRole`, PW71), dan baca snapshot error-context untuk melihat div yang terpilih |
 
 Contoh nyata: pada modul role, penghapusan tidak pernah terkirim karena
