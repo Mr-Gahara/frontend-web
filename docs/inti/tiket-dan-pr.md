@@ -90,7 +90,8 @@ Judul tiket web tetap memakai kode paket agar rujukan lama tersambung:
    PR yang sama, bukan commit terpisah di `main`.
 5. Push branch, buka PR ke `main` berisi `Closes #<nomor>`, minta
    tinjauan Yoga, pindah ke Ditinjau.
-6. Yoga meninjau dengan `/tinjau-pr-web <nomor PR>`. `main` dilindungi:
+6. Yoga meninjau dengan `/tinjau-pr-web <nomor PR>` (skill di repo
+   backend-js). `main` dilindungi:
    wajib PR, CI hijau, dan 1 approval.
 7. Sesudah disetujui, Nizar merge dengan `/gabung-pr-web <nomor PR>`
    sebelum mengambil tiket berikutnya. Selalu merge commit, bukan
@@ -166,8 +167,10 @@ Di `.claude/skills/`:
 | `/sisa-frontend-web` | Nizar, Ridho | Laporan sisa pekerjaan web dengan penanggung jawab per baris, baca saja |
 | `/lanjut-frontend-web <nomor issue>` | Nizar, Ridho | Kerjakan satu tiket sampai PR; Ridho hanya tiket rilis web |
 | `/gabung-pr-web <nomor PR>` | Nizar | Merge PR yang sudah disetujui, lalu rapikan branch, tiket, dan papan |
-| `/tinjau-pr-web <nomor PR>` | Yoga | Tinjau PR web; approve atau minta perubahan sesudah dipilih peninjau |
+| `/tinjau-pr-backend <nomor PR>` | Nizar | Tinjau PR backend Yoga; approve atau minta perubahan sesudah dipilih peninjau |
 
+Skill disimpan di repo milik pemakainya, agar ikut terambil saat
+`git pull` di repo kerjanya sendiri (Ridho, 10 Desember 2026).
 Pasangannya di `backend-js`: `/sisa-backend-js`, `/lanjut`,
-`/gabung-pr-backend` (Yoga), dan `/tinjau-pr-backend` (Nizar). Cara
+`/gabung-pr-backend`, dan `/tinjau-pr-web` (semuanya Yoga). Cara
 membuat, memasang, dan mengubahnya di `referensi/skill-claude-code.md`.
