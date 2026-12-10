@@ -169,3 +169,16 @@ test.describe("Label pembaca layar (PW40)", () => {
     await bersih(page, "[role=dialog]");
   });
 });
+
+test.describe("Label pembaca layar laman publik", () => {
+  test("unduh (PW95): keadaan galat bawaan dev, tombol Coba lagi bernama", async ({ page }) => {
+    // versi.json tidak ada di dev (disajikan Caddy di produksi), sehingga keadaan
+    // galat yang tampil; keadaan berhasil diperiksa di spec unduh-android.
+    // 404 dev dapat lambat saat mesin sibuk; tunggu jawabannya lebih dulu.
+    const versi = page.waitForResponse((r) => r.url().endsWith("/berkas/android/versi.json"));
+    await page.goto(BASIS + "/unduh");
+    expect((await versi).status()).toBe(404);
+    await expect(page.getByRole("button", { name: "Coba lagi" })).toBeVisible();
+    await bersih(page, "body");
+  });
+});
