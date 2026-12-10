@@ -239,6 +239,13 @@ export const queryKeys = {
     daftar: (filter?: object) => ["izinCuti", "daftar", filter ?? {}] as const,
   },
 
+  // --- Laman publik ---
+  // versi.json aplikasi Android, disajikan Caddy, bukan backend (PW95).
+  unduhAndroid: {
+    semua: kunci(["unduhAndroid"] as const),
+    versi: () => ["unduhAndroid", "versi"] as const,
+  },
+
   // --- IAM ---
   pengguna: {
     semua: kunci(["pengguna"] as const),
