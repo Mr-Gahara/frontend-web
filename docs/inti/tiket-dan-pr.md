@@ -39,6 +39,15 @@ atau Yoga membuat tiket `jenis:rilis` untuk Ridho (template Rilis):
 commit atau PR yang siap, hasil uji (termasuk suite e2e penuh bila
 sudah diizinkan dan dijalankan), dan catatan konfigurasi produksi.
 
+Ridho mengerjakan tiket rilis web dengan `/lanjut-frontend-web <nomor>`
+(Ridho, 10 Desember 2026): Claude memeriksa kesiapan (laporan siap
+dari Nizar di tiket, commit yang diuji sama dengan `origin/main`, CI
+hijau, Urutan rilis, repo bersih), memberi perintah persis, lalu
+Ridho sendiri yang menjalankan `kirimFrontend.sh` dan perintah VPS
+lewat `!`. Sesudahnya Claude memeriksa 4 URL verifikasi, menulis
+catatan rilis di tiket, dan membuka PR dokumen. Larangan bagi Claude
+menjalankan perintah produksi tetap berlaku.
+
 Nizar boleh membuat tiket dan PR untuk Yoga di `backend-js` (misalnya
 temuan backend dari web), dan Yoga sebaliknya untuk Nizar di
 `frontend-web`.
@@ -154,8 +163,8 @@ Di `.claude/skills/`:
 
 | Skill | Pemakai | Gunanya |
 |---|---|---|
-| `/sisa-frontend-web` | Nizar | Laporan sisa pekerjaan web, baca saja |
-| `/lanjut-frontend-web <nomor issue>` | Nizar | Kerjakan satu tiket sampai PR |
+| `/sisa-frontend-web` | Nizar, Ridho | Laporan sisa pekerjaan web dengan penanggung jawab per baris, baca saja |
+| `/lanjut-frontend-web <nomor issue>` | Nizar, Ridho | Kerjakan satu tiket sampai PR; Ridho hanya tiket rilis web |
 | `/gabung-pr-web <nomor PR>` | Nizar | Merge PR yang sudah disetujui, lalu rapikan branch, tiket, dan papan |
 | `/tinjau-pr-web <nomor PR>` | Yoga | Tinjau PR web; approve atau minta perubahan sesudah dipilih peninjau |
 

@@ -26,6 +26,16 @@ Nizar menjalankan `/gabung-pr-web <PR>` sebelum tiket berikutnya.
 `/lanjut-frontend-web` berhenti dan mengingatkan bila masih ada PR
 milik Nizar yang sudah disetujui tetapi belum di-merge.
 
+Ridho juga memakai dua skill (Ridho, 10 Desember 2026):
+`/sisa-frontend-web` untuk memantau, dengan kolom penanggung jawab di
+setiap baris dan rekomendasi menurut pemakai sesi, serta
+`/lanjut-frontend-web <nomor>` hanya untuk tiket `jenis:rilis` web
+yang di-assign kepadanya. Skill mengenali pemakai dari
+`gh api user`. Pada tiket rilis Claude memeriksa kesiapan, memberi
+perintah persis, memeriksa 4 URL verifikasi, menulis catatan di
+tiket, dan membuka PR dokumen; `kirimFrontend.sh` dan perintah VPS
+dijalankan Ridho sendiri lewat `!` (`inti/tiket-dan-pr.md`).
+
 ## Letak skill
 
 Claude Code mencari skill di dua tempat:

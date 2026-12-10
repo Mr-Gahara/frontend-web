@@ -1,12 +1,24 @@
 ---
 name: sisa-frontend-web
-description: Jabarkan seluruh sisa pekerjaan frontend-web per kategori dari tiket GitHub dan dokumen (baca saja, tanpa mengubah apa pun)
-allowed-tools: Bash(git:*), Bash(gh issue list:*), Bash(gh issue view:*), Bash(gh pr list:*), Bash(gh pr view:*), Bash(npm run:*), Bash(grep:*), Bash(cut:*), Bash(head:*), Bash(cat:*), Bash(sed:*), Bash(cd:*), Bash(wc:*), Bash(find:*)
+description: Jabarkan seluruh sisa pekerjaan frontend-web per kategori dari tiket GitHub dan dokumen, dengan penanggung jawab setiap baris, untuk Nizar dan Ridho (baca saja, tanpa mengubah apa pun)
+allowed-tools: Bash(git:*), Bash(gh issue list:*), Bash(gh issue view:*), Bash(gh pr list:*), Bash(gh pr view:*), Bash(gh api user:*), Bash(npm run:*), Bash(grep:*), Bash(cut:*), Bash(head:*), Bash(cat:*), Bash(sed:*), Bash(cd:*), Bash(wc:*), Bash(find:*)
 ---
-Aku pemegang web Tachyon POS (sejak 9 Desember 2026: Nizar, GitHub `BucinBatagor`; namaku di
-git: !`git config user.name`). Repo web Next.js di ~/Documents/frontend-web, backend di
-~/Documents/backend-js (hanya dibaca dari sini). Backend dipegang Yoga (`Yanaez`). Jawab dalam
-Bahasa Indonesia.
+Laporan sisa pekerjaan web Tachyon POS. Skill ini dipakai **Nizar dan Ridho**; yang menjalankan
+sesi ini: !`git config user.name` (GitHub: !`gh api user --jq .login 2>/dev/null`). Repo web
+Next.js di ~/Documents/frontend-web, backend di ~/Documents/backend-js (hanya dibaca dari sini).
+Jawab dalam Bahasa Indonesia.
+
+## Peran (sejak 9 Desember 2026, `docs/inti/tiket-dan-pr.md`)
+
+| Orang | GitHub | Mengerjakan |
+|---|---|---|
+| Nizar | `BucinBatagor` | Pemegang web: seluruh tiket web selain rilis, keputusan web, izin suite e2e penuh, merge PR web |
+| Ridho | `Mr-Gahara` | Admin. Hanya tiket `jenis:rilis` (kirim web ke produksi, VPS); selain itu memantau dan membuat atau meng-assign tiket |
+| Yoga | `Yanaez` | Backend, peninjau PR web |
+
+Bila assignee tiket web berbeda dari tabel di atas (tiket rilis tidak di-assign `Mr-Gahara`, tiket
+web lain di-assign `Mr-Gahara`, atau tanpa assignee), laporkan di kategori Dokumentasi yang
+tertinggal sebagai penugasan menyimpang.
 
 Sesi ini HANYA MEMBACA dan MELAPORKAN: jangan mengubah berkas, commit, membuat atau mengubah tiket,
 menjalankan e2e, atau menjalankan migrasi. Bila menemukan yang perlu dikerjakan, cukup laporkan dan
@@ -42,18 +54,26 @@ sebut tiket yang cocok, atau usulkan tiket baru.
 Satu tabel per kategori. Setiap baris WAJIB punya kode pekerjaan: kolom pertama nomor tiket
 (`#3`, atau `backend-js#7` untuk tiket backend); bila hal itu belum punya tiket, tulis
 `baru` beserta usulan judul `PWnn: ...` (nomor sesudah PW tertinggi di judul tiket dan
-antrean-web.md) agar dapat langsung dibuat tiketnya. Kolom lain: rujukan terkait (butir temuan,
+antrean-web.md) agar dapat langsung dibuat tiketnya. Kolom kedua **Penanggung jawab** menurut
+tabel Peran (Nizar, Ridho, atau Yoga untuk tiket backend). Kolom lain: rujukan terkait (butir temuan,
 label B, kode keputusan, kode PW lama), isi singkat, sumber (berkas:bagian atau tiket), dan
 langkah berikutnya. Kategori, urut:
 1. **Dapat dikerjakan sekarang**
 2. **Dikerjakan sesudah keputusan pemegang web** (sebut pertanyaannya)
 3. **Menunggu backend** (sebut tiket backend penahannya)
-4. **Menunggu izin** (suite e2e penuh oleh pemegang web; rilis produksi hanya Ridho, tiket
-   `jenis:rilis` tidak direkomendasikan untuk dikerjakan pemegang web)
+4. **Menunggu izin dan rilis**: suite e2e penuh menunggu izin Nizar; tiket `jenis:rilis` hanya
+   dikerjakan Ridho. Untuk setiap tiket rilis sebut kesiapannya: laporan "siap dirilis" dari
+   Nizar di tiket (commit `main` yang diuji dan hasil uji), apakah commit itu sama dengan
+   `origin/main`, CI `main` hijau, dan Urutan rilis di `docs/referensi/antrean-web.md` (pekerjaan
+   web lain yang masih harus selesai lebih dulu).
 5. **Ditunda** (multi-outlet, rilis aplikasi, VPS, pasca-MVP, dsb.) beserta syarat dibukanya
 6. **Dikecualikan / tidak dapat dibuktikan** (utang pengujian yang alasannya data atau lingkungan)
 7. **Temuan, bug, dan error terbuka** (frontend maupun backend)
 8. **Dokumentasi yang tertinggal**
 Lalu daftar PR terbuka beserta keadaannya (menunggu tinjauan Yoga, CI merah, siap merge).
 Tutup dengan rekomendasi satu tiket untuk sesi berikutnya beserta perintahnya
-(`/lanjut-frontend-web <nomor>`).
+(`/lanjut-frontend-web <nomor>`), menurut pemakai sesi ini:
+- Nizar: tiket web berprioritas tertinggi yang dapat dikerjakan sekarang, bukan `jenis:rilis`.
+- Ridho: tiket `jenis:rilis` yang di-assign kepadanya bila sudah siap menurut kategori 4; bila
+  belum, sebut apa yang menahannya dan siapa yang harus bertindak, tanpa merekomendasikan tiket
+  web lain untuk dikerjakan Ridho.
