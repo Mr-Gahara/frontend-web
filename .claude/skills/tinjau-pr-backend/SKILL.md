@@ -2,7 +2,7 @@
 name: tinjau-pr-backend
 description: Tinjau satu PR backend-js (dipakai Nizar untuk PR Yoga) terhadap tiket, kebenaran kode, kontrak API, dan aturan proyek, lalu kirim approve atau minta perubahan sesudah peninjau setuju
 argument-hint: <nomor PR>
-allowed-tools: Bash(git:*), Bash(gh pr view:*), Bash(gh pr review:*), Bash(gh pr diff:*), Bash(gh pr checks:*), Bash(gh pr list:*), Bash(gh issue view:*), Bash(npm run:*), Bash(npx eslint:*), Bash(npx jest:*), Bash(grep:*), Bash(cut:*), Bash(head:*), Bash(cat:*), Bash(sed:*), Bash(cd:*), Bash(wc:*)
+allowed-tools: Bash(git:*), Bash(gh pr view:*), Bash(gh pr review:*), Bash(gh pr diff:*), Bash(gh pr checks:*), Bash(gh pr list:*), Bash(gh api repos/Mr-Gahara/backend-js/pulls/:*), Bash(gh issue view:*), Bash(npm run:*), Bash(npx eslint:*), Bash(npx jest:*), Bash(grep:*), Bash(cut:*), Bash(head:*), Bash(cat:*), Bash(sed:*), Bash(cd:*), Bash(wc:*)
 ---
 Aku peninjau PR backend Tachyon POS (sejak 9 Desember 2026: Nizar, GitHub `BucinBatagor`, pemegang
 web; namaku di git: !`git config user.name`). PR backend dibuat Yoga (`Yanaez`), pemegang backend,
@@ -64,7 +64,8 @@ dialog pilihan: **Approve**, **Request changes**, atau **Comment saja**, beserta
 dikirim. Sesudah aku memilih, kirim persis lewat
 `gh pr review <n> -R Mr-Gahara/backend-js --approve|--request-changes|--comment --body "<teks>"`
 (atau `--body-file` berkas sementara di luar repo)
-(teks tanpa atribusi Claude). Tutup dengan memberi tahu bahwa merge dilakukan Yoga lewat
+(teks tanpa atribusi Claude), dan komentar baris bila perlu lewat
+`gh api repos/Mr-Gahara/backend-js/pulls/<n>/comments`. Tutup dengan memberi tahu bahwa merge dilakukan Yoga lewat
 `/gabung-pr-backend <n>`, dan sebut usulan tiket web yang perlu dibuat sesudah merge, bila ada.
 
 ## Tugas sesi ini
