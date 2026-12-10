@@ -43,6 +43,21 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+PW95 (`frontend-web#26`, 10 Desember 2026, PR ke `main`): laman
+publik `/unduh` untuk APK Android, dengan info versi dari `versi.json`
+yang disajikan Caddy (AR108, `backend-js#27`); keputusan UA1a sampai
+UA4a di `modul/unduh-android.md`. Rilis Android pindah dari Google Play
+ke unduhan APK dari website, target Januari 2027 (Ridho, 10 Desember
+2026). Sebelum merge: syarat Android dipastikan dari APK MB17 (UA2a).
+Sesudah merge: laman dibuktikan membaca `versi.json` sungguhan begitu
+Ridho merilis AR108 (`backend-js#28`), dan tayang bersama rilis web
+untuk `frontend-flutter#32`. Tautan kebijakan privasi menyusul lewat
+PW87 (`frontend-web#14`, UA1a). Uji di Windows: vitest 1528 lolos
+dari 1529 di 170 berkas; yang gagal kelengkapan `IZIN_HALAMAN` (GR3a),
+karena path Windows memakai `\`, juga di `main`, dan lolos di CI Linux.
+Spec `unduh-android` 6 lolos, ditambah skenario `/unduh` di
+`tampilan/label-pembaca-layar`.
+
 **Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis
 aplikasi mobile, sehingga web dipegang Nizar dan backend Yoga, lewat
 tiket GitHub dan PR; Ridho hanya memantau. Peran, label, papan
