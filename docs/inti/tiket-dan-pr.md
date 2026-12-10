@@ -160,7 +160,8 @@ Berlaku untuk siapa pun yang bekerja dengan Claude Code di repo ini:
 
 ## Skill Claude Code
 
-Di `.claude/skills/`:
+Di repo privat `Mr-Gahara/skill-claude`, dipasang di `~/.claude/skills/`
+(sejak `frontend-web#6`; sebelumnya `.claude/skills/` repo ini):
 
 | Skill | Pemakai | Gunanya |
 |---|---|---|
@@ -169,8 +170,9 @@ Di `.claude/skills/`:
 | `/gabung-pr-web <nomor PR>` | Nizar | Merge PR yang sudah disetujui, lalu rapikan branch, tiket, dan papan |
 | `/tinjau-pr-backend <nomor PR>` | Nizar | Tinjau PR backend Yoga; approve atau minta perubahan sesudah dipilih peninjau |
 
-Skill disimpan di repo milik pemakainya, agar ikut terambil saat
-`git pull` di repo kerjanya sendiri (Ridho, 10 Desember 2026).
-Pasangannya di `backend-js`: `/sisa-backend-js`, `/lanjut`,
+Skill web dan backend disimpan bersama di repo privat
+`Mr-Gahara/skill-claude`, bukan di repo publik web maupun backend
+(keputusan Ridho, 10 Desember 2026, menggantikan "repo milik
+pemakainya"). Pasangannya di `backend-js`: `/sisa-backend-js`, `/lanjut`,
 `/gabung-pr-backend`, dan `/tinjau-pr-web` (semuanya Yoga). Cara
 membuat, memasang, dan mengubahnya di `referensi/skill-claude-code.md`.

@@ -10,9 +10,11 @@ Ditulis 9 Desember 2026 saat serah terima ke sistem tiket
 
 Skill adalah instruksi siap pakai untuk Claude Code yang dipanggil
 dengan `/nama-skill` di sesi Claude Code. Isinya satu berkas Markdown
-`SKILL.md` di folder bernama skill itu. Skill disimpan di repo milik
-pemakainya (Ridho, 10 Desember 2026). Repo ini punya empat, semuanya
-untuk Nizar:
+`SKILL.md` di folder bernama skill itu. Sejak `frontend-web#6`
+(keputusan Ridho, 10 Desember 2026) skill web tidak lagi disimpan di
+repo ini, tetapi di repo privat `Mr-Gahara/skill-claude` bersama skill
+backend (AR106), lalu dipasang di `~/.claude/skills/` setiap mesin.
+Skill web ada empat, semuanya untuk Nizar:
 
 | Skill | Gunanya | Mengubah repo? |
 |---|---|---|
@@ -52,9 +54,13 @@ Sebelum 9 Desember 2026 kedua skill ini hanya ada di mesin Ridho
 sebagai perintah lama (`~/.claude/commands/<nama>.md`, bentuk yang sama
 tanpa folder). Sejak serah terima keduanya di-commit ke
 `.claude/skills/` agar Nizar mendapatkannya lewat `git pull`. Repo ini
-publik, sehingga sesudah Nizar memasang dan memakainya, folder itu
-dikeluarkan dari repo (`frontend-web#6`) dan skill tinggal di
-`~/.claude/skills/` mesinnya.
+publik, sehingga folder itu dikeluarkan dari repo (`frontend-web#6`,
+10 Desember 2026): `/.claude/skills/` masuk `.gitignore`, dan riwayat
+lama tidak ditulis ulang. Sumber skill web kini repo privat
+`Mr-Gahara/skill-claude` (dari `main` `31f0405`, di sana `40704fd`),
+dipasang di `~/.claude/skills/` setiap mesin. Yang dipakai Claude Code
+adalah tempat kedua di atas; perubahan skill dikerjakan di
+`skill-claude`, bukan di repo ini.
 
 ## Memasang di mesin baru
 
@@ -70,15 +76,21 @@ dikeluarkan dari repo (`frontend-web#6`) dan skill tinggal di
      (`inti/pengujian.md`).
    - `gh auth login` dengan akun GitHub sendiri, karena skill membaca
      dan membuat tiket serta PR lewat `gh`.
-2. Salin skill ke mesin sendiri:
+2. Pasang skill dari repo privat `Mr-Gahara/skill-claude` (minta
+   undangan collaborator ke Ridho bila belum ada):
 
    ```bash
-   mkdir -p ~/.claude/skills
-   cp -r .claude/skills/sisa-frontend-web .claude/skills/lanjut-frontend-web .claude/skills/gabung-pr-web .claude/skills/tinjau-pr-backend ~/.claude/skills/   # Nizar
+   git clone git@github.com:Mr-Gahara/skill-claude.git ~/Documents/skill-claude
+   ~/Documents/skill-claude/pasang.sh
    ```
 
-   Selama `.claude/skills/` masih di repo, langkah ini boleh dilewati;
-   salinan di `~/.claude/skills/` dipakai sesudah folder repo dibuang.
+   `pasang.sh` membuat symlink `~/.claude/skills/<skill>` ke folder di
+   repo itu, sehingga `git -C ~/Documents/skill-claude pull` cukup untuk
+   memperbarui. Di Windows, `ln -s` Git Bash menyalin folder alih-alih
+   membuat symlink; pakai directory junction agar perilakunya sama
+   (Nizar, 10 Desember 2026), per skill di PowerShell:
+   `New-Item -ItemType Junction -Path <tujuan> -Target <folder skill>`,
+   dengan tujuan `~\.claude\skills\<skill>`.
 3. Buka Claude Code di akar repo, lalu jalankan `/sisa-frontend-web`.
    Bila skill tidak muncul di daftar `/`, mulai ulang Claude Code.
 
@@ -122,11 +134,13 @@ Kerjakan tiket: $ARGUMENTS
 2. Tulis keadaan terkini yang dibutuhkan sebagai `` !`perintah` ``.
 3. Tulis sumber yang wajib dibaca, aturan kerja (ringkas, rujuk
    dokumen), dan bentuk keluaran atau penutup.
-4. Simpan di `.claude/skills/<nama>/SKILL.md` (atau langsung di
-   `~/.claude/skills/` bila hanya untuk diri sendiri), mulai ulang
-   Claude Code, lalu coba di sesi baru.
-5. Perubahan skill yang dipakai bersama masuk lewat PR, dan dokumen ini
-   diperbarui bila letak atau cara memasangnya berubah.
+4. Simpan di repo `skill-claude` sebagai `<nama>/SKILL.md` (atau
+   langsung di `~/.claude/skills/` bila hanya untuk diri sendiri),
+   jalankan `pasang.sh` lagi, mulai ulang Claude Code, lalu coba di
+   sesi baru.
+5. Perubahan skill yang dipakai bersama di-commit ke `skill-claude`
+   tanpa atribusi asisten (README repo itu), dan dokumen ini diperbarui
+   bila letak atau cara memasangnya berubah.
 
 ## Perubahan saat serah terima (9 Desember 2026)
 
