@@ -43,9 +43,19 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+PW86 (`frontend-web#10`, 11 Desember 2026): dokumen disinkronkan
+sesudah serah terima: rilis PW63 oleh Ridho, nomor tiket backend butir
+199 sampai 210, butir 112 dan 171 bertanda Selesai, peran Ridho
+(rilis dan tiket admin), dan pengecualian merge `--admin` bagi PR
+pekerjaan Ridho sendiri (`inti/tiket-dan-pr.md`).
+
 **Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis
 aplikasi mobile, sehingga web dipegang Nizar dan backend Yoga, lewat
-tiket GitHub dan PR; Ridho hanya memantau. Peran, label, papan
+tiket GitHub dan PR. Ridho memantau dan, sejak 10 Desember 2026,
+menjadi admin yang memegang tiket `jenis:rilis` (rilis web lewat
+`/lanjut-frontend-web`) serta tiket admin (akun, legal, domain, DNS,
+email perusahaan). Prioritas rilis aplikasi kini unduhan APK dari
+website POS, target Januari 2027; Google Play ditunda. Peran, label, papan
 Project, alur branch dan PR, serta peta paket lama ke tiket ada di
 `inti/tiket-dan-pr.md`. Antrean kerja kini tiket web terbuka:
 `frontend-web#1` (PW80), `#2` (PW63), `#3` (PW78), `#4` (PW83), `#5`
@@ -79,8 +89,8 @@ temuan web. Vitest 1499 lolos dari 169 berkas. Prinsip data uji reuse,
 reduce, dan recycle dicatat di `inti/cara-kerja.md` (`b9a26fc`).
 Tidak ada lagi paket frontend Sekarang maupun Keputusan; paket Menunggu
 backend (PW78, PW80, PW83) tidak menahan rilis. Berikutnya menurut
-Urutan rilis: PW63 atas izin pemilik proyek, termasuk keputusan suite
-penuh ulang sebelum kirim.
+Urutan rilis: PW63, dirilis Ridho lewat `frontend-web#2`, termasuk
+keputusan suite penuh ulang sebelum kirim.
 
 PW82 selesai (`89cd05f`), dokumen saja, dari laporan sisa 9 Desember
 2026:
@@ -96,8 +106,10 @@ Berikutnya: PW81, lalu PW63.
 **Keadaan:** web `main` bersih dan ter-push; produksi berjalan sejak
 30 November 2026; image web `3d06c8f` sejak 3 Desember 2026 (PW55,
 Produksi di VPS, di bawah), memuat sampai PW56.
-Backend `ridho` lokal `ec32023` sejak 5 Desember 2026, sama dengan
-`origin/ridho` dan `origin/main` (PW60). Vitest 1499 lolos dari 169
+Kode backend acuan tetap `ec32023` (`origin/main`, 5 Desember 2026,
+PW60). Per 11 Desember 2026 `origin/ridho` di `a77f163`, 15 commit di
+depan `origin/main`, seluruhnya dokumen, skill, CI, dan `.gitignore`,
+tanpa perubahan kode; periksa ulang hash saat mengerjakan. Vitest 1499 lolos dari 169
 berkas (PW75); image produksi belum memuat kode PW60, PW64, PW72, PW73,
 PW66 sampai PW69, dan PW75 (sidebar dan dialog pengguna, LK3b dan
 LK3c) (PW63); PW70, PW71, PW74, PW76, PW77, dan PW81 hanya menambah
@@ -119,8 +131,8 @@ Ringkasan keadaan saat serah terima:
    hasil
    setiap paket di `referensi/antrean-web.md`.
 2. **Diawali dialog keputusan:** tidak ada (PW81 selesai).
-3. **Menunggu izin pemilik proyek:** PW63 (kirim ke produksi; suite
-   penuhnya PW62), dikerjakan sesudah seluruh pekerjaan frontend yang
+3. **Menunggu rilis oleh Ridho:** PW63 (`frontend-web#2`, kirim ke
+   produksi; suite penuhnya PW62), dikerjakan sesudah seluruh pekerjaan frontend yang
    terbuka (Urutan rilis di `referensi/antrean-web.md`).
 4. **Menunggu backend:** PW78 (hapus barang gudang yang salah
    dimasukkan; butir 203), PW80 (PDF arus kas; butir 204), dan PW83

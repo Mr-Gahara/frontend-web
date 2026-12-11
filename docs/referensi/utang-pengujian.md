@@ -41,28 +41,30 @@ stok saat ini.
 
 ## Menunggu backend
 
-- **Tiga test gerbang API merah disengaja** (butir 207, PW77):
+- **Tiga test gerbang API merah disengaja** (butir 207, `backend-js#10`, PW77):
   `tests/peran/api.spec.ts` untuk Supervisor, Manajer, dan General
   Manajer gagal karena `PATCH /pengajuanstok/:id/submit` dan `reject`
   dengan id palsu dijawab 409, padahal kontrak menjanjikan 404 (1, 2,
   dan 2 selisih). Hanya di kelompok per peran, bukan suite penuh
   (`inti/pengujian.md`, Test yang ditandai fixme). Begitu backend
   memperbaikinya, ketiganya harus lolos tanpa diubah.
-- **Master data tanpa izin baca dicatat tanpa harapan** (butir 206,
+- **Master data tanpa izin baca dicatat tanpa harapan** (butir 206, `backend-js#11`,
   PW77): `GET /aset`, `/tarif`, `/tipeaset`, dan `/metodepembayaran`
   direkam statusnya di `api.spec.ts` tanpa dinilai. Harapannya ditulis
-  sesudah backend memutuskan izin bacanya, bersama butir 200 (diskon).
-- **Opname ditinjau pembuatnya sendiri tidak diuji** (butir 205, PW76):
+  sesudah backend memutuskan izin bacanya, bersama butir 200 (diskon,
+  `backend-js#4`).
+- **Opname ditinjau pembuatnya sendiri tidak diuji** (butir 205,
+  `backend-js#9`, PW76):
   alur opname PW76 memakai pengaju dan penyetuju berbeda. Sesudah backend
   menolak peninjauan oleh pembuat, tambah skenario penolakannya.
-- **PDF arus kas terbaca** (butir 204, PW80): sesudah backend
+- **PDF arus kas terbaca** (butir 204, `backend-js#8`, PW80): sesudah backend
   memperbaiki lebar kolom `kePdf`, periksa isi berkas PDF sebulan.
-- **Riwayat dan koreksi absensi** (butir 209 dan 210, PW83): laman dan
+- **Riwayat dan koreksi absensi** (butir 209 dan 210, `backend-js#12` dan `#13`, PW83): laman dan
   ujinya dibuat sesudah backend menyediakan saring dan pembatasan lokasi
   kerja di `GET /absensi` dan alur koreksi sesi tertutup. Masuk dan
-  pulang lewat aplikasi tidak diuji dari web (butir 208); uji PW81 hanya
-  memakainya untuk menyiapkan data.
-- **Hapus barang gudang** (butir 203, PW78): menu Hapus di
+  pulang lewat aplikasi tidak diuji dari web (butir 208,
+  `backend-js#14`); uji PW81 hanya memakainya untuk menyiapkan data.
+- **Hapus barang gudang** (butir 203, `backend-js#7`, PW78): menu Hapus di
   `G/inventaris` beserta uji per perannya baru dibuat sesudah backend
   memasang penjaga `DELETE /inventory/:id`.
 
