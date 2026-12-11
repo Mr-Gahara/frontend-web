@@ -47,7 +47,7 @@ PW90 (`frontend-web#17`, 11 Desember 2026): dokumen web disinkronkan
 dengan aplikasi mobile `4036487`: Ajis pemegang mobile (kode `MBnn`,
 label `menunggu:mobile`), butir 31 tertutup, layar akun toko di
 aplikasi dan nama paket di `modul/setup-akun.md`, dan skill mobile di
-`referensi/skill-claude-code.md`. Kode web berikutnya PW98.
+`referensi/skill-claude-code.md`. Kode web berikutnya PW101.
 
 **Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis
 aplikasi mobile, sehingga web dipegang Nizar dan backend Yoga, lewat
