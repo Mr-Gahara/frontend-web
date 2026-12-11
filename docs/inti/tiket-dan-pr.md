@@ -167,7 +167,7 @@ Di repo privat `Mr-Gahara/skill-claude`, dipasang di `~/.claude/skills/`
 |---|---|---|
 | `/sisa-frontend-web` | Nizar, Ridho | Laporan sisa pekerjaan web dengan penanggung jawab per baris, baca saja |
 | `/lanjut-frontend-web <nomor issue>` | Nizar, Ridho | Kerjakan satu tiket sampai PR; Ridho hanya tiket rilis web |
-| `/gabung-pr-web <nomor PR>` | Nizar | Merge PR yang sudah disetujui, lalu rapikan branch, tiket, dan papan |
+| `/gabung-pr-web <nomor PR>` | Nizar, Ridho | Merge PR yang sudah disetujui, lalu rapikan branch, tiket, dan papan; Ridho hanya PR pekerjaannya sendiri, dengan `--admin` |
 | `/tinjau-pr-backend <nomor PR>` | Nizar | Tinjau PR backend Yoga; approve atau minta perubahan sesudah dipilih peninjau |
 
 Skill web dan backend disimpan bersama di repo privat

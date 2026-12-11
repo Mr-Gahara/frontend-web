@@ -49,8 +49,9 @@ repo privat `Mr-Gahara/skill-claude` ke `~/.claude/skills/` mesin Nizar
 dari repo lewat `.gitignore` tanpa menulis ulang riwayat
 (`referensi/skill-claude-code.md`). Lingkungan lokal Nizar disiapkan:
 `CLAUDE.md` dan `AGENTS.md`, backend lokal `main` `ec32023` (sama dengan
-acuan web; `origin/yoga` belum memuat `ec32023`, menunggu
-`backend-js#16`), MongoDB dan Redis lokal, Mailpit, dan `.env.e2e`.
+acuan web; `origin/yoga` memuatnya sejak Yoga mem-push gabungan
+`ridho` ke `yoga` pada 11 Desember 2026, `a77f163`), MongoDB dan
+Redis lokal, Mailpit, dan `.env.e2e`.
 Berikutnya menurut urutan `frontend-web#27`: `#26` (PW95, `/unduh`).
 
 **Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis

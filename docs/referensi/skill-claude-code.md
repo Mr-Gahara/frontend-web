@@ -14,7 +14,10 @@ dengan `/nama-skill` di sesi Claude Code. Isinya satu berkas Markdown
 (keputusan Ridho, 10 Desember 2026) skill web tidak lagi disimpan di
 repo ini, tetapi di repo privat `Mr-Gahara/skill-claude` bersama skill
 backend (AR106), lalu dipasang di `~/.claude/skills/` setiap mesin.
-Skill web ada empat, semuanya untuk Nizar:
+Skill web ada empat, semuanya dipakai Nizar. Ridho juga memakai
+`/sisa-frontend-web`, `/lanjut-frontend-web` (hanya tiket `jenis:rilis`
+web), dan `/gabung-pr-web` (hanya PR pekerjaannya sendiri, dengan
+`--admin`):
 
 | Skill | Gunanya | Mengubah repo? |
 |---|---|---|
