@@ -43,6 +43,11 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+PW96 (`frontend-web#29`, 11 Desember 2026): `docs:periksa` berjalan
+langsung di checkout Windows: bash Git for Windows dipilih per
+platform dan akhir baris CRLF dinormalkan di skrip (keputusan Nizar,
+bukan `.gitattributes`; `inti/cara-kerja.md`).
+
 **Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis
 aplikasi mobile, sehingga web dipegang Nizar dan backend Yoga, lewat
 tiket GitHub dan PR; Ridho hanya memantau. Peran, label, papan
