@@ -33,6 +33,7 @@ import { dariTanggalLokal, keTanggalLokal } from "@/lib/waktu";
 import type { AkunKas } from "@/types/akunKas";
 import type { KategoriBeban } from "@/types/bebanOperasional";
 import { useBuatBeban } from "./hooks";
+import { ID_PETUNJUK_KATEGORI, PetunjukKategoriBeban, URL_BELANJA_STOK } from "./petunjuk-kategori";
 import { URL_PENGELUARAN, isianAwalCatat, payloadBuatBeban, pesanSaldoKurang } from "./payload";
 import { buatSkemaCatatBeban, type IsianCatatBeban } from "./schema";
 
@@ -105,6 +106,7 @@ export function HalamanCatatBeban() {
         kategori={kategori.data ?? []}
         owner={owner}
         hariIni={hariIni}
+        bolehBelanjaStok={bolehBukaHalaman(URL_BELANJA_STOK, permissions)}
       />
     );
   }
@@ -141,11 +143,14 @@ function FormCatatBeban({
   kategori,
   owner,
   hariIni,
+  bolehBelanjaStok,
 }: {
   akunAktif: AkunKas[];
   kategori: KategoriBeban[];
   owner: boolean;
   hariIni: string;
+  /** Tautan Belanja Stok di petunjuk kategori hanya bagi yang boleh membukanya (PW92). */
+  bolehBelanjaStok: boolean;
 }) {
   const router = useRouter();
   const {
@@ -236,6 +241,7 @@ function FormCatatBeban({
                 <Select value={field.value} onValueChange={field.onChange} disabled={memuat}>
                   <SelectTrigger
                     id="kategori-beban"
+                    aria-describedby={ID_PETUNJUK_KATEGORI}
                     className={cn(KELAS_ISIAN, "w-full", errors.kategoriBebanID && "border-rose-500")}
                   >
                     <SelectValue placeholder="Pilih kategori" />
@@ -253,6 +259,7 @@ function FormCatatBeban({
             {errors.kategoriBebanID && (
               <span className={KELAS_GALAT}>{errors.kategoriBebanID.message}</span>
             )}
+            <PetunjukKategoriBeban bolehBelanjaStok={bolehBelanjaStok} />
           </div>
         </div>
 
