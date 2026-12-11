@@ -1292,7 +1292,9 @@ Tidak masuk antrean sampai keadaannya berubah:
 - **Multi-outlet**: jurnal stok Semua Outlet (butir 151), cakupan outlet
   Kirim Barang (AR10a), lokasi beban (LR1a), dan cakupan penjualan
   (`inti/status.md`, Utang kecil).
-- **Aplikasi kasir rilis**: tombol Buka aplikasi (`modul/setup-akun.md`).
+- **Aplikasi kasir rilis**: tombol Buka aplikasi (PW91,
+  `frontend-web#18`, `modul/setup-akun.md`). Rilis aplikasi berjalan
+  lewat tiket mobile `frontend-flutter#11`.
 - **Struk dapur** (pasca-MVP): backend AR52 `Perlu diputuskan`, tujuh
   keputusan terbuka di `referensi/rencana-struk-dapur.md`.
 - **Folder `tests/` ke repo privat**, dan `kontrak/route-backend.md`

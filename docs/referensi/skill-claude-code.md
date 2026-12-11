@@ -56,6 +56,12 @@ publik, sehingga sesudah Nizar memasang dan memakainya, folder itu
 dikeluarkan dari repo (`frontend-web#6`) dan skill tinggal di
 `~/.claude/skills/` mesinnya.
 
+Repo mobile `frontend-flutter` (Ajis) punya empat skill sendiri:
+`/sisa-mobile`, `/lanjut-mobile`, `/gabung-pr-mobile`, dan
+`/tinjau-pr-mobile`. Nizar memasang `/tinjau-pr-mobile` dari repo itu
+ke `~/.claude/skills/` untuk meninjau PR mobile yang menyentuh alur
+atau tampilan (`inti/tiket-dan-pr.md`, Peran).
+
 ## Memasang di mesin baru
 
 1. Clone repo dan siapkan lingkungan:
