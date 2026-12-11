@@ -18,7 +18,7 @@ pemilik proyek), untuk pekerjaan sejak tanggal itu.
 | Nizar | `BucinBatagor` | Pemegang web: mengerjakan dan memutuskan tiket web, merge PR web, meninjau PR backend |
 | Yoga | `Yanaez` | Pemegang backend: mengerjakan dan memutuskan tiket backend, merge PR backend, meninjau PR web |
 | Ridho | `Mr-Gahara` | Memantau progres; boleh membuat dan meng-assign tiket atau PR bila ada yang menyimpang. Satu-satunya yang merilis ke produksi, web maupun backend |
-| Ajis | `Deterlicious` | Pemegang aplikasi mobile (repo `frontend-flutter`): mengerjakan tiket mobile berkode `MBnn` lewat PR. Nizar meninjau PR mobile yang menyentuh alur atau tampilan, dengan `/tinjau-pr-mobile` dari repo mobile yang dipasang di `~/.claude/skills/`. Rilis aplikasi hanya Ridho |
+| Ajis | `Deterlicious` | Pemegang aplikasi mobile (repo `frontend-flutter`): mengerjakan tiket mobile berkode `MBnn` lewat PR. Peninjau PR mobile Yoga (yang menyentuh API) dan Ridho, sesuai dokumen tiket-dan-pr di repo mobile; Nizar tidak meninjau PR mobile dan tidak butuh akses repo mobile: info mobile yang dibutuhkan web (misalnya minSdk, screenshot, rilis APK) ditulis Ridho atau Ajis di tiket web terkait (Ridho, 11 Desember 2026). Rilis aplikasi hanya Ridho |
 
 "Pemilik proyek" di dokumen ini, untuk keputusan sejak 9 Desember
 2026, berarti Nizar untuk web dan Yoga untuk backend: keputusan
