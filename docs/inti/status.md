@@ -43,6 +43,12 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+PW90 (`frontend-web#17`, 11 Desember 2026): dokumen web disinkronkan
+dengan aplikasi mobile `4036487`: Ajis pemegang mobile (kode `MBnn`,
+label `menunggu:mobile`), butir 31 tertutup, layar akun toko di
+aplikasi dan nama paket di `modul/setup-akun.md`, dan skill mobile di
+`referensi/skill-claude-code.md`. Kode web berikutnya PW101.
+
 **Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis
 aplikasi mobile, sehingga web dipegang Nizar dan backend Yoga, lewat
 tiket GitHub dan PR; Ridho hanya memantau. Peran, label, papan
@@ -137,8 +143,9 @@ Ringkasan keadaan saat serah terima:
    ```
 5. **Ditunda sampai keadaan tertentu:** multi-outlet (jurnal stok,
    Kirim Barang, beban per lokasi, cakupan penjualan; bagian Utang kecil
-   di bawah), aplikasi kasir rilis (tombol Buka aplikasi,
-   `modul/setup-akun.md`), dan pasca-MVP (struk dapur). Foto profil
+   di bawah), aplikasi kasir rilis (tombol Buka aplikasi, PW91
+   `frontend-web#18`; rilis aplikasi berjalan lewat tiket mobile
+   `frontend-flutter#11`), dan pasca-MVP (struk dapur). Foto profil
    tidak dipakai (PF9a, 26 November 2026).
 
 Riwayat keadaan sebelum 24 November 2026 ada di

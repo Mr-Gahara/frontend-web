@@ -636,10 +636,14 @@ Diperbarui dari `nizar` `4759208` pada 4 November 2026:
 
 ## Utang terbuka
 
-- Ajis diminta mendaftar layar aplikasi yang menyentuh pembuatan toko,
-  pendaftaran Owner, dan `requireSetup`.
-- Tombol "Buka aplikasi" di halaman setup selesai belum ada, karena
-  aplikasi kasir belum rilis. Wajib ada saat aplikasi rilis: tombol
-  membuka aplikasi lewat deep link, dan bila aplikasi belum terpasang
-  mengarah ke halaman Play Store. Yang dibutuhkan dari Ajis: skema deep
-  link atau Android App Links, serta nama paket atau tautan Play Store.
+- Layar aplikasi yang menyentuh akun toko (aplikasi `frontend-flutter`
+  `main` `4036487`, 9 Desember 2026, PW90): aplikasi membuka website
+  untuk `/daftar`, `/lupa-password`, `/lupa-pin`, dan setup wizard.
+  Pembuangan `/daftar` dari aplikasi demi kebijakan Google Play
+  (`frontend-flutter#2`, MB02) ditunda bersama jalur Google Play, karena
+  prioritas rilis pindah ke unduhan APK dari website (target Januari
+  2027, Ridho, 10 Desember 2026), sehingga untuk sekarang keempat jalur
+  itu tetap dibuka aplikasi. Nama paket aplikasi `com.tachyon.pos`.
+- Tombol "Buka aplikasi" di halaman setup selesai belum ada; dikerjakan
+  di PW91 (`frontend-web#18`), yang kini mengarah ke halaman unduhan
+  `/unduh` (PW95, `frontend-web#26`).

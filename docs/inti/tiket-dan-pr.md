@@ -18,7 +18,7 @@ pemilik proyek), untuk pekerjaan sejak tanggal itu.
 | Nizar | `BucinBatagor` | Pemegang web: mengerjakan dan memutuskan tiket web, merge PR web, meninjau PR backend |
 | Yoga | `Yanaez` | Pemegang backend: mengerjakan dan memutuskan tiket backend, merge PR backend, meninjau PR web |
 | Ridho | `Mr-Gahara` | Memantau progres; boleh membuat dan meng-assign tiket atau PR bila ada yang menyimpang. Satu-satunya yang merilis ke produksi, web maupun backend |
-| Ajis | `Deterlicious` | Aplikasi mobile (di luar repo ini) |
+| Ajis | `Deterlicious` | Pemegang aplikasi mobile (repo `frontend-flutter`): mengerjakan tiket mobile berkode `MBnn` lewat PR. Peninjau PR mobile Yoga (yang menyentuh API) dan Ridho, sesuai dokumen tiket-dan-pr di repo mobile; Nizar tidak meninjau PR mobile dan tidak butuh akses repo mobile: info mobile yang dibutuhkan web (misalnya minSdk, screenshot, rilis APK) ditulis Ridho atau Ajis di tiket web terkait (Ridho, 11 Desember 2026). Rilis aplikasi hanya Ridho |
 
 "Pemilik proyek" di dokumen ini, untuk keputusan sejak 9 Desember
 2026, berarti Nizar untuk web dan Yoga untuk backend: keputusan
@@ -69,12 +69,12 @@ Label yang sama di kedua repo:
 | `jenis:keputusan` | Harus diputuskan pemegang repo sebelum dikerjakan |
 | `jenis:rilis` | Kirim ke produksi; selalu di-assign dan dikerjakan Ridho |
 | `jenis:dokumen` | Dokumentasi saja |
-| `menunggu:backend`, `menunggu:web` | Tertahan tiket di repo lain; tiket penahannya ditautkan di isi |
+| `menunggu:backend`, `menunggu:web`, `menunggu:mobile` | Tertahan tiket di repo lain (backend, web, atau aplikasi mobile); tiket penahannya ditautkan di isi |
 | `menunggu:izin` | Tertahan sampai diizinkan: suite penuh oleh pemegang repo, rilis oleh Ridho |
 | `prioritas:tinggi`, `prioritas:sedang`, `prioritas:rendah` | Urutan kerja |
 
 Judul tiket web tetap memakai kode paket agar rujukan lama tersambung:
-`PWnn: <isi>`. Kode berikutnya PW86. Kode yang sudah ada di
+`PWnn: <isi>`. Kode berikutnya PW101. Kode yang sudah ada di
 `referensi/antrean-web.md` tidak dipakai ulang.
 
 ## Alur satu tiket web
