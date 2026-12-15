@@ -41,9 +41,10 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   dengan tombol Coba lagi. Tanggal, ukuran (MB), SHA-256, dan catatan
   tampil bila sah, dan disembunyikan bila kosong, 0, atau tidak sah;
   contoh di tiket (`ukuran` 0, `tanggal` `2027-01-xx`) tetap terbaca.
-  Syarat "Android 6.0 atau lebih baru" satu konstanta,
-  `SYARAT_ANDROID`, yang harus dipastikan dari APK MB17 sebelum PW95
-  di-merge, karena plugin dapat menaikkan minSdk 23.
+  Syarat "Android 7.0 atau lebih baru" satu konstanta,
+  `SYARAT_ANDROID`: minSdk 24 dari apkanalyzer pada APK hasil build
+  (`frontend-flutter` PR #56), dan Android 6.0 menolak memasangnya.
+  Angka itu diperiksa ulang pada APK rilis MB17 (`frontend-flutter#29`).
 - **UA3a: panduan instalasi teks saja** sampai screenshot MB19
   (`frontend-flutter#31`) tersedia: empat langkah (izin Chrome, Play
   Protect, peringatan Xiaomi, OPPO, dan vivo, Auto Blocker Samsung).
