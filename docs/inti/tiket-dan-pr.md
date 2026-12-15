@@ -5,11 +5,13 @@ Sifat perubahan: **Jarang**: bertambah saat alur tiket atau peran berubah.
 Lapis inti: kirim di setiap chat baru. Ditulis 9 Desember 2026 saat
 serah terima pekerjaan ke sistem tiket.
 
-Sejak 9 Desember 2026 malam Ridho membantu Ajis merilis aplikasi mobile
-ke Play Store, sehingga pekerjaan web dan backend diserahkan ke sistem
-tiket GitHub. Berkas ini mengalahkan kalimat lain di dokumentasi yang
-menganggap Ridho satu-satunya pelaku (push langsung ke `main`, izin
-pemilik proyek), untuk pekerjaan sejak tanggal itu.
+Sejak 9 Desember 2026 malam Ridho membantu Ajis merilis aplikasi mobile,
+sehingga pekerjaan web dan backend diserahkan ke sistem tiket GitHub.
+Sejak 10 Desember 2026 prioritas rilis aplikasi adalah unduhan APK dari
+website POS (target Januari 2027); Google Play ditunda. Berkas ini
+mengalahkan kalimat lain di dokumentasi yang menganggap Ridho
+satu-satunya pelaku (push langsung ke `main`, izin pemilik proyek),
+untuk pekerjaan sejak tanggal itu.
 
 ## Peran
 
@@ -17,7 +19,7 @@ pemilik proyek), untuk pekerjaan sejak tanggal itu.
 |---|---|---|
 | Nizar | `BucinBatagor` | Pemegang web: mengerjakan dan memutuskan tiket web, merge PR web, meninjau PR backend |
 | Yoga | `Yanaez` | Pemegang backend: mengerjakan dan memutuskan tiket backend, merge PR backend, meninjau PR web |
-| Ridho | `Mr-Gahara` | Memantau progres; boleh membuat dan meng-assign tiket atau PR bila ada yang menyimpang. Satu-satunya yang merilis ke produksi, web maupun backend |
+| Ridho | `Mr-Gahara` | Admin. Memantau progres; boleh membuat dan meng-assign tiket atau PR bila ada yang menyimpang. Satu-satunya yang merilis ke produksi, web maupun backend (tiket `jenis:rilis`), dan memegang tiket admin: akun, legal (misalnya teks kebijakan privasi `frontend-web#13`), domain, DNS, dan email perusahaan (misalnya `frontend-web#25`), serta dokumen alur rilis. Tiket admin itu sengaja di-assign Ridho walau bukan `jenis:rilis` |
 | Ajis | `Deterlicious` | Pemegang aplikasi mobile (repo `frontend-flutter`): mengerjakan tiket mobile berkode `MBnn` lewat PR. Peninjau PR mobile Yoga (yang menyentuh API) dan Ridho, sesuai dokumen tiket-dan-pr di repo mobile; Nizar tidak meninjau PR mobile dan tidak butuh akses repo mobile: info mobile yang dibutuhkan web (misalnya minSdk, screenshot, rilis APK) ditulis Ridho atau Ajis di tiket web terkait (Ridho, 11 Desember 2026). Rilis aplikasi hanya Ridho |
 
 "Pemilik proyek" di dokumen ini, untuk keputusan sejak 9 Desember
@@ -92,8 +94,16 @@ Judul tiket web tetap memakai kode paket agar rujukan lama tersambung:
    tinjauan Yoga, pindah ke Ditinjau.
 6. Yoga meninjau dengan `/tinjau-pr-web <nomor PR>` (skill di repo
    backend-js). `main` dilindungi:
-   wajib PR, CI hijau, dan 1 approval.
+   wajib PR, CI hijau, dan 1 approval. Pengecualian (Ridho, 10
+   Desember 2026): PR atas pekerjaan atau tiket yang dibuat dan
+   di-assign Ridho untuk dirinya sendiri, termasuk tiket rilis dan PR
+   dokumen sesudah rilis, tidak butuh approval dan di-merge Ridho
+   dengan hak admin (`gh pr merge <n> --merge --admin --delete-branch`).
+   Syarat lain tetap: CI hijau (bila `BEHIND`, `gh pr update-branch`
+   lalu tunggu CI hijau lagi), merge commit, dan tanpa atribusi Claude.
+   Contoh pertama PR #22 (`89b7b27`) dan #23 (`31f0405`).
 7. Sesudah disetujui, Nizar merge dengan `/gabung-pr-web <nomor PR>`
+   (PR Nizar tetap wajib approval Yoga dan di-merge Nizar)
    sebelum mengambil tiket berikutnya. Selalu merge commit, bukan
    squash atau rebase: dokumen penutup mengutip hash commit dari branch
    tiket, dan `docs:periksa` menolak hash yang hilang dari riwayat.
@@ -160,17 +170,19 @@ Berlaku untuk siapa pun yang bekerja dengan Claude Code di repo ini:
 
 ## Skill Claude Code
 
-Di `.claude/skills/`:
+Di repo privat `Mr-Gahara/skill-claude`, dipasang di `~/.claude/skills/`
+(sejak `frontend-web#6`; sebelumnya `.claude/skills/` repo ini):
 
 | Skill | Pemakai | Gunanya |
 |---|---|---|
 | `/sisa-frontend-web` | Nizar, Ridho | Laporan sisa pekerjaan web dengan penanggung jawab per baris, baca saja |
 | `/lanjut-frontend-web <nomor issue>` | Nizar, Ridho | Kerjakan satu tiket sampai PR; Ridho hanya tiket rilis web |
-| `/gabung-pr-web <nomor PR>` | Nizar | Merge PR yang sudah disetujui, lalu rapikan branch, tiket, dan papan |
+| `/gabung-pr-web <nomor PR>` | Nizar, Ridho | Merge PR yang sudah disetujui, lalu rapikan branch, tiket, dan papan; Ridho hanya PR pekerjaannya sendiri, dengan `--admin` |
 | `/tinjau-pr-backend <nomor PR>` | Nizar | Tinjau PR backend Yoga; approve atau minta perubahan sesudah dipilih peninjau |
 
-Skill disimpan di repo milik pemakainya, agar ikut terambil saat
-`git pull` di repo kerjanya sendiri (Ridho, 10 Desember 2026).
-Pasangannya di `backend-js`: `/sisa-backend-js`, `/lanjut`,
+Skill web dan backend disimpan bersama di repo privat
+`Mr-Gahara/skill-claude`, bukan di repo publik web maupun backend
+(keputusan Ridho, 10 Desember 2026, menggantikan "repo milik
+pemakainya"). Pasangannya di `backend-js`: `/sisa-backend-js`, `/lanjut`,
 `/gabung-pr-backend`, dan `/tinjau-pr-web` (semuanya Yoga). Cara
 membuat, memasang, dan mengubahnya di `referensi/skill-claude-code.md`.
