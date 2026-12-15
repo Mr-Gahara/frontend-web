@@ -43,6 +43,17 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+**`frontend-web#6` (10 Desember 2026, Nizar):** skill web dipasang dari
+repo privat `Mr-Gahara/skill-claude` ke `~/.claude/skills/` mesin Nizar
+(directory junction, karena Windows), dan `.claude/skills/` dikeluarkan
+dari repo lewat `.gitignore` tanpa menulis ulang riwayat
+(`referensi/skill-claude-code.md`). Lingkungan lokal Nizar disiapkan:
+`CLAUDE.md` dan `AGENTS.md`, backend lokal `main` `ec32023` (sama dengan
+acuan web; `origin/yoga` memuatnya sejak Yoga mem-push gabungan
+`ridho` ke `yoga` pada 11 Desember 2026, `a77f163`), MongoDB dan
+Redis lokal, Mailpit, dan `.env.e2e`.
+Berikutnya menurut urutan `frontend-web#27`: `#26` (PW95, `/unduh`).
+
 PW86 (`frontend-web#10`, 11 Desember 2026): dokumen disinkronkan
 sesudah serah terima: rilis PW63 oleh Ridho, nomor tiket backend butir
 199 sampai 210, butir 112 dan 171 bertanda Selesai, peran Ridho
