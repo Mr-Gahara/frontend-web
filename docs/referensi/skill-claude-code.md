@@ -58,9 +58,12 @@ dikeluarkan dari repo (`frontend-web#6`) dan skill tinggal di
 
 Repo mobile `frontend-flutter` (Ajis) punya empat skill sendiri:
 `/sisa-mobile`, `/lanjut-mobile`, `/gabung-pr-mobile`, dan
-`/tinjau-pr-mobile`. Yang terakhir dipakai Yoga (PR yang menyentuh
-API) dan Ridho; Nizar tidak meninjau PR mobile, sehingga tidak memasang
-skill mobile (Ridho, 11 Desember 2026; `inti/tiket-dan-pr.md`, Peran).
+`/tinjau-pr-backend-mobile` (Ajis meninjau PR backend berlabel
+`klien:mobile`). Skill peninjau PR mobile, `/tinjau-pr-mobile`, ada di
+repo privat `skill-claude` dan dijalankan Yoga (PR yang menyentuh API)
+dan Ridho dari backend-js. Nizar tidak meninjau PR mobile, sehingga
+tidak memasang skill mobile (Ridho, 11 Desember 2026;
+`inti/tiket-dan-pr.md`, Peran).
 
 ## Memasang di mesin baru
 
