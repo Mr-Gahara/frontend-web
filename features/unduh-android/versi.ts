@@ -22,11 +22,12 @@
 export const PATH_VERSI_ANDROID = "/berkas/android/versi.json";
 
 /**
- * Syarat minimal Android (minSdk 23). Dugaan dari
- * `android/app/build.gradle.kts` repo mobile; harus dipastikan dari APK
- * MB17 sebelum PW95 di-merge, karena plugin dapat menaikkannya (UA2a).
+ * Syarat minimal Android (minSdk 24). Dari apkanalyzer pada APK hasil
+ * build repo mobile (frontend-flutter PR #56); Android 6.0 menolak
+ * memasangnya (`INSTALL_FAILED_OLDER_SDK`). Diperiksa ulang pada APK
+ * rilis MB17 (UA2a).
  */
-export const SYARAT_ANDROID = "Android 6.0 atau lebih baru";
+export const SYARAT_ANDROID = "Android 7.0 atau lebih baru";
 
 export type VersiAndroid = {
   versi: string;

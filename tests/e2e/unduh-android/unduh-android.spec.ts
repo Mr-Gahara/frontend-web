@@ -61,7 +61,7 @@ test.describe("Laman unduhan Android (tamu)", () => {
       for (const [label, nilai] of [
         ["Tanggal rilis", "15 Januari 2027"],
         ["Ukuran", "48,3 MB"],
-        ["Syarat", "Android 6.0 atau lebih baru"],
+        ["Syarat", "Android 7.0 atau lebih baru"],
         ["SHA-256", SHA],
       ]) {
         await expect(kartu(page).locator("dt", { hasText: label }).locator("+ dd")).toHaveText(nilai);
