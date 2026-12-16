@@ -1,7 +1,7 @@
-# Kabari Nizar, Yoga, dan Ajis lewat email bila tiket atau PR milik Ridho ditutup.
+# Kabari Nizar (pemegang repo ini) lewat email bila tiket atau PR milik Ridho ditutup.
 #
-# Caranya: bot menulis satu komentar yang me-mention ketiganya; GitHub mengirim email ke alamat
-# akun GitHub masing-masing (Settings > Notifications > "Participating, @mentions and custom" >
+# Caranya: bot menulis satu komentar yang me-mention Nizar; GitHub mengirim email ke alamat
+# akun GitHub-nya (Settings > Notifications > "Participating, @mentions and custom" >
 # Email). Tidak ada alamat email yang disimpan di repo.
 #
 # - Tiket: dikabari bila di-assign ke Ridho, apa pun alasan tutupnya.
@@ -31,7 +31,7 @@ jobs:
         with:
           script: |
             const PEMILIK = 'Mr-Gahara';
-            const PENERIMA = ['BucinBatagor', 'Yanaez', 'Deterlicious'];
+            const PENERIMA = ['BucinBatagor'];
             const { owner, repo } = context.repo;
             const milikRidho = (item) =>
               (item.assignees || []).some((a) => a.login === PEMILIK);
