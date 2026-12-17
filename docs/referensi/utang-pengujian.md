@@ -75,6 +75,18 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
 
 ## Tidak dapat dibuktikan dengan data atau lingkungan sekarang
 
+- **Halaman tidak melebar (PW98) belum terbukti untuk 45 rute plan
+  Advanced dan Pro, 8 rute ber-[id] tanpa data, dan panel admin.** Akun
+  uji lokal Nizar ber-plan Basic (dibuat ulang 18 Desember 2026), sehingga
+  `tampilan/tanpa-melebar` melewati 11 rute sesi booking dan 34 rute
+  gudang/WMS. Tanpa penjualan, sesi kasir, opname, penyesuaian, pembelian,
+  dan bahan baku, 8 rute ber-[id] dibuka dengan `ID_UJI` sehingga yang
+  diperiksa tampilan tidak ditemukan. Panel admin dilewati selama
+  `.env.e2e` kosong. `/setup` mengalihkan ke dashboard karena setup
+  akun uji sudah selesai. Semuanya tercakup otomatis di suite penuh dengan
+  akun Pro, data uji, dan kredensial admin; anotasi spec menyebut rute
+  yang dilewati.
+
 - **Tautan nomor Terima Barang gudang (PW39, TD3a) dilewati bersyarat**
   di `tampilan/tautan-nomor-daftar` selama tidak ada pengembalian outlet
   yang sedang dikirim; komponennya sama dengan Terima Barang outlet, yang
