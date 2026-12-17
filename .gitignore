@@ -49,3 +49,6 @@ next-env.d.ts
 # Instruksi asisten AI, hanya di lokal (pemilik proyek, 7 November 2026)
 /CLAUDE.md
 /AGENTS.md
+
+# Skill Claude Code disimpan di repo privat Mr-Gahara/skill-claude (frontend-web#6)
+/.claude/skills/
