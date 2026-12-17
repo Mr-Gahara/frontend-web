@@ -119,7 +119,7 @@ Semua dokumen modul berlabel **Jarang**: bertambah saat modulnya dikerjakan.
 | `referensi/rencana-struk-tutup-kasir.md` | Rencana struk laporan tutup kasir (wajib MVP): susunan struk, modal awal, peta data, serta bagian backend, mobile, dan web | **Jarang**: bagian backend dan mobile dipindah ke backend lalu dihapus |
 | `referensi/rencana-struk-dapur.md` | Rencana fitur struk dapur pasca-MVP: tujuan, alur, data, serta bagian backend, mobile, dan web | **Jarang**: bagian backend dan mobile dipindah ke backend lalu dihapus |
 | `referensi/antrean-web.md` | Riwayat paket pekerjaan web berkode `PWnn` sampai 9 Desember 2026: rincian tiap paket, perubahan backend tanpa pekerjaan web, dan yang ditunda. Sejak itu antrean berupa tiket GitHub (`inti/tiket-dan-pr.md`) | **Jarang**: hanya bila rincian paket lama perlu dilengkapi |
-| `referensi/skill-claude-code.md` | Skill `/sisa-frontend-web` dan `/lanjut-frontend-web`: gunanya, letak, cara memasang di mesin baru, bentuk `SKILL.md`, dan cara membuat skill baru | **Jarang**: saat skill atau cara memasangnya berubah |
+| `referensi/skill-claude-code.md` | Skill web (`/sisa-frontend-web`, `/lanjut-frontend-web`, `/gabung-pr-web`, `/tinjau-pr-backend`) dari repo privat `skill-claude`: gunanya, letak, cara memasang di mesin baru, bentuk `SKILL.md`, dan cara membuat skill baru | **Jarang**: saat skill atau cara memasangnya berubah |
 
 ### Kontrak
 
