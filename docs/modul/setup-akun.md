@@ -435,6 +435,21 @@ dan token warna yang sudah ada.
   "Masuk ke dashboard". Data pratinjau, belum menyimpan apa pun.
   Tersambung di `3205982` dan `41194b7` (5 November 2026): status dan
   plan dari `GET /api/setup/status`, dan `?plan=` dibuang.
+- **KO1a: pencarian koordinat berbatas waktu dan berpenanda** (PW101,
+  `frontend-web#41`, permintaan Ridho 16 Desember 2026). Tombol Ambil
+  koordinat di Setup dan Deteksi Otomatis di isian lokasi (Profil Toko,
+  Pengaturan Gudang) memakai satu hook,
+  `useAmbilKoordinat` (`features/inventaris/ambil-koordinat.ts`), dengan
+  `{ enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }`. Di Setup:
+  ikon berputar (diam bila `prefers-reduced-motion`), `aria-busy`, teks
+  status, petunjuk "Masih mencari" sesudah 8 detik, dan sesudah gagal
+  pesan per sebab (ditolak, tidak tersedia, lewat 15 detik, browser tanpa
+  geolocation atau bukan HTTPS) dengan tombol "Coba lagi"; browser tanpa
+  geolocation tetap berlabel semula. Isian lokasi tetap memakai toast,
+  dengan pesan yang sama yang menyebut "Deteksi Otomatis". Koordinat tetap
+  dapat diisi manual, dan hasil yang datang sesudah komponen dilepas
+  diabaikan (Nizar, 18 Desember 2026: 15 detik, isian lokasi ikut, label
+  Coba lagi).
 - **WS1a: setiap butir langsung tersimpan di server.** Kategori, bahan
   baku, dan produk disimpan dan dihapus per butir, dan daftar yang tampil
   selalu dari server (pemilik proyek, 5 November 2026).
