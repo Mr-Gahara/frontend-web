@@ -88,6 +88,15 @@ test.describe("Halaman daftar", () => {
     await isiForm(page, "baru@contoh.test", PASSWORD_BARU, "Daftar12345");
     await expect(page.getByText("Password tidak sama", { exact: true })).toBeVisible();
 
+    // Tombol Tampilkan per kolom (PW102): hanya kolomnya yang terbuka.
+    await page.getByRole("button", { name: "Tampilkan ulangi password", exact: true }).click();
+    await expect(page.getByLabel("Ulangi password")).toHaveAttribute("type", "text");
+    await expect(page.getByLabel("Ulangi password")).toHaveValue("Daftar12345");
+    await expect(page.getByLabel("Password", { exact: true })).toHaveAttribute("type", "password");
+    await expect(page.getByRole("button", { name: "Tampilkan password", exact: true })).toHaveAttribute("aria-pressed", "false");
+    await page.getByRole("button", { name: "Sembunyikan ulangi password", exact: true }).click();
+    await expect(page.getByLabel("Ulangi password")).toHaveAttribute("type", "password");
+
     expect(jumlah).toBe(0);
   });
 

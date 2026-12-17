@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { isApiError, isRateLimited, pesanError } from "@/lib/api/error";
 import { setTokenAkun, setTokenPengguna } from "@/lib/auth/session";
+import { IsianPassword } from "@/components/isian-password";
 import { authApi } from "./api";
 import { useLoginAkun } from "./hooks";
 import { titipKredensial } from "./kredensial-daftar";
@@ -25,7 +26,6 @@ function PesanIsian({ pesan }: { pesan?: string }) {
 export function HalamanLoginAkun() {
   const router = useRouter();
   const [galat, setGalat] = useState("");
-  const [sandiTampil, setSandiTampil] = useState(false);
   const {
     register,
     handleSubmit,
@@ -142,27 +142,14 @@ export function HalamanLoginAkun() {
             <label htmlFor="password" className="text-isi font-semibold">
               Password
             </label>
-            <div className="relative">
-              <input
-                id="password"
-                type={sandiTampil ? "text" : "password"}
-                suppressHydrationWarning
-                {...register("password")}
-                className={`${KELAS_ISIAN} pr-32`}
-                aria-invalid={errors.password ? true : undefined}
-                disabled={memuat}
-              />
-              <button
-                type="button"
-                onClick={() => setSandiTampil((v) => !v)}
-                aria-pressed={sandiTampil}
-                aria-controls="password"
-                disabled={memuat}
-                className="absolute right-1.5 top-1.5 h-9 cursor-pointer rounded-md bg-krem px-3 text-isi font-semibold text-navy transition-colors hover:bg-krem/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-karamel disabled:opacity-50"
-              >
-                {sandiTampil ? "Sembunyikan" : "Tampilkan"}
-              </button>
-            </div>
+            <IsianPassword
+              id="password"
+              suppressHydrationWarning
+              {...register("password")}
+              className={KELAS_ISIAN}
+              aria-invalid={errors.password ? true : undefined}
+              disabled={memuat}
+            />
             <PesanIsian pesan={errors.password?.message} />
             {/* Sesudah isian, agar Tab dari email langsung ke password. */}
             <Link

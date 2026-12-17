@@ -143,6 +143,11 @@ test.describe("Kelola akun klien", () => {
         await expect(page.getByText(/Password baru minimal 8 karakter/)).toBeVisible();
 
         await page.getByLabel("Password baru").fill(passwordBaru);
+        // Tombol Tampilkan (PW102) memperlihatkan isi kolom sebelum disimpan.
+        const tampilkan = page.getByRole("button", { name: "Tampilkan", exact: true });
+        await tampilkan.click();
+        await expect(page.getByLabel("Password baru")).toHaveAttribute("type", "text");
+        await expect(page.getByRole("button", { name: "Sembunyikan", exact: true })).toHaveAttribute("aria-pressed", "true");
         const respons = await simpanUbah(page);
         expect(respons.status()).toBe(200);
         expect(respons.request().postDataJSON()).toEqual({ password: passwordBaru });
