@@ -88,9 +88,9 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
   memuat yang Belum Bayar.
 
 - **Pencarian koordinat berbatas waktu (PW101, KO1a) hanya terbukti di
-  unit test** `features/inventaris/ambil-koordinat` (berhasil, tiga
-  kode galat, browser tanpa geolocation, petunjuk 8 detik, callback
-  sesudah dilepas, dan tombol Setup). Skenario e2e timeout dengan
+  unit test** `tests/unit/features/inventaris/ambil-koordinat.test.tsx`
+  (berhasil, tiga kode galat, browser tanpa geolocation, petunjuk 8
+  detik, callback sesudah dilepas, dan tombol Setup). Skenario e2e timeout dengan
   geolocation tiruan belum ditulis: `setup/setup` butuh kredensial admin
   dan `pengaturan/profil-toko` butuh akun uji `toko@gmail.com`, yang
   keduanya tidak ada di mesin Nizar (18 Desember 2026). Ditulis dan
