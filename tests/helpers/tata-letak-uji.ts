@@ -38,3 +38,39 @@ export async function tanpaLuberWadah(page: Page, konteks: string) {
     expect(w.isi, `${konteks}: ${w.nama} tidak lebih lebar dari wadahnya`).toBeLessThanOrEqual(w.lebar + 1);
   }
 }
+
+/** Lebar isi dokumen dan wadah gulir dashboard yang terlihat, dibanding lebar layar dan wadahnya. */
+export interface UkuranLebar {
+  layar: number;
+  dokumen: number;
+  /** Wadah gulir dashboard (app/dashboard/layout.tsx); kosong di luar dashboard. */
+  wadah: { isi: number; lebar: number }[];
+}
+
+/**
+ * Mengukur lebar halaman yang sedang terbuka (PW98). Hanya wadah gulir
+ * dashboard yang diukur, bukan wadah tabel, karena tabel memang sengaja
+ * digulir ke samping di dalam wadahnya.
+ */
+export function ukurLebar(page: Page): Promise<UkuranLebar> {
+  return page.evaluate(() => ({
+    layar: window.innerWidth,
+    dokumen: document.documentElement.scrollWidth,
+    wadah: [...document.querySelectorAll<HTMLElement>("div.flex-1.overflow-y-auto")]
+      .filter((e) => e.offsetParent !== null)
+      .map((e) => ({ isi: e.scrollWidth, lebar: e.clientWidth })),
+  }));
+}
+
+/**
+ * Kesalahan lebar dari satu ukuran, kosong bila tidak melebar. Wadah boleh
+ * berselisih 1 px karena pembulatan subpiksel (sama dengan tanpaLuberWadah).
+ */
+export function salahLebar(u: UkuranLebar): string[] {
+  const salah: string[] = [];
+  if (u.dokumen > u.layar) salah.push(`dokumen ${u.dokumen} px melebihi layar ${u.layar} px`);
+  for (const w of u.wadah) {
+    if (w.isi > w.lebar + 1) salah.push(`wadah gulir dashboard berisi ${w.isi} px di wadah ${w.lebar} px`);
+  }
+  return salah;
+}
