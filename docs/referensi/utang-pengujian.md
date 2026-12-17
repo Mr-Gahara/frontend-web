@@ -75,6 +75,18 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
 
 ## Tidak dapat dibuktikan dengan data atau lingkungan sekarang
 
+- **Tombol Tampilkan password di `/lupa-password`, Akun Toko, dan Ubah
+  akun admin (PW102, TP9a) belum dijalankan.** Langkahnya ada di spec
+  ber-OTP `auth/verifikasi-lupa-password` (hanya suite penuh), di
+  `admin/kelola-akun`, yang dilewati selama `.env.e2e` mesin Nizar kosong
+  (kredensial admin dipegang Ridho), dan di `pengaturan/akun-toko`, yang
+  login dengan akun uji `toko@gmail.com`, sedangkan basis data lokal
+  Nizar tidak memuat akun itu (18 Desember 2026: hanya 2 akun). Komponennya
+  sama dengan yang teruji di `auth/tampilan-login-akun`, `auth/daftar`
+  (skenario validasi tanpa permintaan), dan unit test
+  `components/isian-password`; ketiganya terbukti di suite penuh
+  berikutnya dengan data uji dan kredensial admin.
+
 - **Tautan nomor Terima Barang gudang (PW39, TD3a) dilewati bersyarat**
   di `tampilan/tautan-nomor-daftar` selama tidak ada pengembalian outlet
   yang sedang dikirim; komponennya sama dengan Terima Barang outlet, yang
