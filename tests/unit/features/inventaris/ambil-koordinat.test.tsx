@@ -20,7 +20,8 @@ type Gagal = (g: { code: number }) => void;
 
 let sukses: Sukses | null;
 let gagal: Gagal | null;
-const getCurrentPosition = vi.fn((s: Sukses, g: Gagal) => {
+const getCurrentPosition = vi.fn((s: Sukses, g: Gagal, opsi?: PositionOptions) => {
+  void opsi;
   sukses = s;
   gagal = g;
 });
@@ -136,7 +137,7 @@ describe("tombol Ambil koordinat di Setup", () => {
     nomor: 1,
     total: 3,
     teksLanjut: "Lanjut",
-    awal: { nama: "", alamat: "", latitude: "", longitude: "" },
+    awal: { nama: "", alamat: "", latitude: "", longitude: "", radiusAbsen: "" },
     onLanjut: vi.fn(),
   };
 
