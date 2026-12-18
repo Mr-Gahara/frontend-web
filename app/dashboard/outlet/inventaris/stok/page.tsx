@@ -5,6 +5,7 @@ import { useTabUrl } from "@/hooks/use-tab-url";
 import { SLUG_TAB_STOK, TAB_STOK } from "@/features/inventaris/tab-stok";
 import { KotakCari } from "@/components/filter/bilah-filter";
 import { DialogUnduhBulan } from "@/components/unduh/dialog-unduh-bulan";
+import { KeteranganDiubah } from "@/components/keterangan-diubah";
 import { EP } from "@/lib/api/endpoints";
 import { paramEkspor, unduhDaftar } from "@/lib/unduh";
 import { rincianKemasan, teksStokDasar } from "@/features/inventaris/stok-terbaca";
@@ -439,6 +440,10 @@ function IsiStokInventoryPage() {
                 }))
               }
               className="bg-white border-navy/20 text-navy font-mono font-bold focus-visible:ring-navy no-spinner"
+            />
+            <KeteranganDiubah
+              oleh={minStockModal.data?.stokMinimumDiubahOleh}
+              pada={minStockModal.data?.stokMinimumDiubahPada}
             />
           </div>
           <DialogFooter>

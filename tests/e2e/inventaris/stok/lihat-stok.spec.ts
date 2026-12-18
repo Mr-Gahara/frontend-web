@@ -1,6 +1,6 @@
 import { test, expect, Locator, Page, Response } from "@playwright/test";
 import { masukTanpaIzinLintas } from "../../../helpers/terkunci-uji";
-import { masuk } from "../../../helpers/masuk-uji";
+import { masuk, PENGGUNA_UJI } from "../../../helpers/masuk-uji";
 import { dariLonceng } from "../../../helpers/lonceng-uji";
 
 const URL_OUTLET = "http://localhost:3000/dashboard/outlet/inventaris/stok";
@@ -134,11 +134,17 @@ async function bukaGudang(page: Page) {
 // ============================================================
 // HELPER: Dialog stok minimum dan opname
 // ============================================================
-async function ubahStokMinimum(page: Page, target: Locator, nilai: number, kolom: KolomStok) {
+/**
+ * pelaku: nama yang harus tampil di keterangan "Terakhir diubah oleh" dialog
+ * (PW104, backend B403), diperiksa sebelum mengubah; dipakai pada ubahan
+ * kedua, sesudah ubahan pertama oleh pengguna uji tercatat.
+ */
+async function ubahStokMinimum(page: Page, target: Locator, nilai: number, kolom: KolomStok, pelaku?: string) {
   await target.getByRole("button", { name: "Buka menu" }).click();
   await page.getByRole("menuitem", { name: "Ubah batas minimum" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
+  if (pelaku) await expect(dialog.getByText(`Terakhir diubah oleh ${pelaku}, `)).toBeVisible();
   await dialog.locator("input").first().fill(String(nilai));
 
   const tPatch = page.waitForResponse(
@@ -270,7 +276,7 @@ test.describe("Stok outlet", () => {
       .filter({ hasText: inv!.lokasi!.nama! })
       .first();
     await ubahStokMinimum(page, target, inv!.stokMinimum + 1, KOLOM_OUTLET);
-    await ubahStokMinimum(page, target, inv!.stokMinimum, KOLOM_OUTLET);
+    await ubahStokMinimum(page, target, inv!.stokMinimum, KOLOM_OUTLET, PENGGUNA_UJI.nama);
   });
 
   test("opname tanpa selisih mengirim fisik aktual dan menutup dialog", async ({ page }) => {
@@ -375,7 +381,7 @@ test.describe("Inventaris gudang", () => {
 
     const target = baris(page).filter({ hasText: inv!.item!.nama! }).first();
     await ubahStokMinimum(page, target, inv!.stokMinimum + 1, KOLOM_GUDANG);
-    await ubahStokMinimum(page, target, inv!.stokMinimum, KOLOM_GUDANG);
+    await ubahStokMinimum(page, target, inv!.stokMinimum, KOLOM_GUDANG, PENGGUNA_UJI.nama);
   });
 
   test("opname tanpa selisih mengirim fisik aktual dan menutup dialog", async ({ page }) => {

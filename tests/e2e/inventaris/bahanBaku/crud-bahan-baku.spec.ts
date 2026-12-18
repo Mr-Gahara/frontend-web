@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { masuk } from "../../../helpers/masuk-uji";
+import { masuk, PENGGUNA_UJI } from "../../../helpers/masuk-uji";
 
 const BASE = "http://localhost:3000";
 const DAFTAR = "/dashboard/outlet/inventaris/bahanBaku";
@@ -79,6 +79,8 @@ test.describe("E2E - Bahan Baku (CRUD)", () => {
 
       const inputNama = page.getByLabel(/nama bahan baku/i);
       await expect(inputNama).toHaveValue(nama, { timeout: 15_000 });
+      // Pembuatnya tercatat sebagai pengubah terakhir (PW104, backend B402).
+      await expect(page.getByText(`Terakhir diubah oleh ${PENGGUNA_UJI.nama}, `)).toBeVisible();
       await inputNama.fill(namaEdit);
 
       await page.getByRole("button", { name: /simpan/i }).click();
