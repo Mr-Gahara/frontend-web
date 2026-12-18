@@ -75,6 +75,16 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
 
 ## Tidak dapat dibuktikan dengan data atau lingkungan sekarang
 
+- **Keterangan pelaku batas minimum di inventaris gudang (PW104, PL1a)
+  belum terbukti e2e.** Langkahnya ada di `inventaris/stok/lihat-stok`
+  (ubahan kedua di "Inventaris gudang"), tetapi seluruh skenario gudang
+  spec itu gagal di akun uji lokal Basic, sama persis di `main`, karena
+  ruang gudang butuh plan Pro. Dialognya sama dengan dialog outlet, yang
+  lolos bersama form Edit Master Bahan Baku
+  (`inventaris/bahanBaku/crud-bahan-baku`). Keterangan "pengguna yang
+  sudah dihapus" hanya terbukti unit
+  (`tests/unit/components/keterangan-diubah.test.tsx`).
+
 - **Tautan nomor Terima Barang gudang (PW39, TD3a) dilewati bersyarat**
   di `tampilan/tautan-nomor-daftar` selama tidak ada pengembalian outlet
   yang sedang dikirim; komponennya sama dengan Terima Barang outlet, yang

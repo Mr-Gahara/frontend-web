@@ -43,6 +43,12 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+**PW104 (`frontend-web#47`, 18 Desember 2026):** form Edit Master Bahan
+Baku dan dialog Atur Batas Minimum menampilkan "Terakhir diubah oleh
+<nama>, <waktu>" dari backend `yoga` `69015e0` (P92, butir 199, PL1a di
+`modul/inventaris.md`). Dirilis sesudah atau bersama backend itu; dengan
+backend lama keterangan tidak tampil.
+
 **`frontend-web#6` (10 Desember 2026, Nizar):** skill web dipasang dari
 repo privat `Mr-Gahara/skill-claude` ke `~/.claude/skills/` mesin Nizar
 (directory junction, karena Windows), dan `.claude/skills/` dikeluarkan
