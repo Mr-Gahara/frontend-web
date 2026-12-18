@@ -75,6 +75,17 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
 
 ## Tidak dapat dibuktikan dengan data atau lingkungan sekarang
 
+- **Lonceng diskon per templat peran (PW105) belum terbukti lewat
+  `akses/template-bawaan`.** Di akun uji lokal Nizar (plan Basic, toko
+  baru 18 Desember 2026) empat skenario spec itu dan satu skenario
+  `diskon/pilihan-kasir` (buat reservasi) gagal sama persis di `main`
+  dan di branch PW105, karena sesi booking, gudang, dan data lain tidak
+  tersedia. Gerbang lonceng dibuktikan unit
+  (`tests/unit/features/diskon/izin.test.ts`) dan skenario e2e izin
+  kelola tanpa `read-diskon` di `diskon/izin-diskon`, yang tidak
+  meminta `GET /diskon` sama sekali. Uji per peran lewat API
+  (`tests/peran/api.spec.ts`) belum dijalankan terhadap backend `yoga`.
+
 - **Tautan nomor Terima Barang gudang (PW39, TD3a) dilewati bersyarat**
   di `tampilan/tautan-nomor-daftar` selama tidak ada pengembalian outlet
   yang sedang dikirim; komponennya sama dengan Terima Barang outlet, yang
