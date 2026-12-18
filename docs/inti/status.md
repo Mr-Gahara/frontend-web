@@ -43,6 +43,14 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+**PW105 (`frontend-web#48`, 18 Desember 2026):** web menyesuaikan izin
+baca diskon backend `yoga` `09f83db` (P93, butir 200): laman Promo &
+Diskon digerbang `read-diskon` (PD10b, menggantikan PD10a), lonceng
+diskon hanya bagi pemegang `read-diskon` atau izin kasir, dan templat
+Manajer serta General Manajer memegang `read-diskon`. Backend lokal
+dipindah ke `yoga` `d91745a` untuk tiket ini. Rilis web harus bersamaan
+dengan rilis backend yang memuat `09f83db`.
+
 **`frontend-web#6` (10 Desember 2026, Nizar):** skill web dipasang dari
 repo privat `Mr-Gahara/skill-claude` ke `~/.claude/skills/` mesin Nizar
 (directory junction, karena Windows), dan `.claude/skills/` dikeluarkan

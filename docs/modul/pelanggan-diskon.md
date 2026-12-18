@@ -87,7 +87,20 @@ rancangan butir 17, 21, dan 23. PD1a dan PD5a diterapkan di `d9365d3`
   kosong karena backend tidak punya izin baca diskon (`kontrak/temuan.md`
   butir 200). Buat Penjualan tetap membaca diskon lewat `useDaftarDiskon`,
   dan pemberitahuan diskon berakhir di lonceng tetap tampil tanpa tautan
-  bagi pengguna yang tidak membuka lamannya.
+  bagi pengguna yang tidak membuka lamannya. Digantikan PD10b.
+- **PD10b: laman Promo & Diskon digerbang `read-diskon`** (Nizar,
+  18 Desember 2026, PW105, `frontend-web#48`), menggantikan PD10a.
+  Backend `yoga` `09f83db` (P93, butir 200) memberi daftar lengkap,
+  termasuk Non-Aktif, hanya bagi `read-diskon`; tanpa izin itu izin kasir
+  (`akses-pos`, `create-penjualan`, `create-booking`) hanya menerima
+  diskon Aktif, dan pengguna lain mendapat 403. Pengelola tanpa
+  `read-diskon` tidak membuka laman, karena daftarnya tidak lengkap. Tombol
+  Tambah dan menu aksi tetap mengikuti izin kelola (`aksiDiskon`).
+  Lonceng diskon hanya dimuat bagi pemegang salah satu dari keempat izin
+  (`IZIN_BACA_DISKON` di `features/diskon/izin.ts`), sehingga Staff dan
+  Guest tidak lagi memanggil `GET /diskon`. Templat Manajer dan General
+  Manajer memegang `read-diskon`. **Rilis web bersamaan dengan rilis
+  backend yang memuat `09f83db`** beserta migrasi `izinBacaDiskon`.
 
 ### Modul membership
 
