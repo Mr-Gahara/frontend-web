@@ -19,6 +19,7 @@ import { useRuangLokasiKerja } from "@/features/pengguna/hooks-profil";
 import { aksesRuang } from "@/features/pengguna/lokasi-kerja";
 import { absensiApi } from "@/features/absensi/api";
 import { izinCutiApi } from "@/features/izin-cuti/api";
+import { bolehBacaDiskon } from "@/features/diskon/izin";
 import { jadwalApi } from "@/features/jadwal/api";
 import { penggunaApi } from "@/features/pengguna/api";
 import { roleApi } from "@/features/role/api";
@@ -499,11 +500,12 @@ function usePenjualanLonceng(akses: AksesTautan) {
     enabled: ruangOutlet && permissions.includes(IZIN.membership),
     ...OPSI_SEGAR,
   });
-  // GET /diskon tidak memeriksa izin (diskonRoute.js), sehingga dimuat bagi semua pengguna ruang outlet.
+  // GET /diskon menuntut read-diskon atau izin kasir sejak backend 09f83db
+  // (P93); tanpa salah satunya Staff dan Guest mendapat 403 (PW105).
   const diskon = useQuery({
     queryKey: queryKeys.notifikasi.diskon(),
     queryFn: notifikasiApi.diskonAktif,
-    enabled: ruangOutlet,
+    enabled: ruangOutlet && bolehBacaDiskon(permissions),
     ...OPSI_SEGAR,
   });
   const daftar = useMemo(

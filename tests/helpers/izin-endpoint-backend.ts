@@ -1,5 +1,7 @@
 /*
  * Cuplikan izin route backend `ridho` `ec32023` untuk uji per peran lewat API
+ * (GET /diskon dan /diskon/:id diperbarui dengan tangan ke `yoga` `d91745a`,
+ * PW105: satu-satunya berkas route yang berubah sejak `ec32023`)
  * (PW77). Dibangkitkan dari keluaran `izin-route.js`
  * (`referensi/helper-dan-shell.md`, Helper penggantian), dijalankan dari folder
  * backend karena butuh `.env` backend:
@@ -87,9 +89,9 @@ export const IZIN_ENDPOINT_BACKEND: readonly (readonly [Metode, string, JenisGer
   ["POST", "/device/transfer-primary", "login", []],
   ["POST", "/device/fcm-token", "login", []],
   ["DELETE", "/device/fcm-token", "login", []],
-  ["GET", "/diskon", "login", []],
+  ["GET", "/diskon", "izin", ["read-diskon", "akses-pos", "create-penjualan", "create-booking"]],
   ["POST", "/diskon", "izin", ["create-diskon"]],
-  ["GET", "/diskon/:id", "login", []],
+  ["GET", "/diskon/:id", "izin", ["read-diskon", "akses-pos", "create-penjualan", "create-booking"]],
   ["PUT", "/diskon/:id", "izin", ["update-diskon"]],
   ["POST", "/inventory", "izin", ["create-inventory"]],
   ["GET", "/inventory", "izin", ["read-inventory", "read-inventory-gudang", "read-inventory-outlet"]],
