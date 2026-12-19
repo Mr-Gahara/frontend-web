@@ -165,6 +165,18 @@ bersyarat).
 
 ## Catatan Playwright
 
+- Path yang di produksi dilayani Caddy, bukan Next (`/berkas/android/`,
+  PW95), dijawab 404 oleh dev server, dan jawabannya dapat lebih dari 5
+  detik bila mesin sibuk (vitest berjalan bersamaan), sehingga Coba
+  lagi di `/unduh` belum tampil. Tunggu respons path itu dengan
+  `waitForResponse` sebelum memeriksa keadaan galatnya
+  (`tampilan/label-pembaca-layar`). Keadaan berhasil memakai
+  `versi.json` tiruan bertanda `// simulasi:`.
+- Di Windows, `browserType.launch` gagal "Executable doesn't exist" bila
+  revisi browser milik `@playwright/test` proyek (1217 untuk 1.59.1)
+  belum terpasang, walau revisi lain sudah ada di `ms-playwright`.
+  Pasang dari repo ini: `npx playwright install chromium-headless-shell`
+  (PW95, 10 Desember 2026).
 - Menunggu animasi selesai lewat `Promise.all(getAnimations().map((a) =>
   a.finished))` rapuh: animasi yang dibatalkan saat elemen dirender ulang
   menolak `finished` dengan AbortError, dan animasi penggantinya belum
@@ -1349,6 +1361,18 @@ bersyarat).
   `getByLabel`, `getByRole("group" | "radiogroup", { name })`, dan
   keyboard (Tab, Spasi, Enter) untuk grup radio. Popover diperiksa dengan
   lingkup `[data-slot=popover-content]`, dialog dengan `[role=dialog]`.
+- `tests/e2e/tampilan/tanpa-melebar.spec.ts` (PW98, `frontend-web#37`):
+  setiap rute dari `app/**/page.tsx` dibuka di 390, 768, dan 1280 px
+  (`LEBAR_UJI`), lalu lebar dokumen dan wadah gulir dashboard diukur
+  (`ukurLebar` dan `salahLebar` di `tests/helpers/tata-letak-uji.ts`).
+  Luberan di wadah `overflow-y-auto` dashboard tidak menambah lebar
+  dokumen, sehingga wadah itu diukur tersendiri dan wajib terbaca di rute
+  dashboard. Tiga test: publik (termasuk `/login/pengguna` dan
+  `/lupa-pin` sesudah login akun), dashboard dan `/setup`, serta panel
+  admin (dilewati tanpa kredensial admin). Rute di luar plan akun uji
+  dilewati, rute ber-[id] memakai `ambilIdNyata` atau `ID_UJI`, dan rute
+  yang mengalihkan tidak diukur; ketiganya dicatat sebagai anotasi.
+  Halaman baru otomatis tercakup tanpa mengubah spec.
 - `tests/peran/uji-peran.ts` dengan `tests/helpers/peran-uji.ts` dan
   `crud-peran-uji.ts` (PW64): kelompok uji per peran template bawaan,
   `npm run test:e2e:peran`. Harapan dihitung dari `IZIN_HALAMAN`, bukan
