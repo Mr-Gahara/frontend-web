@@ -41,6 +41,21 @@ export const formatTanggalPendek = (iso: string): string => {
   }).format(date);
 };
 /**
+ * Keterangan perubahan terakhir, misalnya "Terakhir diubah oleh Ridho,
+ * 18 Des 2026 17.20" (PW104, keputusan Nizar di frontend-web#47). null bila
+ * pelaku atau waktunya belum tercatat (data sebelum 15 Desember 2026);
+ * pelaku tanpa nama adalah pengguna yang sudah dihapus.
+ */
+export function keteranganDiubah(
+  oleh: { nama: string | null } | null | undefined,
+  pada: string | null | undefined,
+): string | null {
+  if (!oleh || !pada || isNaN(new Date(pada).getTime())) return null;
+  const nama = oleh.nama?.trim() || "pengguna yang sudah dihapus";
+  return `Terakhir diubah oleh ${nama}, ${formatTanggal(pada)}`;
+}
+
+/**
  * Angka jumlah barang dengan pemisah ribuan Indonesia dan paling banyak tiga
  * angka pecahan, misalnya 6.115 atau 0,025 (batas pecahan eksplisit seperti
  * formatRupiah, keputusan rancangan butir 24).

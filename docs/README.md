@@ -101,6 +101,7 @@ Setiap dokumen berisi kelompok Keputusan (keputusan produk), Catatan
 | `modul/akses.md` | Gerbang rute, `useAuthGuard`, dan form role |
 | `modul/pemberitahuan.md` | Lonceng topbar dan seluruh sumber pemberitahuan toko |
 | `modul/ui-ux.md` | Dashboard outlet, token warna, tabel seragam, dan komponen tanggal dan waktu |
+| `modul/unduh-android.md` | Laman publik `/unduh` untuk APK Android dan info versi dari `versi.json` |
 
 Semua dokumen modul berlabel **Jarang**: bertambah saat modulnya dikerjakan.
 

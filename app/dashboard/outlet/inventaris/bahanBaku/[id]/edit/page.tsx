@@ -7,6 +7,7 @@ import { useBahanBaku, usePerbaruiBahanBaku } from "@/features/bahan-baku/hooks"
 import { bahanBakuSchema, type BahanBakuForm } from "@/features/bahan-baku/schema";
 import { IsianKemasan } from "@/features/bahan-baku/isian-kemasan";
 import { pesanError } from "@/lib/api/error";
+import { KeteranganDiubah } from "@/components/keterangan-diubah";
 
 import { useForm, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -124,6 +125,7 @@ function FormUbahBahanBaku({ detailBahan }: { detailBahan: BahanBaku }) {
           <p className="text-isi font-medium text-navy/60">
             Perbarui identitas dan kemasan master data bahan baku.
           </p>
+          <KeteranganDiubah oleh={detailBahan.diubahOleh} pada={detailBahan.diubahPada} />
         </div>
       </div>
 

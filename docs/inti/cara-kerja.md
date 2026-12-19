@@ -72,6 +72,11 @@ dokumen tetap menjaganya:
   selalu lolos sehingga `&& git commit` tetap jalan (`1fa456b`
   ter-push dengan dua temuan, 27 November 2026). Jalankan tanpa pipa,
   atau `docs:periksa || exit 1`, sebelum commit.
+- Di Windows pemeriksa berjalan langsung di checkout biasa
+  (`core.autocrlf=true`) sejak PW96 (`frontend-web#29`, 11 Desember
+  2026): perintahnya memakai bash Git for Windows, dan akhir baris CRLF
+  dinormalkan sebelum diperiksa, tanpa klon ber-LF terpisah. Syaratnya
+  Git for Windows terpasang.
 
 ## Atribusi commit
 

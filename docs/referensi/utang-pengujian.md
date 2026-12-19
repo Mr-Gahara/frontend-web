@@ -73,6 +73,12 @@ stok saat ini.
 - **Hapus barang gudang** (butir 203, `backend-js#7`, PW78): menu Hapus di
   `G/inventaris` beserta uji per perannya baru dibuat sesudah backend
   memasang penjaga `DELETE /inventory/:id`.
+- **`versi.json` sungguhan di `/unduh`** (PW95, AR108 `backend-js#27`):
+  spec `unduh-android` membuktikan keadaan berhasil dengan `versi.json`
+  tiruan (`// simulasi:`), karena berkasnya disajikan Caddy, bukan Next.
+  Sesudah Ridho merilis AR108 ke VPS (`backend-js#28`), buka
+  `https://app.tachyonpos.com/unduh` dan cocokkan info versi serta
+  tautan APK dengan berkas di VPS (`modul/unduh-android.md`).
 
 Sebelumnya tidak ada sejak backend `c4aae0d` (PW25, 28 November 2026)
 sampai PW76 dan PW77 (9 Desember 2026). Ketiga skenario merah disengaja
@@ -80,6 +86,18 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
 26 November 2026; `arsip/riwayat-pengujian.md`).
 
 ## Tidak dapat dibuktikan dengan data atau lingkungan sekarang
+
+- **Halaman tidak melebar (PW98) belum terbukti untuk 45 rute plan
+  Advanced dan Pro, 8 rute ber-[id] tanpa data, dan panel admin.** Akun
+  uji lokal Nizar ber-plan Basic (dibuat ulang 18 Desember 2026), sehingga
+  `tampilan/tanpa-melebar` melewati 11 rute sesi booking dan 34 rute
+  gudang/WMS. Tanpa penjualan, sesi kasir, opname, penyesuaian, pembelian,
+  dan bahan baku, 8 rute ber-[id] dibuka dengan `ID_UJI` sehingga yang
+  diperiksa tampilan tidak ditemukan. Panel admin dilewati selama
+  `.env.e2e` kosong. `/setup` mengalihkan ke dashboard karena setup
+  akun uji sudah selesai. Semuanya tercakup otomatis di suite penuh dengan
+  akun Pro, data uji, dan kredensial admin; anotasi spec menyebut rute
+  yang dilewati.
 
 - **Tombol Tampilkan password di `/lupa-password` dan Ubah akun admin
   (PW102, TP9a) belum dijalankan.** Langkahnya ada di spec ber-OTP
@@ -93,6 +111,16 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
   `toko@gmail.com` dibuat ulang di basis data lokal Nizar lewat `/daftar`
   dan wizard setup (18 Desember 2026, saran Ridho): plan Basic, Owner
   Ridho, satu outlet, satu produk, dan pajak PB1.
+
+- **Keterangan pelaku batas minimum di inventaris gudang (PW104, PL1a)
+  belum terbukti e2e.** Langkahnya ada di `inventaris/stok/lihat-stok`
+  (ubahan kedua di "Inventaris gudang"), tetapi seluruh skenario gudang
+  spec itu gagal di akun uji lokal Basic, sama persis di `main`, karena
+  ruang gudang butuh plan Pro. Dialognya sama dengan dialog outlet, yang
+  lolos bersama form Edit Master Bahan Baku
+  (`inventaris/bahanBaku/crud-bahan-baku`). Keterangan "pengguna yang
+  sudah dihapus" hanya terbukti unit
+  (`tests/unit/components/keterangan-diubah.test.tsx`).
 
 - **Tautan nomor Terima Barang gudang (PW39, TD3a) dilewati bersyarat**
   di `tampilan/tautan-nomor-daftar` selama tidak ada pengembalian outlet

@@ -1,4 +1,4 @@
-import { Entitas, Timestamps } from "./api";
+import { Entitas, Pelaku, Timestamps } from "./api";
 
 // 1. Definisikan array nyatanya di sini
 export const SATUAN_BAHAN_OPTIONS = ["kg", "gram", "liter", "ml", "pcs", "pak", "unit"] as const;
@@ -21,6 +21,13 @@ export interface BahanBaku extends Entitas, Timestamps {
    * turunan bawaannya (kg ke gram, liter ke ml), lalu konversi bahan.
    */
   availableUnits?: string[];
+  /**
+   * Pengguna dan waktu perubahan terakhir, termasuk saat dibuat (backend B402,
+   * P92, butir 199). null untuk data yang belum diubah sejak 15 Desember 2026;
+   * tidak ada di backend yang belum memuat 69015e0.
+   */
+  diubahOleh?: Pelaku | null;
+  diubahPada?: string | null;
 }
 
 /** Satu kemasan bahan, misalnya { satuan: "kaleng", isi: 290 } untuk bahan ml. */

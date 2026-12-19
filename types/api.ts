@@ -34,3 +34,12 @@ export interface HasilDaftar<T> {
   data: T[];
   jumlah?: number;
 }
+
+/**
+ * Pengguna yang terakhir mengubah sebuah data (backend B402, B403, P92).
+ * nama null bila penggunanya sudah dihapus.
+ */
+export interface Pelaku {
+  id: string;
+  nama: string | null;
+}

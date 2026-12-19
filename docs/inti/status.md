@@ -43,6 +43,14 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+**PW98 (`frontend-web#37`, 18 Desember 2026):** spec
+`tampilan/tanpa-melebar` memeriksa setiap rute dari `app/**/page.tsx` di
+390, 768, dan 1280 px, termasuk wadah gulir dashboard, menggantikan
+pemeriksaan sekali jalan #30. Di lokal Nizar (akun uji Basic) dua run
+berturut-turut lolos: 7 rute publik dan 60 rute dashboard terperiksa,
+tanpa halaman melebar. Rute yang belum terperiksa dicatat di
+`referensi/utang-pengujian.md`.
+
 PW102 (`frontend-web#42`, 18 Desember 2026, Nizar): tombol Tampilkan /
 Sembunyikan login akun dipisah menjadi `IsianPassword`
 (`components/isian-password.tsx`) dan dipasang di `/daftar`,
@@ -50,6 +58,12 @@ Sembunyikan login akun dipisah menjadi `IsianPassword`
 (`modul/setup-akun.md`, TP9a). Langkah di spec ber-OTP lupa password dan
 spec admin menunggu suite penuh (`referensi/utang-pengujian.md`).
 Berikutnya menurut `frontend-web#27`: `#41` (PW101).
+
+**PW104 (`frontend-web#47`, 18 Desember 2026):** form Edit Master Bahan
+Baku dan dialog Atur Batas Minimum menampilkan "Terakhir diubah oleh
+<nama>, <waktu>" dari backend `yoga` `69015e0` (P92, butir 199, PL1a di
+`modul/inventaris.md`). Dirilis sesudah atau bersama backend itu; dengan
+backend lama keterangan tidak tampil.
 
 **`frontend-web#6` (10 Desember 2026, Nizar):** skill web dipasang dari
 repo privat `Mr-Gahara/skill-claude` ke `~/.claude/skills/` mesin Nizar
@@ -88,11 +102,32 @@ label `menunggu:mobile`), butir 31 tertutup, layar akun toko di
 aplikasi dan nama paket di `modul/setup-akun.md`, dan skill mobile di
 `referensi/skill-claude-code.md`. Kode web berikutnya PW101.
 
+PW95 (`frontend-web#26`, 10 Desember 2026, PR ke `main`): laman
+publik `/unduh` untuk APK Android, dengan info versi dari `versi.json`
+yang disajikan Caddy (AR108, `backend-js#27`); keputusan UA1a sampai
+UA4a di `modul/unduh-android.md`. Rilis Android pindah dari Google Play
+ke unduhan APK dari website, target Januari 2027 (Ridho, 10 Desember
+2026). Syarat Android 7.0 dipastikan dari minSdk 24 APK (UA2a,
+`frontend-flutter` PR #56).
+Sesudah merge: laman dibuktikan membaca `versi.json` sungguhan begitu
+Ridho merilis AR108 (`backend-js#28`), dan tayang bersama rilis web
+untuk `frontend-flutter#32`. Tautan kebijakan privasi menyusul lewat
+PW87 (`frontend-web#14`, UA1a). Uji di Windows: vitest 1528 lolos
+dari 1529 di 170 berkas; yang gagal kelengkapan `IZIN_HALAMAN` (GR3a),
+karena path Windows memakai `\`, juga di `main`, dan lolos di CI Linux.
+Spec `unduh-android` 6 lolos, ditambah skenario `/unduh` di
+`tampilan/label-pembaca-layar`.
+
 PW92 (`frontend-web#20`, 11 Desember 2026): Catat Beban menampilkan
 petunjuk Pengeluaran vs Belanja Stok di bawah pilihan kategori, dengan
 tautan Belanja Stok bagi pemegang izinnya (BO8a), dan pembagian
 kategori bawaan dicatat (BO9a, `modul/keuangan.md`). Spec kategori
 bawaan menunggu AR103 (`referensi/utang-pengujian.md`).
+
+PW96 (`frontend-web#29`, 11 Desember 2026): `docs:periksa` berjalan
+langsung di checkout Windows: bash Git for Windows dipilih per
+platform dan akhir baris CRLF dinormalkan di skrip (keputusan Nizar,
+bukan `.gitattributes`; `inti/cara-kerja.md`).
 
 **Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis
 aplikasi mobile, sehingga web dipegang Nizar dan backend Yoga, lewat
