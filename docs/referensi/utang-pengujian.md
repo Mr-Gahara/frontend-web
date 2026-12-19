@@ -41,6 +41,12 @@ stok saat ini.
 
 ## Menunggu backend
 
+- **Kategori beban bawaan di Catat Beban** (BO9a, PW92): sesudah AR103
+  (`backend-js#22`) dirilis, spec Catat Beban memeriksa "Tagihan &
+  Biaya Rutin" dan "Beban Lainnya" tersedia untuk akun toko baru (akun
+  sekali pakai dari spec setup). Petunjuk BO8a sendiri teruji di unit
+  test `petunjuk-kategori.test.tsx`; tampilannya di form belum dilihat
+  e2e karena run PW92 tanpa backend lokal.
 - **Tiga test gerbang API merah disengaja** (butir 207, `backend-js#10`, PW77):
   `tests/peran/api.spec.ts` untuk Supervisor, Manajer, dan General
   Manajer gagal karena `PATCH /pengajuanstok/:id/submit` dan `reject`
@@ -87,6 +93,19 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
   akun Pro, data uji, dan kredensial admin; anotasi spec menyebut rute
   yang dilewati.
 
+- **Tombol Tampilkan password di `/lupa-password` dan Ubah akun admin
+  (PW102, TP9a) belum dijalankan.** Langkahnya ada di spec ber-OTP
+  `auth/verifikasi-lupa-password` (hanya suite penuh) dan di
+  `admin/kelola-akun`, yang dilewati selama `.env.e2e` mesin Nizar kosong
+  (kredensial admin dipegang Ridho). Komponennya sama dengan yang teruji
+  di `pengaturan/akun-toko`, `auth/tampilan-login-akun`, `auth/daftar`
+  (skenario validasi tanpa permintaan), dan unit test
+  `tests/unit/components/isian-password.test.tsx`; keduanya terbukti di
+  suite penuh berikutnya dengan kredensial admin. Akun uji
+  `toko@gmail.com` dibuat ulang di basis data lokal Nizar lewat `/daftar`
+  dan wizard setup (18 Desember 2026, saran Ridho): plan Basic, Owner
+  Ridho, satu outlet, satu produk, dan pajak PB1.
+
 - **Tautan nomor Terima Barang gudang (PW39, TD3a) dilewati bersyarat**
   di `tampilan/tautan-nomor-daftar` selama tidak ada pengembalian outlet
   yang sedang dikirim; komponennya sama dengan Terima Barang outlet, yang
@@ -98,6 +117,15 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
   ubah aset, tipe aset, dan bahan baku, serta dialog pengguna Ubah.
   Terima Pembayaran dilewati bersyarat bila 100 penjualan terakhir tidak
   memuat yang Belum Bayar.
+
+- **Pencarian koordinat berbatas waktu (PW101, KO1a) hanya terbukti di
+  unit test** `tests/unit/features/inventaris/ambil-koordinat.test.tsx`
+  (berhasil, tiga kode galat, browser tanpa geolocation, petunjuk 8
+  detik, callback sesudah dilepas, dan tombol Setup). Skenario e2e timeout dengan
+  geolocation tiruan belum ditulis: `setup/setup` butuh kredensial admin
+  dan `pengaturan/profil-toko` butuh akun uji `toko@gmail.com`, yang
+  keduanya tidak ada di mesin Nizar (18 Desember 2026). Ditulis dan
+  dijalankan di mesin yang memuat data uji itu.
 
 - **Tiga rute ubah di `akses/syarat-rute` memakai id uji yang tidak ada**
   (Ubah Pengajuan DRAFT, revisi surat jalan PENDING di outlet dan gudang),
