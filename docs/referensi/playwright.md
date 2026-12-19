@@ -165,6 +165,18 @@ bersyarat).
 
 ## Catatan Playwright
 
+- Path yang di produksi dilayani Caddy, bukan Next (`/berkas/android/`,
+  PW95), dijawab 404 oleh dev server, dan jawabannya dapat lebih dari 5
+  detik bila mesin sibuk (vitest berjalan bersamaan), sehingga Coba
+  lagi di `/unduh` belum tampil. Tunggu respons path itu dengan
+  `waitForResponse` sebelum memeriksa keadaan galatnya
+  (`tampilan/label-pembaca-layar`). Keadaan berhasil memakai
+  `versi.json` tiruan bertanda `// simulasi:`.
+- Di Windows, `browserType.launch` gagal "Executable doesn't exist" bila
+  revisi browser milik `@playwright/test` proyek (1217 untuk 1.59.1)
+  belum terpasang, walau revisi lain sudah ada di `ms-playwright`.
+  Pasang dari repo ini: `npx playwright install chromium-headless-shell`
+  (PW95, 10 Desember 2026).
 - Menunggu animasi selesai lewat `Promise.all(getAnimations().map((a) =>
   a.finished))` rapuh: animasi yang dibatalkan saat elemen dirender ulang
   menolak `finished` dengan AbortError, dan animasi penggantinya belum
