@@ -9,6 +9,7 @@ import { ArrowLeft, Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { IsianPassword } from "@/components/isian-password";
 import { pesanError } from "@/lib/api/error";
 import type { AkunAdmin } from "@/types/adminAkun";
 import { useAkun, usePerbaruiAkun } from "./hooks";
@@ -92,9 +93,9 @@ function FormUbahAkun({ akun }: { akun: AkunAdmin }) {
         <label htmlFor="password" className={KELAS_LABEL}>
           Password baru
         </label>
-        <Input
+        <IsianPassword
+          komponen={Input}
           id="password"
-          type="password"
           autoComplete="new-password"
           placeholder="Kosongkan bila tidak diganti"
           aria-invalid={errors.password ? true : undefined}

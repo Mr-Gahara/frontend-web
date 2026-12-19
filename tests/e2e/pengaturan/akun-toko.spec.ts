@@ -57,7 +57,33 @@ test("Owner membuka Akun Toko dari Pengaturan; tahap 1 kedua dialog memeriksa is
   await expect(dialog.getByText("Password lama wajib diisi")).toBeVisible();
   await expect(dialog.getByText("Password harus mengandung minimal 1 huruf kapital")).toBeVisible();
   await expect(dialog.getByText("Password tidak sama")).toBeVisible();
+
+  // Tombol Tampilkan per kolom (PW102): hanya kolomnya yang terbuka, dan
+  // seluruh kolom tersembunyi lagi sesudah dialog ditutup.
+  const sandiBaru = dialog.getByLabel("Password baru", { exact: true });
+  await dialog.getByRole("button", { name: "Tampilkan password baru", exact: true }).click();
+  await expect(sandiBaru).toHaveAttribute("type", "text");
+  await expect(sandiBaru).toHaveValue("abcdefgh");
+  await expect(dialog.getByRole("button", { name: "Sembunyikan password baru", exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  for (const [label, tombol] of [
+    ["Password lama", "Tampilkan password lama"],
+    ["Ulangi password baru", "Tampilkan ulangi password baru"],
+  ]) {
+    await expect(dialog.getByLabel(label, { exact: true })).toHaveAttribute("type", "password");
+    await expect(dialog.getByRole("button", { name: tombol, exact: true })).toHaveAttribute("aria-pressed", "false");
+  }
   await tanpaGulirDiSemuaLebar(page, "dialog ubah password");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await kartu.getByRole("button", { name: "Ubah password" }).click();
+  await expect(dialog.getByLabel("Password baru", { exact: true })).toHaveAttribute("type", "password");
+  await expect(dialog.getByRole("button", { name: "Tampilkan password baru", exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 

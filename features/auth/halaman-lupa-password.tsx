@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Check, Loader2 } from "lucide-react";
+import { IsianPassword } from "@/components/isian-password";
 import { isRateLimited, pesanError } from "@/lib/api/error";
 import { useHitungMundur } from "./hitung-mundur";
 import { useLupaPassword, useResetPassword } from "./hooks";
@@ -170,9 +171,9 @@ function FormPasswordBaru({
         <label htmlFor="lupa-password-baru" className="text-isi font-semibold">
           Password baru
         </label>
-        <input
+        <IsianPassword
           id="lupa-password-baru"
-          type="password"
+          namaKolom="password baru"
           autoComplete="new-password"
           {...register("password")}
           aria-describedby="lupa-password-aturan"
@@ -188,9 +189,9 @@ function FormPasswordBaru({
         <label htmlFor="lupa-password-ulang" className="text-isi font-semibold">
           Ulangi password baru
         </label>
-        <input
+        <IsianPassword
           id="lupa-password-ulang"
-          type="password"
+          namaKolom="ulangi password baru"
           autoComplete="new-password"
           {...register("ulangiPassword")}
           aria-invalid={errors.ulangiPassword ? true : undefined}

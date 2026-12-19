@@ -43,6 +43,14 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+PW102 (`frontend-web#42`, 18 Desember 2026, Nizar): tombol Tampilkan /
+Sembunyikan login akun dipisah menjadi `IsianPassword`
+(`components/isian-password.tsx`) dan dipasang di `/daftar`,
+`/lupa-password`, dialog Ubah password Akun Toko, dan Ubah akun admin
+(`modul/setup-akun.md`, TP9a). Langkah di spec ber-OTP lupa password dan
+spec admin menunggu suite penuh (`referensi/utang-pengujian.md`).
+Berikutnya menurut `frontend-web#27`: `#41` (PW101).
+
 **PW104 (`frontend-web#47`, 18 Desember 2026):** form Edit Master Bahan
 Baku dan dialog Atur Batas Minimum menampilkan "Terakhir diubah oleh
 <nama>, <waktu>" dari backend `yoga` `69015e0` (P92, butir 199, PL1a di
@@ -60,6 +68,12 @@ acuan web; `origin/yoga` memuatnya sejak Yoga mem-push gabungan
 Redis lokal, Mailpit, dan `.env.e2e`.
 Berikutnya menurut urutan `frontend-web#27`: `#26` (PW95, `/unduh`).
 
+PW101 (`frontend-web#41`, 18 Desember 2026, Nizar): pencarian koordinat
+Setup dan isian lokasi berbatas 15 detik, berpenanda, dan berpesan per
+sebab lewat `useAmbilKoordinat` (`modul/setup-akun.md`, KO1a).
+Skenario e2e timeout belum ditulis, karena spec setup dan profil toko
+tidak dapat dijalankan di mesin Nizar (`referensi/utang-pengujian.md`).
+
 PW86 (`frontend-web#10`, 11 Desember 2026): dokumen disinkronkan
 sesudah serah terima: rilis PW63 oleh Ridho, nomor tiket backend butir
 199 sampai 210, butir 112 dan 171 bertanda Selesai, peran Ridho
@@ -71,6 +85,12 @@ dengan aplikasi mobile `4036487`: Ajis pemegang mobile (kode `MBnn`,
 label `menunggu:mobile`), butir 31 tertutup, layar akun toko di
 aplikasi dan nama paket di `modul/setup-akun.md`, dan skill mobile di
 `referensi/skill-claude-code.md`. Kode web berikutnya PW101.
+
+PW92 (`frontend-web#20`, 11 Desember 2026): Catat Beban menampilkan
+petunjuk Pengeluaran vs Belanja Stok di bawah pilihan kategori, dengan
+tautan Belanja Stok bagi pemegang izinnya (BO8a), dan pembagian
+kategori bawaan dicatat (BO9a, `modul/keuangan.md`). Spec kategori
+bawaan menunggu AR103 (`referensi/utang-pengujian.md`).
 
 **Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis
 aplikasi mobile, sehingga web dipegang Nizar dan backend Yoga, lewat

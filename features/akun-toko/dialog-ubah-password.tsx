@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { IsianPassword } from "@/components/isian-password";
 import { Input } from "@/components/ui/input";
 import { pesanError } from "@/lib/api/error";
 import { titipPesanLogin } from "@/lib/auth/pesan-login";
@@ -93,9 +94,10 @@ export function DialogUbahPassword({
             {ISIAN.map((isian) => (
               <div key={isian.nama} className="flex flex-col gap-1.5">
                 <label htmlFor={`akun-${isian.nama}`} className="text-isi font-medium">{isian.label}</label>
-                <Input
+                <IsianPassword
+                  komponen={Input}
                   id={`akun-${isian.nama}`}
-                  type="password"
+                  namaKolom={isian.label.toLowerCase()}
                   autoComplete={isian.autoComplete}
                   {...form.register(isian.nama)}
                   aria-invalid={galatIsian[isian.nama] ? true : undefined}
