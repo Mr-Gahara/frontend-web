@@ -565,6 +565,17 @@ dan token warna yang sudah ada.
   `GET /akun/langganan` sehingga hanya pemegang `read-langganan` yang
   mendapat pengingat; pengguna lain dan keadaan tanpa pengingat melihat
   "Belum ada pemberitahuan.". Logikanya `features/langganan/pengingat.ts`.
+- **TP9a: setiap kolom password bertombol Tampilkan / Sembunyikan**
+  (PW102, `frontend-web#42`, permintaan Ridho 16 Desember 2026). Tombol
+  dari login akun dipisah menjadi `IsianPassword`
+  (`components/isian-password.tsx`) dan dipakai login akun, `/daftar`,
+  tahap password baru `/lupa-password`, dialog Ubah password Akun Toko,
+  dan Ubah akun panel admin. Setiap kolom punya tombolnya sendiri,
+  ikut nonaktif bersama isian, dan kembali tersembunyi begitu form atau
+  dialognya dilepas. Bila satu layar punya beberapa kolom password,
+  tombol dinamai menurut kolomnya lewat teks `sr-only`, mis. "Tampilkan
+  password baru"; teks terlihat tetap "Tampilkan". `/daftar` ditambahkan
+  di luar isi tiket (keduanya keputusan Nizar, 18 Desember 2026).
 
 ## Peta halaman web
 
