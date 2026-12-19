@@ -60,13 +60,18 @@ Baris halaman yang sudah dimigrasikan diperbarui manual dari `IZIN_HALAMAN` (`li
 
 - 5 Desember 2026 (PW60, backend `ec32023`, B397): `/location/current` cukup login. Rute Stok, Bahan Baku, Stock Opname, Buat Stock Opname, Stock Adjustment, dan Jurnal Stok outlet tidak lagi menuntut `read-location`; laman Dashboard outlet bergate `read-dashboard-outlet` dan layout ruang outlet tidak lagi; Promo & Diskon bergate `create-diskon` atau `update-diskon`.
 
+- 18 Desember 2026 (PW105, backend `yoga` `09f83db`, B404, P93): `GET /diskon`
+  dan `/diskon/:id` menuntut `read-diskon`, `akses-pos`, `create-penjualan`, atau
+  `create-booking`. Laman Promo & Diskon kini digerbang `read-diskon` (PD10b), dan
+  lonceng diskon hanya dimuat bagi pemegang salah satu dari keempat izin itu.
+
 Baris lain mencerminkan keadaan saat kontrak dibangkitkan.
 
 | Menu | Gate saat ini | Endpoint GET di halaman | Permission dibutuhkan | Penilaian |
 |---|---|---|---|---|
 | `/dashboard/outlet` | `read-dashboard-outlet` (sejak PW60) | `/laporan/laba-rugi`, `/penjualan`, `/aset`, `/sesibooking`, `/absensi/monitoring`, `/location/current`, `/pengguna`, `/izincuti` | `read-laporan`, `read-penjualan`, `read-booking`, `read-absensi`, `read-pengguna`, `read-izin-cuti`; `/aset` dan `/location/current` cukup login (B397) | Sejak PW60 gate laman ini `read-dashboard-outlet`, dan layout ruang outlet tidak lagi menuntutnya, sehingga pengguna tanpa izin itu (template Guest) membuka laman outlet lain dan `/dashboard` mengarahkannya ke laman outlet pertama yang boleh dibuka (`halamanOutletPertama`). Izin ditegakkan per panel (`features/dashboard-outlet/izin.ts`, `0c5822b`). Status staf menuntut `read-absensi`, `read-pengguna`, dan `read-location` (`b69d39a`, B183; tidak diubah di PW60); petak venue selalu tampil |
 | `/dashboard/outlet/reservasi` | `read-booking` | `/aset`, `/sesibooking` | `read-booking` | Sejalan |
-| `/dashboard/outlet/diskon` | `create-diskon` atau `update-diskon` (sejak PW60) | `/diskon` | - | Backend tidak punya izin baca diskon (`kontrak/temuan.md` butir 200); laman dan menu hanya bagi pengelola diskon (PD10a) |
+| `/dashboard/outlet/diskon` | `read-diskon` (sejak PW105) | `/diskon` | - | Backend `09f83db` (P93, butir 200) memberi daftar lengkap termasuk Non-Aktif hanya bagi `read-diskon`; izin kasir hanya diskon Aktif (PD10b) |
 | `/dashboard/outlet/keuangan` | - (grup menu: tampil bila salah satu anak boleh dibuka, `bolehBukaGrup`) | - | - | Tidak ada halaman (grup menu atau rute kosong) |
 | `/dashboard/outlet/keuangan/akunkas` | `read-akunkas` | `/akunkas` | `read-akunkas` | Sejalan (ditambahkan 20 November 2026, KT1a) |
 | `/dashboard/outlet/keuangan/mutasiArusKas` | `read-akunkas` | `/akunkas/mutasi` (per halaman, dengan filter), `/akunkas`, `/akunkas/ringkasan` tanpa akun terpilih atau `/akunkas/:id/ringkasan` dengan satu akun | `read-akunkas` | Sejalan (ditambahkan 20 November 2026, KT1a) |

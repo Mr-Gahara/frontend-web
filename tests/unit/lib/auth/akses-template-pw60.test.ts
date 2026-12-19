@@ -93,15 +93,20 @@ describe("Guest tanpa read-dashboard-outlet", () => {
   });
 });
 
-describe("Promo & Diskon hanya bagi pengelola diskon", () => {
+// Sejak PW105 (backend 09f83db, P93, keputusan Nizar di frontend-web#48)
+// gerbangnya read-diskon, bukan lagi izin kelola: daftar lengkap termasuk
+// Non-Aktif hanya terbaca dengan read-diskon.
+describe("Promo & Diskon hanya bagi pemegang read-diskon", () => {
   it.each(["guest", "staff", "kasir", "supervisor"])("%s tidak membukanya", (id) => {
     expect(bolehBukaHalaman("/dashboard/outlet/diskon", izin(id))).toBe(false);
   });
 
-  it("create-diskon atau update-diskon membukanya", () => {
-    expect(bolehBukaHalaman("/dashboard/outlet/diskon", ["create-diskon"])).toBe(true);
-    expect(bolehBukaHalaman("/dashboard/outlet/diskon", ["update-diskon"])).toBe(true);
+  it("read-diskon membukanya, izin kelola tanpa read-diskon tidak", () => {
+    expect(bolehBukaHalaman("/dashboard/outlet/diskon", ["read-diskon"])).toBe(true);
+    expect(bolehBukaHalaman("/dashboard/outlet/diskon", ["create-diskon"])).toBe(false);
+    expect(bolehBukaHalaman("/dashboard/outlet/diskon", ["update-diskon"])).toBe(false);
     expect(bolehBukaHalaman("/dashboard/outlet/diskon", izin("manajer"))).toBe(true);
+    expect(bolehBukaHalaman("/dashboard/outlet/diskon", izin("general-manajer"))).toBe(true);
   });
 });
 

@@ -61,6 +61,8 @@ export const IZIN = {
   pelanggan: "read-pelanggan",
   membership: "read-membership",
   paketMembership: "read-paket-membership",
+  // Seluruh diskon termasuk Non-Aktif (backend P93, butir 200, PW105).
+  diskon: "read-diskon",
   booking: "read-booking",
   pajak: "read-pajak",
   bebanOperasional: "read-beban-operasional",
@@ -223,8 +225,8 @@ export type SyaratIzin = Izin | readonly Izin[];
  * sejak backend nizar 8dc6211; gate keduanya sudah dipasang lebih dulu
  * memakai permission yang ada di seed. Untuk data referensi yang memang
  * dibutuhkan kasir saat transaksi (aset, metode pembayaran, tarif, tipe
- * aset), gate tidak dipasang. Laman Promo & Diskon dikecualikan: hanya bagi
- * pengelola diskon (PW60).
+ * aset), gate tidak dipasang. Laman Promo & Diskon memeriksa read-diskon
+ * sejak backend 09f83db (P93, PW105).
  */
 export const IZIN_HALAMAN: Record<string, readonly SyaratIzin[]> = {
   // Akar dan profil: tanpa data berizin.
@@ -290,10 +292,10 @@ export const IZIN_HALAMAN: Record<string, readonly SyaratIzin[]> = {
   "/dashboard/outlet/reservasi/tipeAset": [],
   "/dashboard/outlet/reservasi/tipeAset/buatTipeAset": [IZIN.buatTipeAset],
   "/dashboard/outlet/reservasi/tipeAset/[id]/edit": [IZIN.ubahTipeAset],
-  // GET /diskon tanpa izin di backend dan seed tidak punya read-diskon; laman
-  // pengelolaan hanya bagi pengelola diskon (PW60). Layar kasir tetap membaca
-  // daftar diskon lewat useDaftarDiskon.
-  "/dashboard/outlet/diskon": [[IZIN.buatDiskon, IZIN.ubahDiskon]],
+  // Daftar lengkap, termasuk Non-Aktif, hanya bagi read-diskon (backend
+  // 09f83db, P93; keputusan Nizar PW105). Layar kasir membaca diskon Aktif
+  // lewat izin kasirnya (IZIN_BACA_DISKON, features/diskon/izin.ts).
+  "/dashboard/outlet/diskon": [IZIN.diskon],
   "/dashboard/outlet/pengaturan": [],
   // Bukan menu sidebar: dibaca halaman pajak dan kartu indeks pengaturan.
   // GET /pajak menerima read-pajak atau akses-pos sejak backend fc29433.

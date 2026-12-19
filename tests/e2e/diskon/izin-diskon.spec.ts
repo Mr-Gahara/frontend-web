@@ -103,22 +103,48 @@ test("tanpa read-produk: pemilih produk diganti keterangan, daftar produk tidak 
   expect(tersimpan?.produkIDs.map(String), "produk terpilih tetap").toEqual([idProduk]);
 });
 
-test("baca-saja tanpa create-diskon dan update-diskon: laman Promo & Diskon ditolak dan menunya tidak tampil (PW60)", async ({
+test("baca-saja dengan read-diskon tanpa create-diskon dan update-diskon: laman terbuka tanpa Tambah Diskon dan menu aksi (PW105)", async ({
   page,
 }) => {
-  // Laman dan menu hanya bagi pengelola diskon (pemilik proyek, 5 Desember
-  // 2026); Buat Penjualan tetap membaca diskon lewat GET /diskon.
+  // Sejak PW105 (backend 09f83db, P93, keputusan Nizar di frontend-web#48)
+  // laman digerbang read-diskon; dulu hanya bagi pengelola diskon (PW60).
   await login(page);
   await masukBacaSaja(page);
-  let mintaDaftar = 0;
-  page.on("request", (r) => {
-    if (r.method() === "GET" && /\/api\/diskon(\?|$)/i.test(r.url()) && !dariLonceng(r.url())) mintaDaftar++;
+  const tDaftar = page.waitForResponse(
+    (r) => r.request().method() === "GET" && /\/api\/diskon(\?|$)/i.test(r.url()) && !dariLonceng(r.url()),
+  );
+  await bukaHalaman(page);
+  expect((await tDaftar).status(), "daftar diskon terbaca dengan read-diskon").toBe(200);
+  await expect(page.locator('[data-sidebar="sidebar"]').getByText("Promo & Diskon", { exact: true })).toBeVisible();
+  await expect(page.locator("tbody tr").first()).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole("button", { name: "Tambah Diskon" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Buka menu" })).toHaveCount(0);
+});
+
+test("izin kelola tanpa read-diskon: laman ditolak, menunya tidak tampil, dan lonceng tidak meminta diskon (PW105)", async ({
+  page,
+}) => {
+  await login(page);
+  await masukSebagai(page, {
+    nama: "E2E Diskon Kelola Tanpa Baca",
+    pin: "864244",
+    deskripsi: "Peran uji e2e: izin baca Owner tanpa read-diskon, ditambah buat dan ubah diskon",
+    izin: (n) => (n.startsWith("read-") && n !== IZIN.diskon) || n === IZIN.buatDiskon || n === IZIN.ubahDiskon,
   });
+  const permintaan: string[] = [];
+  page.on("response", (r) => {
+    if (r.request().method() === "GET" && /\/api\/diskon(\/|\?|$)/i.test(r.url())) permintaan.push(`${r.status()} ${r.url()}`);
+  });
+  await page.goto(BASIS + "/dashboard/outlet");
+  await page.waitForLoadState("networkidle");
   await page.goto(URL_DISKON);
   await expect(page.getByRole("heading", { name: "Akses ditolak" })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole("button", { name: "Tambah Diskon" })).toHaveCount(0);
   await expect(page.locator('[data-sidebar="sidebar"]').getByText("Promo & Diskon", { exact: true })).toHaveCount(0);
-  expect(mintaDaftar, "daftar diskon tidak diminta laman").toBe(0);
+  await page.waitForLoadState("networkidle");
+  // Tanpa read-diskon dan tanpa izin kasir backend menjawab 403, jadi
+  // lonceng dan laman tidak memanggil GET /diskon sama sekali.
+  expect(permintaan, "tidak ada permintaan GET /diskon").toEqual([]);
 });
 
 test("hanya create-diskon (aksiDiskon): Tambah Diskon tampil, menu aksi baris tidak", async ({ page }) => {

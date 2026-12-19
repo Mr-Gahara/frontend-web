@@ -82,6 +82,14 @@ sebab lewat `useAmbilKoordinat` (`modul/setup-akun.md`, KO1a).
 Skenario e2e timeout belum ditulis, karena spec setup dan profil toko
 tidak dapat dijalankan di mesin Nizar (`referensi/utang-pengujian.md`).
 
+**PW105 (`frontend-web#48`, 18 Desember 2026):** web menyesuaikan izin
+baca diskon backend `yoga` `09f83db` (P93, butir 200): laman Promo &
+Diskon digerbang `read-diskon` (PD10b, menggantikan PD10a), lonceng
+diskon hanya bagi pemegang `read-diskon` atau izin kasir, dan templat
+Manajer serta General Manajer memegang `read-diskon`. Backend lokal
+dipindah ke `yoga` `d91745a` untuk tiket ini. Rilis web harus bersamaan
+dengan rilis backend yang memuat `09f83db`.
+
 PW86 (`frontend-web#10`, 11 Desember 2026): dokumen disinkronkan
 sesudah serah terima: rilis PW63 oleh Ridho, nomor tiket backend butir
 199 sampai 210, butir 112 dan 171 bertanda Selesai, peran Ridho
