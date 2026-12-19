@@ -62,6 +62,12 @@ acuan web; `origin/yoga` memuatnya sejak Yoga mem-push gabungan
 Redis lokal, Mailpit, dan `.env.e2e`.
 Berikutnya menurut urutan `frontend-web#27`: `#26` (PW95, `/unduh`).
 
+PW101 (`frontend-web#41`, 18 Desember 2026, Nizar): pencarian koordinat
+Setup dan isian lokasi berbatas 15 detik, berpenanda, dan berpesan per
+sebab lewat `useAmbilKoordinat` (`modul/setup-akun.md`, KO1a).
+Skenario e2e timeout belum ditulis, karena spec setup dan profil toko
+tidak dapat dijalankan di mesin Nizar (`referensi/utang-pengujian.md`).
+
 PW86 (`frontend-web#10`, 11 Desember 2026): dokumen disinkronkan
 sesudah serah terima: rilis PW63 oleh Ridho, nomor tiket backend butir
 199 sampai 210, butir 112 dan 171 bertanda Selesai, peran Ridho

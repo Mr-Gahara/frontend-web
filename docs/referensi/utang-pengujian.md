@@ -106,6 +106,15 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
   Terima Pembayaran dilewati bersyarat bila 100 penjualan terakhir tidak
   memuat yang Belum Bayar.
 
+- **Pencarian koordinat berbatas waktu (PW101, KO1a) hanya terbukti di
+  unit test** `tests/unit/features/inventaris/ambil-koordinat.test.tsx`
+  (berhasil, tiga kode galat, browser tanpa geolocation, petunjuk 8
+  detik, callback sesudah dilepas, dan tombol Setup). Skenario e2e timeout dengan
+  geolocation tiruan belum ditulis: `setup/setup` butuh kredensial admin
+  dan `pengaturan/profil-toko` butuh akun uji `toko@gmail.com`, yang
+  keduanya tidak ada di mesin Nizar (18 Desember 2026). Ditulis dan
+  dijalankan di mesin yang memuat data uji itu.
+
 - **Tiga rute ubah di `akses/syarat-rute` memakai id uji yang tidak ada**
   (Ubah Pengajuan DRAFT, revisi surat jalan PENDING di outlet dan gudang),
   selama data uji tidak punya dokumen berstatus itu; form yang dipasang
