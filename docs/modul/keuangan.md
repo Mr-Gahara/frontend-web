@@ -236,6 +236,21 @@ dibangun setelah RG4a (`61275ac` sampai `1d7fa7b`). Melanjutkan label BO.
   (nama kategori turun ke 50 di PW53 mengikuti backend B393); dan
   nama kategori uji unik per run dan dihapus di run yang sama.
   Penundaan BO1a, NZ11a, dan RG6a berakhir.
+- **BO8a: petunjuk Pengeluaran vs Belanja Stok di Catat Beban** (PW92,
+  `frontend-web#20`, keputusan Ridho 9 Desember 2026 atas pencatatan
+  bohlam, tisu, dan peralatan makan). Di bawah pilihan kategori tampil
+  "Untuk biaya dan barang yang tidak dijual dan tidak dihitung stoknya
+  (tagihan, gaji, bohlam, tisu, peralatan). Bahan untuk dijual atau
+  dipakai resep dicatat di Belanja Stok.", dihubungkan ke pilihan lewat
+  `aria-describedby`. Kata Belanja Stok menjadi tautan hanya bila
+  `bolehBukaHalaman` mengizinkan rutenya; selain itu teks biasa.
+- **BO9a: pembagian kategori beban** (Ridho, 9 Desember 2026). Backend
+  membuat dua kategori bawaan, "Tagihan & Biaya Rutin" dan "Beban
+  Lainnya" (AR103, `backend-js#22`). Peralatan sementara dicatat di
+  "Beban Lainnya"; Belanja Stok tetap untuk bahan baku; modul Peralatan
+  menyusul sesudah aplikasi mobile rilis (PW93, `frontend-web#21`).
+  Spec Catat Beban yang memeriksa kedua kategori bawaan untuk akun toko
+  baru ditambahkan sesudah AR103 dirilis.
 
 ### Tab Belanja Stok
 

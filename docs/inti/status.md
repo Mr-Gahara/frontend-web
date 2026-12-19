@@ -66,6 +66,12 @@ label `menunggu:mobile`), butir 31 tertutup, layar akun toko di
 aplikasi dan nama paket di `modul/setup-akun.md`, dan skill mobile di
 `referensi/skill-claude-code.md`. Kode web berikutnya PW101.
 
+PW92 (`frontend-web#20`, 11 Desember 2026): Catat Beban menampilkan
+petunjuk Pengeluaran vs Belanja Stok di bawah pilihan kategori, dengan
+tautan Belanja Stok bagi pemegang izinnya (BO8a), dan pembagian
+kategori bawaan dicatat (BO9a, `modul/keuangan.md`). Spec kategori
+bawaan menunggu AR103 (`referensi/utang-pengujian.md`).
+
 PW96 (`frontend-web#29`, 11 Desember 2026): `docs:periksa` berjalan
 langsung di checkout Windows: bash Git for Windows dipilih per
 platform dan akhir baris CRLF dinormalkan di skrip (keputusan Nizar,
