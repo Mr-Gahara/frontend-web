@@ -43,6 +43,14 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+**PW98 (`frontend-web#37`, 18 Desember 2026):** spec
+`tampilan/tanpa-melebar` memeriksa setiap rute dari `app/**/page.tsx` di
+390, 768, dan 1280 px, termasuk wadah gulir dashboard, menggantikan
+pemeriksaan sekali jalan #30. Di lokal Nizar (akun uji Basic) dua run
+berturut-turut lolos: 7 rute publik dan 60 rute dashboard terperiksa,
+tanpa halaman melebar. Rute yang belum terperiksa dicatat di
+`referensi/utang-pengujian.md`.
+
 PW102 (`frontend-web#42`, 18 Desember 2026, Nizar): tombol Tampilkan /
 Sembunyikan login akun dipisah menjadi `IsianPassword`
 (`components/isian-password.tsx`) dan dipasang di `/daftar`,

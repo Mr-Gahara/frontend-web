@@ -1361,6 +1361,18 @@ bersyarat).
   `getByLabel`, `getByRole("group" | "radiogroup", { name })`, dan
   keyboard (Tab, Spasi, Enter) untuk grup radio. Popover diperiksa dengan
   lingkup `[data-slot=popover-content]`, dialog dengan `[role=dialog]`.
+- `tests/e2e/tampilan/tanpa-melebar.spec.ts` (PW98, `frontend-web#37`):
+  setiap rute dari `app/**/page.tsx` dibuka di 390, 768, dan 1280 px
+  (`LEBAR_UJI`), lalu lebar dokumen dan wadah gulir dashboard diukur
+  (`ukurLebar` dan `salahLebar` di `tests/helpers/tata-letak-uji.ts`).
+  Luberan di wadah `overflow-y-auto` dashboard tidak menambah lebar
+  dokumen, sehingga wadah itu diukur tersendiri dan wajib terbaca di rute
+  dashboard. Tiga test: publik (termasuk `/login/pengguna` dan
+  `/lupa-pin` sesudah login akun), dashboard dan `/setup`, serta panel
+  admin (dilewati tanpa kredensial admin). Rute di luar plan akun uji
+  dilewati, rute ber-[id] memakai `ambilIdNyata` atau `ID_UJI`, dan rute
+  yang mengalihkan tidak diukur; ketiganya dicatat sebagai anotasi.
+  Halaman baru otomatis tercakup tanpa mengubah spec.
 - `tests/peran/uji-peran.ts` dengan `tests/helpers/peran-uji.ts` dan
   `crud-peran-uji.ts` (PW64): kelompok uji per peran template bawaan,
   `npm run test:e2e:peran`. Harapan dihitung dari `IZIN_HALAMAN`, bukan
