@@ -88,11 +88,32 @@ label `menunggu:mobile`), butir 31 tertutup, layar akun toko di
 aplikasi dan nama paket di `modul/setup-akun.md`, dan skill mobile di
 `referensi/skill-claude-code.md`. Kode web berikutnya PW101.
 
+PW95 (`frontend-web#26`, 10 Desember 2026, PR ke `main`): laman
+publik `/unduh` untuk APK Android, dengan info versi dari `versi.json`
+yang disajikan Caddy (AR108, `backend-js#27`); keputusan UA1a sampai
+UA4a di `modul/unduh-android.md`. Rilis Android pindah dari Google Play
+ke unduhan APK dari website, target Januari 2027 (Ridho, 10 Desember
+2026). Syarat Android 7.0 dipastikan dari minSdk 24 APK (UA2a,
+`frontend-flutter` PR #56).
+Sesudah merge: laman dibuktikan membaca `versi.json` sungguhan begitu
+Ridho merilis AR108 (`backend-js#28`), dan tayang bersama rilis web
+untuk `frontend-flutter#32`. Tautan kebijakan privasi menyusul lewat
+PW87 (`frontend-web#14`, UA1a). Uji di Windows: vitest 1528 lolos
+dari 1529 di 170 berkas; yang gagal kelengkapan `IZIN_HALAMAN` (GR3a),
+karena path Windows memakai `\`, juga di `main`, dan lolos di CI Linux.
+Spec `unduh-android` 6 lolos, ditambah skenario `/unduh` di
+`tampilan/label-pembaca-layar`.
+
 PW92 (`frontend-web#20`, 11 Desember 2026): Catat Beban menampilkan
 petunjuk Pengeluaran vs Belanja Stok di bawah pilihan kategori, dengan
 tautan Belanja Stok bagi pemegang izinnya (BO8a), dan pembagian
 kategori bawaan dicatat (BO9a, `modul/keuangan.md`). Spec kategori
 bawaan menunggu AR103 (`referensi/utang-pengujian.md`).
+
+PW96 (`frontend-web#29`, 11 Desember 2026): `docs:periksa` berjalan
+langsung di checkout Windows: bash Git for Windows dipilih per
+platform dan akhir baris CRLF dinormalkan di skrip (keputusan Nizar,
+bukan `.gitattributes`; `inti/cara-kerja.md`).
 
 **Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis
 aplikasi mobile, sehingga web dipegang Nizar dan backend Yoga, lewat

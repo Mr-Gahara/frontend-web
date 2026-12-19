@@ -1,7 +1,6 @@
 // Penjaga bagian Tetap: isinya dibandingkan dengan HEAD dan hanya boleh
 // berubah atas perintah pemilik proyek (opsi --izinkan-tetap).
-const fs = require("fs");
-const { isiDiHead, temuanBaru } = require("./umum.cjs");
+const { bacaTeks, isiDiHead, temuanBaru } = require("./umum.cjs");
 
 /** Isi satu bagian "## judul" sampai sebelum "## " berikutnya. */
 function bagian(teks, judul) {
@@ -37,7 +36,7 @@ function periksaTetap(berkas) {
     const lama = isiDiHead(f);
     if (lama === null) continue;
     const unitLama = new Map(unitTetap(lama));
-    const unitBaru = new Map(unitTetap(fs.readFileSync(f, "utf8")));
+    const unitBaru = new Map(unitTetap(bacaTeks(f)));
     for (const [nama, isi] of unitLama) {
       if (!unitBaru.has(nama)) temuan.push(temuanBaru(f, 1, "bagian Tetap hilang atau labelnya berubah", nama));
       else if (unitBaru.get(nama) !== isi) temuan.push(temuanBaru(f, 1, "bagian Tetap berubah", nama));
