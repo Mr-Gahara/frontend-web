@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import type { FieldErrors, UseFormRegister, UseFormSetValue } from "react-hook-form";
 import { toast } from "sonner";
 import { MapPin, Loader2, Navigation } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { pesanGagalLokasi, useAmbilKoordinat } from "./ambil-koordinat";
 import type { NilaiFormLokasi } from "./schema-lokasi";
 
 /** Pesan galat satu isian dari skema. */
@@ -60,34 +61,29 @@ export default function IsianLokasi({
   bacaSaja = false,
   teks = TEKS_ISIAN_LOKASI.gudang,
 }: Props) {
-  const [isLocating, setIsLocating] = useState(false);
   const id = (nama: string) => `${idAwalan}-${nama}`;
+  const isiKoordinat = useCallback(
+    (latitude: string, longitude: string) => {
+      const opsi = { shouldValidate: true, shouldDirty: true };
+      setValue("latitude", latitude, opsi);
+      setValue("longitude", longitude, opsi);
+    },
+    [setValue],
+  );
+  const { status, ambil: handleGetLocation, mencari: isLocating } = useAmbilKoordinat(isiKoordinat);
 
-  const handleGetLocation = () => {
-    setIsLocating(true);
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const opsi = { shouldValidate: true, shouldDirty: true };
-          setValue("latitude", position.coords.latitude.toString(), opsi);
-          setValue("longitude", position.coords.longitude.toString(), opsi);
-          toast.success("Lokasi Ditemukan", {
-            description: teks.pesanKoordinat,
-          });
-          setIsLocating(false);
-        },
-        () => {
-          toast.error("Akses Lokasi Ditolak", {
-            description: "Silakan masukkan koordinat secara manual.",
-          });
-          setIsLocating(false);
-        },
-      );
-    } else {
-      toast.error("Tidak Didukung", { description: "Browser Anda tidak mendukung fitur lokasi." });
-      setIsLocating(false);
+  // Hasil pencarian diumumkan lewat toast, sekali per hasil (PW101).
+  const pesanSukses = useRef(teks.pesanKoordinat);
+  useEffect(() => {
+    pesanSukses.current = teks.pesanKoordinat;
+  }, [teks.pesanKoordinat]);
+  useEffect(() => {
+    if (status.tahap === "berhasil") {
+      toast.success("Lokasi Ditemukan", { description: pesanSukses.current });
+    } else if (status.tahap === "gagal") {
+      toast.error("Lokasi Tidak Terbaca", { description: pesanGagalLokasi(status.sebab, "Deteksi Otomatis") });
     }
-  };
+  }, [status]);
 
   return (
     <>
@@ -130,9 +126,14 @@ export default function IsianLokasi({
               type="button"
               onClick={handleGetLocation}
               disabled={isLocating}
+              aria-busy={isLocating || undefined}
               className="inline-flex items-center gap-1.5 whitespace-nowrap text-kecil font-semibold text-emerald-600 hover:text-emerald-700 transition-colors cursor-pointer"
             >
-              {isLocating ? <Loader2 className="h-3 w-3 animate-spin" /> : <Navigation className="h-3 w-3" />}
+              {isLocating ? (
+                <Loader2 className="h-3 w-3 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+              ) : (
+                <Navigation className="h-3 w-3" aria-hidden="true" />
+              )}
               Deteksi Otomatis
             </button>
           )}

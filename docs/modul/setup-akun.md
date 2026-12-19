@@ -435,6 +435,21 @@ dan token warna yang sudah ada.
   "Masuk ke dashboard". Data pratinjau, belum menyimpan apa pun.
   Tersambung di `3205982` dan `41194b7` (5 November 2026): status dan
   plan dari `GET /api/setup/status`, dan `?plan=` dibuang.
+- **KO1a: pencarian koordinat berbatas waktu dan berpenanda** (PW101,
+  `frontend-web#41`, permintaan Ridho 16 Desember 2026). Tombol Ambil
+  koordinat di Setup dan Deteksi Otomatis di isian lokasi (Profil Toko,
+  Pengaturan Gudang) memakai satu hook,
+  `useAmbilKoordinat` (`features/inventaris/ambil-koordinat.ts`), dengan
+  `{ enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }`. Di Setup:
+  ikon berputar (diam bila `prefers-reduced-motion`), `aria-busy`, teks
+  status, petunjuk "Masih mencari" sesudah 8 detik, dan sesudah gagal
+  pesan per sebab (ditolak, tidak tersedia, lewat 15 detik, browser tanpa
+  geolocation atau bukan HTTPS) dengan tombol "Coba lagi"; browser tanpa
+  geolocation tetap berlabel semula. Isian lokasi tetap memakai toast,
+  dengan pesan yang sama yang menyebut "Deteksi Otomatis". Koordinat tetap
+  dapat diisi manual, dan hasil yang datang sesudah komponen dilepas
+  diabaikan (Nizar, 18 Desember 2026: 15 detik, isian lokasi ikut, label
+  Coba lagi).
 - **WS1a: setiap butir langsung tersimpan di server.** Kategori, bahan
   baku, dan produk disimpan dan dihapus per butir, dan daftar yang tampil
   selalu dari server (pemilik proyek, 5 November 2026).
@@ -550,6 +565,17 @@ dan token warna yang sudah ada.
   `GET /akun/langganan` sehingga hanya pemegang `read-langganan` yang
   mendapat pengingat; pengguna lain dan keadaan tanpa pengingat melihat
   "Belum ada pemberitahuan.". Logikanya `features/langganan/pengingat.ts`.
+- **TP9a: setiap kolom password bertombol Tampilkan / Sembunyikan**
+  (PW102, `frontend-web#42`, permintaan Ridho 16 Desember 2026). Tombol
+  dari login akun dipisah menjadi `IsianPassword`
+  (`components/isian-password.tsx`) dan dipakai login akun, `/daftar`,
+  tahap password baru `/lupa-password`, dialog Ubah password Akun Toko,
+  dan Ubah akun panel admin. Setiap kolom punya tombolnya sendiri,
+  ikut nonaktif bersama isian, dan kembali tersembunyi begitu form atau
+  dialognya dilepas. Bila satu layar punya beberapa kolom password,
+  tombol dinamai menurut kolomnya lewat teks `sr-only`, mis. "Tampilkan
+  password baru"; teks terlihat tetap "Tampilkan". `/daftar` ditambahkan
+  di luar isi tiket (keduanya keputusan Nizar, 18 Desember 2026).
 
 ## Peta halaman web
 

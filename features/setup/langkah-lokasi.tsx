@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -11,6 +12,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import {
+  pesanGagalLokasi,
+  TEKS_MASIH_MENCARI,
+  TEKS_MENCARI_LOKASI,
+  useAmbilKoordinat,
+} from "@/features/inventaris/ambil-koordinat";
 import { skemaLokasi, type NilaiFormLokasi } from "@/features/inventaris/schema-lokasi";
 import { JudulLangkah, KotakPeringatan, NavigasiLangkah, PesanGalat, PesanIsian } from "./bagian";
 import { useKirim } from "./kirim";
@@ -40,8 +47,6 @@ const TEKS = {
   },
 } as const;
 
-type StatusDeteksi = "diam" | "mencari" | "berhasil" | "gagal";
-
 /**
  * Langkah lokasi outlet dan gudang. Skema dan cara deteksi sama dengan
  * isian-lokasi.tsx. Koordinat dijaga dua peringatan: catatan tetap di atas
@@ -60,7 +65,6 @@ export function LangkahLokasi({
 }: PropsLangkah<NilaiFormLokasi> & { jenis: "outlet" | "gudang" }) {
   const teks = TEKS[jenis];
   const { kirim, sibuk, galat } = useKirim(onLanjut, `Gagal menyimpan ${teks.tempat}.`);
-  const [deteksi, setDeteksi] = useState<StatusDeteksi>("diam");
   const [konfirmasi, setKonfirmasi] = useState<NilaiFormLokasi | null>(null);
   const {
     register,
@@ -70,22 +74,16 @@ export function LangkahLokasi({
   } = useForm<NilaiFormLokasi>({ resolver: zodResolver(skemaLokasi), defaultValues: awal });
   const id = (nama: string) => `setup-${jenis}-${nama}`;
 
-  const ambilKoordinat = () => {
-    if (!("geolocation" in navigator)) {
-      setDeteksi("gagal");
-      return;
-    }
-    setDeteksi("mencari");
-    navigator.geolocation.getCurrentPosition(
-      (posisi) => {
-        const opsi = { shouldValidate: true, shouldDirty: true };
-        setValue("latitude", posisi.coords.latitude.toString(), opsi);
-        setValue("longitude", posisi.coords.longitude.toString(), opsi);
-        setDeteksi("berhasil");
-      },
-      () => setDeteksi("gagal"),
-    );
-  };
+  const isiKoordinat = useCallback(
+    (latitude: string, longitude: string) => {
+      const opsi = { shouldValidate: true, shouldDirty: true };
+      setValue("latitude", latitude, opsi);
+      setValue("longitude", longitude, opsi);
+    },
+    [setValue],
+  );
+  const { status: deteksi, ambil: ambilKoordinat, mencari } = useAmbilKoordinat(isiKoordinat);
+  const bisaDiulang = deteksi.tahap === "gagal" && deteksi.sebab !== "tidak-didukung";
 
   return (
     <>
@@ -150,20 +148,27 @@ export function LangkahLokasi({
             type="button"
             data-panduan="lokasi-koordinat"
             onClick={ambilKoordinat}
-            disabled={deteksi === "mencari"}
-            className={KELAS_TOMBOL_GARIS + " self-start"}
+            disabled={mencari}
+            aria-busy={mencari || undefined}
+            className={KELAS_TOMBOL_GARIS + " gap-2 self-start"}
           >
-            {deteksi === "mencari" ? "Mencari lokasi..." : "Ambil koordinat dari perangkat ini"}
+            {mencari && <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
+            {mencari ? "Mencari lokasi..." : bisaDiulang ? "Coba lagi" : "Ambil koordinat dari perangkat ini"}
           </button>
-          {deteksi === "berhasil" && (
+          {deteksi.tahap === "mencari" && (
+            <div role="status" className="flex flex-col gap-1 text-isi text-muted-foreground">
+              <p>{TEKS_MENCARI_LOKASI}</p>
+              {deteksi.lama && <p>{TEKS_MASIH_MENCARI}</p>}
+            </div>
+          )}
+          {deteksi.tahap === "berhasil" && (
             <p role="status" className="text-isi">
               Koordinat terisi dari perangkat ini. Pastikan Anda memang sedang berada di {teks.tempat}.
             </p>
           )}
-          {deteksi === "gagal" && (
+          {deteksi.tahap === "gagal" && (
             <p role="alert" className="text-isi font-medium text-destructive">
-              Lokasi perangkat tidak bisa dibaca. Izinkan akses lokasi di browser, atau isi koordinat secara
-              manual.
+              {pesanGagalLokasi(deteksi.sebab)}
             </p>
           )}
           <div className="flex flex-wrap gap-3">
