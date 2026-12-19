@@ -3,6 +3,7 @@ import { Check, Smartphone } from "lucide-react";
 import { namaPlan } from "@/features/langganan/data";
 import type { KunciPlan } from "@/types/langganan";
 import { KELAS_TOMBOL_UTAMA } from "./gaya";
+import { TombolAplikasi } from "./tombol-aplikasi";
 
 /** Ringkasan data tersimpan di server untuk layar selesai. */
 export interface RingkasanSetup {
@@ -18,8 +19,8 @@ export interface RingkasanSetup {
 }
 
 /**
- * Halaman setup selesai. Tombol "Buka aplikasi" menyusul saat aplikasi
- * kasir rilis (modul/setup-akun.md, Utang terbuka).
+ * Halaman setup selesai. Tombol aplikasi di kotak aplikasi kasir: "Buka
+ * aplikasi" di Android, "Unduh aplikasi Android" di perangkat lain (PW91).
  */
 export function LangkahSelesai({ ringkasan, plan }: { ringkasan: RingkasanSetup; plan: KunciPlan }) {
   const baris: [string, string | null][] = [
@@ -65,6 +66,9 @@ export function LangkahSelesai({ ringkasan, plan }: { ringkasan: RingkasanSetup;
             Masuk di aplikasi dengan email akun toko, lalu nama dan PIN. Perangkat terikat ke pengguna yang masuk
             di perangkat itu, jadi tambahkan karyawan dari menu Pengguna sebelum mereka memakai aplikasi.
           </p>
+          <div className="mt-2 flex">
+            <TombolAplikasi />
+          </div>
         </div>
       </div>
       <Link href="/dashboard" className={KELAS_TOMBOL_UTAMA + " self-start"}>
