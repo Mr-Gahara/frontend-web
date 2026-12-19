@@ -74,6 +74,12 @@ label `menunggu:mobile`), butir 31 tertutup, layar akun toko di
 aplikasi dan nama paket di `modul/setup-akun.md`, dan skill mobile di
 `referensi/skill-claude-code.md`. Kode web berikutnya PW101.
 
+PW92 (`frontend-web#20`, 11 Desember 2026): Catat Beban menampilkan
+petunjuk Pengeluaran vs Belanja Stok di bawah pilihan kategori, dengan
+tautan Belanja Stok bagi pemegang izinnya (BO8a), dan pembagian
+kategori bawaan dicatat (BO9a, `modul/keuangan.md`). Spec kategori
+bawaan menunggu AR103 (`referensi/utang-pengujian.md`).
+
 **Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis
 aplikasi mobile, sehingga web dipegang Nizar dan backend Yoga, lewat
 tiket GitHub dan PR. Ridho memantau dan, sejak 10 Desember 2026,
