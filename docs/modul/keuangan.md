@@ -495,7 +495,13 @@ Diputuskan pemilik proyek pada 12 November 2026, dari lima desain kanvas
   laporan tidak diminta, tombol Unduh disembunyikan, dan laman
   menampilkan "Laporan arus kas hanya untuk tingkat toko, di luar lokasi
   kerja Anda." Ditemukan uji per peran template Guest; dibuktikan spec
-  `keuangan/arus-kas`.
+  `keuangan/arus-kas`. **Dicabut di PW106** (19 Desember 2026,
+  `frontend-web#49`): backend `yoga` `b60067f` (P94, butir 201) tidak
+  lagi menolak arus kas bagi staf berlokasi kerja, sehingga mereka
+  menerima arus kas seluruh toko dengan `read-laporan`, sama dengan saldo
+  di `/akunkas`. Laman meminta laporan dan menampilkan tombol Unduh bagi
+  semua pemegang `read-laporan`; skenario spec `keuangan/arus-kas`
+  diganti menjadi staf berlokasi kerja Outlet yang menerima laporan (200).
 
 ### Keputusan bisnis Mesin Kasir
 

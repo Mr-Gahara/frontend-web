@@ -108,7 +108,7 @@ export const PETA_AKSI: Record<string, AturanAksi[]> = {
   ],
   [`${O}/keuangan/mutasiArusKas`]: [UNDUH(["read-akunkas"], "/akunkas/mutasi")],
   [`${O}/keuangan/ringkasanLabaRugi`]: [FORMAT(["read-laporan"], "/laporan/laba-rugi")],
-  [`${O}/keuangan/arusKas`]: [{ ...FORMAT(["read-laporan"], "/laporan/arus-kas"), tanpaLokasiKerja: true }],
+  [`${O}/keuangan/arusKas`]: [FORMAT(["read-laporan"], "/laporan/arus-kas")],
   [`${O}/keuangan/pembayaranMetode`]: [FORMAT(["read-laporan"], "/laporan/pembayaran-per-metode")],
   [`${O}/keuangan/mesinKasir`]: [
     a(/^Tambah mesin kasir$/, ["kelola-perangkat-kasir"], "POST /sesikasir/perangkat"),
