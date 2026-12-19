@@ -102,6 +102,11 @@ tautan Belanja Stok bagi pemegang izinnya (BO8a), dan pembagian
 kategori bawaan dicatat (BO9a, `modul/keuangan.md`). Spec kategori
 bawaan menunggu AR103 (`referensi/utang-pengujian.md`).
 
+PW96 (`frontend-web#29`, 11 Desember 2026): `docs:periksa` berjalan
+langsung di checkout Windows: bash Git for Windows dipilih per
+platform dan akhir baris CRLF dinormalkan di skrip (keputusan Nizar,
+bukan `.gitattributes`; `inti/cara-kerja.md`).
+
 **Serah terima (9 Desember 2026 malam):** Ridho membantu Ajis merilis
 aplikasi mobile, sehingga web dipegang Nizar dan backend Yoga, lewat
 tiket GitHub dan PR. Ridho memantau dan, sejak 10 Desember 2026,
