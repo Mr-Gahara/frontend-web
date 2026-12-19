@@ -1,3 +1,5 @@
+import type { Pelaku } from "./api";
+
 export type TipeItemInventory = "BAHAN_BAKU" | "BARANG_INVENTORY";
 
 export interface InventoryItemDetail {
@@ -33,6 +35,9 @@ export interface Inventory {
    */
   stokTerbaca?: RincianStok[];
   stokMinimum: number;
+  /** Pengubah dan waktu terakhir stokMinimum (backend B403, P92); null untuk data lama. */
+  stokMinimumDiubahOleh?: Pelaku | null;
+  stokMinimumDiubahPada?: string | null;
   isStokKritis: boolean;
   createdAt: string;
   updatedAt: string;

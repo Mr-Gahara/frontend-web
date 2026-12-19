@@ -95,6 +95,19 @@ Diputuskan pemilik proyek pada 12 November 2026 (penyesuaian backend
 
 ### Submodul stok dan inventaris gudang
 
+- **PL1a: pelaku perubahan bahan baku dan batas minimum** (Nizar,
+  18 Desember 2026, PW104, `frontend-web#47`). Backend `yoga` `69015e0`
+  (B402, B403, P92, butir 199) mengirim `diubahOleh` dan `diubahPada` di
+  bahan baku, serta `stokMinimumDiubahOleh` dan `stokMinimumDiubahPada`
+  di inventory. Satu baris "Terakhir diubah oleh <nama>, <waktu>"
+  (`components/keterangan-diubah.tsx`, `keteranganDiubah` di
+  `lib/format.ts`) tampil di bawah judul Edit Master Bahan Baku dan di
+  bawah isian Stok Minimum pada dialog Atur Batas Minimum outlet dan
+  gudang. Tidak tampil bila backend mengirim `null` (data sebelum
+  15 Desember 2026) atau belum memuat field itu; pelaku tanpa nama ditulis
+  "pengguna yang sudah dihapus". Backend juga mengisi pelaku saat bahan
+  baku dibuat, sehingga bahan baru langsung punya keterangan. Tanpa kolom
+  baru di tabel.
 - **Gagal mengubah batas minimum atau opname di gudang kini menampilkan
   pesan.** Sebelumnya dialog tetap terbuka tanpa keterangan apa pun.
 - **Perilaku lain dipertahankan**: catatan opname tetap wajib, opname tanpa

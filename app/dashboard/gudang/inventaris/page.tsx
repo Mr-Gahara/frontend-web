@@ -31,6 +31,7 @@ import { Inventory } from "@/types/inventory";
 
 // --- Components ---
 import { Button } from "@/components/ui/button";
+import { KeteranganDiubah } from "@/components/keterangan-diubah";
 import { Input } from "@/components/ui/input";
 import {
   Dialog,
@@ -510,6 +511,10 @@ function IsiGudangInventoryPage() {
               value={minStockModal.inputValue}
               onChange={(e) => setMinStockModal((prev) => ({ ...prev, inputValue: e.target.value ? Number(e.target.value) : "" }))}
               className="bg-white border-navy/20 text-navy font-mono font-bold focus-visible:ring-emerald-700 no-spinner"
+            />
+            <KeteranganDiubah
+              oleh={minStockModal.data?.stokMinimumDiubahOleh}
+              pada={minStockModal.data?.stokMinimumDiubahPada}
             />
           </div>
           <DialogFooter>
