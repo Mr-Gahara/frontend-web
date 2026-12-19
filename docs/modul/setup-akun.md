@@ -577,6 +577,18 @@ dan token warna yang sudah ada.
   password baru"; teks terlihat tetap "Tampilkan". `/daftar` ditambahkan
   di luar isi tiket (keduanya keputusan Nizar, 18 Desember 2026).
 
+- **BA1a: tombol aplikasi di halaman setup selesai** (Nizar,
+  19 Desember 2026, PW91, `frontend-web#18`). Di kotak "Aplikasi kasir
+  juga sudah siap dipakai": di Android "Buka aplikasi", berupa intent URI
+  ke paket `com.tachyon.pos` dengan `browser_fallback_url` laman
+  `/unduh`; di perangkat lain "Unduh aplikasi Android" ke `/unduh`
+  (`features/setup/tombol-aplikasi.tsx`, `buka-aplikasi.ts`). Alamat
+  cadangan memakai origin situs yang sedang dibuka, sehingga di produksi
+  `https://app.tachyonpos.com/unduh` dan di lokal tetap ke lingkungan
+  itu. Perangkat dibaca dari user agent sesudah hidrasi; sebelum itu
+  selalu tautan unduhan. Aplikasi belum punya deep link maupun App Links,
+  jadi tanpa perubahan di aplikasi.
+
 ## Peta halaman web
 
 | Halaman | Isi | Token | Menunggu |
@@ -670,6 +682,3 @@ Diperbarui dari `nizar` `4759208` pada 4 November 2026:
   prioritas rilis pindah ke unduhan APK dari website (target Januari
   2027, Ridho, 10 Desember 2026), sehingga untuk sekarang keempat jalur
   itu tetap dibuka aplikasi. Nama paket aplikasi `com.tachyon.pos`.
-- Tombol "Buka aplikasi" di halaman setup selesai belum ada; dikerjakan
-  di PW91 (`frontend-web#18`), yang kini mengarah ke halaman unduhan
-  `/unduh` (PW95, `frontend-web#26`).

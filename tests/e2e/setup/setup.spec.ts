@@ -199,6 +199,9 @@ test.describe("Wizard setup", () => {
       await expect(page.getByRole("heading", { level: 1, name: "Toko siap dipakai" })).toBeVisible();
       await expect(page.getByText("1 kategori, 2 produk, 1 bahan baku")).toBeVisible();
       await expect(page.getByRole("link", { name: "Masuk ke dashboard" })).toHaveAttribute("href", "/dashboard");
+      // Browser uji bukan Android, sehingga tombol aplikasi menuju laman unduhan (PW91).
+      await expect(page.getByRole("link", { name: "Unduh aplikasi Android" })).toHaveAttribute("href", "/unduh");
+      await expect(page.getByRole("link", { name: "Buka aplikasi" })).toHaveCount(0);
 
       await test.step("setup tuntas tidak dibuka lagi: /setup dialihkan ke dashboard", async () => {
         await page.goto("/setup");
