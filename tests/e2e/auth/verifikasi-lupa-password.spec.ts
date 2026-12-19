@@ -234,6 +234,14 @@ test.describe("Lupa password", () => {
     await expect(page.getByText("Password tidak sama")).toBeVisible();
     expect(kirim).toEqual(["/akun/auth/lupa-password"]);
 
+    // Tombol Tampilkan per kolom (PW102): kedua kolom tidak saling terkait.
+    await page.getByRole("button", { name: "Tampilkan ulangi password baru", exact: true }).click();
+    await expect(page.getByLabel("Ulangi password baru")).toHaveAttribute("type", "text");
+    await expect(page.getByLabel("Ulangi password baru")).toHaveValue("Senja2027");
+    await expect(page.getByLabel("Password baru", { exact: true })).toHaveAttribute("type", "password");
+    await page.getByRole("button", { name: "Tampilkan password baru", exact: true }).click();
+    await expect(page.getByLabel("Password baru", { exact: true })).toHaveAttribute("type", "text");
+
     await page.getByLabel("Ulangi password baru").fill("Senja2026");
     const atur = page.waitForResponse(/\/api\/akun\/auth\/reset-password$/);
     await page.getByRole("button", { name: "Simpan password baru" }).click();
