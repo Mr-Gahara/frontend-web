@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Check, ChevronLeft, ChevronRight, Loader2, Minus } from "lucide-react";
+import { IsianPassword } from "@/components/isian-password";
 import { isRateLimited, pesanError } from "@/lib/api/error";
 import { useDaftarAkun } from "./hooks";
 import { titipKredensial } from "./kredensial-daftar";
@@ -236,9 +237,9 @@ export function HalamanDaftar() {
               <label htmlFor="password" className="text-isi font-semibold">
                 Password
               </label>
-              <input
+              <IsianPassword
                 id="password"
-                type="password"
+                namaKolom="password"
                 autoComplete="new-password"
                 suppressHydrationWarning
                 {...register("password")}
@@ -257,9 +258,9 @@ export function HalamanDaftar() {
               <label htmlFor="ulangiPassword" className="text-isi font-semibold">
                 Ulangi password
               </label>
-              <input
+              <IsianPassword
                 id="ulangiPassword"
-                type="password"
+                namaKolom="ulangi password"
                 autoComplete="new-password"
                 suppressHydrationWarning
                 {...register("ulangiPassword")}
