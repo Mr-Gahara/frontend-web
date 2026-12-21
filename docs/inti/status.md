@@ -48,6 +48,13 @@ selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
 `modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
 aplikasi menerima intent dari browser (`frontend-flutter#82`).
 
+**PW106 (`frontend-web#49`, 19 Desember 2026):** keterangan LR7a di
+laman Arus Kas dicabut. Sejak backend `yoga` `b60067f` (P94, butir 201)
+staf berlokasi kerja menerima arus kas seluruh toko, sehingga laman
+meminta laporan dan menampilkan tombol Unduh bagi semua pemegang
+`read-laporan`. Dirilis sesudah atau bersama backend itu; dengan backend
+lama staf berlokasi kerja akan mendapat galat 403, bukan keterangan.
+
 **PW98 (`frontend-web#37`, 18 Desember 2026):** spec
 `tampilan/tanpa-melebar` memeriksa setiap rute dari `app/**/page.tsx` di
 390, 768, dan 1280 px, termasuk wadah gulir dashboard, menggantikan

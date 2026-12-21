@@ -128,9 +128,9 @@ test.describe("Arus kas", () => {
     await expect(page.getByRole("alert").filter({ hasText: "uji" })).toBeVisible();
   });
 
-  test("staf berlokasi kerja Outlet: keterangan tingkat toko, laporan dan unduhan tidak diminta (LR7a, PW64)", async ({ page }) => {
-    // Backend menolak arus kas bagi pengguna berlokasi kerja tanpa
-    // akses-lintas-outlet (403, cab06a2); laman tidak memintanya.
+  test("staf berlokasi kerja Outlet: menerima arus kas seluruh toko dan dapat mengunduhnya (PW106, butir 201)", async ({ page }) => {
+    // Sejak backend b60067f (P94) arus kas tidak lagi ditolak 403 bagi staf
+    // berlokasi kerja; keterangan LR7a (PW64) dicabut di PW106.
     await masukSebagai(page, {
       nama: "E2E Arus Kas Lokasi",
       pin: "864307",
@@ -138,17 +138,11 @@ test.describe("Arus kas", () => {
       izin: (n) => n === "read-laporan" || n === "read-dashboard-outlet",
       lokasiKerja: "Outlet",
     });
-    let diminta = 0;
-    page.on("request", (r) => {
-      if (POLA_ARUS_KAS.test(r.url())) diminta += 1;
-    });
+    const tLaporan = page.waitForResponse((r) => POLA_ARUS_KAS.test(r.url()) && r.request().method() === "GET");
     await bukaDenganAuth(page, URL_ARUS_KAS);
-    await expect(
-      page.getByText("Laporan arus kas hanya untuk tingkat toko, di luar lokasi kerja Anda.", { exact: true }),
-    ).toBeVisible({ timeout: 20_000 });
+    expect((await tLaporan).status(), "GET /laporan/arus-kas bagi staf berlokasi kerja").toBe(200);
     await expect(page.getByRole("heading", { name: "Laporan Arus Kas" })).toBeVisible();
-    await expect(page.getByRole("button", { name: /unduh/i })).toHaveCount(0);
-    await page.waitForLoadState("networkidle");
-    expect(diminta, "GET /laporan/arus-kas tidak dikirim").toBe(0);
+    await expect(page.getByText("Laporan arus kas hanya untuk tingkat toko", { exact: false })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /unduh/i })).toBeVisible();
   });
 });
