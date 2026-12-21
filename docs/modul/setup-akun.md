@@ -578,16 +578,15 @@ dan token warna yang sudah ada.
   di luar isi tiket (keduanya keputusan Nizar, 18 Desember 2026).
 
 - **BA1a: tombol aplikasi di halaman setup selesai** (Nizar,
-  19 Desember 2026, PW91, `frontend-web#18`). Di kotak "Aplikasi kasir
-  juga sudah siap dipakai": di Android "Buka aplikasi", berupa intent URI
-  ke paket `com.tachyon.pos` dengan `browser_fallback_url` laman
-  `/unduh`; di perangkat lain "Unduh aplikasi Android" ke `/unduh`
-  (`features/setup/tombol-aplikasi.tsx`, `buka-aplikasi.ts`). Alamat
-  cadangan memakai origin situs yang sedang dibuka, sehingga di produksi
-  `https://app.tachyonpos.com/unduh` dan di lokal tetap ke lingkungan
-  itu. Perangkat dibaca dari user agent sesudah hidrasi; sebelum itu
-  selalu tautan unduhan. Aplikasi belum punya deep link maupun App Links,
-  jadi tanpa perubahan di aplikasi.
+  19 dan 21 Desember 2026, PW91, `frontend-web#18`). Di kotak "Aplikasi
+  kasir juga sudah siap dipakai" ada tombol "Unduh aplikasi Android" ke
+  `/unduh` di semua perangkat (`features/setup/tombol-aplikasi.tsx`).
+  Rancangan awal memakai intent URI "Buka aplikasi" di Android, tetapi
+  Chrome hanya membuka activity berkategori `BROWSABLE` lewat intent
+  dari web, dan aplikasi baru punya filter `MAIN` + `LAUNCHER`
+  (tinjauan Yoga di PR #52). Intent itu ditunda sampai aplikasi punya
+  intent-filter skema khusus atau App Links (`frontend-flutter#82`,
+  Ajis); sesudahnya "Buka aplikasi" dipasang lagi lewat tiket web baru.
 
 ## Peta halaman web
 

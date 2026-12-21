@@ -89,11 +89,9 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
 
 - **Tombol aplikasi di setup selesai (PW91, BA1a) belum terbukti e2e.**
   Langkahnya ada di `setup/setup` (tautan "Unduh aplikasi Android" ke
-  `/unduh` di browser uji), yang dilewati selama `.env.e2e` mesin Nizar
-  kosong. Cabang Android hanya terbukti unit
-  (`tests/unit/features/setup/buka-aplikasi.test.tsx`); intent URI
-  sungguhan di HP Android, dengan dan tanpa aplikasi terpasang, belum
-  dicoba dan perlu dicek di perangkat saat APK dirilis.
+  `/unduh`), yang dilewati selama `.env.e2e` mesin Nizar kosong.
+  Tombolnya terbukti unit
+  (`tests/unit/features/setup/tombol-aplikasi.test.tsx`).
 
 - **Halaman tidak melebar (PW98) belum terbukti untuk 45 rute plan
   Advanced dan Pro, 8 rute ber-[id] tanpa data, dan panel admin.** Akun
