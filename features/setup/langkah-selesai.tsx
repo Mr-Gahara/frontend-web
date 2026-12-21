@@ -19,8 +19,8 @@ export interface RingkasanSetup {
 }
 
 /**
- * Halaman setup selesai. Tombol aplikasi di kotak aplikasi kasir: "Buka
- * aplikasi" di Android, "Unduh aplikasi Android" di perangkat lain (PW91).
+ * Halaman setup selesai. Tombol "Unduh aplikasi Android" di kotak aplikasi
+ * kasir (PW91).
  */
 export function LangkahSelesai({ ringkasan, plan }: { ringkasan: RingkasanSetup; plan: KunciPlan }) {
   const baris: [string, string | null][] = [
