@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { URL_HAPUS_AKUN } from "@/components/kerangka-publik";
 import { Loader2 } from "lucide-react";
 import { HalamanGalat } from "@/components/galat/halaman-galat";
 import { Button } from "@/components/ui/button";
@@ -99,6 +101,13 @@ export function HalamanAkunToko() {
               <p className="max-w-md text-kecil leading-relaxed text-muted-foreground">
                 Menghapus akun toko beserta seluruh datanya. Semua pengguna toko langsung keluar. Tidak dapat
                 dibatalkan.
+              </p>
+              <p className="text-kecil text-muted-foreground">
+                Data yang dihapus dan yang tertinggal sementara dijelaskan di{" "}
+                <Link href={URL_HAPUS_AKUN} className="font-semibold text-foreground underline underline-offset-2">
+                  Hapus Akun dan Data
+                </Link>
+                .
               </p>
             </div>
             <Button

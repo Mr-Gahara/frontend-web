@@ -145,7 +145,12 @@ test.describe("Laman unduhan Android (tamu)", () => {
     const teks = await page.locator("body").innerText();
     expect(teks).not.toMatch(/Rp\s?\d|harga|\bpaket\b|\bplan\b|upgrade|naik paket|langganan|coba gratis|daftar/i);
     const tautan = await page.locator("a").evaluateAll((a) => a.map((el) => el.getAttribute("href")));
-    expect(tautan).toEqual(["http://localhost:3000/berkas/android/tachyon-pos-1.0.0.apk"]);
+    // Sejak PW87 kaki laman memuat tautan legal publik (keputusan Nizar, frontend-web#14).
+    expect(tautan).toEqual([
+      "http://localhost:3000/berkas/android/tachyon-pos-1.0.0.apk",
+      "/kebijakan-privasi",
+      "/hapus-akun",
+    ]);
     await expect(page.getByText("C.V. TACHYON TECH LABS")).toBeVisible();
   });
 });
