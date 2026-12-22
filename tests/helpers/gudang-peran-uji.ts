@@ -33,8 +33,12 @@ import { api, bukaDenganAuth, type Auth } from "./transfer-uji";
  *   dan rincian.
  * - Guest, Staff, dan Kasir membuka ke-20 rute dan harus ditolak tanpa
  *   permintaan data.
- * - Hapus barang gudang tidak ada di web (koreksi peta PW61); barang yang
- *   dimasukkan lewat Masukkan Master Data dihapus Owner lewat API.
+ * - Hapus dari gudang (PW78): barang stok 0 tanpa riwayat dihapus pemegang
+ *   delete-inventory lewat menu baris; barang berstok tidak punya menunya.
+ *   Barang yang dimasukkan lewat Masukkan Master Data berstok 3, sehingga
+ *   dibersihkan bersama bahan masternya. Kedua barang uji dibersihkan sebelum
+ *   uji opname, karena opname gudang memuat seluruh barang gudang dan barang
+ *   yang pernah diopname tidak dapat dihapus lagi (P95).
  *
  * Harapan tombol dihitung dari features/<modul>/izin.ts. Data berawalan
  * "E2E Peran PW69" selain fixture dibersihkan Owner sesudahnya.
@@ -68,7 +72,9 @@ const singkat = (url: string) => url.replace("/dashboard/gudang", "G");
 
 const AWALAN = "E2E Peran PW69";
 export const NAMA_FIXTURE = `${AWALAN} Stok`;
-const NAMA_BARANG = `${AWALAN} Barang`;
+/** Nama lama "E2E Peran PW69 Barang" sudah berriwayat opname di data uji, sehingga tidak dapat dibersihkan (P95). */
+const NAMA_BARANG = `${AWALAN} Tarik Master`;
+const NAMA_HAPUS = `${AWALAN} Salah Masuk`;
 const STOK_FIXTURE = 10;
 
 /** Endpoint data laman PW69: tidak boleh diminta di laman yang ditolak. */
@@ -155,16 +161,19 @@ async function pastikanFixture(page: Page, owner: Auth, outletId: string, gudang
   };
 }
 
-/** Bahan master tanpa baris gudang, untuk Masukkan Master Data; baris gudang sisa dihapus Owner. */
-async function pastikanBarang(page: Page, owner: Auth, outletId: string, gudangId: string) {
-  let id = await bahanBernama(page, owner, NAMA_BARANG);
-  if (!id) id = await buatBahan(page, owner, NAMA_BARANG, outletId, 0);
-  const sisa = await bacaInv(page, owner, gudangId, NAMA_BARANG);
-  if (sisa) {
-    const r = await api(page, owner, "DELETE", "/inventory/" + sisa.id);
-    expect(r.status, "hapus barang uji dari gudang: " + r.pesan).toBe(200);
+/**
+ * Bahan master tanpa baris gudang, untuk Masukkan Master Data. Baris gudang
+ * berstok tidak dapat dihapus sendiri (P95, butir 203), sehingga sisanya
+ * dibersihkan bersama bahan masternya, lalu bahan masternya dibuat ulang.
+ */
+async function pastikanBarang(page: Page, owner: Auth, outletId: string, gudangId: string, nama = NAMA_BARANG) {
+  const id = await bahanBernama(page, owner, nama);
+  if (id && !(await bacaInv(page, owner, gudangId, nama))) return id;
+  if (id) {
+    const r = await api(page, owner, "DELETE", "/bahanbaku/" + id);
+    expect(r.status, `hapus bahan uji ${nama} beserta baris gudangnya: ${r.pesan}`).toBe(200);
   }
-  return id;
+  return buatBahan(page, owner, nama, outletId, 0);
 }
 
 type Pengajuan = Mentah & { status: string; catatan?: string; transferStokID?: string | null };
@@ -341,6 +350,31 @@ async function cariGudang(page: Page, teks: string) {
   await expect(barisDengan(page, teks)).toBeVisible({ timeout: 20_000 });
 }
 
+/** Barang stok 0 tanpa riwayat (PW78): dihapus pemegang delete-inventory; peran lain tidak melihat menunya. */
+async function ujiHapusBarang(page: Page, owner: Auth, d: Data, c: Catatan, rute: string, menu: { hapus: boolean; lain: string[] }) {
+  const id = await pastikanBarang(page, owner, d.outletId, d.gudang.id, NAMA_HAPUS);
+  const masuk = await api(page, owner, "POST", "/inventory", { bahanBakuID: id, locationID: d.gudang.id, stok: 0, stokMinimum: 0 });
+  expect(masuk.status, "masukkan barang salah masuk: " + masuk.pesan).toBe(201);
+  await cariGudang(page, NAMA_HAPUS);
+  const pemicu = () => barisDengan(page, NAMA_HAPUS).getByRole("button", { name: "Buka menu" });
+  await menuPerLebar(page, c, rute, "menu baris barang stok 0", pemicu, [...menu.lain, ...(menu.hapus ? ["Hapus dari gudang"] : [])], () =>
+    expect(barisDengan(page, NAMA_HAPUS)).toBeVisible({ timeout: 20_000 }),
+  );
+  if (!menu.hapus) {
+    await pastikanBarang(page, owner, d.outletId, d.gudang.id, NAMA_HAPUS);
+    return;
+  }
+  await pemicu().click();
+  await page.getByRole("menuitem", { name: "Hapus dari gudang" }).click();
+  const dialog = page.getByRole("alertdialog", { name: "Hapus dari Gudang?" });
+  const t = tunggu(page, "DELETE", /\/api\/inventory\/[a-f0-9]{24}$/i);
+  await dialog.getByRole("button", { name: "Ya, Hapus" }).click();
+  const r = await t;
+  await expect(dialog).toBeHidden();
+  const baca = await bacaInv(page, owner, d.gudang.id, NAMA_HAPUS);
+  await c.cekRespons(rute, "hapus barang stok 0 dari gudang", "DELETE 200, baris gudang hilang", r, { cocok: !baca, teks: baca ? "masih ada di gudang" : "tidak ada di gudang" });
+}
+
 async function ujiInventaris(page: Page, peran: PeranTemplate, owner: Auth, d: Data, c: Catatan) {
   const rute = singkat(R.inventaris);
   const izin = peran.izinDaftar;
@@ -376,11 +410,18 @@ async function ujiInventaris(page: Page, peran: PeranTemplate, owner: Auth, d: D
       teks: baca ? `stok ${baca.stok}, minimum ${baca.stokMinimum}` : "tidak ada di gudang",
     });
     await expect(dialog).toBeHidden();
+    await pastikanBarang(page, owner, d.outletId, d.gudang.id);
   }
 
-  await cariGudang(page, NAMA_FIXTURE);
   const ubah = izin.includes(IZIN.ubahStokMinimum);
   const koreksi = izin.includes(IZIN.opnameInventory);
+  await ujiHapusBarang(page, owner, d, c, rute, {
+    hapus: izin.includes(IZIN.hapusInventory),
+    lain: [...(ubah ? ["Ubah batas minimum"] : []), ...(koreksi ? ["Sesuaikan stok"] : [])],
+  });
+
+  // Fixture berstok 10: menu barisnya tanpa Hapus dari gudang (PW78).
+  await cariGudang(page, NAMA_FIXTURE);
   await menuPerLebar(
     page,
     c,
@@ -909,6 +950,7 @@ export async function jalankanPw69(page: Page, peran: PeranTemplate, rekaman: Re
     await bersihkanSisa(page, ownerBaru, d.gudang);
     await pastikanFixture(page, ownerBaru, d.outletId, d.gudang.id);
     await pastikanBarang(page, ownerBaru, d.outletId, d.gudang.id);
+    await pastikanBarang(page, ownerBaru, d.outletId, d.gudang.id, NAMA_HAPUS);
   }
   return c.salah;
 }
