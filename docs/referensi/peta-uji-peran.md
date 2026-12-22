@@ -620,7 +620,7 @@ Diuji `tests/peran/gudang.spec.ts` (PW69, 7 Desember 2026), satu test
 per template, di 1280 dan 390 px untuk tombol dan menu titik tiga.
 Owner menyiapkan bahan fixture tetap "E2E Peran PW69 Stok" (stok 10,
 minimum 0, di outlet dan gudang uji) dan bahan master "E2E Peran PW69
-Barang" tanpa baris gudang; setiap aksi dikerjakan peran uji lewat UI
+Tarik Master" tanpa baris gudang; setiap aksi dikerjakan peran uji lewat UI
 sampai backend menjawab sukses dan datanya terbaca ulang lewat API
 Owner. Pengajuan dibuat Owner lewat API (keputusan rancangan butir 23).
 Surat jalan berputar net nol: dikirim dari gudang, diterima Owner di
@@ -628,8 +628,9 @@ outlet, lalu Owner mengirim pengembalian yang diterima peran uji di
 gudang, sehingga stok fixture kembali 10 di kedua lokasi. Sesudahnya
 Owner membatalkan opname dan surat jalan terbuka, menolak pengajuan
 yang masih diajukan, menghapus pembelian uji, mengembalikan nama gudang,
-stok, dan minimum fixture, dan menghapus baris gudang barang master
-lewat API. Harapan dihitung dari `features/<modul>/izin.ts`
+stok, dan minimum fixture, dan menghapus bahan master uji beserta baris
+gudangnya lewat API, karena baris berstok tidak dapat dihapus sendiri
+(P95, sejak PW78). Harapan dihitung dari `features/<modul>/izin.ts`
 (`panelDashboardGudang`, `bolehHitungOpname`, `bolehTinjauOpname`,
 `bolehSetujuiPengajuan`, `bolehTolakPengajuan`, `bolehBuatSuratJalan`,
 `aksiSuratJalan`, `aksiPembelianStok`) dan `bolehBukaRute`.
@@ -640,6 +641,7 @@ lewat API. Harapan dihitung dari `features/<modul>/izin.ts`
 | `G` | Panel Pengajuan dari outlet, Pengiriman ke outlet, Stok kritis, dan Jurnal terbaru sesuai `panelDashboardGudang` | - | - | - | ya | ya | ya |
 | `G/inventaris` | Stok gudang (`locationID` gudang); tab Stok Kritis; Unduh CSV; Masukkan Master Data sampai stok 3 dan minimum 1 tersimpan | - | - | - | ya | ya | ya |
 | `G/inventaris` | Menu baris; batas minimum 4 lalu kembali 0; Sesuaikan stok +1 lalu kembali | - | - | - | ya | ya | ya |
+| `G/inventaris` | Barang stok 0: menu Hapus dari gudang tampil dan menghapus barisnya (PW78); Supervisor tanpa `delete-inventory` tidak melihatnya | - | - | - | tanpa menu | ya | ya |
 | `G/jurnalStok` | Jurnal gudang dengan periode; cari bahan fixture (dua baris dari Sesuaikan stok); Unduh CSV per bulan | - | - | - | ya | ya | ya |
 | `G/stockOpname`, `buatStockOpname`, `[id]` | Daftar hanya Gudang; Unduh CSV; buat DRAFT (gudang tunggal terpilih otomatis), isi seluruh hitungan sama dengan stok sistem, simpan, ajukan; tombol peninjau sesuai `bolehTinjauOpname` | - | - | - | ya | ya | ya |
 | `G/stockOpname/[id]`, `G/stockAdjustment/[id]` | Tolak, ajukan ulang, setujui (stok fixture tetap), Lihat Jurnal Penyesuaian membuka adjustment bersumber opname; opname kedua dibatalkan dari DRAFT | - | - | - | - | ya | ya |
@@ -660,7 +662,7 @@ Koreksi atas peta PW61 untuk rute ini:
   proyek (dialog PW69) hanya menerima hapus barang yang salah
   dimasukkan, sedangkan backend menghapus baris berstok tanpa penjaga
   (butir 203). Tombolnya dibuat di PW78 sesudah backend memasang
-  penjaganya.
+  penjaganya (HG1a, `modul/gudang.md`).
 - Guest, Staff, dan Kasir (lokasi kerja Outlet) ditolak di kedua puluh
   rute oleh penjaga lokasi kerja ("Ruang ini di luar lokasi kerja
   Anda."), sebelum gerbang izin maupun layout gudang.
