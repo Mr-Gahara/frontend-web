@@ -333,7 +333,6 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "read-pengguna",
       "read-role",
       // SDM
-      "read-kontrak-kompensasi",
       "read-izin-cuti",
       "create-izin-cuti",
       "update-izin-cuti",
@@ -504,10 +503,6 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "delete-role",
       "read-permission",
       // SDM (full)
-      "read-kontrak-kompensasi",
-      "create-kontrak-kompensasi",
-      "update-kontrak-kompensasi",
-      "delete-kontrak-kompensasi",
       "read-izin-cuti",
       "create-izin-cuti",
       "update-izin-cuti",
