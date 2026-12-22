@@ -43,7 +43,20 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
   "Privasi dan data" di Profil Toko, dan tautan "Hapus Akun dan Data"
   di bagian Hapus akun dan toko pada Akun Toko.
 
-### Syarat layanan (PW109, dialog Nizar, 22 Desember 2026)
+## Utang terbuka
+
+- `TANGGAL_BERLAKU` diisi `2027-01-01`, tanggal rilis web pertama (Ridho,
+  21 Desember 2026, `frontend-web#2`). Bila rilisnya bergeser, tanggal
+  ini ikut diubah sebelum image web dibangun (LG2a).
+- Bagian 6 dan laman hapus akun perlu diperbarui bila
+  `backend-js#41` mengubah cara penghapusan data (catatan Ridho di
+  `frontend-web#13`).
+- Teks bagian gaji tayang sesudah `backend-js#63` dirilis (catatan
+  Ridho di `frontend-web#14`); lamannya tidak menunggu.
+- `VERSI_SYARAT` dan `TEKS_SYARAT_LAYANAN` menunggu teks final dari Ridho
+  (`frontend-web#57`).
+
+## Syarat layanan (PW109, dialog Nizar, 22 Desember 2026)
 
 Dari `frontend-web#57`: persetujuan diambil di web, Owner lama diingatkan
 14 hari lalu ditahan, pegawai tidak (Ridho). Kontraknya AR117 dan P99
@@ -79,17 +92,3 @@ Env yang diisi lebih dulu membuat pendaftaran dijawab 400.
 dengan env `SYARAT_LAYANAN_VERSI` yang sama, lalu
 `tests/e2e/legal/syarat-layanan.spec.ts`; bagian versi terisi dilewati
 selama `VERSI_SYARAT` null.
-
-## Utang terbuka
-
-- `VERSI_SYARAT` dan `TEKS_SYARAT_LAYANAN` menunggu teks final dari Ridho
-  (`frontend-web#57`).
-
-- `TANGGAL_BERLAKU` diisi `2027-01-01`, tanggal rilis web pertama (Ridho,
-  21 Desember 2026, `frontend-web#2`). Bila rilisnya bergeser, tanggal
-  ini ikut diubah sebelum image web dibangun (LG2a).
-- Bagian 6 dan laman hapus akun perlu diperbarui bila
-  `backend-js#41` mengubah cara penghapusan data (catatan Ridho di
-  `frontend-web#13`).
-- Teks bagian gaji tayang sesudah `backend-js#63` dirilis (catatan
-  Ridho di `frontend-web#14`); lamannya tidak menunggu.
