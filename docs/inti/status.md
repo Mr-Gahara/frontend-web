@@ -43,6 +43,11 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+**PW91 (`frontend-web#18`, 19 dan 21 Desember 2026):** halaman setup
+selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
+`modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
+aplikasi menerima intent dari browser (`frontend-flutter#82`).
+
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
 koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,

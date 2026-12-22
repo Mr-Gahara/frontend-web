@@ -87,6 +87,12 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
 
 ## Tidak dapat dibuktikan dengan data atau lingkungan sekarang
 
+- **Tombol aplikasi di setup selesai (PW91, BA1a) belum terbukti e2e.**
+  Langkahnya ada di `setup/setup` (tautan "Unduh aplikasi Android" ke
+  `/unduh`), yang dilewati selama `.env.e2e` mesin Nizar kosong.
+  Tombolnya terbukti unit
+  (`tests/unit/features/setup/tombol-aplikasi.test.tsx`).
+
 - **Halaman tidak melebar (PW98) belum terbukti untuk 45 rute plan
   Advanced dan Pro, 8 rute ber-[id] tanpa data, dan panel admin.** Akun
   uji lokal Nizar ber-plan Basic (dibuat ulang 18 Desember 2026), sehingga
