@@ -52,7 +52,7 @@ aplikasi menerima intent dari browser (`frontend-flutter#82`).
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
 koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,
 Profil Toko, dan Akun Toko (`modul/laman-legal.md`). `TANGGAL_BERLAKU`
-diisi sebelum laporan siap dirilis di `frontend-web#2`.
+diisi 1 Januari 2027, jadwal rilis web dari Ridho (`frontend-web#2`).
 
 **PW106 (`frontend-web#49`, 19 Desember 2026):** keterangan LR7a di
 laman Arus Kas dicabut. Sejak backend `yoga` `b60067f` (P94, butir 201)

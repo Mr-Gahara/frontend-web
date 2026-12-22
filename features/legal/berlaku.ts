@@ -4,7 +4,7 @@
  * Diisi lewat PR kecil sebelum laporan "siap dirilis" di frontend-web#2,
  * dan diganti hanya bila isi kebijakan berubah.
  */
-export const TANGGAL_BERLAKU: string | null = null;
+export const TANGGAL_BERLAKU: string | null = "2027-01-01";
 
 /** "21 Desember 2026" untuk "YYYY-MM-DD"; null bila belum diisi atau tidak sah. */
 export function tanggalBerlaku(nilai: string | null = TANGGAL_BERLAKU): string | null {
