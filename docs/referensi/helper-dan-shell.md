@@ -628,7 +628,8 @@ EOF
   `routes/index.js`. Rantai `.route()` memuat middleware semua method di
   satu `route.stack`, sehingga penanda dipilih per `layer.method`; versi
   pertama tanpa saringan itu menggabungkan izin POST, PUT, dan DELETE.
-  Dipakai PW73 untuk `PETA_AKSI` (278 endpoint per `ec32023`) dan PW77
+  Dipakai PW73 untuk `PETA_AKSI` (278 endpoint per `ec32023`), PW110
+  (271 route per `yoga` `811cabb`), dan PW77
   untuk `tests/helpers/izin-endpoint-backend.ts`; jalankan dari direktori
   backend, karena dari frontend ia berhenti dengan FATAL env rahasia.
   Izin per ruang yang disaring service (`utils/izinRuang.js`)

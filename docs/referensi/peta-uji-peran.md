@@ -871,7 +871,8 @@ di ruang gudang (tidak berlaku, LK3a). Hasil: per berkas 6 lolos dalam
 
 `tests/peran/api.spec.ts` (helper `tests/helpers/api-peran-uji.ts`,
 `jalur-aplikasi-uji.ts`, dan peta `izin-endpoint-backend.ts` yang
-dibangkitkan dari backend `ec32023` lewat `izin-route.js`), dialog PW77
+dibangkitkan dari backend `ec32023` lewat `izin-route.js`, dicocokkan
+ulang dengan `yoga` `811cabb` di PW110), dialog PW77
 (9 Desember 2026). Satu test gerbang per template dan satu test jalur
 aplikasi. Rekaman di `test-results/peran-hasil/<template>/hasil-pw77.json`
 dan `api/hasil-pw77-jalur-aplikasi.json`.
@@ -880,11 +881,11 @@ dan `api/hasil-pw77-jalur-aplikasi.json`.
 |---|---|---|
 | Tidak dijanjikan | Setiap route berizin yang tidak dipegang template | 403 "Akses ditolak. Anda tidak memiliki izin untuk tindakan ini." |
 | Dijanjikan | GET daftar; GET dan tulis ber-`:id` dengan id palsu; tulis koleksi berbadan kosong | 2xx; 404 atau 400; 400. Tidak ada data dibuat. 403 lain (lokasi kerja, plan, kasir hanya aplikasi) dicatat tanpa menggagalkan |
-| Diri sendiri | `GET /pengguna/:id` diri dan pengguna uji berlevel terendah; tulis `/pengguna/:id` dengan id palsu atau id lain | Diri 2xx; lain 2xx bila memegang `read-pengguna`, selain itu 403 |
+| Diri sendiri | `GET /pengguna/:id` dan `GET /device/:userId` (AR113) diri dan pengguna uji berlevel terendah; tulis `/pengguna/:id` dengan id palsu atau id lain | Diri 2xx; lain 2xx bila memegang `read-pengguna`, selain itu 403 |
 | Cukup login | Route tanpa izin | Bukan 403 tanpa izin dan di bawah 500 |
 | Milik sendiri | `/jadwalshift`, `/absensi?milikSendiri=true`, `/izincuti/pengguna` | Tanpa izin baca semua: setiap baris milik sendiri |
 | Ruang gudang | Guest, Staff, Kasir berlokasi kerja Outlet: daftar dan detail inventory, opname, adjustment, pembelian stok gudang | Ditolak, atau kosong tanpa baris gudang; detail 403 atau 404 |
-| Jalur aplikasi | process-sale (Kasir ke atas); wms kirim, terima, rollback, opname (Supervisor ke atas); catatan pembayaran (Supervisor ke atas); keterangan jurnal stok dan hapus inventory stok 0 (Manajer, GM); kontrak kompensasi dan cabut perangkat (GM) | 2xx dan efeknya terbaca ulang; dipulihkan Owner |
+| Jalur aplikasi | process-sale (Kasir ke atas); wms kirim, terima, rollback, opname (Supervisor ke atas); catatan pembayaran (Supervisor ke atas); keterangan jurnal stok dan hapus inventory stok 0 (Manajer, GM); cabut perangkat Kasir (GM), dan ditolak 403 bagi Supervisor dan Manajer (AR113, PW110) | 2xx dan efeknya terbaca ulang; dipulihkan Owner |
 
 Tidak dipanggil: `/akun/auth`, `/akun/admin`, pengirim OTP, hapus akun,
 pin-login dan sejenisnya, `POST /tenant`, dan `GET /device/events`
