@@ -1,8 +1,6 @@
 /*
- * Cuplikan izin route backend `ridho` `ec32023` untuk uji per peran lewat API
- * (GET /diskon dan /diskon/:id diperbarui dengan tangan ke `yoga` `d91745a`,
- * PW105: satu-satunya berkas route yang berubah sejak `ec32023`)
- * (PW77). Dibangkitkan dari keluaran `izin-route.js`
+ * Cuplikan izin route backend `yoga` `811cabb` untuk uji per peran lewat API
+ * (PW77; dicocokkan ulang dengan seluruh 271 route di PW110). Dibangkitkan dari keluaran `izin-route.js`
  * (`referensi/helper-dan-shell.md`, Helper penggantian), dijalankan dari folder
  * backend karena butuh `.env` backend:
  *
@@ -13,6 +11,12 @@
  * salah satu izin; "diriSendiri" berarti checkPermissionOrSelf (pengguna itu
  * sendiri selalu lolos); "login" berarti tanpa pemeriksaan izin di route
  * (controller dapat menyaring sendiri, dan route admin memakai adminOnly).
+ *
+ * Dua route perangkat tanpa izin di route sejak AR113 (P96): GET
+ * /device/:userId diperiksa controller, sehingga ditulis "diriSendiri"; POST
+ * /device/revoke diperiksa service sesudah perangkatnya ditemukan, sehingga
+ * gerbangnya "login" dan penolakan atas perangkat pengguna lain diuji dengan
+ * perangkat nyata di jalur-aplikasi-uji.ts.
  */
 
 export type JenisGerbang = "izin" | "diriSendiri" | "login";
@@ -81,9 +85,9 @@ export const IZIN_ENDPOINT_BACKEND: readonly (readonly [Metode, string, JenisGer
   ["GET", "/dashboard/outlet", "izin", ["read-dashboard-outlet"]],
   ["GET", "/device/events", "login", []],
   ["GET", "/device", "izin", ["update-pengguna"]],
-  ["GET", "/device/:userId", "izin", ["read-pengguna"]],
+  ["GET", "/device/:userId", "diriSendiri", ["read-pengguna"]],
   ["POST", "/device/approve", "izin", ["update-pengguna"]],
-  ["POST", "/device/revoke", "izin", ["update-pengguna"]],
+  ["POST", "/device/revoke", "login", []],
   ["POST", "/device/self-approve/otp", "login", []],
   ["POST", "/device/self-approve", "login", []],
   ["POST", "/device/transfer-primary", "login", []],
@@ -134,11 +138,6 @@ export const IZIN_ENDPOINT_BACKEND: readonly (readonly [Metode, string, JenisGer
   ["GET", "/kategori/:id", "izin", ["read-kategori", "akses-pos"]],
   ["PUT", "/kategori/:id", "izin", ["update-kategori"]],
   ["DELETE", "/kategori/:id", "izin", ["delete-kategori"]],
-  ["GET", "/kontrakkompensasi", "izin", ["read-kontrak-kompensasi"]],
-  ["POST", "/kontrakkompensasi", "izin", ["create-kontrak-kompensasi"]],
-  ["GET", "/kontrakkompensasi/:id", "izin", ["read-kontrak-kompensasi"]],
-  ["PUT", "/kontrakkompensasi/:id", "izin", ["update-kontrak-kompensasi"]],
-  ["DELETE", "/kontrakkompensasi/:id", "izin", ["delete-kontrak-kompensasi"]],
   ["GET", "/laporan/laba-rugi", "izin", ["read-laporan"]],
   ["GET", "/laporan/arus-kas", "izin", ["read-laporan"]],
   ["GET", "/laporan/pembayaran-per-metode", "izin", ["read-laporan"]],

@@ -3,6 +3,7 @@ import { panelDashboardGudang } from "../../features/dashboard-gudang/izin";
 import { aksiPembelianStok } from "../../features/pembelian-stok/izin";
 import { bolehBuatSuratJalan, bolehSetujuiPengajuan, bolehTolakPengajuan } from "../../features/pengajuan-stok/izin";
 import { bolehHitungOpname, bolehTinjauOpname } from "../../features/stock-opname/izin";
+import { opnameOwnerDiajukan, pembuatTidakMenyetujui } from "./opname-peran-uji";
 import { aksiSuratJalan } from "../../features/transfer-stok/izin";
 import { IZIN } from "../../lib/auth/permissions";
 import { daftarAkun, pilihAkun, saldoAkun, type AkunKasUji } from "./akun-kas-uji";
@@ -546,7 +547,8 @@ async function ujiOpname(page: Page, peran: PeranTemplate, owner: Auth, d: Data,
     c,
     singkat(R.rincianOpname),
     "aksi peninjau opname SUBMITTED",
-    { "Setujui & Sesuaikan Stok": tinjau, "Tolak (Revisi)": tinjau, "Batalkan Sesi Opname": tinjau },
+    // Pembuatnya sendiri: Setujui diganti keterangan (P97, PW111).
+    { "Setujui & Sesuaikan Stok": false, "Tolak (Revisi)": tinjau, "Batalkan Sesi Opname": tinjau },
     async () => {
       await expect(page.getByRole("heading", { name: "Daftar Item & Hasil Perhitungan" })).toBeVisible({ timeout: 20_000 });
     },
@@ -564,12 +566,25 @@ async function ujiOpname(page: Page, peran: PeranTemplate, owner: Auth, d: Data,
   await expect(page.getByRole("button", { name: "Ajukan Pengajuan Opname" })).toBeVisible({ timeout: 20_000 });
   await ajukanOpname(page, owner, c, id, "ajukan ulang opname gudang");
 
+  // Pembuat ditolak menyetujui opnamenya sendiri, lalu membatalkannya.
+  const sendiri = await pembuatTidakMenyetujui(page, owner, id);
+  c.cek(singkat(R.rincianOpname), "setujui opname buatan sendiri", "keterangan tampil, PATCH 403, status tetap SUBMITTED", `PATCH ${sendiri.status} ${sendiri.pesan}; status ${sendiri.dokumen}`, sendiri.status === 403 && sendiri.dokumen === "SUBMITTED", await c.foto(`${singkat(R.rincianOpname)} buatan sendiri`));
+  await page.getByRole("button", { name: "Batalkan Sesi Opname" }).click();
+  tP = page.waitForResponse(patchOpname("cancel"));
+  await page.getByRole("alertdialog").getByRole("button", { name: "Ya, Batalkan Permanen" }).click();
+  r = await tP;
+  baca = await bacaOpname(page, owner, id);
+  await c.cekRespons(singkat(R.rincianOpname), "batalkan opname SUBMITTED buatan sendiri", "PATCH 200, status CANCELLED", r, { cocok: baca?.status === "CANCELLED", teks: `status ${baca?.status}` });
+
+  // Persetujuan diuji pada opname buatan Owner.
+  const idOwner = await opnameOwnerDiajukan(page, owner, d.gudang.id, `${AWALAN} ${peran.id} buatan Owner ${unik()}`);
+  await page.goto(`${R.opname}/${idOwner}`);
   const stokAwal = await stokGudang(page, owner, d);
-  await page.getByRole("button", { name: "Setujui & Sesuaikan Stok" }).click();
+  await page.getByRole("button", { name: "Setujui & Sesuaikan Stok" }).click({ timeout: 20_000 });
   tP = page.waitForResponse(patchOpname("approve"));
   await page.getByRole("alertdialog").getByRole("button", { name: "Eksekusi Penyesuaian Stok" }).click();
   r = await tP;
-  baca = await bacaOpname(page, owner, id);
+  baca = await bacaOpname(page, owner, idOwner);
   const stokAkhir = await stokGudang(page, owner, d);
   await c.cekRespons(singkat(R.rincianOpname), "setujui opname gudang", "PATCH 200, status APPROVED, stok fixture gudang tidak berubah", r, {
     cocok: baca?.status === "APPROVED" && stokAkhir === stokAwal,

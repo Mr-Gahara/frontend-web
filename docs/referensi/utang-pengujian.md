@@ -47,22 +47,18 @@ stok saat ini.
   sekali pakai dari spec setup). Petunjuk BO8a sendiri teruji di unit
   test `petunjuk-kategori.test.tsx`; tampilannya di form belum dilihat
   e2e karena run PW92 tanpa backend lokal.
-- **Tiga test gerbang API merah disengaja** (butir 207, `backend-js#10`, PW77):
-  `tests/peran/api.spec.ts` untuk Supervisor, Manajer, dan General
-  Manajer gagal karena `PATCH /pengajuanstok/:id/submit` dan `reject`
-  dengan id palsu dijawab 409, padahal kontrak menjanjikan 404 (1, 2,
-  dan 2 selisih). Hanya di kelompok per peran, bukan suite penuh
-  (`inti/pengujian.md`, Test yang ditandai fixme). Begitu backend
-  memperbaikinya, ketiganya harus lolos tanpa diubah.
+- **Gerbang API `POST /device/revoke` merah** (AR113, P96): backend
+  `yoga` membolehkan pengguna mencabut perangkatnya sendiri tanpa izin,
+  sedangkan `tests/helpers/izin-endpoint-backend.ts` masih menuntut
+  `update-pengguna`. `tests/peran/api.spec.ts` karena itu gagal untuk
+  lima template (22 Desember 2026, backend `710a079`). Peta izinnya
+  dibangkitkan ulang di PW110 (`frontend-web#59`). Selisih butir 207 di
+  spec yang sama sudah hilang.
 - **Master data tanpa izin baca dicatat tanpa harapan** (butir 206, `backend-js#11`,
   PW77): `GET /aset`, `/tarif`, `/tipeaset`, dan `/metodepembayaran`
   direkam statusnya di `api.spec.ts` tanpa dinilai. Harapannya ditulis
   sesudah backend memutuskan izin bacanya, bersama butir 200 (diskon,
   `backend-js#4`).
-- **Opname ditinjau pembuatnya sendiri tidak diuji** (butir 205,
-  `backend-js#9`, PW76):
-  alur opname PW76 memakai pengaju dan penyetuju berbeda. Sesudah backend
-  menolak peninjauan oleh pembuat, tambah skenario penolakannya.
 - **PDF arus kas terbaca** (butir 204, `backend-js#8`, PW80): sesudah backend
   memperbaiki lebar kolom `kePdf`, periksa isi berkas PDF sebulan.
 - **Riwayat dan koreksi absensi** (butir 209 dan 210, `backend-js#12` dan `#13`, PW83): laman dan
@@ -157,8 +153,7 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
   tersedia. Gerbang lonceng dibuktikan unit
   (`tests/unit/features/diskon/izin.test.ts`) dan skenario e2e izin
   kelola tanpa `read-diskon` di `diskon/izin-diskon`, yang tidak
-  meminta `GET /diskon` sama sekali. Uji per peran lewat API
-  (`tests/peran/api.spec.ts`) belum dijalankan terhadap backend `yoga`.
+  meminta `GET /diskon` sama sekali.
 
 - **Tiga rute ubah di `akses/syarat-rute` memakai id uji yang tidak ada**
   (Ubah Pengajuan DRAFT, revisi surat jalan PENDING di outlet dan gudang),

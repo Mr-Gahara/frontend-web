@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test";
-import { sesiPeran } from "./api-peran-uji";
+import { kelas, sesiPeran } from "./api-peran-uji";
 import { aksesAplikasi, HP_KASIR_BARU, idPengguna, loginAplikasiMentah } from "./lintas-peran-uji";
 import { masukUlang } from "./masuk-uji";
 import { setelStokOutlet, siapkanFixture, stokOutlet, type Fixture } from "./penjualan-uji";
@@ -17,9 +17,11 @@ import { api, bukaDenganAuth, type Auth } from "./transfer-uji";
  *    wms/opname: Supervisor, Manajer, GM; stok net nol.
  * 3. PUT /jurnalstok/:id (keterangan): Manajer, GM.
  * 4. DELETE /inventory/:id atas baris uji stok 0 buatan Owner: Manajer, GM.
- * 5. POST, PUT, DELETE /kontrakkompensasi pada pengguna uji: GM.
- * 6. PUT /pembayaran/:id ubah catatan lalu dikembalikan: Supervisor, Manajer, GM.
- * 7. POST /device/revoke atas HP kedua Kasir sesudah disetujui: GM.
+ * 5. PUT /pembayaran/:id ubah catatan lalu dikembalikan: Supervisor, Manajer, GM.
+ * 6. POST /device/revoke atas HP kedua Kasir sesudah disetujui: GM. Supervisor
+ *    dan Manajer tanpa update-pengguna ditolak 403 (AR113, P96).
+ *
+ * API kontrak kompensasi ditutup backend (AR120, P98) dan dibuang di PW110.
  */
 
 const AWALAN = "E2E Peran PW77";
@@ -98,18 +100,6 @@ async function barisHapus(page: Page, owner: Auth, lokasi: Lokasi) {
   return inv?.id ?? "";
 }
 
-/** Kontrak kompensasi pengguna uji Guest yang tersisa dari run sebelumnya. */
-async function bersihKontrak(page: Page, owner: Auth) {
-  const guest = await idPengguna(page, owner, "E2E Peran Guest");
-  const sisa = ((await api<(Mentah & { penggunaID?: unknown })[]>(page, owner, "GET", "/kontrakkompensasi")).data ?? []).filter(
-    (x) => idDari(x.penggunaID as Mentah) === guest || x.penggunaID === guest,
-  );
-  for (const x of sisa) {
-    const r = await api(page, owner, "DELETE", `/kontrakkompensasi/${idDari(x)}`);
-    expect.soft(r.status, "hapus kontrak sisa: " + r.pesan).toBe(200);
-  }
-}
-
 // --- Kelompok per template ---
 
 async function prosesJual(k: Konteks, peran: PeranTemplate, auth: Auth, fx: Fixture) {
@@ -174,28 +164,24 @@ async function catatanPembayaran(k: Konteks, peran: PeranTemplate, auth: Auth, t
   catat(k, peran.nama, "PUT /pembayaran/:id", "2xx, catatan berubah", `${r.status} ${r.pesan}; catatan ${baca.data?.catatan}`, sukses(r.status) && baca.data?.catatan === baru);
 }
 
-async function kontrak(k: Konteks, peran: PeranTemplate, auth: Auth, idTarget: string) {
-  const tanggal = new Date().toISOString().slice(0, 10);
-  const buat = await api<Mentah>(k.page, auth, "POST", "/kontrakkompensasi", { penggunaID: idTarget, jenisKontrak: "Tetap", tipeGaji: "Bulanan", tarifGaji: 0, tanggalMulai: tanggal });
-  const id = idDari(buat.data);
-  catat(k, peran.nama, "POST /kontrakkompensasi", "201", `${buat.status} ${buat.pesan}`, buat.status === 201 && Boolean(id));
-  if (!id) return;
-  const ubah = await api(k.page, auth, "PUT", `/kontrakkompensasi/${id}`, { tarifGaji: 1000 });
-  const baca = await api<{ tarifGaji?: number }>(k.page, k.owner, "GET", `/kontrakkompensasi/${id}`);
-  catat(k, peran.nama, "PUT /kontrakkompensasi/:id", "2xx, tarif 1000", `${ubah.status} ${ubah.pesan}; tarif ${baca.data?.tarifGaji}`, sukses(ubah.status) && baca.data?.tarifGaji === 1000);
-  const hapus = await api(k.page, auth, "DELETE", `/kontrakkompensasi/${id}`);
-  const lagi = await api(k.page, k.owner, "GET", `/kontrakkompensasi/${id}`);
-  catat(k, peran.nama, "DELETE /kontrakkompensasi/:id", "2xx, kontrak tidak ada lagi", `${hapus.status} ${hapus.pesan}; baca ulang ${lagi.status}`, sukses(hapus.status) && lagi.status === 404);
+async function cabutHpKasir(k: Konteks, auth: Auth, idKasir: string) {
+  const r = await api(k.page, auth, "POST", "/device/revoke", { installationId: HP_KASIR_BARU.installationId, penggunaID: idKasir });
+  const daftar = await api<(Mentah & { installationId: string; status: string })[]>(k.page, k.owner, "GET", `/device/${idKasir}`);
+  return { r, status: (daftar.data ?? []).find((d) => d.installationId === HP_KASIR_BARU.installationId)?.status };
+}
+
+/** Perangkat pengguna lain tanpa update-pengguna: 403 tanpa-izin dan HP tetap dipercaya. */
+async function cabutPerangkatDitolak(k: Konteks, peran: PeranTemplate, auth: Auth, idKasir: string) {
+  const { r, status } = await cabutHpKasir(k, auth, idKasir);
+  catat(k, peran.nama, "POST /device/revoke (perangkat pengguna lain)", "403 tanpa-izin, HP kedua Kasir tetap trusted", `${r.status} ${r.pesan}; status ${status}`, kelas(r.status, r.pesan) === "tanpa-izin" && status === "trusted");
 }
 
 async function cabutPerangkat(k: Konteks, peran: PeranTemplate, auth: Auth, idKasir: string) {
-  const r = await api(k.page, auth, "POST", "/device/revoke", { installationId: HP_KASIR_BARU.installationId, penggunaID: idKasir });
-  const daftar = await api<(Mentah & { installationId: string; status: string })[]>(k.page, k.owner, "GET", `/device/${idKasir}`);
-  const status = (daftar.data ?? []).find((d) => d.installationId === HP_KASIR_BARU.installationId)?.status;
+  const { r, status } = await cabutHpKasir(k, auth, idKasir);
   catat(k, peran.nama, "POST /device/revoke", "2xx, HP kedua Kasir revoked", `${r.status} ${r.pesan}; status ${status}`, sukses(r.status) && status === "revoked");
 }
 
-/** Menjalankan ketujuh kelompok; mengembalikan yang tidak sesuai. */
+/** Menjalankan keenam kelompok; mengembalikan yang tidak sesuai. */
 export async function ujiJalurAplikasi(page: Page, rekaman: Rekaman): Promise<string[]> {
   const salah: string[] = [];
   await masukUlang(page);
@@ -211,7 +197,6 @@ export async function ujiJalurAplikasi(page: Page, rekaman: Rekaman): Promise<st
 
   const k: Konteks = { page, rekaman, salah, owner };
   try {
-    await bersihKontrak(page, owner);
     // Pembayaran sasaran: pembayaran PAID terbaru, catatannya dikembalikan di akhir.
     // Daftar tidak menyaring status, dan halaman terbaru bisa seluruhnya VOID sisa uji.
     for (let hal = 1; hal <= 20 && !pembayaran; hal++) {
@@ -240,11 +225,11 @@ export async function ujiJalurAplikasi(page: Page, rekaman: Rekaman): Promise<st
       if (id === "kasir") continue;
       const noDok = await wms(k, peran, sesi.auth, bahanId, lokasi);
       if (pembayaran) await catatanPembayaran(k, peran, sesi.auth, pembayaran);
+      if (!peran.izinDaftar.includes("update-pengguna")) await cabutPerangkatDitolak(k, peran, sesi.auth, idKasir);
       if (id === "supervisor") continue;
       await ubahJurnal(k, peran, sesi.auth, noDok);
       await hapusInventory(k, peran, sesi.auth, lokasi);
       if (id === "manajer") continue;
-      await kontrak(k, peran, sesi.auth, await idPengguna(page, sesi.owner, "E2E Peran Guest"));
       await cabutPerangkat(k, peran, sesi.auth, idKasir);
     }
   } finally {
@@ -261,7 +246,6 @@ export async function ujiJalurAplikasi(page: Page, rekaman: Rekaman): Promise<st
       expect.soft([200, 400, 404], "cabut HP kedua Kasir: " + r.pesan).toContain(r.status);
       await aksesAplikasi(page, owner, idKasir, false);
     }
-    await bersihKontrak(page, owner);
   }
   return salah;
 }
