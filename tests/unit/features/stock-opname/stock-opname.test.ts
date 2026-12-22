@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isiAwalHitungan, petakanNilaiServer, totalIsianDasar, susunPayloadHitungan } from "@/features/stock-opname/payload";
-import { bolehHitungOpname, bolehTinjauOpname } from "@/features/stock-opname/izin";
+import { bolehHitungOpname, bolehTinjauOpname, pembuatOpnameSendiri } from "@/features/stock-opname/izin";
 
 describe("susunPayloadHitungan", () => {
   const server = {
@@ -128,5 +128,13 @@ describe("izin stock opname", () => {
     expect(bolehTinjauOpname(["submit-stock-opname"])).toBe(false);
     expect(bolehTinjauOpname(["review-stock-opname"])).toBe(true);
     expect(bolehHitungOpname([])).toBe(false);
+  });
+
+  it("pembuat bukan Owner tidak menyetujui opnamenya sendiri (PW111, backend P97)", () => {
+    expect(pembuatOpnameSendiri("a", false, "a")).toBe(true);
+    expect(pembuatOpnameSendiri("a", false, "b")).toBe(false);
+    expect(pembuatOpnameSendiri("a", true, "a")).toBe(false);
+    expect(pembuatOpnameSendiri(null, false, "a")).toBe(false);
+    expect(pembuatOpnameSendiri("a", false, null)).toBe(false);
   });
 });

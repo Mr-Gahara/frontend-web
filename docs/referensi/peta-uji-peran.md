@@ -597,7 +597,7 @@ stok serta minimum fixture dikembalikan. Harapan dihitung dari
 | `O/inventaris/jurnalStok` | Jurnal outlet dengan periode; cari bahan fixture; Unduh CSV per bulan | - | ya | ya | ya | ya | ya |
 | `O/inventaris/stockOpname` | Daftar opname outlet; Buat Opname Baru; Unduh CSV per bulan | - | ya | ya | ya | ya | ya |
 | `O/inventaris/stockOpname/buatStockOpname`, `[id]` | Buat DRAFT, isi seluruh hitungan sama dengan stok sistem, simpan, ajukan (SUBMITTED); tombol peninjau tidak tampil | - | ya | ya | ya | - | - |
-| `O/inventaris/stockOpname/[id]` | Tolak, ajukan ulang, setujui (stok fixture tetap), Lihat Jurnal Penyesuaian membuka adjustment bersumber opname; opname kedua dibatalkan dari DRAFT | - | - | - | - | ya | ya |
+| `O/inventaris/stockOpname/[id]` | Tolak, ajukan ulang, setujui opname sendiri ditolak 403 dan tombolnya diganti keterangan, lalu dibatalkan (PW111); opname buatan Owner disetujui (stok fixture tetap), Lihat Jurnal Penyesuaian membuka adjustment bersumber opname; opname DRAFT dibatalkan | - | - | - | - | ya | ya |
 | `O/inventaris/stockOpname/[id]`, `O/inventaris/stockAdjustment/[id]` | Dokumen gudang lewat alamat: "Dokumen ini di luar lokasi kerja Anda." (403, LK4a) | - | ya | ya | - | - | - |
 | `O/inventaris/stockOpname/[id]`, `O/inventaris/stockAdjustment/[id]` | Dokumen gudang lewat alamat: "milik lokasi Gudang dan tidak ditampilkan di ruang ini" | - | - | - | ya | ya | ya |
 | `O/inventaris/stockAdjustment`, `[id]` | Daftar hanya lokasi Outlet; Unduh CSV per bulan; rincian menampilkan sumber dokumen | - | ya | ya | ya | ya | ya |
@@ -642,7 +642,7 @@ lewat API. Harapan dihitung dari `features/<modul>/izin.ts`
 | `G/inventaris` | Menu baris; batas minimum 4 lalu kembali 0; Sesuaikan stok +1 lalu kembali | - | - | - | ya | ya | ya |
 | `G/jurnalStok` | Jurnal gudang dengan periode; cari bahan fixture (dua baris dari Sesuaikan stok); Unduh CSV per bulan | - | - | - | ya | ya | ya |
 | `G/stockOpname`, `buatStockOpname`, `[id]` | Daftar hanya Gudang; Unduh CSV; buat DRAFT (gudang tunggal terpilih otomatis), isi seluruh hitungan sama dengan stok sistem, simpan, ajukan; tombol peninjau sesuai `bolehTinjauOpname` | - | - | - | ya | ya | ya |
-| `G/stockOpname/[id]`, `G/stockAdjustment/[id]` | Tolak, ajukan ulang, setujui (stok fixture tetap), Lihat Jurnal Penyesuaian membuka adjustment bersumber opname; opname kedua dibatalkan dari DRAFT | - | - | - | - | ya | ya |
+| `G/stockOpname/[id]`, `G/stockAdjustment/[id]` | Tolak, ajukan ulang, setujui opname sendiri ditolak 403 dan tombolnya diganti keterangan, lalu dibatalkan (PW111); opname buatan Owner disetujui (stok fixture tetap), Lihat Jurnal Penyesuaian membuka adjustment bersumber opname; opname DRAFT dibatalkan | - | - | - | - | ya | ya |
 | `G/stockOpname/[id]`, `G/stockAdjustment/[id]` | Dokumen outlet lewat alamat: "milik lokasi Outlet dan tidak ditampilkan di ruang ini" | - | - | - | ya | ya | ya |
 | `G/stockAdjustment`, `[id]` | Daftar hanya lokasi Gudang; Unduh CSV per bulan; rincian menampilkan sumber dokumen | - | - | - | ya | ya | ya |
 | `G/pengajuanStok`, `[id]` | Daftar; Setujui dan Tolak Permintaan sesuai izin pada pengajuan SUBMITTED | - | - | - | ya | ya | ya |
