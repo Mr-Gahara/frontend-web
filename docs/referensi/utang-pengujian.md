@@ -47,20 +47,11 @@ stok saat ini.
   sekali pakai dari spec setup). Petunjuk BO8a sendiri teruji di unit
   test `petunjuk-kategori.test.tsx`; tampilannya di form belum dilihat
   e2e karena run PW92 tanpa backend lokal.
-- **Gerbang API `POST /device/revoke` merah** (AR113, P96): backend
-  `yoga` membolehkan pengguna mencabut perangkatnya sendiri tanpa izin,
-  sedangkan `tests/helpers/izin-endpoint-backend.ts` masih menuntut
-  `update-pengguna`. `tests/peran/api.spec.ts` karena itu gagal untuk
-  lima template (22 Desember 2026, backend `710a079`). Peta izinnya
-  dibangkitkan ulang di PW110 (`frontend-web#59`). Selisih butir 207 di
-  spec yang sama sudah hilang.
 - **Master data tanpa izin baca dicatat tanpa harapan** (butir 206, `backend-js#11`,
   PW77): `GET /aset`, `/tarif`, `/tipeaset`, dan `/metodepembayaran`
   direkam statusnya di `api.spec.ts` tanpa dinilai. Harapannya ditulis
   sesudah backend memutuskan izin bacanya, bersama butir 200 (diskon,
   `backend-js#4`).
-- **PDF arus kas terbaca** (butir 204, `backend-js#8`, PW80): sesudah backend
-  memperbaiki lebar kolom `kePdf`, periksa isi berkas PDF sebulan.
 - **Riwayat dan koreksi absensi** (butir 209 dan 210, `backend-js#12` dan `#13`, PW83): laman dan
   ujinya dibuat sesudah backend menyediakan saring dan pembatasan lokasi
   kerja di `GET /absensi` dan alur koreksi sesi tertutup. Masuk dan
