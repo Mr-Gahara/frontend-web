@@ -54,6 +54,11 @@ koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,
 Profil Toko, dan Akun Toko (`modul/laman-legal.md`). `TANGGAL_BERLAKU`
 diisi 1 Januari 2027, jadwal rilis web dari Ridho (`frontend-web#2`).
 
+**PW111 (`frontend-web#62`, 22 Desember 2026):** pembuat opname yang
+bukan Owner melihat keterangan, bukan tombol Setujui (OP1a di
+`modul/inventaris.md`), mengikuti backend `yoga` `5c5a1a4` (butir 205).
+Uji per peran outlet dan gudang disesuaikan; butir 207 juga terbukti.
+
 **PW106 (`frontend-web#49`, 19 Desember 2026):** keterangan LR7a di
 laman Arus Kas dicabut. Sejak backend `yoga` `b60067f` (P94, butir 201)
 staf berlokasi kerja menerima arus kas seluruh toko, sehingga laman
