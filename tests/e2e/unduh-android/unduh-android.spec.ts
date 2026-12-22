@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { KOMPONEN_SYARAT, SYARAT_SISTEM, teksSyaratAndroid } from "@/features/unduh-android/syarat-sistem";
 
 /**
  * Laman unduhan aplikasi Android /unduh (PW95, frontend-web#26; keputusan
@@ -61,7 +62,7 @@ test.describe("Laman unduhan Android (tamu)", () => {
       for (const [label, nilai] of [
         ["Tanggal rilis", "15 Januari 2027"],
         ["Ukuran", "48,3 MB"],
-        ["Syarat", "Android 7.0 atau lebih baru"],
+        ["Syarat", teksSyaratAndroid(SYARAT_SISTEM)],
         ["SHA-256", SHA],
       ]) {
         await expect(kartu(page).locator("dt", { hasText: label }).locator("+ dd")).toHaveText(nilai);
@@ -153,4 +154,49 @@ test.describe("Laman unduhan Android (tamu)", () => {
     ]);
     await expect(page.getByText("C.V. TACHYON TECH LABS")).toBeVisible();
   });
+
+  test("syarat sistem belum disetujui (MB41): bagiannya tidak tampil (SS2a)", async ({ page }) => {
+    test.skip(SYARAT_SISTEM !== null, "Tabel MB41 sudah diisi; diuji skenario berikutnya.");
+    await tiruVersi(page, ISI_SAH);
+    await page.goto("/unduh");
+    await expect(kartu(page).locator("dt", { hasText: "Syarat" }).locator("+ dd")).toHaveText("Android 7.0 atau lebih baru");
+    await expect(page.getByText("Syarat sistem")).toHaveCount(0);
+  });
+
+  for (const lebar of [390, 768, 1280]) {
+    test(`${lebar} px: syarat sistem Minimum dan Rekomendasi sama dengan konstanta, tanpa melebar (SS1a)`, async ({ page }) => {
+      const syarat = SYARAT_SISTEM;
+      test.skip(syarat === null, "Menunggu tabel MB41 yang disetujui (frontend-flutter#67).");
+      if (!syarat) return;
+      await page.setViewportSize({ width: lebar, height: 900 });
+      await tiruVersi(page, ISI_SAH);
+      await page.goto("/unduh");
+
+      const kotak = [];
+      for (const [nama, nilai] of [
+        ["Minimum", syarat.minimum],
+        ["Rekomendasi", syarat.rekomendasi],
+      ] as const) {
+        const bagian = page.getByRole("region", { name: nama, exact: true });
+        await expect(bagian.locator("dt")).toHaveText(KOMPONEN_SYARAT.map((k) => k.label));
+        await expect(bagian.locator("dd")).toHaveText(KOMPONEN_SYARAT.map((k) => nilai[k.kunci]));
+        kotak.push((await bagian.boundingBox())!);
+      }
+      const [minimum, rekomendasi] = kotak;
+      const panduan = (await page.getByRole("region", { name: "Cara memasang" }).boundingBox())!;
+      if (lebar < 768) {
+        expect(rekomendasi.y, "bertumpuk").toBeGreaterThanOrEqual(minimum.y + minimum.height);
+        expect(panduan.y, "sebelum panduan").toBeGreaterThanOrEqual(rekomendasi.y + rekomendasi.height);
+      } else {
+        expect(rekomendasi.y, "berdampingan").toBeCloseTo(minimum.y, 0);
+        const garis = await page.locator("[aria-labelledby=judul-syarat-sistem] dt").evaluateAll((e) =>
+          e.map((x) => Math.round(x.getBoundingClientRect().top)),
+        );
+        expect(garis.slice(0, KOMPONEN_SYARAT.length), "baris kedua kartu sejajar").toEqual(garis.slice(KOMPONEN_SYARAT.length));
+        expect(rekomendasi.x).toBeGreaterThanOrEqual(minimum.x + minimum.width);
+        expect(minimum.y, "di bawah panduan").toBeGreaterThanOrEqual(panduan.y + panduan.height);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(lebar);
+    });
+  }
 });
