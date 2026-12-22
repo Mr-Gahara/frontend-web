@@ -45,7 +45,9 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
 
 ## Utang terbuka
 
-- `TANGGAL_BERLAKU` belum diisi (LG2a).
+- `TANGGAL_BERLAKU` diisi `2027-01-01`, tanggal rilis web pertama (Ridho,
+  21 Desember 2026, `frontend-web#2`). Bila rilisnya bergeser, tanggal
+  ini ikut diubah sebelum image web dibangun (LG2a).
 - Bagian 6 dan laman hapus akun perlu diperbarui bila
   `backend-js#41` mengubah cara penghapusan data (catatan Ridho di
   `frontend-web#13`).
