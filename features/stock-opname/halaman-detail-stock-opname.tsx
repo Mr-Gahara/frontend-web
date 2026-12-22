@@ -9,6 +9,7 @@ import { TeksDuaBaris } from "@/components/ui/teks-dua-baris";
 import { toast } from "sonner";
 import { pesanError, pesanGagalDokumen } from "@/lib/api/error";
 import { useSession } from "@/lib/auth/useSession";
+import { useLevelPenggunaAktif } from "@/features/role/hooks";
 import {
   useAjukanOpname,
   useBatalkanOpname,
@@ -29,7 +30,7 @@ import { useDaftarBahanBaku } from "@/features/bahan-baku/hooks";
 import { faktorKeDasar } from "@/features/bahan-baku/satuan";
 import { IZIN } from "@/lib/auth/permissions";
 import { SelHitungFisik } from "./sel-hitung-fisik";
-import { bolehHitungOpname, bolehTinjauOpname } from "./izin";
+import { bolehHitungOpname, bolehTinjauOpname, pembuatOpnameSendiri, PESAN_PEMBUAT_OPNAME } from "./izin";
 import { TIPE_LOKASI_RUANG } from "@/features/stock-adjustment/ruang";
 import { format } from "date-fns";
 import { id as localeID } from "date-fns/locale";
@@ -133,7 +134,8 @@ export default function HalamanDetailStockOpname({ ruang }: Props) {
   const params = useParams();
   const opnameID = params.id as string;
   const teks = TEKS[ruang];
-  const { permissions } = useSession();
+  const { permissions, pengguna } = useSession();
+  const owner = useLevelPenggunaAktif() === 100;
   const bolehHitung = bolehHitungOpname(permissions ?? []);
   const bolehTinjau = bolehTinjauOpname(permissions ?? []);
 
@@ -325,6 +327,7 @@ export default function HalamanDetailStockOpname({ ruang }: Props) {
   const statusTerbuka = opname.status === "DRAFT" || opname.status === "REJECTED";
   const isEditable = statusTerbuka && bolehHitung;
   const isReviewable = opname.status === "SUBMITTED" && bolehTinjau;
+  const buatanSendiri = pembuatOpnameSendiri(pengguna?.id, owner, opname.pic?.id);
   const bisaBatalTerbuka = statusTerbuka && bolehTinjau;
   const tautanSetuju = teks.tautanSetelahSetuju(opname);
 
@@ -590,14 +593,17 @@ export default function HalamanDetailStockOpname({ ruang }: Props) {
           <div>
             <h3 className="font-bold text-blue-900 text-besar">Tindakan Reviewer (Manajer)</h3>
             <p className="text-isi text-blue-700/80 font-medium">Periksa selisih yang diajukan. Menyetujui dokumen ini akan merubah stok real-time saat ini.</p>
+            {buatanSendiri && <p className="mt-1 text-isi font-bold text-blue-900">{PESAN_PEMBUAT_OPNAME}</p>}
           </div>
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Button
-              onClick={() => setShowApproveModal(true)}
-              className="cursor-pointer bg-sage text-gading hover:bg-sage/90 font-bold shadow-sm"
-            >
-              <CheckCircle2 className="w-4 h-4 mr-2" /> Setujui & Sesuaikan Stok
-            </Button>
+            {!buatanSendiri && (
+              <Button
+                onClick={() => setShowApproveModal(true)}
+                className="cursor-pointer bg-sage text-gading hover:bg-sage/90 font-bold shadow-sm"
+              >
+                <CheckCircle2 className="w-4 h-4 mr-2" /> Setujui & Sesuaikan Stok
+              </Button>
+            )}
             <Button
               variant="outline"
               onClick={() => setShowRejectModal(true)}
