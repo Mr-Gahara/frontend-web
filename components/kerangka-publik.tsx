@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { TandaTachyon } from "@/features/auth/tanda-tachyon";
+import { VERSI_SYARAT } from "@/features/legal/berlaku";
 import { cn } from "@/lib/utils";
 
 /** Lebar isi laman publik, sama dengan /unduh (PW95). */
@@ -9,6 +10,8 @@ export const WADAH_PUBLIK = "mx-auto w-full max-w-[1280px] px-4 md:px-8 lg:px-16
 /** Alamat laman legal publik (PW87). */
 export const URL_KEBIJAKAN_PRIVASI = "/kebijakan-privasi";
 export const URL_HAPUS_AKUN = "/hapus-akun";
+/** Ditautkan hanya bila VERSI_SYARAT terisi; selain itu lamannya 404 (PW109). */
+export const URL_SYARAT_LAYANAN = "/syarat-layanan";
 
 /**
  * Kerangka laman publik tanpa sesi: /unduh, /kebijakan-privasi, dan
@@ -36,6 +39,11 @@ export function KerangkaPublik({ children, lebarBaca = false }: { children: Reac
       <footer className="bg-krem">
         <div className={cn(WADAH_PUBLIK, "flex flex-col gap-3 py-6 text-kecil md:text-isi")}>
           <nav aria-label="Informasi legal" className="flex flex-wrap gap-x-5 gap-y-1">
+            {VERSI_SYARAT && (
+              <Link href={URL_SYARAT_LAYANAN} className="font-semibold underline underline-offset-2 hover:text-navy/70">
+                Syarat Layanan
+              </Link>
+            )}
             <Link href={URL_KEBIJAKAN_PRIVASI} className="font-semibold underline underline-offset-2 hover:text-navy/70">
               Kebijakan Privasi
             </Link>

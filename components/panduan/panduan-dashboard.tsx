@@ -9,6 +9,7 @@ import { useAksesGudang } from "@/features/inventaris/use-akses-gudang";
 import { TurSorotan, usePanduan } from "./tur-sorotan";
 import { kunciPanduanDashboard, TARGET_MENU_UTAMA, titikDashboard, tombolPanduanGudangTampil } from "./titik-dashboard";
 import { planMencakup } from "@/lib/auth/fitur-plan";
+import { useSyaratLayanan } from "@/features/syarat-layanan/hooks";
 
 const MENU_RUANG = {
   outlet: outletMenus.flatMap((g) => g.items),
@@ -30,12 +31,15 @@ export function TombolPanduanDashboard() {
   const { isMobile, setOpenMobile } = useSidebar();
   const ruang = pathname.startsWith("/dashboard/gudang") ? "gudang" : "outlet";
   const { akses: aksesGudang } = useAksesGudang(ruang === "gudang");
+  // Tur menunggu dialog atau penahan syarat layanan selesai (SY2a).
+  const syaratBebas = useSyaratLayanan().keadaan === "bebas";
   const { buka, mulai, tutup } = usePanduan(
     kunciPanduanDashboard({
       penggunaId: pengguna?.id ?? null,
       ruang,
       gudangDiizinkan: aksesGudang === "izinkan",
     }),
+    syaratBebas,
   );
   const titik = titikDashboard(
     (href) => {

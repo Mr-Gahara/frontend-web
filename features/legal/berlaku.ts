@@ -15,3 +15,13 @@ export function tanggalBerlaku(nilai: string | null = TANGGAL_BERLAKU): string |
   if (tanggal.getUTCMonth() !== bl - 1 || tanggal.getUTCDate() !== hr) return null;
   return new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(tanggal);
 }
+
+/**
+ * Versi Syarat Layanan yang ditampilkan web, "YYYY-MM-DD" (PW109, SY1a).
+ * Nilai inilah yang dikirim sebagai bukti persetujuan, sehingga harus sama
+ * persis dengan SYARAT_LAYANAN_VERSI di server. Selama null, lamannya 404 dan
+ * tautan, kotak persetujuan, pengingat, serta penahan tidak tampil. Diisi
+ * bersama TEKS_SYARAT_LAYANAN dalam satu PR, dan diganti hanya bila isinya
+ * berubah, karena versi baru meminta persetujuan ulang seluruh toko.
+ */
+export const VERSI_SYARAT: string | null = null;

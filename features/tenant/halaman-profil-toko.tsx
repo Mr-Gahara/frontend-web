@@ -5,7 +5,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { Clock, ImageIcon, Loader2, MapPin, Save, ShieldCheck, Store } from "lucide-react";
-import { URL_HAPUS_AKUN, URL_KEBIJAKAN_PRIVASI } from "@/components/kerangka-publik";
+import { URL_HAPUS_AKUN, URL_KEBIJAKAN_PRIVASI, URL_SYARAT_LAYANAN } from "@/components/kerangka-publik";
+import { VERSI_SYARAT } from "@/features/legal/berlaku";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -389,6 +390,13 @@ export function HalamanProfilToko() {
         keterangan="Data yang diproses Tachyon POS, hak Anda, dan cara menghapus akun."
       >
         <ul className="flex flex-col gap-2 text-isi">
+          {VERSI_SYARAT && (
+            <li>
+              <Link href={URL_SYARAT_LAYANAN} className="font-semibold text-foreground underline underline-offset-2 hover:opacity-80">
+                Syarat Layanan
+              </Link>
+            </li>
+          )}
           <li>
             <Link href={URL_KEBIJAKAN_PRIVASI} className="font-semibold text-foreground underline underline-offset-2 hover:opacity-80">
               Kebijakan Privasi

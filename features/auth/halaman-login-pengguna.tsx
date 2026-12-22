@@ -15,6 +15,7 @@ import { hasilLoginPengguna } from "./hasil";
 import { useLoginPengguna, useLogoutAkun } from "./hooks";
 import { skemaLoginPengguna, type NilaiLoginPengguna } from "./schema";
 import { useAkunSaya } from "@/features/setup/hooks";
+import { lupakanTundaSyarat } from "@/features/syarat-layanan/tunda";
 import { identitasPanel } from "./identitas";
 import { JamKunci } from "./jam-kunci";
 import { TandaTachyon } from "./tanda-tachyon";
@@ -82,6 +83,7 @@ export function HalamanLoginPengguna() {
           setGalat(hasil.galat);
           return;
         }
+        lupakanTundaSyarat();
         setTokenPengguna(hasil.token);
         router.push(tujuan);
       },

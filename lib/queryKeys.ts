@@ -55,6 +55,10 @@ export const queryKeys = {
     status: () => ["setup", "status"] as const,
     akun: () => ["setup", "akun"] as const,
   },
+  syaratLayanan: {
+    semua: kunci(["syaratLayanan"] as const),
+    status: () => ["syaratLayanan", "status"] as const,
+  },
   langganan: {
     semua: kunci(["langganan"] as const),
     toko: () => ["langganan", "toko"] as const,
