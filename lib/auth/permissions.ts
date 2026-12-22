@@ -121,6 +121,8 @@ export const IZIN = {
   opnameInventory: "opname-inventory",
   /** Masukkan barang master ke inventaris gudang (POST /inventory, PW69). */
   buatInventory: "create-inventory",
+  /** Hapus barang gudang yang salah dimasukkan (DELETE /inventory/:id, PW78). */
+  hapusInventory: "delete-inventory",
   buatStockOpname: "create-stock-opname",
   buatPengajuanStok: "create-pengajuan-stok",
   ubahPengajuanStok: "update-pengajuan-stok",

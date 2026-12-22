@@ -69,6 +69,23 @@ keputusan rancangan butir 17 dan 21.
   `updatedAt` (keputusan rancangan butir 8); dan gate halaman
   `read-location`, diturunkan dari endpoint yang dipanggilnya.
 
+### Hapus barang gudang
+
+- **HG1a: hapus barang gudang yang salah dimasukkan** (Nizar,
+  22 Desember 2026, PW78, `frontend-web#3`). Backend `yoga` `b2664a5`
+  (P95, B407, butir 203) hanya menghapus baris stok 0 tanpa riwayat bahan
+  itu di lokasinya; selain itu 409 dengan alasannya. Menu baris "Hapus
+  dari gudang" tampil bagi pemegang `delete-inventory` hanya di baris
+  stok 0, karena baris berstok pasti ditolak. Data master dan stok di
+  lokasi lain tidak berubah. Stok outlet tidak punya menu ini.
+- **HG2a: penolakan tampil di dalam dialog konfirmasi**, bukan toast,
+  agar alasan dan daftar riwayatnya terbaca utuh
+  (`features/inventaris/dialog-hapus-barang.tsx`). Pada 409 dan 404 tombol
+  hapus hilang dan stok dimuat ulang; galat lain dapat diulang.
+- Barang yang salah dimasukkan dengan stok di atas 0 tidak dapat dihapus,
+  karena menyesuaikannya ke 0 menulis jurnal (P95). Stoknya cukup
+  dibiarkan 0.
+
 ### Dashboard gudang
 
 Diputuskan pemilik proyek pada 19 Oktober 2026.
@@ -202,7 +219,7 @@ Uji per peran ruang gudang (7 Desember 2026, PW69, `1bfef85`;
   menerima hapus barang yang salah dimasukkan; `DELETE /inventory/:id`
   menghapus baris berstok tanpa penjaga dan tanpa jurnal
   (`referensi/laporan-untuk-backend.md` butir 203). Tombolnya dibuat di
-  PW78 sesudah backend memasang penjaganya.
+  PW78 sesudah backend memasang penjaganya. Digantikan HG1a.
 - Guest, Staff, dan Kasir berlokasi kerja Outlet ditolak di seluruh
   rute gudang oleh penjaga lokasi kerja tanpa permintaan data.
 

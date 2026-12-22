@@ -66,9 +66,6 @@ stok saat ini.
   kerja di `GET /absensi` dan alur koreksi sesi tertutup. Masuk dan
   pulang lewat aplikasi tidak diuji dari web (butir 208,
   `backend-js#14`); uji PW81 hanya memakainya untuk menyiapkan data.
-- **Hapus barang gudang** (butir 203, `backend-js#7`, PW78): menu Hapus di
-  `G/inventaris` beserta uji per perannya baru dibuat sesudah backend
-  memasang penjaga `DELETE /inventory/:id`.
 - **`versi.json` sungguhan di `/unduh`** (PW95, AR108 `backend-js#27`):
   spec `unduh-android` membuktikan keadaan berhasil dengan `versi.json`
   tiruan (`// simulasi:`), karena berkasnya disajikan Caddy, bukan Next.

@@ -173,6 +173,7 @@ export const EP = {
   },
   inventory: {
     list: "/inventory",
+    detail: (id: string) => `/inventory/${id}`,
     minimumStok: (id: string) => `/inventory/${id}/minimum-stok`,
     opname: (id: string) => `/inventory/${id}/opname`,
   },

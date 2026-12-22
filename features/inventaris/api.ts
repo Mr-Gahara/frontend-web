@@ -42,6 +42,8 @@ export const inventoryApi = {
     apiData.patch<unknown>(EP.inventory.minimumStok(id), payload),
   opname: (id: string, payload: QuickOpnamePayload) =>
     apiData.post<unknown>(EP.inventory.opname(id), payload),
+  /** Hanya baris stok 0 tanpa riwayat di lokasinya; selain itu 409 (P95, butir 203). */
+  hapus: (id: string) => apiData.delete<unknown>(EP.inventory.detail(id)),
 };
 
 export const lokasiApi = {

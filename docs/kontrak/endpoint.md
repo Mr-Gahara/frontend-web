@@ -123,6 +123,7 @@ Seluruh path di bagian 3 sampai 5 dan Lampiran A ditulis relatif terhadap `/api`
 |---|---|---|---|---|---|---|
 | GET | `/inventory` | authPengguna | `read-inventory`, `read-inventory-gudang`, atau `read-inventory-outlet` | `{ count, data, success }` | `id` | `features/inventaris/api.ts` (tanpa `page` dan `limit`; sejak `d6709a1` keduanya opt-in dan menambah `pagination`, B322) |
 | POST | `/inventory` | authPengguna | `create-inventory` | - | - | `features/inventaris/api.ts` |
+| DELETE | `/inventory/:id` | authPengguna | `delete-inventory` | - | - | `features/inventaris/api.ts` |
 | PATCH | `/inventory/:id/minimum-stok` | authPengguna | `update-inventory-minimum` | - | - | `features/inventaris/api.ts` |
 | POST | `/inventory/:id/opname` | authPengguna | `opname-inventory` | - | - | `features/inventaris/api.ts` |
 

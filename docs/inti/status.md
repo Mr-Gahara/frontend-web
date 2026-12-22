@@ -66,6 +66,12 @@ meminta laporan dan menampilkan tombol Unduh bagi semua pemegang
 `read-laporan`. Dirilis sesudah atau bersama backend itu; dengan backend
 lama staf berlokasi kerja akan mendapat galat 403, bukan keterangan.
 
+**PW78 (`frontend-web#3`, 22 Desember 2026):** inventaris gudang punya
+menu "Hapus dari gudang" di baris stok 0 bagi pemegang
+`delete-inventory` (HG1a dan HG2a di `modul/gudang.md`). Dirilis sesudah
+atau bersama backend yang memuat `b2664a5`: backend lama menghapus baris
+stok 0 tanpa memeriksa riwayatnya.
+
 **PW98 (`frontend-web#37`, 18 Desember 2026):** spec
 `tampilan/tanpa-melebar` memeriksa setiap rute dari `app/**/page.tsx` di
 390, 768, dan 1280 px, termasuk wadah gulir dashboard, menggantikan
@@ -248,8 +254,7 @@ Ringkasan keadaan saat serah terima:
 3. **Menunggu rilis oleh Ridho:** PW63 (`frontend-web#2`, kirim ke
    produksi; suite penuhnya PW62), dikerjakan sesudah seluruh pekerjaan frontend yang
    terbuka (Urutan rilis di `referensi/antrean-web.md`).
-4. **Menunggu backend:** PW78 (hapus barang gudang yang salah
-   dimasukkan; butir 203), PW80 (PDF arus kas; butir 204), dan PW83
+4. **Menunggu backend:** PW80 (PDF arus kas; butir 204) dan PW83
    (riwayat dan koreksi absensi; butir 209 dan 210). Langkah
    pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, baca
