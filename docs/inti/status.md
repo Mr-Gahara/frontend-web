@@ -48,6 +48,12 @@ selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
 `modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
 aplikasi menerima intent dari browser (`frontend-flutter#82`).
 
+**PW109 (`frontend-web#57`, 22 Desember 2026):** laman
+`/syarat-layanan`, kotak persetujuan di `/daftar`, serta dialog dan
+penahan bagi Owner toko lama sudah ada, tetapi tidak tampil sampai
+`VERSI_SYARAT` dan teks finalnya diisi (SY1a sampai SY3a di
+`modul/laman-legal.md`). Tayang sebelum 16 Januari 2027.
+
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
 koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,

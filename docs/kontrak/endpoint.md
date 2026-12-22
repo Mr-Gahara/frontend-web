@@ -23,13 +23,16 @@ Seluruh path di bagian 3 sampai 5 dan Lampiran A ditulis relatif terhadap `/api`
 | Method | Path backend | Auth | Permission | Envelope | ID | Dipakai di |
 |---|---|---|---|---|---|---|
 | POST | `/akun/auth/login` | public | - | - | - | `features/auth/api.ts` |
-| POST | `/akun/auth/register` | public | - | - | - | `features/auth/api.ts` |
+| POST | `/akun/auth/register` | public | - | - | - | `features/auth/api.ts` (`versiSyarat` ikut bila `VERSI_SYARAT` terisi; PW109) |
 | POST | `/akun/auth/verifikasi-email` | public | - | - | - | `features/auth/api.ts` (`{ email, otp }`; pembatas 10 per 15 menit per IP dan email; B232). Sejak `nizar` `1901cdc` (B248, A-01) backend mewajibkan `{ email, otp, password }` dengan aturan password daftar, password itu menjadi password akun, dan `tokenVersion` diganti; tanpa `password` dijawab 400 "Password baru wajib diisi." sebelum OTP diperiksa. Web mengirim password titipan daftar atau login sejak `efb05db`; tanpa titipan kode tidak dikirim dan halaman pindah ke login (`kontrak/temuan.md` butir 171) |
 | POST | `/akun/auth/verifikasi-email/kirim` | public | - | - | - | `features/auth/api.ts` (`{ email }`, selalu 200; pembatas 5 per 15 menit; B232) |
 | POST | `/akun/auth/lupa-password` | public | - | - | - | `features/auth/api.ts` (`{ email }`, selalu 200 dengan pesan yang sama; B217) |
 | POST | `/akun/auth/reset-password` | public | - | - | - | `features/auth/api.ts` (`{ email, otp, passwordBaru }`; OTP salah dan email tak terdaftar 400 yang sama; memutus seluruh sesi akun; B217) |
 | POST | `/akun/auth/refreshtoken` | public | - | - | - | 2 file (lewat `fetch`: `lib/apiClient.ts` dan `components/providers/session-provider.tsx`) |
 | POST | `/akun/auth/logout` | public | - | - | - | `features/auth/api.ts` |
+| GET | `/akun/syarat` | authPengguna | `read-akun` | `{ data, message }` | - | `features/syarat-layanan/api.ts` (hanya Owner, peran lain 403; `data` sama di ketiga endpoint syarat; AR117) |
+| POST | `/akun/syarat/pengingat` | authPengguna | `read-akun` | `{ data, message }` | - | `features/syarat-layanan/api.ts` (hanya panggilan pertama per versi memulai 14 hari; AR117) |
+| POST | `/akun/syarat/setujui` | authPengguna | `update-akun` | `{ data, message }` | - | `features/syarat-layanan/api.ts` (`{ versi }`; versi lain dari yang berlaku 409 `SYARAT_VERSI_BERUBAH`; AR117) |
 | GET | `/akun/langganan` | authPengguna | `read-langganan` | `{ data, message }` | - | `features/langganan/api.ts` (`plan`, `status`, `aksesBerakhirPada`, `masaTenggangHari`; B229) |
 | GET | `/akun/langganan/riwayat` | authPengguna | `read-langganan` | `{ cursorBerikutnya, data, message, total }` | `id` | `features/langganan/api.ts` (query `limit` dan `cursor`; dibaca lewat `apiMentah.get`; tanpa identitas admin dan `alasan`; B229) |
 | GET | `/akun/me` | authAkun | - | `{ data, message }` | `id` | `features/setup/api.ts` (sebentuk data login akun; wizard membaca `daftarTenant[0].namaToko`; B240) |

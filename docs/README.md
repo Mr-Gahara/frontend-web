@@ -102,7 +102,7 @@ Setiap dokumen berisi kelompok Keputusan (keputusan produk), Catatan
 | `modul/pemberitahuan.md` | Lonceng topbar dan seluruh sumber pemberitahuan toko |
 | `modul/ui-ux.md` | Dashboard outlet, token warna, tabel seragam, dan komponen tanggal dan waktu |
 | `modul/unduh-android.md` | Laman publik `/unduh` untuk APK Android dan info versi dari `versi.json` |
-| `modul/laman-legal.md` | Laman publik Kebijakan Privasi dan Hapus Akun dan Data, serta kerangka publik bersama |
+| `modul/laman-legal.md` | Laman publik Kebijakan Privasi, Hapus Akun dan Data, dan Syarat Layanan beserta persetujuan toko, serta kerangka publik bersama |
 
 Semua dokumen modul berlabel **Jarang**: bertambah saat modulnya dikerjakan.
 
