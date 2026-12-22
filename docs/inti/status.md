@@ -43,11 +43,21 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+**PW91 (`frontend-web#18`, 19 dan 21 Desember 2026):** halaman setup
+selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
+`modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
+aplikasi menerima intent dari browser (`frontend-flutter#82`).
+
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
 koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,
 Profil Toko, dan Akun Toko (`modul/laman-legal.md`). `TANGGAL_BERLAKU`
-diisi sebelum laporan siap dirilis di `frontend-web#2`.
+diisi 1 Januari 2027, jadwal rilis web dari Ridho (`frontend-web#2`).
+
+**PW111 (`frontend-web#62`, 22 Desember 2026):** pembuat opname yang
+bukan Owner melihat keterangan, bukan tombol Setujui (OP1a di
+`modul/inventaris.md`), mengikuti backend `yoga` `5c5a1a4` (butir 205).
+Uji per peran outlet dan gudang disesuaikan; butir 207 juga terbukti.
 
 **PW106 (`frontend-web#49`, 19 Desember 2026):** keterangan LR7a di
 laman Arus Kas dicabut. Sejak backend `yoga` `b60067f` (P94, butir 201)
@@ -78,6 +88,11 @@ Sembunyikan login akun dipisah menjadi `IsianPassword`
 spec admin menunggu suite penuh (`referensi/utang-pengujian.md`).
 Berikutnya menurut `frontend-web#27`: `#41` (PW101).
 
+**PW80 (`frontend-web#1`, 22 Desember 2026):** PDF Arus Kas terbukti
+terbaca lewat tombol Unduh (butir 204, backend `yoga` `24f1d81`), dan
+spec `keuangan/arus-kas` kini memeriksa tata letaknya (LR5a di
+`modul/keuangan.md`).
+
 **PW104 (`frontend-web#47`, 18 Desember 2026):** form Edit Master Bahan
 Baku dan dialog Atur Batas Minimum menampilkan "Terakhir diubah oleh
 <nama>, <waktu>" dari backend `yoga` `69015e0` (P92, butir 199, PL1a di
@@ -100,6 +115,12 @@ Setup dan isian lokasi berbatas 15 detik, berpenanda, dan berpesan per
 sebab lewat `useAmbilKoordinat` (`modul/setup-akun.md`, KO1a).
 Skenario e2e timeout belum ditulis, karena spec setup dan profil toko
 tidak dapat dijalankan di mesin Nizar (`referensi/utang-pengujian.md`).
+
+**PW110 (`frontend-web#59`, 22 Desember 2026):** uji per peran lewat API
+mengikuti backend `yoga` `811cabb`: API kontrak kompensasi ditutup
+(AR120) dan perangkat sendiri dapat dicabut tanpa izin (AR113). Izin
+kontrak kompensasi dilepas dari template role (TR3a di
+`modul/akses.md`).
 
 **PW105 (`frontend-web#48`, 18 Desember 2026):** web menyesuaikan izin
 baca diskon backend `yoga` `09f83db` (P93, butir 200): laman Promo &

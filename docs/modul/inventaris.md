@@ -131,6 +131,14 @@ Diputuskan pemilik proyek pada 12 November 2026 (penyesuaian backend
 
 ### Submodul stock opname
 
+- **OP1a: pembuat tidak menyetujui opnamenya sendiri** (Nizar,
+  22 Desember 2026, PW111, `frontend-web#62`). Backend `yoga` `5c5a1a4`
+  (P97, B410, butir 205) menjawab 403 bila penyetuju sama dengan
+  pembuatnya, kecuali Owner. Di detail opname outlet dan gudang, tombol
+  Setujui bagi pembuat bukan Owner diganti keterangan "Opname Anda
+  sendiri harus disetujui pengguna lain atau Owner."
+  (`pembuatOpnameSendiri` di `features/stock-opname/izin.ts`), sama
+  dengan pola pengajuan stok. Tolak dan Batalkan tetap tampil.
 - **Cakupan lokasi di ruang outlet mengikuti peran.** Owner melihat seluruh
   outlet dengan pemilih lokasi (bawaan "Semua Outlet"); staf hanya lokasi
   aktifnya. Dokumen gudang tetap di ruang gudang. Owner dikenali lewat

@@ -141,3 +141,9 @@ describe("ROLE_TEMPLATES: izin lintas outlet (B142)", () => {
     expect(pemegang).toEqual(["general-manajer"]);
   });
 });
+
+describe("ROLE_TEMPLATES: tanpa izin penggajian (PW110, backend P98)", () => {
+  it("tidak ada template yang memuat izin kontrak kompensasi", () => {
+    expect(ROLE_TEMPLATES.flatMap((t) => t.permissions).filter((nama) => nama.includes("kontrak-kompensasi"))).toEqual([]);
+  });
+});

@@ -577,6 +577,17 @@ dan token warna yang sudah ada.
   password baru"; teks terlihat tetap "Tampilkan". `/daftar` ditambahkan
   di luar isi tiket (keduanya keputusan Nizar, 18 Desember 2026).
 
+- **BA1a: tombol aplikasi di halaman setup selesai** (Nizar,
+  19 dan 21 Desember 2026, PW91, `frontend-web#18`). Di kotak "Aplikasi
+  kasir juga sudah siap dipakai" ada tombol "Unduh aplikasi Android" ke
+  `/unduh` di semua perangkat (`features/setup/tombol-aplikasi.tsx`).
+  Rancangan awal memakai intent URI "Buka aplikasi" di Android, tetapi
+  Chrome hanya membuka activity berkategori `BROWSABLE` lewat intent
+  dari web, dan aplikasi baru punya filter `MAIN` + `LAUNCHER`
+  (tinjauan Yoga di PR #52). Intent itu ditunda sampai aplikasi punya
+  intent-filter skema khusus atau App Links (`frontend-flutter#82`,
+  Ajis); sesudahnya "Buka aplikasi" dipasang lagi lewat tiket web baru.
+
 ## Peta halaman web
 
 | Halaman | Isi | Token | Menunggu |
@@ -670,6 +681,3 @@ Diperbarui dari `nizar` `4759208` pada 4 November 2026:
   prioritas rilis pindah ke unduhan APK dari website (target Januari
   2027, Ridho, 10 Desember 2026), sehingga untuk sekarang keempat jalur
   itu tetap dibuka aplikasi. Nama paket aplikasi `com.tachyon.pos`.
-- Tombol "Buka aplikasi" di halaman setup selesai belum ada; dikerjakan
-  di PW91 (`frontend-web#18`), yang kini mengarah ke halaman unduhan
-  `/unduh` (PW95, `frontend-web#26`).

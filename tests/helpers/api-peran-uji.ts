@@ -14,7 +14,7 @@ import { api, bukaDenganAuth, type Auth } from "./transfer-uji";
  *   dikirim dengan id palsu dan wajib 404 atau 400; tulis tanpa :id dikirim
  *   berbadan kosong dan wajib 400. Tidak ada data yang dibuat. 403 lain
  *   (lokasi kerja, plan, kasir belum buka) dicatat terpisah dan tidak
- *   digagalkan. 2xx sungguhan hanya untuk tujuh kelompok endpoint tulis
+ *   digagalkan. 2xx sungguhan hanya untuk enam kelompok endpoint tulis
  *   tanpa tombol di web (berkas helper jalur-aplikasi-uji.ts).
  * - Rute cukup login yang disaring controller: template tanpa izin baca
  *   semua hanya menerima baris miliknya sendiri.
@@ -104,20 +104,21 @@ export function rencanaGerbang(peran: PeranTemplate, idDiri: string, idLain: str
     }
     if (jenis === "diriSendiri") {
       // Diri sendiri selalu lolos; pengguna lain hanya bagi pemegang izinnya.
+      const isiPengguna = (id: string) => path.replace(/:id|:userId/, id);
       if (metode === "GET") {
-        rencana.push({ metode, path, alamat: path.replace(":id", idDiri), harapan: "GET diri sendiri 2xx", nilai: (s) => s >= 200 && s < 300 });
+        rencana.push({ metode, path, alamat: isiPengguna(idDiri), harapan: "GET diri sendiri 2xx", nilai: (s) => s >= 200 && s < 300 });
         const boleh = daftar.some((d) => izin.has(d));
         rencana.push({
           metode,
           path,
-          alamat: path.replace(":id", idLain),
+          alamat: isiPengguna(idLain),
           harapan: boleh ? "GET pengguna lain 2xx" : "GET pengguna lain 403 tanpa-izin",
           nilai: boleh ? (s) => s >= 200 && s < 300 : (s, p) => kelas(s, p) === "tanpa-izin",
         });
       } else {
         const boleh = daftar.some((d) => izin.has(d));
         // Pemegang izin: id palsu. Bukan pemegang: pengguna lain, ditolak gerbang sebelum isi badan dibaca.
-        alamat = path.replace(":id", boleh ? ID_PALSU : idLain);
+        alamat = isiPengguna(boleh ? ID_PALSU : idLain);
         rencana.push({
           metode,
           path,

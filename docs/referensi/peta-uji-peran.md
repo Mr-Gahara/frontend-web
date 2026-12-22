@@ -597,7 +597,7 @@ stok serta minimum fixture dikembalikan. Harapan dihitung dari
 | `O/inventaris/jurnalStok` | Jurnal outlet dengan periode; cari bahan fixture; Unduh CSV per bulan | - | ya | ya | ya | ya | ya |
 | `O/inventaris/stockOpname` | Daftar opname outlet; Buat Opname Baru; Unduh CSV per bulan | - | ya | ya | ya | ya | ya |
 | `O/inventaris/stockOpname/buatStockOpname`, `[id]` | Buat DRAFT, isi seluruh hitungan sama dengan stok sistem, simpan, ajukan (SUBMITTED); tombol peninjau tidak tampil | - | ya | ya | ya | - | - |
-| `O/inventaris/stockOpname/[id]` | Tolak, ajukan ulang, setujui (stok fixture tetap), Lihat Jurnal Penyesuaian membuka adjustment bersumber opname; opname kedua dibatalkan dari DRAFT | - | - | - | - | ya | ya |
+| `O/inventaris/stockOpname/[id]` | Tolak, ajukan ulang, setujui opname sendiri ditolak 403 dan tombolnya diganti keterangan, lalu dibatalkan (PW111); opname buatan Owner disetujui (stok fixture tetap), Lihat Jurnal Penyesuaian membuka adjustment bersumber opname; opname DRAFT dibatalkan | - | - | - | - | ya | ya |
 | `O/inventaris/stockOpname/[id]`, `O/inventaris/stockAdjustment/[id]` | Dokumen gudang lewat alamat: "Dokumen ini di luar lokasi kerja Anda." (403, LK4a) | - | ya | ya | - | - | - |
 | `O/inventaris/stockOpname/[id]`, `O/inventaris/stockAdjustment/[id]` | Dokumen gudang lewat alamat: "milik lokasi Gudang dan tidak ditampilkan di ruang ini" | - | - | - | ya | ya | ya |
 | `O/inventaris/stockAdjustment`, `[id]` | Daftar hanya lokasi Outlet; Unduh CSV per bulan; rincian menampilkan sumber dokumen | - | ya | ya | ya | ya | ya |
@@ -644,7 +644,7 @@ gudangnya lewat API, karena baris berstok tidak dapat dihapus sendiri
 | `G/inventaris` | Barang stok 0: menu Hapus dari gudang tampil dan menghapus barisnya (PW78); Supervisor tanpa `delete-inventory` tidak melihatnya | - | - | - | tanpa menu | ya | ya |
 | `G/jurnalStok` | Jurnal gudang dengan periode; cari bahan fixture (dua baris dari Sesuaikan stok); Unduh CSV per bulan | - | - | - | ya | ya | ya |
 | `G/stockOpname`, `buatStockOpname`, `[id]` | Daftar hanya Gudang; Unduh CSV; buat DRAFT (gudang tunggal terpilih otomatis), isi seluruh hitungan sama dengan stok sistem, simpan, ajukan; tombol peninjau sesuai `bolehTinjauOpname` | - | - | - | ya | ya | ya |
-| `G/stockOpname/[id]`, `G/stockAdjustment/[id]` | Tolak, ajukan ulang, setujui (stok fixture tetap), Lihat Jurnal Penyesuaian membuka adjustment bersumber opname; opname kedua dibatalkan dari DRAFT | - | - | - | - | ya | ya |
+| `G/stockOpname/[id]`, `G/stockAdjustment/[id]` | Tolak, ajukan ulang, setujui opname sendiri ditolak 403 dan tombolnya diganti keterangan, lalu dibatalkan (PW111); opname buatan Owner disetujui (stok fixture tetap), Lihat Jurnal Penyesuaian membuka adjustment bersumber opname; opname DRAFT dibatalkan | - | - | - | - | ya | ya |
 | `G/stockOpname/[id]`, `G/stockAdjustment/[id]` | Dokumen outlet lewat alamat: "milik lokasi Outlet dan tidak ditampilkan di ruang ini" | - | - | - | ya | ya | ya |
 | `G/stockAdjustment`, `[id]` | Daftar hanya lokasi Gudang; Unduh CSV per bulan; rincian menampilkan sumber dokumen | - | - | - | ya | ya | ya |
 | `G/pengajuanStok`, `[id]` | Daftar; Setujui dan Tolak Permintaan sesuai izin pada pengajuan SUBMITTED | - | - | - | ya | ya | ya |
@@ -873,7 +873,8 @@ di ruang gudang (tidak berlaku, LK3a). Hasil: per berkas 6 lolos dalam
 
 `tests/peran/api.spec.ts` (helper `tests/helpers/api-peran-uji.ts`,
 `jalur-aplikasi-uji.ts`, dan peta `izin-endpoint-backend.ts` yang
-dibangkitkan dari backend `ec32023` lewat `izin-route.js`), dialog PW77
+dibangkitkan dari backend `ec32023` lewat `izin-route.js`, dicocokkan
+ulang dengan `yoga` `811cabb` di PW110), dialog PW77
 (9 Desember 2026). Satu test gerbang per template dan satu test jalur
 aplikasi. Rekaman di `test-results/peran-hasil/<template>/hasil-pw77.json`
 dan `api/hasil-pw77-jalur-aplikasi.json`.
@@ -882,11 +883,11 @@ dan `api/hasil-pw77-jalur-aplikasi.json`.
 |---|---|---|
 | Tidak dijanjikan | Setiap route berizin yang tidak dipegang template | 403 "Akses ditolak. Anda tidak memiliki izin untuk tindakan ini." |
 | Dijanjikan | GET daftar; GET dan tulis ber-`:id` dengan id palsu; tulis koleksi berbadan kosong | 2xx; 404 atau 400; 400. Tidak ada data dibuat. 403 lain (lokasi kerja, plan, kasir hanya aplikasi) dicatat tanpa menggagalkan |
-| Diri sendiri | `GET /pengguna/:id` diri dan pengguna uji berlevel terendah; tulis `/pengguna/:id` dengan id palsu atau id lain | Diri 2xx; lain 2xx bila memegang `read-pengguna`, selain itu 403 |
+| Diri sendiri | `GET /pengguna/:id` dan `GET /device/:userId` (AR113) diri dan pengguna uji berlevel terendah; tulis `/pengguna/:id` dengan id palsu atau id lain | Diri 2xx; lain 2xx bila memegang `read-pengguna`, selain itu 403 |
 | Cukup login | Route tanpa izin | Bukan 403 tanpa izin dan di bawah 500 |
 | Milik sendiri | `/jadwalshift`, `/absensi?milikSendiri=true`, `/izincuti/pengguna` | Tanpa izin baca semua: setiap baris milik sendiri |
 | Ruang gudang | Guest, Staff, Kasir berlokasi kerja Outlet: daftar dan detail inventory, opname, adjustment, pembelian stok gudang | Ditolak, atau kosong tanpa baris gudang; detail 403 atau 404 |
-| Jalur aplikasi | process-sale (Kasir ke atas); wms kirim, terima, rollback, opname (Supervisor ke atas); catatan pembayaran (Supervisor ke atas); keterangan jurnal stok dan hapus inventory stok 0 (Manajer, GM); kontrak kompensasi dan cabut perangkat (GM) | 2xx dan efeknya terbaca ulang; dipulihkan Owner |
+| Jalur aplikasi | process-sale (Kasir ke atas); wms kirim, terima, rollback, opname (Supervisor ke atas); catatan pembayaran (Supervisor ke atas); keterangan jurnal stok dan hapus inventory stok 0 (Manajer, GM); cabut perangkat Kasir (GM), dan ditolak 403 bagi Supervisor dan Manajer (AR113, PW110) | 2xx dan efeknya terbaca ulang; dipulihkan Owner |
 
 Tidak dipanggil: `/akun/auth`, `/akun/admin`, pengirim OTP, hapus akun,
 pin-login dan sejenisnya, `POST /tenant`, dan `GET /device/events`
