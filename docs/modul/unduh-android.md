@@ -71,6 +71,10 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   dibaca terhadap asal laman.
 - Sesudah AR108 di-merge, `deploy/README.md` perlu menyebut bahwa
   `/berkas/android/*` dilayani Caddy, bukan Next (butir 8 tiket).
+- **Tautan legal di kaki laman (PW87, LG3a).** Kerangka `/unduh` kini
+  `KerangkaPublik` bersama laman legal, dan kaki lamannya menautkan
+  Kebijakan Privasi dan Hapus Akun dan Data (melunasi catatan UA1a).
+  Spec UA4a disesuaikan: tautan laman kini APK dan kedua laman legal.
 
 ## Utang terbuka
 
@@ -78,4 +82,3 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   dirilis Ridho ke VPS (`referensi/utang-pengujian.md`).
 - Syarat Android dipastikan dari APK MB17 sebelum merge (UA2a).
 - Gambar panduan dari MB19 lewat tiket lanjutan (UA3a).
-- Tautan kebijakan privasi lewat PW87 (UA1a).

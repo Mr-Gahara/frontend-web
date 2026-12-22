@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { URL_HAPUS_AKUN, URL_KEBIJAKAN_PRIVASI } from "@/components/kerangka-publik";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -189,6 +190,16 @@ export function HalamanLoginAkun() {
               className="rounded-sm font-semibold text-navy underline decoration-karamel decoration-2 underline-offset-[3px] hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
             >
               Daftar
+            </Link>
+          </p>
+          {/* Laman legal publik (PW87). */}
+          <p className="text-center text-kecil text-muted-foreground">
+            <Link href={URL_KEBIJAKAN_PRIVASI} className="rounded-sm font-semibold text-navy underline decoration-karamel decoration-2 underline-offset-[3px] hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy">
+              Kebijakan Privasi
+            </Link>
+            {" · "}
+            <Link href={URL_HAPUS_AKUN} className="rounded-sm font-semibold text-navy underline decoration-karamel decoration-2 underline-offset-[3px] hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy">
+              Hapus Akun dan Data
             </Link>
           </p>
         </form>

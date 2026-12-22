@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Download, RotateCw } from "lucide-react";
-import { TandaTachyon } from "@/features/auth/tanda-tachyon";
+import { KerangkaPublik } from "@/components/kerangka-publik";
 import { cn } from "@/lib/utils";
 import { useVersiAndroid } from "./hooks";
 import { LANGKAH_PANDUAN } from "./panduan";
@@ -18,7 +18,6 @@ import { SYARAT_ANDROID, type VersiAndroid } from "./versi";
  * (Nizar, 10 Desember 2026, UA4a). Gaya mengikuti laman utama (LU1a).
  */
 
-const WADAH = "mx-auto w-full max-w-[1280px] px-4 md:px-8 lg:px-16";
 const TOMBOL =
   "inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-isi font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50";
 
@@ -142,34 +141,20 @@ function Panduan() {
 
 export function HalamanUnduh() {
   return (
-    <div className="flex min-h-full flex-col bg-gading text-navy">
-      <header className="bg-navy text-gading">
-        <div className={cn(WADAH, "flex items-center gap-2.5 py-3.5 md:py-5")}>
-          <TandaTachyon ukuran={28} />
-          <span className="text-besar font-extrabold sm:text-subjudul">Tachyon POS</span>
-        </div>
-      </header>
-      <main className={cn(WADAH, "flex flex-1 flex-col gap-6 py-8 md:gap-9 md:py-14")}>
-        <div className="flex flex-col gap-2 md:gap-3">
-          <span className="font-mono text-mikro uppercase tracking-[0.08em] text-cokelat md:text-kecil">
-            Aplikasi Android
-          </span>
-          <h1 className="text-judul font-bold md:text-tampilan">Unduh Tachyon POS untuk Android</h1>
-          <p className="max-w-[38em] text-besar leading-relaxed text-navy/80">
-            Aplikasi kasir Tachyon POS untuk ponsel dan tablet Android, dipasang langsung dari laman ini.
-          </p>
-        </div>
-        <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-12">
-          <KartuVersi />
-          <Panduan />
-        </div>
-      </main>
-      <footer className="bg-krem">
-        <div className={cn(WADAH, "flex flex-col gap-1 py-6 text-kecil md:flex-row md:justify-between md:text-isi")}>
-          <span>Tachyon POS dikembangkan dan diterbitkan oleh C.V. TACHYON TECH LABS.</span>
-          <span>© 2026 Tachyon POS. Hak cipta dilindungi.</span>
-        </div>
-      </footer>
-    </div>
+    <KerangkaPublik>
+      <div className="flex flex-col gap-2 md:gap-3">
+        <span className="font-mono text-mikro uppercase tracking-[0.08em] text-cokelat md:text-kecil">
+          Aplikasi Android
+        </span>
+        <h1 className="text-judul font-bold md:text-tampilan">Unduh Tachyon POS untuk Android</h1>
+        <p className="max-w-[38em] text-besar leading-relaxed text-navy/80">
+          Aplikasi kasir Tachyon POS untuk ponsel dan tablet Android, dipasang langsung dari laman ini.
+        </p>
+      </div>
+      <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-12">
+        <KartuVersi />
+        <Panduan />
+      </div>
+    </KerangkaPublik>
   );
 }
