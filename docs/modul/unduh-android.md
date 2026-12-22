@@ -56,6 +56,28 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   tombol Unduh APK, panduan, dan kaki yang menyebut C.V. TACHYON TECH
   LABS. Tanpa sidebar, tombol Masuk, atau data toko.
 
+### Syarat sistem (Nizar, 23 Desember 2026, PW103, `frontend-web#43`)
+
+- **SS1a: dua kartu, Minimum dan Rekomendasi.** Berdampingan dari 768 px
+  dengan baris yang sejajar, bertumpuk di HP. Di HP letaknya sesudah
+  kartu info versi dan sebelum "Cara memasang", supaya terbaca sebelum
+  memasang; dari 768 px selebar halaman di bawah keduanya. Ditolak: satu
+  tabel perbandingan (kolomnya sempit di HP), serta letak paling bawah
+  atau paling atas di semua layar.
+- **SS2a: tidak tampil sampai tabelnya disetujui.** `SYARAT_SISTEM` di
+  `features/unduh-android/syarat-sistem.ts` bernilai `null` sampai
+  Ridho menyetujui tabel MB41 (`frontend-flutter#67`), yang diukur di HP
+  sungguhan 1 sampai 16 Januari 2027. Usulan Ajis 19 Desember 2026
+  berasal dari emulator, jadi tidak disalin.
+- **Sumber dan cara memperbarui:** isi `SYARAT_SISTEM` persis sama
+  dengan tabel yang disetujui di `frontend-flutter#67`, lalu jalankan
+  spec `unduh-android`. Delapan barisnya wajib terisi di kedua kartu
+  (dijaga tipe). Begitu terisi, baris "Syarat" di info versi memakai
+  versi Android Minimum, menggantikan `SYARAT_ANDROID` (UA2a). Bila
+  jumlah baris berubah, sesuaikan angka span di
+  `bagian-syarat-sistem.tsx`. Bukan dari `versi.json`, agar kontrak
+  AR108 tidak berubah.
+
 ## Catatan
 
 - Rute `app/unduh/page.tsx` berada di luar `/dashboard`, sehingga tidak
@@ -82,3 +104,5 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   dirilis Ridho ke VPS (`referensi/utang-pengujian.md`).
 - Syarat Android dipastikan dari APK MB17 sebelum merge (UA2a).
 - Gambar panduan dari MB19 lewat tiket lanjutan (UA3a).
+- Isi syarat sistem menunggu MB41 (SS2a); tiga skenario SS1a di spec
+  `unduh-android` dilewati sampai konstantanya terisi.
