@@ -27,8 +27,8 @@ export function HalamanKebijakanPrivasi() {
 
       <Bagian judul="1. Siapa kami">
         <P>
-          Tachyon POS dikelola oleh <strong>C.V. TACHYON TECH LABS</strong>, Jalan Gusti Hamzah Gg. Pancasila 2 No. 3B,
-          Kelurahan Sungaibangkong, Kecamatan Pontianak Kota, Kota Pontianak, Kalimantan Barat 78113. Kontak:{" "}
+          Tachyon POS dikelola oleh <strong>C.V. TACHYON TECH LABS</strong>, Jalan Pancasila, Gg. Pancasila II, No.
+          32B, Kelurahan Sungaibangkong, Kecamatan Pontianak Kota, Kota Pontianak, Kalimantan Barat 78113. Kontak:{" "}
           <Email />.
         </P>
         <P>
