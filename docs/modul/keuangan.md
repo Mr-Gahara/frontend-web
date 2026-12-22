@@ -484,7 +484,13 @@ Diputuskan pemilik proyek pada 12 November 2026, dari lima desain kanvas
   (judulnya "Laporan Mutasi Kas"); rutenya tetap `mutasiArusKas`.
 - **LR5a: "Unduh laporan" membuka menu PDF, Excel, dan CSV**, berkas dari
   backend (`?format=`) dengan filter yang sama, diunduh lewat
-  `apiClient.unduh` karena butuh header Authorization.
+  `apiClient.unduh` karena butuh header Authorization. Isi PDF terbukti
+  terbaca sejak backend `yoga` `24f1d81` (R39, butir 204; PW80,
+  22 Desember 2026): spec `keuangan/arus-kas` membaca letak setiap teks
+  berkas yang diunduh dan menuntut 15 kolom tanpa teks yang menimpa
+  (`tests/helpers/pdf-laporan-uji.ts`). Dengan pemeriksa yang sama, PDF
+  31 hari berangka jutaan sampai miliaran bersih, sedangkan kode backend
+  sebelum perbaikan menghasilkan 117 teks bertumpuk.
 - **LR6a: filter awal bulan berjalan sampai hari ini**, Semua akun, per
   hari.
 - **LR7a: staf berlokasi kerja mendapat keterangan, bukan laporan**

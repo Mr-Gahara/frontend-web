@@ -77,6 +77,11 @@ Sembunyikan login akun dipisah menjadi `IsianPassword`
 spec admin menunggu suite penuh (`referensi/utang-pengujian.md`).
 Berikutnya menurut `frontend-web#27`: `#41` (PW101).
 
+**PW80 (`frontend-web#1`, 22 Desember 2026):** PDF Arus Kas terbukti
+terbaca lewat tombol Unduh (butir 204, backend `yoga` `24f1d81`), dan
+spec `keuangan/arus-kas` kini memeriksa tata letaknya (LR5a di
+`modul/keuangan.md`).
+
 **PW104 (`frontend-web#47`, 18 Desember 2026):** form Edit Master Bahan
 Baku dan dialog Atur Batas Minimum menampilkan "Terakhir diubah oleh
 <nama>, <waktu>" dari backend `yoga` `69015e0` (P92, butir 199, PL1a di
