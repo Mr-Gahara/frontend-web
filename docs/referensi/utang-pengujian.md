@@ -153,8 +153,7 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
   tersedia. Gerbang lonceng dibuktikan unit
   (`tests/unit/features/diskon/izin.test.ts`) dan skenario e2e izin
   kelola tanpa `read-diskon` di `diskon/izin-diskon`, yang tidak
-  meminta `GET /diskon` sama sekali. Uji per peran lewat API
-  (`tests/peran/api.spec.ts`) belum dijalankan terhadap backend `yoga`.
+  meminta `GET /diskon` sama sekali.
 
 - **Tiga rute ubah di `akses/syarat-rute` memakai id uji yang tidak ada**
   (Ubah Pengajuan DRAFT, revisi surat jalan PENDING di outlet dan gudang),

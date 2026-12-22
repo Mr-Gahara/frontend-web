@@ -212,6 +212,17 @@ endpoint daftarnya; tiga rute ubah (pengajuan DRAFT, surat jalan PENDING di
 outlet dan gudang) memakai id uji yang tidak ada selama data uji tidak
 punya dokumen berstatus itu.
 
+### Izin kontrak kompensasi dilepas dari template (PW110)
+
+- **TR3a: template tidak memuat izin `*-kontrak-kompensasi`** (Nizar,
+  22 Desember 2026, `frontend-web#59`). Tachyon POS tidak menyediakan
+  penggajian, dan backend `yoga` `811cabb` menutup seluruh
+  `/api/kontrakkompensasi` (AR120, P98). Template Manajer kehilangan
+  `read-`, General Manajer keempat izinnya. Role yang sudah ada di toko
+  tidak berubah, dan izinnya tetap di seed backend sampai rilis web ini
+  ada di produksi, sehingga grup "Manajemen Kontrak" masih tampil di
+  form role. Urutan rilis web dan backend bebas.
+
 ### Template sesuai peran dan ruang outlet (PW60, 5 Desember 2026)
 
 Diputuskan pemilik proyek pada 5 Desember 2026, sesudah backend B397

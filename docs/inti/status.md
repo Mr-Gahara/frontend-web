@@ -105,6 +105,12 @@ sebab lewat `useAmbilKoordinat` (`modul/setup-akun.md`, KO1a).
 Skenario e2e timeout belum ditulis, karena spec setup dan profil toko
 tidak dapat dijalankan di mesin Nizar (`referensi/utang-pengujian.md`).
 
+**PW110 (`frontend-web#59`, 22 Desember 2026):** uji per peran lewat API
+mengikuti backend `yoga` `811cabb`: API kontrak kompensasi ditutup
+(AR120) dan perangkat sendiri dapat dicabut tanpa izin (AR113). Izin
+kontrak kompensasi dilepas dari template role (TR3a di
+`modul/akses.md`).
+
 **PW105 (`frontend-web#48`, 18 Desember 2026):** web menyesuaikan izin
 baca diskon backend `yoga` `09f83db` (P93, butir 200): laman Promo &
 Diskon digerbang `read-diskon` (PD10b, menggantikan PD10a), lonceng
