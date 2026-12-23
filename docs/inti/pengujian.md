@@ -312,9 +312,9 @@ bukan 404 seperti kontrak (butir 207). Kelompok per peran utuh karena
 itu mengharapkan tiga kegagalan tersebut; begitu backend memperbaikinya,
 ketiganya harus lolos tanpa diubah (`referensi/utang-pengujian.md`,
 Menunggu backend).
-Sejak backend `yoga` `d91745a` selisih butir 207 hilang (dibuktikan
-22 Desember 2026). Spec yang sama kini gagal untuk lima template karena
-`POST /device/revoke` (AR113), sampai peta izinnya diperbarui di PW110.
+Sejak 22 Desember 2026 tidak ada lagi merah yang diharapkan: selisih
+butir 207 hilang di backend `yoga` `d91745a` tanpa mengubah spec, dan
+izin `POST /device/revoke` (AR113) mengikuti peta baru PW110.
 
 Cara membuktikan sebuah fixme: lepas sementara, jalankan dua kali,
 kembalikan berkasnya dengan `git checkout`, lalu lepas dan commit per test
