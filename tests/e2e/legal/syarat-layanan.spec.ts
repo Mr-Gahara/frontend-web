@@ -35,6 +35,8 @@ async function jawabSyarat(page: Page, awal: StatusSyarat) {
   const jawab = () => ({ json: { message: "ok", data: kini } });
   await page.route(POLA_STATUS, (r) => {
     catatan.status++;
+    // simulasi: status persetujuan bergantung pada env SYARAT_LAYANAN_VERSI
+    // dan batas 14 hari di server, yang tidak dapat diatur dari spec.
     return r.fulfill(jawab());
   });
   await page.route(POLA_PENGINGAT, (r) => {
@@ -42,11 +44,13 @@ async function jawabSyarat(page: Page, awal: StatusSyarat) {
     const kiniMs = Date.now();
     if (kini.perluPersetujuan && !kini.diingatkanPada)
       kini = { ...kini, diingatkanPada: new Date(kiniMs).toISOString(), batasPada: new Date(kiniMs + 14 * SEHARI).toISOString() };
+    // simulasi: sama dengan status; hitungan 14 hari dimulai di server.
     return r.fulfill(jawab());
   });
   await page.route(POLA_SETUJUI, (r) => {
     catatan.setujui.push(r.request().postDataJSON());
     kini = status({ perluPersetujuan: false });
+    // simulasi: sama dengan status; server menolak versi selain env-nya.
     return r.fulfill(jawab());
   });
   return catatan;
@@ -131,6 +135,15 @@ test.describe("Syarat layanan, versi terisi", () => {
     await expect(page.getByRole("button", { name: /^Pemberitahuan/ })).toBeVisible({ timeout: 15_000 });
     await page.waitForLoadState("networkidle");
     await expect(dialog, "muat ulang tidak memunculkannya lagi").toHaveCount(0);
+
+    const tabBaru = await page.context().newPage();
+    const catatanBaru = await jawabSyarat(tabBaru, status());
+    await tabBaru.goto("/dashboard");
+    await expect(tabBaru.getByRole("button", { name: /^Pemberitahuan/ })).toBeVisible({ timeout: 15_000 });
+    await expect.poll(() => catatanBaru.status).toBeGreaterThan(0);
+    await tabBaru.waitForLoadState("networkidle");
+    await expect(tabBaru.getByRole("dialog", { name: "Syarat layanan Tachyon POS" }), "tab baru tidak memunculkannya lagi").toHaveCount(0);
+    await tabBaru.close();
 
     await page.context().clearCookies();
     await masuk(page);
