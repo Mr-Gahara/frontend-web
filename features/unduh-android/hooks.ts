@@ -27,7 +27,11 @@ export function useVersiAndroid() {
     queryKey: queryKeys.unduhAndroid.versi(),
     queryFn: async () => {
       const res = await fetch(PATH_VERSI_ANDROID, { cache: "no-store" });
-      if (!res.ok) throw new ApiError(res.status, `versi.json dijawab ${res.status}`);
+      if (!res.ok) {
+        // Isi yang tidak dibaca membuat browser menganggap permintaannya masih berjalan.
+        await res.body?.cancel().catch(() => undefined);
+        throw new ApiError(res.status, `versi.json dijawab ${res.status}`);
+      }
       let json: unknown;
       try {
         json = await res.json();
