@@ -288,12 +288,11 @@ Keadaan 22 Desember 2026; yang berlaku label dan papan tiket:
    produksi), dikerjakan sesudah seluruh pekerjaan frontend yang
    terbuka (Urutan rilis di `referensi/antrean-web.md`).
 4. **Menunggu backend:** PW83 (riwayat dan koreksi absensi; butir 209
-   dan 210, `frontend-web#4`), PW85 (tinggal butir 206, `#5`), PW107
-   (perangkat sendiri, `#54`), dan
-   PW109 (syarat layanan, `#57`). PW99 (`/unduh`, `#38`) menunggu
-   rilis backend. Langkah
-   pertama setiap sesi tetap
-   memeriksa apakah cabang backend maju; bila maju, baca
+   dan 210, `frontend-web#4`), dan PW85 (tinggal butir 206, `#5`).
+   Backendnya sudah di `yoga` dan menunggu rilis produksi: PW99
+   (`/unduh`, `#38`), PW107 (perangkat sendiri, `#54`), dan PW109
+   (syarat layanan, `#57`, juga menunggu teks final Ridho). Langkah
+   pertama setiap sesi tetap memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu
    petakan paket baru di `referensi/antrean-web.md`. Backend dijalankan
    dengan env inline (`inti/pengujian.md`, Menjalankan layanan uji), dan
