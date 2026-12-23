@@ -15,8 +15,9 @@
  *
  * Aturan tampil (Nizar, 10 Desember 2026, UA2a): `versionName` dan `apk`
  * wajib sah, selain itu seluruh info versi diganti pesan galat. Tanggal,
- * ukuran, SHA-256, dan catatan tampil bila sah, dan disembunyikan bila
- * kosong, 0, atau tidak sah.
+ * ukuran, dan catatan tampil bila sah, dan disembunyikan bila kosong, 0,
+ * atau tidak sah. `sha256` tetap di berkasnya, tetapi tidak dibaca laman
+ * (Ridho, 23 Desember 2026, UA5a).
  */
 
 export const PATH_VERSI_ANDROID = "/berkas/android/versi.json";
@@ -36,12 +37,10 @@ export type VersiAndroid = {
   tanggal: string | null;
   /** "48,3 MB", atau null bila ukuran kosong atau 0. */
   ukuran: string | null;
-  sha256: string | null;
   catatan: string | null;
 };
 
 const POLA_TANGGAL = /^(\d{4})-(\d{2})-(\d{2})$/;
-const POLA_SHA256 = /^[0-9a-f]{64}$/i;
 
 function teksTidakKosong(nilai: unknown): string | null {
   if (typeof nilai !== "string") return null;
@@ -82,11 +81,6 @@ export function teksUkuran(nilai: unknown): string | null {
   return `${new Intl.NumberFormat("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(mb)} MB`;
 }
 
-export function teksSha256(nilai: unknown): string | null {
-  const t = teksTidakKosong(nilai);
-  return t && POLA_SHA256.test(t) ? t.toLowerCase() : null;
-}
-
 /** Isi `versi.json` menjadi data tampil, atau null bila `versionName` atau `apk` tidak sah. */
 export function bacaVersiAndroid(json: unknown, asal: string): VersiAndroid | null {
   if (typeof json !== "object" || json === null || Array.isArray(json)) return null;
@@ -99,7 +93,6 @@ export function bacaVersiAndroid(json: unknown, asal: string): VersiAndroid | nu
     apk,
     tanggal: teksTanggalRilis(d.tanggal),
     ukuran: teksUkuran(d.ukuran),
-    sha256: teksSha256(d.sha256),
     catatan: teksTidakKosong(d.catatan),
   };
 }

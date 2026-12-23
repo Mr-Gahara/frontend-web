@@ -15,7 +15,7 @@ vi.mock("@/features/unduh-android/hooks", () => ({
     isPending: false,
     isError: false,
     isSuccess: true,
-    data: { versi: "1.0.0", apk: "https://contoh.test/a.apk", tanggal: null, ukuran: null, sha256: null, catatan: null },
+    data: { versi: "1.0.0", apk: "https://contoh.test/a.apk", tanggal: null, ukuran: null, catatan: null },
   }),
 }));
 

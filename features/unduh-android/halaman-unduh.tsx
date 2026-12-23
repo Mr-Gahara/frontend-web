@@ -24,11 +24,10 @@ const TOMBOL =
   "inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-isi font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50";
 
 function RincianVersi({ versi, syarat }: { versi: VersiAndroid; syarat: SyaratSistem | null }) {
-  const baris: { label: string; nilai: string; mono?: boolean }[] = [
+  const baris: { label: string; nilai: string }[] = [
     ...(versi.tanggal ? [{ label: "Tanggal rilis", nilai: versi.tanggal }] : []),
     ...(versi.ukuran ? [{ label: "Ukuran", nilai: versi.ukuran }] : []),
     { label: "Syarat", nilai: teksSyaratAndroid(syarat) },
-    ...(versi.sha256 ? [{ label: "SHA-256", nilai: versi.sha256, mono: true }] : []),
   ];
   return (
     <div className="flex flex-col gap-5">
@@ -42,7 +41,7 @@ function RincianVersi({ versi, syarat }: { versi: VersiAndroid; syarat: SyaratSi
         {baris.map((b) => (
           <div key={b.label} className="flex flex-col gap-1 border-t border-navy/15 py-2.5 sm:flex-row sm:gap-4">
             <dt className="shrink-0 font-semibold text-navy/70 sm:w-28">{b.label}</dt>
-            <dd className={cn("min-w-0", b.mono && "font-mono text-kecil break-all")}>{b.nilai}</dd>
+            <dd className="min-w-0">{b.nilai}</dd>
           </div>
         ))}
       </dl>

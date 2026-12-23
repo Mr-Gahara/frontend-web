@@ -63,10 +63,12 @@ test.describe("Laman unduhan Android (tamu)", () => {
         ["Tanggal rilis", "15 Januari 2027"],
         ["Ukuran", "48,3 MB"],
         ["Syarat", teksSyaratAndroid(SYARAT_SISTEM)],
-        ["SHA-256", SHA],
       ]) {
         await expect(kartu(page).locator("dt", { hasText: label }).locator("+ dd")).toHaveText(nilai);
       }
+      // SHA-256 sah di versi.json, tetapi tidak ditampilkan (UA5a).
+      await expect(kartu(page).locator("dt")).toHaveText(["Tanggal rilis", "Ukuran", "Syarat"]);
+      await expect(page.getByText(SHA)).toHaveCount(0);
       await expect(kartu(page).getByText("Rilis pertama.")).toBeVisible();
       await expect(page.getByRole("link", { name: "Unduh APK" })).toHaveAttribute(
         "href",
