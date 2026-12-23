@@ -20,6 +20,11 @@ export const KOMPONEN_SYARAT = [
   { kunci: "jaringan", label: "Jaringan" },
 ] as const;
 
+/**
+ * Isi setiap baris tampil apa adanya. `versiAndroid` juga menjadi baris
+ * "Syarat" di info versi, jadi ditulis lengkap, misalnya "Android 8.0 atau
+ * lebih baru", bukan "8.0".
+ */
 export type NilaiSyarat = Record<(typeof KOMPONEN_SYARAT)[number]["kunci"], string>;
 
 export type SyaratSistem = {

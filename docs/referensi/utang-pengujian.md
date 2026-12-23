@@ -117,6 +117,12 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
   yang sedang dikirim; komponennya sama dengan Terima Barang outlet, yang
   menyiapkan surat jalan DIKIRIM sendiri dan teruji.
 
+- **Kartu syarat sistem di `/unduh` (PW103, SS1a) dilewati** di
+  `unduh-android/unduh-android` (tiga lebar layar) selama
+  `SYARAT_SISTEM` null, yaitu sampai tabel MB41 disetujui
+  (`frontend-flutter#67`). Saat ini hanya terbukti unit
+  (`tests/unit/features/unduh-android/syarat-sistem.test.tsx`).
+
 - **Label pembaca layar (PW40) di luar halaman yang dibuka spec**
   `tampilan/label-pembaca-layar` hanya terbukti dari kode: dialog stok
   minimum dan penyesuaian di Stok outlet dan Inventaris gudang, halaman

@@ -58,7 +58,8 @@ aplikasi menerima intent dari browser (`frontend-flutter#82`).
 `/syarat-layanan`, kotak persetujuan di `/daftar`, serta dialog dan
 penahan bagi Owner toko lama sudah ada, tetapi tidak tampil sampai
 `VERSI_SYARAT` dan teks finalnya diisi (SY1a sampai SY3a di
-`modul/laman-legal.md`). Tayang sebelum 16 Januari 2027.
+`modul/laman-legal.md`). Tayang sebelum 16 Januari 2027. Sejak PW116
+(`frontend-web#76`) Nanti saja berlaku di semua tab.
 
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
@@ -250,7 +251,7 @@ dan rincian PW63 menyebut seluruh commit kode sesudah suite penuh PW62.
 Urutan rilis (pemilik proyek, 9 Desember 2026): seluruh pekerjaan
 frontend yang terbuka diselesaikan lebih dulu, baru PW63, agar yang
 dikirim keadaan web terbaru (`referensi/antrean-web.md`, Urutan rilis).
-Berikutnya: PW81, lalu PW63.
+PW81 sesudahnya selesai (`dbea3eb`); berikutnya PW63.
 
 **Jadwal rilis (Ridho, 21 Desember 2026):** wajib rilis ke produksi
 1 Januari 2027, pengujian di produksi 1 sampai 16 Januari 2027, dan
