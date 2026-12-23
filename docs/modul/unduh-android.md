@@ -79,7 +79,8 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   dengan tabel yang disetujui di `frontend-flutter#67`, lalu jalankan
   spec `unduh-android`. Delapan barisnya wajib terisi di kedua kartu
   (dijaga tipe). Begitu terisi, baris "Syarat" di info versi memakai
-  versi Android Minimum, menggantikan `SYARAT_ANDROID` (UA2a). Bila
+  versi Android Minimum apa adanya, menggantikan `SYARAT_ANDROID` (UA2a),
+  jadi isinya ditulis lengkap, misalnya "Android 8.0 atau lebih baru". Bila
   jumlah baris berubah, sesuaikan angka span di
   `bagian-syarat-sistem.tsx`. Bukan dari `versi.json`, agar kontrak
   AR108 tidak berubah.
