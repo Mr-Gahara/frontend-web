@@ -7,7 +7,7 @@ dan urutan migrasi satu modul.
 
 ## Konteks proyek
 
-- **Repo**: `~/Documents/frontend-web` (Next.js 16.2, TypeScript, Tailwind v4, shadcn/Radix, TanStack Query, React Hook Form + Zod)
+- **Repo**: `~/Documents/frontend-web` (Next.js 16.5, TypeScript, Tailwind v4, shadcn/Radix, TanStack Query, React Hook Form + Zod)
 - **Backend**: `~/Documents/backend-js` (Node.js/Express/MongoDB, port 4000). Hanya dibaca, tidak diubah dari sisi frontend.
 - **Produk**: Tachyon POS, SaaS POS multi-tenant untuk coffeeshop.
 - **Dua frontend berbagi satu backend**: Flutter (mobile) dan Next.js (web ini).
@@ -257,6 +257,11 @@ jalan.
   tanpa menggulir. Komponen pemakainya wajib di dalam `<Suspense>`, yang
   dipasang di modul komponennya sendiri, sehingga `page.tsx` tidak
   berubah dan halaman tetap prerender statis.
+- Next.js minimal 16.3.0. Di 16.2.3 cache rute menyimpan halaman statis
+  berparameter di tempat alamat tanpa parameter
+  (`vercel/next.js#94144`), sehingga tab bawaan dan menu ke halaman yang
+  sama kembali ke `?tab=` atau `?status=` lama. Hanya terjadi di hasil
+  build (PW114, Next.js 16.5.3).
 
 ### `components/providers/`
 
