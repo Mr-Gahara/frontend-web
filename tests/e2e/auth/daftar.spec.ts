@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { VERSI_SYARAT } from "../../../features/legal/berlaku";
 import { AKUN_UJI } from "../../helpers/masuk-uji";
 import { ALASAN_TANPA_ADMIN, hapusAkunKlienUji, idAkunLewatEmail, kredensialAdmin } from "../../helpers/admin-uji";
 import { ALASAN_TANPA_MAILPIT, ambilOtp, mailpitMenyala } from "../../helpers/mailpit-uji";
@@ -32,6 +33,8 @@ async function isiForm(page: Page, email: string, password: string, ulangi = pas
 test.describe("Halaman daftar", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/daftar");
+    // Kotaknya sendiri diuji di legal/syarat-layanan.spec.ts (PW109).
+    if (VERSI_SYARAT) await page.getByRole("checkbox").click();
   });
 
   test("judul, stepper di langkah 1, dan tautan masuk", async ({ page }) => {

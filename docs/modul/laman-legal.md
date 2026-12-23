@@ -61,3 +61,42 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
   `frontend-web#13`).
 - Teks bagian gaji tayang sesudah `backend-js#63` dirilis (catatan
   Ridho di `frontend-web#14`); lamannya tidak menunggu.
+- `VERSI_SYARAT` dan `TEKS_SYARAT_LAYANAN` menunggu teks final dari Ridho
+  (`frontend-web#57`).
+
+## Syarat layanan (PW109, dialog Nizar, 22 Desember 2026)
+
+Dari `frontend-web#57`: persetujuan diambil di web, Owner lama diingatkan
+14 hari lalu ditahan, pegawai tidak (Ridho). Kontraknya AR117 dan P99
+backend (`yoga` `7a1e61b`).
+
+- **SY1a: saklar versi.** `VERSI_SYARAT` (`features/legal/berlaku.ts`)
+  dan `TEKS_SYARAT_LAYANAN` (`teks-syarat-layanan.tsx`) null sampai teks
+  final Ridho tiba. Selama null, `/syarat-layanan` 404, dan tautan, kotak
+  persetujuan, pengingat, serta penahan tidak tampil. Keduanya diisi
+  dalam satu PR; uji unit menolak bila hanya satu yang terisi.
+- **SY2a: dialog saat masuk.** Muncul sekali setiap kali masuk, dengan
+  Setujui dan Nanti saja. Tampilnya dialog memanggil
+  `POST /akun/syarat/pengingat`, yang memulai hitungan 14 hari di server.
+  Nanti saja disimpan di sessionStorage dan dibuang saat login pengguna.
+  Tur panduan dan panel lonceng yang terbuka sendiri menunggu dialog.
+- **SY3a: isi halaman diganti.** Sesudah `lewatBatas`, isi setiap menu
+  diganti kartu persetujuan di luar `GerbangRute`; sidebar tetap ada
+  sehingga Keluar tersedia. Akun Toko tetap terbuka untuk hapus akun.
+
+Penerapannya:
+
+- Web mengirim versi teks yang ditampilkannya, bukan versi dari server.
+  Bila `versiBerlaku` berbeda dari `VERSI_SYARAT`, Owner tidak diminta
+  maupun ditahan, karena teks yang berlaku tidak ada di web itu.
+- Status yang gagal dimuat tidak menahan toko.
+- `/setup` di luar dashboard, sehingga tidak ditahan.
+
+**Urutan rilis:** backend dengan `SYARAT_LAYANAN_VERSI` kosong, web, lalu
+env diisi versi yang sama persis dengan `VERSI_SYARAT` (`backend-js#67`).
+Env yang diisi lebih dulu membuat pendaftaran dijawab 400.
+
+**Menguji di lokal:** isi sementara kedua konstanta, jalankan backend
+dengan env `SYARAT_LAYANAN_VERSI` yang sama, lalu
+`tests/e2e/legal/syarat-layanan.spec.ts`; bagian versi terisi dilewati
+selama `VERSI_SYARAT` null.

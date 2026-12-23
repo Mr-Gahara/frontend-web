@@ -180,7 +180,8 @@ Setiap operasi POST, PUT, dan PATCH yang dipanggil frontend. "Aturan" menunjukka
 #### `POST /akun/auth/register`
 
 - Aturan: validateRegister (validators/akunValidator.js), lewat `validateRegisterRequest` di route; body diteruskan utuh ke controller. Ditambahkan 20 November 2026 terhadap backend `2790fc7` (KT1a)
-- Field: `email`, `password`, dan `username`
+- Field: `email`, `password`, dan `username`; `versiSyarat` wajib bila `SYARAT_LAYANAN_VERSI` server terisi (400 tanpanya, 409 `SYARAT_VERSI_BERUBAH` bila berbeda), selain itu diabaikan (AR117, backend `7a1e61b`)
+- Web mengirim `versiSyarat` hanya bila `VERSI_SYARAT` terisi (PW109)
 - Web mengirim hasil form daftar (`features/auth/api.ts`); pembatas `registerLimiter` 10 per 15 menit per IP kecuali `REGISTER_LIMIT_MAX` (B230)
 - Diisi server: role client, status, dan masa percobaan
 

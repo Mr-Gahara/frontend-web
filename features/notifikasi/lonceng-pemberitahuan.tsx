@@ -6,6 +6,7 @@ import { Bell } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { otomatisDimatikan, penyimpananLokal, sudahDilihat } from "@/lib/panduan";
 import { useSession } from "@/lib/auth/useSession";
+import { useSyaratLayanan } from "@/features/syarat-layanan/hooks";
 import { cn } from "@/lib/utils";
 import { usePemberitahuan, useStokProdukLonceng } from "./hooks";
 import { namaLonceng, ringkasPanel, teksLencana, tingkatTertinggi, type TingkatPemberitahuan } from "./jenis";
@@ -53,6 +54,8 @@ export function LoncengPemberitahuan() {
   // Pemicu LN1a langsung, bukan id kartu: toko tanpa produk kini tampil
   // sebagai kartu kesiapan (KS5a), tetapi panel tetap terbuka sendiri (LN13a).
   const adaPemicuStok = useStokProdukLonceng().pemicu !== null;
+  // Panel menunggu dialog atau penahan syarat layanan selesai (SY2a).
+  const syaratBebas = useSyaratLayanan().keadaan === "bebas";
 
   // Sekali per kunjungan beranda: pindah halaman lalu kembali membukanya lagi.
   const sudahDibukaSendiri = useRef(false);
@@ -61,7 +64,7 @@ export function LoncengPemberitahuan() {
       sudahDibukaSendiri.current = false;
       return;
     }
-    if (sudahDibukaSendiri.current) return;
+    if (sudahDibukaSendiri.current || !syaratBebas) return;
     if (!bolehBukaSendiri({ pathname, adaPemicuStok, penggunaId: pengguna?.id ?? null })) return;
     // Ditunda sebentar seperti tur (usePanduan), agar halaman selesai dipasang.
     const t = window.setTimeout(() => {
@@ -69,7 +72,7 @@ export function LoncengPemberitahuan() {
       setBuka(true);
     }, 400);
     return () => window.clearTimeout(t);
-  }, [pathname, adaPemicuStok, pengguna?.id]);
+  }, [pathname, adaPemicuStok, pengguna?.id, syaratBebas]);
 
   const ubahBuka = (b: boolean) => {
     setBuka(b);
