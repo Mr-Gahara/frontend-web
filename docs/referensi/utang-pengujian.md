@@ -41,12 +41,6 @@ stok saat ini.
 
 ## Menunggu backend
 
-- **Kategori beban bawaan di Catat Beban** (BO9a, PW92): sesudah AR103
-  (`backend-js#22`) dirilis, spec Catat Beban memeriksa "Tagihan &
-  Biaya Rutin" dan "Beban Lainnya" tersedia untuk akun toko baru (akun
-  sekali pakai dari spec setup). Petunjuk BO8a sendiri teruji di unit
-  test `petunjuk-kategori.test.tsx`; tampilannya di form belum dilihat
-  e2e karena run PW92 tanpa backend lokal.
 - **Master data tanpa izin baca dicatat tanpa harapan** (butir 206, `backend-js#11`,
   PW77): `GET /aset`, `/tarif`, `/tipeaset`, dan `/metodepembayaran`
   direkam statusnya di `api.spec.ts` tanpa dinilai. Harapannya ditulis

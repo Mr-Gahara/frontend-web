@@ -249,8 +249,10 @@ dibangun setelah RG4a (`61275ac` sampai `1d7fa7b`). Melanjutkan label BO.
   Lainnya" (AR103, `backend-js#22`). Peralatan sementara dicatat di
   "Beban Lainnya"; Belanja Stok tetap untuk bahan baku; modul Peralatan
   menyusul sesudah aplikasi mobile rilis (PW93, `frontend-web#21`).
-  Spec Catat Beban yang memeriksa kedua kategori bawaan untuk akun toko
-  baru ditambahkan sesudah AR103 dirilis.
+  Sejak backend `yoga` `11c3505` toko baru langsung memilikinya; spec
+  `setup/setup` memeriksa keduanya dan petunjuk BO8a di Catat Beban
+  (PW100, `frontend-web#39`). Owner boleh mengganti nama atau
+  menghapusnya, jadi web tidak bergantung pada keberadaannya.
 
 ### Tab Belanja Stok
 
