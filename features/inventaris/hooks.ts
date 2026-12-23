@@ -151,6 +151,22 @@ export function useTambahInventory(opsi: OpsiMutasi<TambahInventoryPayload> = {}
 }
 
 /**
+ * Menghapus barang gudang yang salah dimasukkan (PW78). Penolakan juga memuat
+ * ulang stok, karena baris yang ditolak berarti datanya sudah berubah.
+ */
+export function useHapusInventory(opsi: OpsiMutasi<string> = {}) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => inventoryApi.hapus(id),
+    onSuccess: opsi.onSuccess,
+    onError: opsi.onError,
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.inventory.semua });
+    },
+  });
+}
+
+/**
  * Membuat lokasi baru (langkah outlet dan gudang wizard setup). Invalidasi
  * ditunggu sebelum callback halaman, agar menu Ruang Gudang di sidebar muncul
  * tanpa muat ulang (keputusan GD5a), dan status setup ikut segar, agar

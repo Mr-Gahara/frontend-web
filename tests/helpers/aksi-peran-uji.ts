@@ -316,6 +316,7 @@ export const PETA_AKSI: Record<string, AturanAksi[]> = {
     a(/^Masukkan Master Data$/, ["create-inventory"], "POST /inventory (PW69)", true),
     a(/^Ubah batas minimum$/, ["update-inventory-minimum"], "PATCH /inventory/:id/minimum-stok"),
     a(/^Sesuaikan stok$/, ["opname-inventory"], "POST /inventory/:id/opname"),
+    a(/^Hapus dari gudang$/, ["delete-inventory"], "DELETE /inventory/:id, hanya baris stok 0 (PW78)"),
   ],
   [`${G}/jurnalStok`]: [UNDUH(["read-jurnal-stok"], "/jurnalstok")],
   [`${G}/stockOpname`]: [

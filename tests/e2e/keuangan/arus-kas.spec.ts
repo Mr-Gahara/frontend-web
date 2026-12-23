@@ -1,7 +1,9 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page, type Response } from "@playwright/test";
 import { JAWAB_GAGAL, bukaDenganAuth, login } from "../../helpers/transfer-uji";
 import { masukSebagai } from "../../helpers/terkunci-uji";
 import { bukaPanelFilter, terapkanPanelFilter } from "../../helpers/filter-uji";
+import { bacaTeksPdf, salahTataLetak } from "../../helpers/pdf-laporan-uji";
 import { rincianArusKas } from "../../../features/laporan/arus-kas";
 import { formatRupiah } from "../../../lib/format";
 import { keTanggalLokal } from "../../../lib/waktu";
@@ -102,7 +104,9 @@ test.describe("Arus kas", () => {
   test("Unduh laporan: menu PDF, Excel, dan CSV mengunduh berkas backend dengan filter yang sama", async ({ page }) => {
     const awal = tungguArusKas(page);
     await bukaDenganAuth(page, URL_ARUS_KAS);
-    const q = query(await awal);
+    const resAwal = await awal;
+    const q = query(resAwal);
+    const { data: baris } = (await resAwal.json()) as ResponsArusKas;
     const akhiran = `${q.get("startDate")}_${q.get("endDate")}`;
 
     for (const [label, format, ekstensi] of [
@@ -118,7 +122,15 @@ test.describe("Arus kas", () => {
       expect(res.status(), `unduhan ${label}`).toBe(200);
       expect(query(res).get("startDate")).toBe(q.get("startDate"));
       expect(query(res).get("kelompok")).toBe("hari");
-      expect((await unduhan).suggestedFilename()).toBe(`arus-kas_${akhiran}.${ekstensi}`);
+      const berkas = await unduhan;
+      expect(berkas.suggestedFilename()).toBe(`arus-kas_${akhiran}.${ekstensi}`);
+      if (format !== "pdf") continue;
+      // Butir 204 (PW80): 15 kolom terbaca, tanpa teks yang menimpa kolom sebelahnya.
+      const pdf = await bacaTeksPdf(page, readFileSync(await berkas.path()));
+      const total = pdf.teks.find((t) => t.isi === "TOTAL");
+      expect(pdf.teks.filter((t) => t.halaman === total?.halaman && t.y === total.y), "kolom baris TOTAL").toHaveLength(15);
+      expect(pdf.teks.filter((t) => /^\d{4}-\d{2}-\d{2}$/.test(t.isi)), "satu baris per hari").toHaveLength(baris.length);
+      expect(salahTataLetak(pdf), "teks PDF bertumpuk atau keluar halaman").toEqual([]);
     }
   });
 

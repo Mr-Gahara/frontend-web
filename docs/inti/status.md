@@ -70,6 +70,12 @@ meminta laporan dan menampilkan tombol Unduh bagi semua pemegang
 `read-laporan`. Dirilis sesudah atau bersama backend itu; dengan backend
 lama staf berlokasi kerja akan mendapat galat 403, bukan keterangan.
 
+**PW78 (`frontend-web#3`, 22 Desember 2026):** inventaris gudang punya
+menu "Hapus dari gudang" di baris stok 0 bagi pemegang
+`delete-inventory` (HG1a dan HG2a di `modul/gudang.md`). Dirilis sesudah
+atau bersama backend yang memuat `b2664a5`: backend lama menghapus baris
+stok 0 tanpa memeriksa riwayatnya.
+
 **PW98 (`frontend-web#37`, 18 Desember 2026):** spec
 `tampilan/tanpa-melebar` memeriksa setiap rute dari `app/**/page.tsx` di
 390, 768, dan 1280 px, termasuk wadah gulir dashboard, menggantikan
@@ -85,6 +91,11 @@ Sembunyikan login akun dipisah menjadi `IsianPassword`
 (`modul/setup-akun.md`, TP9a). Langkah di spec ber-OTP lupa password dan
 spec admin menunggu suite penuh (`referensi/utang-pengujian.md`).
 Berikutnya menurut `frontend-web#27`: `#41` (PW101).
+
+**PW80 (`frontend-web#1`, 22 Desember 2026):** PDF Arus Kas terbukti
+terbaca lewat tombol Unduh (butir 204, backend `yoga` `24f1d81`), dan
+spec `keuangan/arus-kas` kini memeriksa tata letaknya (LR5a di
+`modul/keuangan.md`).
 
 **PW104 (`frontend-web#47`, 18 Desember 2026):** form Edit Master Bahan
 Baku dan dialog Atur Batas Minimum menampilkan "Terakhir diubah oleh
@@ -108,6 +119,12 @@ Setup dan isian lokasi berbatas 15 detik, berpenanda, dan berpesan per
 sebab lewat `useAmbilKoordinat` (`modul/setup-akun.md`, KO1a).
 Skenario e2e timeout belum ditulis, karena spec setup dan profil toko
 tidak dapat dijalankan di mesin Nizar (`referensi/utang-pengujian.md`).
+
+**PW110 (`frontend-web#59`, 22 Desember 2026):** uji per peran lewat API
+mengikuti backend `yoga` `811cabb`: API kontrak kompensasi ditutup
+(AR120) dan perangkat sendiri dapat dicabut tanpa izin (AR113). Izin
+kontrak kompensasi dilepas dari template role (TR3a di
+`modul/akses.md`).
 
 **PW105 (`frontend-web#48`, 18 Desember 2026):** web menyesuaikan izin
 baca diskon backend `yoga` `09f83db` (P93, butir 200): laman Promo &
@@ -241,8 +258,7 @@ Ringkasan keadaan saat serah terima:
 3. **Menunggu rilis oleh Ridho:** PW63 (`frontend-web#2`, kirim ke
    produksi; suite penuhnya PW62), dikerjakan sesudah seluruh pekerjaan frontend yang
    terbuka (Urutan rilis di `referensi/antrean-web.md`).
-4. **Menunggu backend:** PW78 (hapus barang gudang yang salah
-   dimasukkan; butir 203), PW80 (PDF arus kas; butir 204), dan PW83
+4. **Menunggu backend:** PW80 (PDF arus kas; butir 204) dan PW83
    (riwayat dan koreksi absensi; butir 209 dan 210). Langkah
    pertama setiap sesi tetap
    memeriksa apakah cabang backend maju; bila maju, baca

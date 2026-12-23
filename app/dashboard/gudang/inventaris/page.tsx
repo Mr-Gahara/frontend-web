@@ -23,6 +23,7 @@ import {
 } from "@/features/inventaris/hooks";
 import { useDaftarBahanBaku } from "@/features/bahan-baku/hooks";
 import MenuAksiStok from "@/features/inventaris/menu-aksi-stok";
+import { DialogHapusBarang } from "@/features/inventaris/dialog-hapus-barang";
 import { useSession } from "@/lib/auth/useSession";
 import { IZIN } from "@/lib/auth/permissions";
 import { toast } from "sonner";
@@ -90,6 +91,9 @@ function IsiGudangInventoryPage() {
     fisikAktual: number | "";
     catatan: string;
   }>({ isOpen: false, data: null, fisikAktual: "", catatan: "" });
+
+  // Barang salah masuk yang akan dihapus (PW78).
+  const [barangDihapus, setBarangDihapus] = useState<Inventory | null>(null);
 
   // Masukkan Master Data mengikuti izin endpoint-nya (keputusan rancangan butir 14, PW69).
   const { permissions } = useSession();
@@ -266,6 +270,7 @@ function IsiGudangInventoryPage() {
             onSesuaikanStok={() =>
               setOpnameModal({ isOpen: true, data: row.original, fisikAktual: row.original.stok, catatan: "" })
             }
+            onHapus={row.original.stok <= 0 ? () => setBarangDihapus(row.original) : undefined}
           />
         ),
       },
@@ -493,6 +498,18 @@ function IsiGudangInventoryPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {barangDihapus && (
+        <DialogHapusBarang
+          key={barangDihapus.id}
+          barang={barangDihapus}
+          onTutup={() => setBarangDihapus(null)}
+          onTerhapus={() => {
+            // Baris terakhir di halaman terakhir: mundur agar tabel tidak kosong.
+            if (halaman > 1 && filteredInventory.length === 1) setHalaman(halaman - 1);
+          }}
+        />
+      )}
 
       {/* MODAL: EDIT MINIMUM STOK */}
       <Dialog open={minStockModal.isOpen} onOpenChange={(open) => !open && setMinStockModal((prev) => ({ ...prev, isOpen: false }))}>
