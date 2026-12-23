@@ -163,6 +163,23 @@ async function pastikanFixture(page: Page, owner: Auth, outletId: string, gudang
 }
 
 /**
+ * Menghapus bahan uji beserta baris gudangnya. Bahan yang sudah berriwayat
+ * (run terputus, lalu dipakai opname atau pengajuan spec lain) ditolak 409,
+ * sehingga disisihkan dengan ganti nama agar run berikutnya mulai bersih.
+ */
+async function hapusBarang(page: Page, owner: Auth, nama: string) {
+  const id = await bahanBernama(page, owner, nama);
+  if (!id) return;
+  const r = await api(page, owner, "DELETE", "/bahanbaku/" + id);
+  if (r.status === 409 && /masih terkait dengan/.test(r.pesan)) {
+    const sisih = await api(page, owner, "PUT", "/bahanbaku/" + id, { namaBahan: nama.replace(AWALAN, `Sisa uji PW69 ${unik()}`) });
+    expect(sisih.status, `sisihkan bahan uji ${nama} yang berriwayat: ${sisih.pesan}`).toBe(200);
+    return;
+  }
+  expect(r.status, `hapus bahan uji ${nama} beserta baris gudangnya: ${r.pesan}`).toBe(200);
+}
+
+/**
  * Bahan master tanpa baris gudang, untuk Masukkan Master Data. Baris gudang
  * berstok tidak dapat dihapus sendiri (P95, butir 203), sehingga sisanya
  * dibersihkan bersama bahan masternya, lalu bahan masternya dibuat ulang.
@@ -170,10 +187,7 @@ async function pastikanFixture(page: Page, owner: Auth, outletId: string, gudang
 async function pastikanBarang(page: Page, owner: Auth, outletId: string, gudangId: string, nama = NAMA_BARANG) {
   const id = await bahanBernama(page, owner, nama);
   if (id && !(await bacaInv(page, owner, gudangId, nama))) return id;
-  if (id) {
-    const r = await api(page, owner, "DELETE", "/bahanbaku/" + id);
-    expect(r.status, `hapus bahan uji ${nama} beserta baris gudangnya: ${r.pesan}`).toBe(200);
-  }
+  if (id) await hapusBarang(page, owner, nama);
   return buatBahan(page, owner, nama, outletId, 0);
 }
 
@@ -964,8 +978,10 @@ export async function jalankanPw69(page: Page, peran: PeranTemplate, rekaman: Re
     const ownerBaru = await bukaDenganAuth(page, "/dashboard");
     await bersihkanSisa(page, ownerBaru, d.gudang);
     await pastikanFixture(page, ownerBaru, d.outletId, d.gudang.id);
-    await pastikanBarang(page, ownerBaru, d.outletId, d.gudang.id);
-    await pastikanBarang(page, ownerBaru, d.outletId, d.gudang.id, NAMA_HAPUS);
+    // Tidak ditinggalkan: spec opname dan pengajuan sesudahnya ikut memakai
+    // setiap bahan di outlet, dan bahan berriwayat tidak dapat dihapus (PW118).
+    await hapusBarang(page, ownerBaru, NAMA_BARANG);
+    await hapusBarang(page, ownerBaru, NAMA_HAPUS);
   }
   return c.salah;
 }
