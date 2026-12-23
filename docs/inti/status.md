@@ -88,6 +88,11 @@ menu "Hapus dari gudang" di baris stok 0 bagi pemegang
 atau bersama backend yang memuat `b2664a5`: backend lama menghapus baris
 stok 0 tanpa memeriksa riwayatnya.
 
+**PW118 (`frontend-web#79`, 23 Desember 2026):** uji `/unduh` tidak lagi
+habis waktu saat `versi.json` belum ada (isi jawaban gagal dibatalkan di
+`hooks.ts`), dan uji gudang per peran dapat diulang di basis data yang
+sama karena bahan ujinya dihapus di akhir.
+
 **PW103 (`frontend-web#43`, 23 Desember 2026):** bagian "Syarat sistem"
 di `/unduh` sudah ada, tetapi tidak tampil sampai `SYARAT_SISTEM` diisi
 dari tabel MB41 yang disetujui Ridho (SS1a dan SS2a di
