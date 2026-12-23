@@ -108,6 +108,11 @@ terbaca lewat tombol Unduh (butir 204, backend `yoga` `24f1d81`), dan
 spec `keuangan/arus-kas` kini memeriksa tata letaknya (LR5a di
 `modul/keuangan.md`).
 
+**PW114 (`frontend-web#73`, 23 Desember 2026):** Next.js naik dari 16.2.3
+ke 16.5.3, sehingga tab bawaan dan menu tidak lagi kembali ke `?tab=` atau
+`?status=` lama di hasil build (`referensi/arsitektur.md`, bagian
+`use-tab-url`).
+
 **PW104 (`frontend-web#47`, 18 Desember 2026):** form Edit Master Bahan
 Baku dan dialog Atur Batas Minimum menampilkan "Terakhir diubah oleh
 <nama>, <waktu>" dari backend `yoga` `69015e0` (P92, butir 199, PL1a di
