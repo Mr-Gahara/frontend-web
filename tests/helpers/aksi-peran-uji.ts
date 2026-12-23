@@ -56,6 +56,7 @@ const a = (pola: RegExp, izin: readonly string[], sumber: string, tetap = false)
  */
 const TANPA_ENDPOINT = (pola: RegExp, apa: string) => a(pola, [], `tanpa endpoint: ${apa}`);
 const BATAL = TANPA_ENDPOINT(/^(Batal|Batalkan)$/, "kembali tanpa menyimpan");
+const HAPUS_AKUN_PUBLIK = TANPA_ENDPOINT(/^Hapus Akun dan Data$/, "tautan ke laman publik /hapus-akun (PW87)");
 
 /** Izin per ruang yang diterima route lalu disaring service (utils/izinRuang.js). */
 const ruang = (aksi: string, modul: string, r: "outlet" | "gudang") => [`${aksi}-${modul}`, `${aksi}-${modul}-${r}`];
@@ -217,8 +218,12 @@ export const PETA_AKSI: Record<string, AturanAksi[]> = {
     a(/^Simpan (Profil Toko|Jam Buka)$/, ["update-tenant"], "PUT /tenant/:id"),
     TANPA_ENDPOINT(/^Buka 24 jam.*/, "sakelar isian jam buka"),
     a(/^Simpan Lokasi Outlet$/, ["update-location"], "PUT /location/:id"),
+    HAPUS_AKUN_PUBLIK,
   ],
-  [`${O}/pengaturan/akun`]: [a(/^(Ubah email|Ubah password|Hapus akun)$/, ["update-akun"], "PUT dan DELETE /akun/profil")],
+  [`${O}/pengaturan/akun`]: [
+    a(/^(Ubah email|Ubah password|Hapus akun)$/, ["update-akun"], "PUT dan DELETE /akun/profil"),
+    HAPUS_AKUN_PUBLIK,
+  ],
   [`${O}/pengguna`]: [
     a(/^Tambah Pengguna$/, ["create-pengguna"], "POST /pengguna/register-pengguna", true),
     a(/^Edit$/, ["update-pengguna"], "PUT /pengguna/:id"),

@@ -23,6 +23,10 @@ export const EP = {
     profil: "/akun/profil",
     profilOtp: "/akun/profil/otp",
     profilUbah: (id: string) => `/akun/profil/update/${id}`,
+    /** Persetujuan syarat layanan, bertoken pengguna dan hanya Owner (AR117). */
+    syarat: "/akun/syarat",
+    syaratPengingat: "/akun/syarat/pengingat",
+    syaratSetujui: "/akun/syarat/setujui",
     langganan: "/akun/langganan",
     langgananRiwayat: "/akun/langganan/riwayat",
     logout: "/akun/auth/logout",

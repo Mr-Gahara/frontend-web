@@ -175,10 +175,13 @@ async function bukaDaftar(page: Page): Promise<Response> {
 /**
  * Menyaring daftar ke satu nomor referensi lewat kotak cari (kueri server).
  * Respons tidak ditunggu: kunci cari yang sama masih segar di cache saat
- * diulang di lebar lain, sehingga tidak ada permintaan baru.
+ * diulang di lebar lain, sehingga tidak ada permintaan baru. Yang ditunggu
+ * daftar yang tinggal satu baris: kotak cari berjeda 400 ms, dan menu baris
+ * yang dibuka sebelum daftar tersaring tertutup lagi saat tabel berganti.
  */
 async function cariNomor(page: Page, noReferensi: string) {
   await page.getByPlaceholder("Cari nomor referensi...").fill(noReferensi);
+  await expect(page.getByRole("button", { name: /^Aksi penjualan / })).toHaveCount(1, { timeout: 15_000 });
   await expect(page.getByRole("button", { name: `Aksi penjualan ${noReferensi}` })).toBeVisible({ timeout: 15_000 });
 }
 

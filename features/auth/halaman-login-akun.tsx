@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { URL_HAPUS_AKUN, URL_KEBIJAKAN_PRIVASI } from "@/components/kerangka-publik";
+import { URL_HAPUS_AKUN, URL_KEBIJAKAN_PRIVASI, URL_SYARAT_LAYANAN } from "@/components/kerangka-publik";
+import { VERSI_SYARAT } from "@/features/legal/berlaku";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -194,6 +195,14 @@ export function HalamanLoginAkun() {
           </p>
           {/* Laman legal publik (PW87). */}
           <p className="text-center text-kecil text-muted-foreground">
+            {VERSI_SYARAT && (
+              <>
+                <Link href={URL_SYARAT_LAYANAN} className="rounded-sm font-semibold text-navy underline decoration-karamel decoration-2 underline-offset-[3px] hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy">
+                  Syarat Layanan
+                </Link>
+                {" · "}
+              </>
+            )}
             <Link href={URL_KEBIJAKAN_PRIVASI} className="rounded-sm font-semibold text-navy underline decoration-karamel decoration-2 underline-offset-[3px] hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy">
               Kebijakan Privasi
             </Link>
