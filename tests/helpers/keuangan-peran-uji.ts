@@ -605,6 +605,8 @@ async function ujiPajak(page: Page, peran: PeranTemplate, owner: Auth, d: Data, 
     await page.getByRole("button", { name: "Assign" }).click();
     res = await t;
     await c.cekRespons(rute, "pasang pajak produk", "POST 201", res, { cocok: res.status() === 201, teks: NAMA_PRODUK_UJI });
+    // Daftar pajak produk dimuat ulang sesudah POST; barisnya ditunggu sebelum menu dibaca.
+    await page.getByRole("button", { name: "Aksi pajak produk" }).waitFor({ timeout: 15_000 }).catch(() => undefined);
     for (const lebar of LEBAR) {
       await aturLebar(page, lebar);
       const tombol = page.getByRole("button", { name: "Aksi pajak produk" });

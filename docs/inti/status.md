@@ -43,6 +43,12 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan akhir 9 Desember 2026, serah terima ke tiket)
 
+**PW113 (`frontend-web#68`, 22 Desember 2026):** isi sel `DataTable`
+tidak lagi dipasang ulang setiap render (PW113 di `modul/ui-ux.md`).
+Sebelumnya isian Stok Fisik, catatan opname, dan jumlah revisi surat
+jalan kehilangan fokus sesudah satu ketikan, dan menu baris Pelanggan
+tertutup saat data lain tiba. Bug ini ada di produksi `3d06c8f`.
+
 **PW91 (`frontend-web#18`, 19 dan 21 Desember 2026):** halaman setup
 selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
 `modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
