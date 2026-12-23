@@ -78,7 +78,8 @@ backend (`yoga` `7a1e61b`).
 - **SY2a: dialog saat masuk.** Muncul sekali setiap kali masuk, dengan
   Setujui dan Nanti saja. Tampilnya dialog memanggil
   `POST /akun/syarat/pengingat`, yang memulai hitungan 14 hari di server.
-  Nanti saja disimpan di sessionStorage dan dibuang saat login pengguna.
+  Nanti saja disimpan di localStorage, sehingga berlaku di semua tab, dan
+  dibuang saat login pengguna.
   Tur panduan dan panel lonceng yang terbuka sendiri menunggu dialog.
 - **SY3a: isi halaman diganti.** Sesudah `lewatBatas`, isi setiap menu
   diganti kartu persetujuan di luar `GerbangRute`; sidebar tetap ada
@@ -95,6 +96,11 @@ Penerapannya:
 **Urutan rilis:** backend dengan `SYARAT_LAYANAN_VERSI` kosong, web, lalu
 env diisi versi yang sama persis dengan `VERSI_SYARAT` (`backend-js#67`).
 Env yang diisi lebih dulu membuat pendaftaran dijawab 400.
+
+**Saat versinya berganti:** `VERSI_SYARAT`, teksnya, dan env
+`SYARAT_LAYANAN_VERSI` diganti dalam satu sesi rilis. Selama keduanya
+berbeda, pendaftaran toko baru dijawab 409 `SYARAT_VERSI_BERUBAH`, dan
+Owner lama tidak diminta menyetujui.
 
 **Menguji di lokal:** isi sementara kedua konstanta, jalankan backend
 dengan env `SYARAT_LAYANAN_VERSI` yang sama, lalu

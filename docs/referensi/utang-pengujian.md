@@ -111,6 +111,12 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
   yang sedang dikirim; komponennya sama dengan Terima Barang outlet, yang
   menyiapkan surat jalan DIKIRIM sendiri dan teruji.
 
+- **Kartu syarat sistem di `/unduh` (PW103, SS1a) dilewati** di
+  `unduh-android/unduh-android` (tiga lebar layar) selama
+  `SYARAT_SISTEM` null, yaitu sampai tabel MB41 disetujui
+  (`frontend-flutter#67`). Saat ini hanya terbukti unit
+  (`tests/unit/features/unduh-android/syarat-sistem.test.tsx`).
+
 - **Label pembaca layar (PW40) di luar halaman yang dibuka spec**
   `tampilan/label-pembaca-layar` hanya terbukti dari kode: dialog stok
   minimum dan penyesuaian di Stok outlet dan Inventaris gudang, halaman
@@ -368,6 +374,9 @@ tanggal di butir di bawah adalah pembersihan sebelumnya.
   pada fixture "E2E Peran PW69 Stok" (PW69), karena dokumen itu tidak
   dapat dihapus. Penumpukan sebulan dapat melewati batas ekspor 10000
   baris; `unduhBulan` menerima tolakan 400 itu bila pesannya tampil.
+  Bahan "Tarik Master" dan "Salah Masuk" dihapus di akhir setiap uji
+  gudang (PW118); yang terlanjur berriwayat karena run terputus
+  disisihkan menjadi "Sisa uji PW69 ...".
 - **Terima penerimaan yang berhasil** diuji sungguhan lewat UI sejak
   `6e314ae` (keputusan PB12a), termasuk jumlah 0. Setiap run menambah stok
   outlet secara permanen, dan surat jalan DITERIMA tidak dapat dibatalkan.

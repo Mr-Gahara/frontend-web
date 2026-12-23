@@ -2,14 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   alamatApk,
   bacaVersiAndroid,
-  teksSha256,
   teksTanggalRilis,
   teksUkuran,
 } from "@/features/unduh-android/versi";
 import { LANGKAH_PANDUAN } from "@/features/unduh-android/panduan";
 
 const ASAL = "https://app.tachyonpos.com";
-const SHA = "a".repeat(64);
 
 // Contoh format AR108 dari frontend-web#26, apa adanya.
 const CONTOH_TIKET = {
@@ -31,17 +29,17 @@ describe("bacaVersiAndroid (UA2a)", () => {
       apk: "https://app.tachyonpos.com/berkas/android/tachyon-pos-1.0.0.apk",
       tanggal: null,
       ukuran: null,
-      sha256: null,
       catatan: "Rilis pertama.",
     });
   });
 
-  it("seluruh field sah ditampilkan", () => {
+  it("seluruh field sah ditampilkan, tanpa sha256 (UA5a)", () => {
     const v = bacaVersiAndroid(
-      { ...CONTOH_TIKET, ukuran: 50_659_123, sha256: SHA.toUpperCase(), tanggal: "2027-01-15" },
+      { ...CONTOH_TIKET, ukuran: 50_659_123, sha256: "a".repeat(64), tanggal: "2027-01-15" },
       ASAL,
     );
-    expect(v).toMatchObject({ tanggal: "15 Januari 2027", ukuran: "48,3 MB", sha256: SHA });
+    expect(v).toMatchObject({ tanggal: "15 Januari 2027", ukuran: "48,3 MB" });
+    expect(v).not.toHaveProperty("sha256");
   });
 
   it.each([
@@ -88,15 +86,6 @@ describe("teksUkuran", () => {
   });
   it.each([0, -1, Number.NaN, "100", undefined])("%j disembunyikan", (u) => {
     expect(teksUkuran(u)).toBeNull();
-  });
-});
-
-describe("teksSha256", () => {
-  it("64 heksadesimal, ditulis huruf kecil", () => {
-    expect(teksSha256(` ${SHA.toUpperCase()} `)).toBe(SHA);
-  });
-  it.each(["<sha256 berkas apk>", "a".repeat(63), "g".repeat(64)])("%j tidak sah", (s) => {
-    expect(teksSha256(s)).toBeNull();
   });
 });
 

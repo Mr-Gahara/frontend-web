@@ -38,7 +38,7 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   tautan dari `/unduh` (komentar di `frontend-web#14`).
 - **UA2a: `versionName` dan `apk` wajib sah.** Bila tidak, atau
   `versi.json` gagal dibaca, seluruh info versi diganti pesan galat
-  dengan tombol Coba lagi. Tanggal, ukuran (MB), SHA-256, dan catatan
+  dengan tombol Coba lagi. Tanggal, ukuran (MB), dan catatan
   tampil bila sah, dan disembunyikan bila kosong, 0, atau tidak sah;
   contoh di tiket (`ukuran` 0, `tanggal` `2027-01-xx`) tetap terbaca.
   Syarat "Android 7.0 atau lebih baru" satu konstanta,
@@ -55,6 +55,35 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   harga dan `/daftar`), latar gading, kartu info versi krem dengan
   tombol Unduh APK, panduan, dan kaki yang menyebut C.V. TACHYON TECH
   LABS. Tanpa sidebar, tombol Masuk, atau data toko.
+
+### Dari tiket (Ridho, 23 Desember 2026, `frontend-web#43`)
+
+- **UA5a: SHA-256 tidak ditampilkan.** Alasannya kerapian, bukan
+  keamanan. Nilainya tetap di `versi.json` dan kontraknya tidak berubah;
+  pencocokan di `frontend-web#38` memakai berkas itu, bukan laman.
+
+### Syarat sistem (Nizar, 23 Desember 2026, PW103, `frontend-web#43`)
+
+- **SS1a: dua kartu, Minimum dan Rekomendasi.** Berdampingan dari 768 px
+  dengan baris yang sejajar, bertumpuk di HP. Di HP letaknya sesudah
+  kartu info versi dan sebelum "Cara memasang", supaya terbaca sebelum
+  memasang; dari 768 px selebar halaman di bawah keduanya. Ditolak: satu
+  tabel perbandingan (kolomnya sempit di HP), serta letak paling bawah
+  atau paling atas di semua layar.
+- **SS2a: tidak tampil sampai tabelnya disetujui.** `SYARAT_SISTEM` di
+  `features/unduh-android/syarat-sistem.ts` bernilai `null` sampai
+  Ridho menyetujui tabel MB41 (`frontend-flutter#67`), yang diukur di HP
+  sungguhan 1 sampai 16 Januari 2027. Usulan Ajis 19 Desember 2026
+  berasal dari emulator, jadi tidak disalin.
+- **Sumber dan cara memperbarui:** isi `SYARAT_SISTEM` persis sama
+  dengan tabel yang disetujui di `frontend-flutter#67`, lalu jalankan
+  spec `unduh-android`. Delapan barisnya wajib terisi di kedua kartu
+  (dijaga tipe). Begitu terisi, baris "Syarat" di info versi memakai
+  versi Android Minimum apa adanya, menggantikan `SYARAT_ANDROID` (UA2a),
+  jadi isinya ditulis lengkap, misalnya "Android 8.0 atau lebih baru". Bila
+  jumlah baris berubah, sesuaikan angka span di
+  `bagian-syarat-sistem.tsx`. Bukan dari `versi.json`, agar kontrak
+  AR108 tidak berubah.
 
 ## Catatan
 
@@ -83,3 +112,5 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
 - Syarat Android 7.0 (minSdk 24, UA2a) dicocokkan sekali lagi dengan APK
   yang dirilis, bersama pemeriksaan `versi.json` (`frontend-web#38`).
 - Gambar panduan dari MB19 lewat tiket lanjutan (UA3a).
+- Isi syarat sistem menunggu MB41 (SS2a); tiga skenario SS1a di spec
+  `unduh-android` dilewati sampai konstantanya terisi.

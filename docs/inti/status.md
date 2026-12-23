@@ -58,7 +58,8 @@ aplikasi menerima intent dari browser (`frontend-flutter#82`).
 `/syarat-layanan`, kotak persetujuan di `/daftar`, serta dialog dan
 penahan bagi Owner toko lama sudah ada, tetapi tidak tampil sampai
 `VERSI_SYARAT` dan teks finalnya diisi (SY1a sampai SY3a di
-`modul/laman-legal.md`). Tayang sebelum 16 Januari 2027.
+`modul/laman-legal.md`). Tayang sebelum 16 Januari 2027. Sejak PW116
+(`frontend-web#76`) Nanti saja berlaku di semua tab.
 
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
@@ -87,6 +88,16 @@ menu "Hapus dari gudang" di baris stok 0 bagi pemegang
 `delete-inventory` (HG1a dan HG2a di `modul/gudang.md`). Dirilis sesudah
 atau bersama backend yang memuat `b2664a5`: backend lama menghapus baris
 stok 0 tanpa memeriksa riwayatnya.
+
+**PW118 (`frontend-web#79`, 23 Desember 2026):** uji `/unduh` tidak lagi
+habis waktu saat `versi.json` belum ada (isi jawaban gagal dibatalkan di
+`hooks.ts`), dan uji gudang per peran dapat diulang di basis data yang
+sama karena bahan ujinya dihapus di akhir.
+
+**PW103 (`frontend-web#43`, 23 Desember 2026):** bagian "Syarat sistem"
+di `/unduh` sudah ada, tetapi tidak tampil sampai `SYARAT_SISTEM` diisi
+dari tabel MB41 yang disetujui Ridho (SS1a dan SS2a di
+`modul/unduh-android.md`). SHA-256 tidak lagi ditampilkan (UA5a).
 
 **PW98 (`frontend-web#37`, 18 Desember 2026):** spec
 `tampilan/tanpa-melebar` memeriksa setiap rute dari `app/**/page.tsx` di
@@ -245,7 +256,7 @@ dan rincian PW63 menyebut seluruh commit kode sesudah suite penuh PW62.
 Urutan rilis (pemilik proyek, 9 Desember 2026): seluruh pekerjaan
 frontend yang terbuka diselesaikan lebih dulu, baru PW63, agar yang
 dikirim keadaan web terbaru (`referensi/antrean-web.md`, Urutan rilis).
-Berikutnya: PW81, lalu PW63.
+PW81 sesudahnya selesai (`dbea3eb`); berikutnya PW63.
 
 **Jadwal rilis (Ridho, 21 Desember 2026):** wajib rilis ke produksi
 1 Januari 2027, pengujian di produksi 1 sampai 16 Januari 2027, dan

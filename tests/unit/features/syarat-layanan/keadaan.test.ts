@@ -1,7 +1,7 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { StatusSyarat } from "@/features/syarat-layanan/api";
 import { keadaanSyarat, ruteBebasSyarat } from "@/features/syarat-layanan/keadaan";
-import { bacaTunda, lupakanTundaSyarat, tundaSyarat } from "@/features/syarat-layanan/tunda";
+import { bacaTunda, langgananTunda, lupakanTundaSyarat, tundaSyarat } from "@/features/syarat-layanan/tunda";
 
 const V = "2027-01-10";
 const status = (u: Partial<StatusSyarat> = {}): StatusSyarat => ({
@@ -56,5 +56,18 @@ describe("tunda Nanti saja", () => {
     expect(bacaTunda()).toBe("p1");
     lupakanTundaSyarat();
     expect(bacaTunda()).toBeNull();
+  });
+
+  it("berlaku di semua tab: tersimpan di localStorage, dan perubahan dari tab lain dikabarkan", () => {
+    tundaSyarat("p1");
+    expect(Object.values(localStorage)).toContain("p1");
+    const kabar = vi.fn();
+    const berhenti = langgananTunda(kabar);
+    window.dispatchEvent(new StorageEvent("storage", { key: "tachyon.syarat.ditunda" }));
+    window.dispatchEvent(new StorageEvent("storage", { key: "kunci-lain" }));
+    expect(kabar).toHaveBeenCalledTimes(1);
+    berhenti();
+    window.dispatchEvent(new StorageEvent("storage", { key: "tachyon.syarat.ditunda" }));
+    expect(kabar).toHaveBeenCalledTimes(1);
   });
 });
