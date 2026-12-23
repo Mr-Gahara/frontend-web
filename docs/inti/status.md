@@ -91,7 +91,7 @@ stok 0 tanpa memeriksa riwayatnya.
 **PW103 (`frontend-web#43`, 23 Desember 2026):** bagian "Syarat sistem"
 di `/unduh` sudah ada, tetapi tidak tampil sampai `SYARAT_SISTEM` diisi
 dari tabel MB41 yang disetujui Ridho (SS1a dan SS2a di
-`modul/unduh-android.md`).
+`modul/unduh-android.md`). SHA-256 tidak lagi ditampilkan (UA5a).
 
 **PW98 (`frontend-web#37`, 18 Desember 2026):** spec
 `tampilan/tanpa-melebar` memeriksa setiap rute dari `app/**/page.tsx` di

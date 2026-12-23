@@ -38,7 +38,7 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   tautan dari `/unduh` (komentar di `frontend-web#14`).
 - **UA2a: `versionName` dan `apk` wajib sah.** Bila tidak, atau
   `versi.json` gagal dibaca, seluruh info versi diganti pesan galat
-  dengan tombol Coba lagi. Tanggal, ukuran (MB), SHA-256, dan catatan
+  dengan tombol Coba lagi. Tanggal, ukuran (MB), dan catatan
   tampil bila sah, dan disembunyikan bila kosong, 0, atau tidak sah;
   contoh di tiket (`ukuran` 0, `tanggal` `2027-01-xx`) tetap terbaca.
   Syarat "Android 7.0 atau lebih baru" satu konstanta,
@@ -55,6 +55,12 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   harga dan `/daftar`), latar gading, kartu info versi krem dengan
   tombol Unduh APK, panduan, dan kaki yang menyebut C.V. TACHYON TECH
   LABS. Tanpa sidebar, tombol Masuk, atau data toko.
+
+### Dari tiket (Ridho, 23 Desember 2026, `frontend-web#43`)
+
+- **UA5a: SHA-256 tidak ditampilkan.** Alasannya kerapian, bukan
+  keamanan. Nilainya tetap di `versi.json` dan kontraknya tidak berubah;
+  pencocokan di `frontend-web#38` memakai berkas itu, bukan laman.
 
 ### Syarat sistem (Nizar, 23 Desember 2026, PW103, `frontend-web#43`)
 
