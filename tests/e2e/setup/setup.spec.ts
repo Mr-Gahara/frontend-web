@@ -297,6 +297,32 @@ test.describe("Wizard setup", () => {
     }
   });
 
+  test("toko baru langsung punya dua kategori beban bawaan di Catat Beban, dengan petunjuknya (AR103, BO8a, BO9a)", async ({ page }) => {
+    const { id } = await akunBaru(page, "beban");
+    try {
+      await isiIntiCepat(page);
+      await expect(page.getByRole("heading", { level: 1, name: "Toko siap dipakai" })).toBeVisible();
+
+      const tKategori = tunggu(page, "GET", /\/api\/kategoribeban$/);
+      await page.goto("/dashboard/outlet/pengeluaran/catatBeban");
+      expect((await tKategori).status(), "GET /kategoribeban").toBe(200);
+      const pilihan = page.getByRole("combobox", { name: "Kategori", exact: true });
+      await expect(pilihan).toHaveAccessibleDescription(
+        "Untuk biaya dan barang yang tidak dijual dan tidak dihitung stoknya (tagihan, gaji, bohlam, tisu, peralatan). Bahan untuk dijual atau dipakai resep dicatat di Belanja Stok.",
+      );
+      await expect(page.locator("#kategori-beban-petunjuk").getByRole("link", { name: "Belanja Stok" })).toHaveAttribute(
+        "href",
+        "/dashboard/outlet/keuangan/belanjaStok",
+      );
+      await pilihan.click();
+      await expect(page.getByRole("option")).toHaveText(["Beban Lainnya", "Tagihan & Biaya Rutin"]);
+      await page.getByRole("option", { name: "Beban Lainnya" }).click();
+      await expect(pilihan).toHaveText("Beban Lainnya");
+    } finally {
+      await hapusAkunKlienUji(id, wajibAdmin());
+    }
+  });
+
   test("Owner terdaftar tanpa sesi pengguna masuk lewat PIN, lalu kembali ke wizard", async ({ page, browser }) => {
     const { id, email } = await akunBaru(page, "pin");
     const lain = await browser.newContext();
