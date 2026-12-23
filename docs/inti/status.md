@@ -108,6 +108,11 @@ terbaca lewat tombol Unduh (butir 204, backend `yoga` `24f1d81`), dan
 spec `keuangan/arus-kas` kini memeriksa tata letaknya (LR5a di
 `modul/keuangan.md`).
 
+**PW100 (`frontend-web#39`, 23 Desember 2026):** spec `setup/setup`
+memeriksa dua kategori beban bawaan toko baru di Catat Beban (BO9a di
+`modul/keuangan.md`). Butuh backend yang memuat `11c3505`; dengan backend
+lama skenario itu gagal.
+
 **PW114 (`frontend-web#73`, 23 Desember 2026):** Next.js naik dari 16.2.3
 ke 16.5.3, sehingga tab bawaan dan menu tidak lagi kembali ke `?tab=` atau
 `?status=` lama di hasil build (`referensi/arsitektur.md`, bagian
@@ -272,8 +277,8 @@ Keadaan 22 Desember 2026; yang berlaku label dan papan tiket:
    produksi), dikerjakan sesudah seluruh pekerjaan frontend yang
    terbuka (Urutan rilis di `referensi/antrean-web.md`).
 4. **Menunggu backend:** PW83 (riwayat dan koreksi absensi; butir 209
-   dan 210, `frontend-web#4`), PW85 (tinggal butir 206, `#5`), PW100
-   (kategori beban bawaan, `#39`), PW107 (perangkat sendiri, `#54`), dan
+   dan 210, `frontend-web#4`), PW85 (tinggal butir 206, `#5`), PW107
+   (perangkat sendiri, `#54`), dan
    PW109 (syarat layanan, `#57`). PW99 (`/unduh`, `#38`) menunggu
    rilis backend. Langkah
    pertama setiap sesi tetap
