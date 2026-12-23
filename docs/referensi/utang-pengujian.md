@@ -380,6 +380,9 @@ tanggal di butir di bawah adalah pembersihan sebelumnya.
   pada fixture "E2E Peran PW69 Stok" (PW69), karena dokumen itu tidak
   dapat dihapus. Penumpukan sebulan dapat melewati batas ekspor 10000
   baris; `unduhBulan` menerima tolakan 400 itu bila pesannya tampil.
+  Bahan "Tarik Master" dan "Salah Masuk" dihapus di akhir setiap uji
+  gudang (PW118); yang terlanjur berriwayat karena run terputus
+  disisihkan menjadi "Sisa uji PW69 ...".
 - **Terima penerimaan yang berhasil** diuji sungguhan lewat UI sejak
   `6e314ae` (keputusan PB12a), termasuk jumlah 0. Setiap run menambah stok
   outlet secara permanen, dan surat jalan DITERIMA tidak dapat dibatalkan.
