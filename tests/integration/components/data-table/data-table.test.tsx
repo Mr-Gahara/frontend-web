@@ -1,9 +1,16 @@
+import { useState } from "react";
 import { beforeAll, describe, expect, it } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import userEvent from "@testing-library/user-event";
 import type { ColumnDef } from "@tanstack/react-table";
 import { DataTable } from "@/components/ui/data-table";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 beforeAll(() => {
   // Select Radix memakai ResizeObserver, pointer capture, dan scrollIntoView, yang tidak ada di jsdom.
@@ -201,5 +208,76 @@ describe("DataTable, teks kaki dan tombol halaman", () => {
     expect(screen.getByText("Halaman 1 dari 1")).toBeInTheDocument();
     expect(sebelumnya()).toBeDisabled();
     expect(berikutnya()).toBeDisabled();
+  });
+});
+
+/** Menu dan isian di sel bertahan saat halaman dirender ulang (PW113, frontend-web#68). */
+describe("DataTable, isi sel saat pemakai dirender ulang", () => {
+  type Barang = { id: string; nama: string };
+  const A: Barang = { id: "a", nama: "Apel" };
+  const B: Barang = { id: "b", nama: "Beri" };
+
+  /** Kolom dibuat ulang di setiap render, seperti di halaman Pelanggan. */
+  function TabelMenu({ data: isi, keterangan }: { data: Barang[]; keterangan: string }) {
+    const kolomMenu: ColumnDef<Barang>[] = [
+      { accessorKey: "nama", header: "Nama", cell: ({ row }) => <span>{`${row.original.nama} ${keterangan}`}</span> },
+      {
+        id: "aksi",
+        cell: ({ row }) => (
+          <DropdownMenu>
+            <DropdownMenuTrigger>{`Aksi ${row.original.nama}`}</DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem>{`Hapus ${row.original.nama}`}</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ),
+      },
+    ];
+    return <DataTable columns={kolomMenu} data={isi} />;
+  }
+
+  it("menu baris tetap terbuka saat data lain tiba, dan isi sel ikut diperbarui", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<TabelMenu data={[A, B]} keterangan="" />);
+    await user.click(screen.getByRole("button", { name: "Aksi Apel" }));
+    expect(screen.getByRole("menuitem", { name: "Hapus Apel" })).toBeInTheDocument();
+    rerender(<TabelMenu data={[A, B]} keterangan="Member" />);
+    expect(screen.getByRole("menuitem", { name: "Hapus Apel" })).toBeInTheDocument();
+    expect(screen.getByText("Apel Member")).toBeInTheDocument();
+  });
+
+  it("menu yang terbuka mengikuti barangnya saat urutan berubah, dan tertutup saat barangnya hilang", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<TabelMenu data={[A, B]} keterangan="" />);
+    await user.click(screen.getByRole("button", { name: "Aksi Apel" }));
+    rerender(<TabelMenu data={[B, A]} keterangan="" />);
+    expect(screen.getByRole("menuitem", { name: "Hapus Apel" })).toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: "Hapus Beri" })).not.toBeInTheDocument();
+    rerender(<TabelMenu data={[B]} keterangan="" />);
+    expect(screen.queryByRole("menuitem")).not.toBeInTheDocument();
+  });
+
+  it("isian di sel tidak kehilangan fokus saat diketik", async () => {
+    function TabelIsian() {
+      const [nilai, setNilai] = useState("");
+      return (
+        <DataTable
+          data={[A]}
+          columns={[{ id: "isian", cell: () => <input aria-label="Jumlah" value={nilai} onChange={(e) => setNilai(e.target.value)} /> }]}
+        />
+      );
+    }
+    const user = userEvent.setup();
+    render(<TabelIsian />);
+    await user.click(screen.getByLabelText("Jumlah"));
+    await user.keyboard("125");
+    expect(screen.getByLabelText("Jumlah")).toHaveValue("125");
+    expect(screen.getByLabelText("Jumlah")).toHaveFocus();
+  });
+
+  it("id yang sama di dua baris tidak menghilangkan salah satunya", () => {
+    render(<TabelMenu data={[{ id: "a", nama: "Satu" }, { id: "a", nama: "Dua" }]} keterangan="" />);
+    expect(screen.getByRole("button", { name: "Aksi Satu" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Aksi Dua" })).toBeInTheDocument();
   });
 });

@@ -43,6 +43,14 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
   "Privasi dan data" di Profil Toko, dan tautan "Hapus Akun dan Data"
   di bagian Hapus akun dan toko pada Akun Toko.
 
+### Dari tiket (Ridho, 22 Desember 2026)
+
+- **LG5a: alamat CV sama dengan yang terdaftar di OSS** (PW112,
+  `frontend-web#66`): Jalan Pancasila, Gg. Pancasila II, No. 32B.
+  Kelurahan sampai kode pos tetap. Alamat harus cocok dengan data
+  pendaftaran PSE dan D-U-N-S. Laman syarat layanan
+  (`frontend-web#57`) memakai alamat yang sama.
+
 ## Utang terbuka
 
 - `TANGGAL_BERLAKU` diisi `2027-01-01`, tanggal rilis web pertama (Ridho,

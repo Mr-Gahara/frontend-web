@@ -34,6 +34,7 @@ export async function opnameOwnerDiajukan(page: Page, owner: Auth, locationID: s
 export async function pembuatTidakMenyetujui(page: Page, owner: Auth, id: string) {
   await expect(page.getByText(PESAN_PEMBUAT_OPNAME, { exact: true })).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole("button", { name: "Setujui & Sesuaikan Stok" })).toHaveCount(0);
+  await expect(page.getByText(/Menyetujui dokumen ini akan merubah stok/)).toHaveCount(0);
   const t = page.waitForRequest((r) => r.url().includes(`/api/stockopname/${id}`) && Boolean(r.headers().authorization));
   await page.reload();
   const token = (await t).headers().authorization;

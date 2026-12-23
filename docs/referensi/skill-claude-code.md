@@ -60,7 +60,7 @@ tanpa folder). Sejak serah terima keduanya di-commit ke
 publik, sehingga folder itu dikeluarkan dari repo (`frontend-web#6`,
 10 Desember 2026): `/.claude/skills/` masuk `.gitignore`, dan riwayat
 lama tidak ditulis ulang. Sumber skill web kini repo privat
-`Mr-Gahara/skill-claude` (dari `main` `31f0405`, di sana `40704fd`),
+`Mr-Gahara/skill-claude` (disalin dari `main` `31f0405`),
 dipasang di `~/.claude/skills/` setiap mesin. Yang dipakai Claude Code
 adalah tempat kedua di atas; perubahan skill dikerjakan di
 `skill-claude`, bukan di repo ini.

@@ -193,9 +193,10 @@ masih `d4b8967`; terungkap saat PW55. Perintah SSH itu dapat ditolak izin
 sesi Claude Code (PW57); bila ditolak, minta pemilik proyek menjalankannya
 lewat awalan `!`, atau tulis commit produksi sebagai klaim backend
 (`docs/klien/web.md` W1) beserta keterangan belum dicek.
-Backend lokal `ridho` `ec32023`, sama dengan `origin/ridho` dan
-`origin/main`, dipetakan
-5 Desember 2026 (PW60).
+Backend acuan `yoga` `0382107` (22 Desember 2026, PW108). Pemetaan route
+penuh terakhir terhadap `ridho` `ec32023`, 5 Desember 2026 (PW60);
+sesudahnya setiap perubahan dipetakan di tiketnya masing-masing, dan izin
+route untuk uji per peran dibangkitkan ulang di PW110.
 Sejak 9 Desember 2026 (serah terima, `inti/tiket-dan-pr.md`) Yoga
 memegang backend dan `yoga` menjadi cabang integrasi: setiap tiket
 backend di branch sendiri yang di-merge ke `yoga` lewat PR yang

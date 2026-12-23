@@ -139,11 +139,13 @@ async function opname(page: Page, ruang: "outlet" | "gudang"): Promise<HasilOper
 
 const OPERASI_UI: Record<ModulCrud, (page: Page, ctx: { owner: Auth }) => Promise<HasilOperasi>> = {
   inventaris: async (page) => {
-    const tDaftar = page.waitForResponse(
+    // Penunggu dipasang sesudah navigasi ter-commit: jawaban milik laman
+    // sebelumnya tidak dapat dibaca lagi isinya.
+    await page.goto("/dashboard/outlet/inventaris/stok", { waitUntil: "commit" });
+    const rDaftar = await page.waitForResponse(
       (r) => r.request().method() === "GET" && /\/api\/inventory\?/.test(r.url()) && /locationID=/.test(r.url()),
     );
-    await page.goto("/dashboard/outlet/inventaris/stok");
-    const daftar = ((await (await tDaftar).json()).data ?? []) as { id?: string; _id?: string; stokMinimum?: number }[];
+    const daftar = ((await rDaftar.json()).data ?? []) as { id?: string; _id?: string; stokMinimum?: number }[];
     await page.getByRole("button", { name: "Buka menu" }).first().click();
     await page.getByRole("menuitem", { name: "Ubah batas minimum" }).click();
     const dialog = page.getByRole("dialog");
