@@ -3,10 +3,10 @@ import * as React from "react";
 import { KotakCari } from "@/components/filter/bilah-filter";
 import {
   ColumnDef,
+  ColumnDefTemplate,
   ColumnFiltersState,
   SortingState,
   VisibilityState,
-  flexRender,
   getCoreRowModel,
   getFilteredRowModel,
   getPaginationRowModel,
@@ -60,6 +60,33 @@ function labelKolom(kolom: { meta?: unknown; header?: unknown }): string | null 
   const label = (kolom.meta as { label?: unknown } | undefined)?.label;
   if (typeof label === "string") return label;
   return typeof kolom.header === "string" ? kolom.header : null;
+}
+
+/**
+ * Isi sel dan kepala kolom dipanggil sebagai fungsi, bukan dirender sebagai
+ * komponen seperti flexRender. Kolom sering dibuat ulang di setiap render
+ * halaman; sebagai komponen, fungsi baru berarti isi selnya dipasang ulang,
+ * sehingga menu baris tertutup dan isian kehilangan fokus sesudah satu
+ * ketikan (PW113). Karena itu fungsi cell dan header tidak boleh memakai
+ * hook; isi yang butuh hook ditulis sebagai komponen di dalamnya.
+ */
+function isiKolom<TKonteks extends object>(isi: ColumnDefTemplate<TKonteks> | undefined, konteks: TKonteks): React.ReactNode {
+  return typeof isi === "function" ? isi(konteks) : isi;
+}
+
+/**
+ * Kunci baris dari id datanya, agar menu atau isian yang terbuka mengikuti
+ * datanya saat urutan berubah, bukan berpindah ke baris lain (PW113). Id
+ * yang kosong atau berulang memakai nomor baris tabel.
+ */
+function kunciPerBaris(baris: readonly { id: string; original: unknown }[]): string[] {
+  const terpakai = new Set<string>();
+  return baris.map((b) => {
+    const id = (b.original as { id?: unknown } | null)?.id;
+    const kunci = id == null || id === "" || terpakai.has(`id-${id}`) ? `baris-${b.id}` : `id-${id}`;
+    terpakai.add(kunci);
+    return kunci;
+  });
 }
 
 /**
@@ -192,6 +219,8 @@ export function DataTable<TData, TValue>({
     }),
   );
 
+  const kunciBaris = kunciPerBaris(table.getRowModel().rows);
+
   return (
     <div ref={refTabel} data-kartu={kartu ? "" : undefined} className="flex flex-col gap-4">
 
@@ -216,7 +245,7 @@ export function DataTable<TData, TValue>({
                 <TableHead key={header.id}>
                   {header.isPlaceholder
                     ? null
-                    : flexRender(header.column.columnDef.header, header.getContext())}
+                    : isiKolom(header.column.columnDef.header, header.getContext())}
                 </TableHead>
               ))}
             </TableRow>
@@ -236,14 +265,14 @@ export function DataTable<TData, TValue>({
               </TableCell>
             </TableRow>
           ) : (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} className={cn(KELAS_BARIS_HP, kartuLega && KELAS_BARIS_HP_LEGA)}>
+            table.getRowModel().rows.map((row, i) => (
+              <TableRow key={kunciBaris[i]} className={cn(KELAS_BARIS_HP, kartuLega && KELAS_BARIS_HP_LEGA)}>
                 {row.getVisibleCells().map((cell) => {
                   const label = labelKolom(cell.column.columnDef);
                   const bungkus = gayaBungkus(cell.column.columnDef);
                   return (
                     <TableCell
-                      key={cell.id}
+                      key={cell.column.id}
                       style={bungkus}
                       className={cn(
                         "text-isi",
@@ -258,7 +287,7 @@ export function DataTable<TData, TValue>({
                           {label}
                         </span>
                       )}
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      {isiKolom(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   );
                 })}

@@ -51,6 +51,15 @@ describe("isi teks sesuai koreksi Ridho 20 Desember 2026", () => {
     expect(within(bagian6 as HTMLElement).getByRole("link", { name: "Hapus Akun dan Data" }).getAttribute("href")).toBe("/hapus-akun");
   });
 
+  it("kebijakan privasi: alamat CV sama dengan yang terdaftar di OSS (PW112, frontend-web#66)", () => {
+    const { container } = render(<HalamanKebijakanPrivasi />);
+    expect(container.textContent).toContain(
+      "C.V. TACHYON TECH LABS, Jalan Pancasila, Gg. Pancasila II, No. 32B, Kelurahan Sungaibangkong, " +
+        "Kecamatan Pontianak Kota, Kota Pontianak, Kalimantan Barat 78113.",
+    );
+    expect(container.textContent).not.toContain("Gusti Hamzah");
+  });
+
   it("hapus akun: tanpa gaji, dengan penghapusan otomatis dan pemberitahuan 3 x 24 jam", () => {
     const { container } = render(<HalamanHapusAkun />);
     const teks = container.textContent ?? "";

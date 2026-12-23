@@ -101,7 +101,15 @@ test.describe("Alur surat jalan gudang", () => {
         await expect(page).toHaveURL(new RegExp(`/transferStok/${transfer.id}/edit$`));
         const isian = page.locator("tbody input").first();
         await expect(isian).toHaveValue(String(lama));
-        await isian.fill(String(baru));
+        // Diketik per tombol: fill() tidak menangkap isian yang kehilangan
+        // fokus sesudah satu ketikan (PW113).
+        await isian.click();
+        await page.keyboard.press("ControlOrMeta+A");
+        await page.keyboard.type("125");
+        await expect(isian).toHaveValue("125");
+        await page.keyboard.press("ControlOrMeta+A");
+        await page.keyboard.type(String(baru));
+        await expect(isian).toHaveValue(String(baru));
         const tSimpan = page.waitForResponse((r) => r.request().method() === "PUT" && polaDetail.test(r.url()));
         await page.getByRole("button", { name: /simpan revisi/i }).click();
         expect((await tSimpan).status()).toBe(200);

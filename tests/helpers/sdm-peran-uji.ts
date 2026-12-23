@@ -783,7 +783,12 @@ async function ujiProfil(page: Page, peran: PeranTemplate, d: Data, c: Catatan) 
   await page.goto(R.profil);
   await expect(page.getByLabel(/Nama Lengkap/)).toHaveValue(peran.nama, { timeout: 20_000 });
   const teks = `${peran.nama} · ${d.namaToko}`;
-  const ada = await page.getByText(teks, { exact: true }).first().isVisible();
+  // Nama toko dimuat terpisah dari data pengguna, jadi ditunggu, bukan dibaca seketika.
+  const ada = await page
+    .getByText(teks, { exact: true })
+    .first()
+    .waitFor({ timeout: 15_000 })
+    .then(() => true, () => false);
   c.cek(rute, "data diri", `nama ${peran.nama}; "${teks}"`, ada ? "tampil" : "peran atau toko tidak tampil", ada, await c.foto(`${rute} data diri`));
 
   // Ganti pengguna: sesi PIN berakhir, akun toko tetap masuk.

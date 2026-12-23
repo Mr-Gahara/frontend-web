@@ -102,7 +102,8 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
 
 - Membaca `versi.json` sungguhan baru dapat dibuktikan sesudah AR108
   dirilis Ridho ke VPS (`referensi/utang-pengujian.md`).
-- Syarat Android dipastikan dari APK MB17 sebelum merge (UA2a).
+- Syarat Android 7.0 (minSdk 24, UA2a) dicocokkan sekali lagi dengan APK
+  yang dirilis, bersama pemeriksaan `versi.json` (`frontend-web#38`).
 - Gambar panduan dari MB19 lewat tiket lanjutan (UA3a).
 - Isi syarat sistem menunggu MB41 (SS2a); tiga skenario SS1a di spec
   `unduh-android` dilewati sampai konstantanya terisi.

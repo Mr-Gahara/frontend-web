@@ -986,6 +986,23 @@ Temuan pemilik proyek 2 Desember 2026 (tangkapan Kelola Diskon di HP):
   berubah. Diuji `tests/e2e/tampilan/kartu-pesan-tabel.spec.ts` dan test
   integrasi `DataTable`.
 
+### Isi sel tabel bertahan antar-render (PW113)
+
+`frontend-web#68`, 22 Desember 2026. `flexRender` merender fungsi `cell`
+sebagai komponen. Kolom yang dibuat ulang di setiap render halaman
+membuat isi selnya dipasang ulang, sehingga isian Stok Fisik, catatan
+opname, dan jumlah revisi surat jalan hanya menerima satu ketikan, dan
+menu baris Pelanggan tertutup saat data membership tiba.
+
+- `DataTable` memanggil `cell` dan `header` sebagai fungsi biasa, jadi
+  semua tabel ikut betul tanpa `useMemo` di tiap halaman. `useMemo` saja
+  tidak cukup untuk Pelanggan, karena kolomnya bergantung pada data
+  membership yang baru tiba.
+- Fungsi `cell` dan `header` tidak boleh memakai hook; isi yang butuh
+  hook ditulis sebagai komponen di dalamnya, seperti `SelHitungFisik`.
+- Baris berkunci id datanya, sehingga menu yang terbuka mengikuti
+  datanya saat urutan berubah, dan tertutup bila datanya hilang.
+
 ## Catatan
 
 ### Catatan dari tabel seragam K-E

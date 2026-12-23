@@ -22,7 +22,8 @@ export interface KirimanOtp {
 export const authApi = {
   loginAkun: (payload: NilaiLoginAkun) =>
     apiMentah.post<LoginResponse>(EP.akun.login, payload, "akun"),
-  daftarAkun: (payload: { email: string; password: string }) =>
+  /** versiSyarat: versi Syarat Layanan yang disetujui pendaftar (PW109); diabaikan server yang belum mewajibkannya. */
+  daftarAkun: (payload: { email: string; password: string; versiSyarat?: string }) =>
     apiData.post<unknown>(EP.akun.register, payload, "akun"),
   verifikasiEmail: (payload: { email: string; otp: string; password: string }) =>
     apiData.post<unknown>(EP.akun.verifikasiEmail, payload, "akun"),

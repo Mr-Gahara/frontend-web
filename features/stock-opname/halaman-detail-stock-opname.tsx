@@ -592,7 +592,10 @@ export default function HalamanDetailStockOpname({ ruang }: Props) {
         <div className="rounded-2xl border border-blue-200 bg-blue-50 p-6 shadow-sm flex flex-col gap-4 mt-2">
           <div>
             <h3 className="font-bold text-blue-900 text-besar">Tindakan Reviewer (Manajer)</h3>
-            <p className="text-isi text-blue-700/80 font-medium">Periksa selisih yang diajukan. Menyetujui dokumen ini akan merubah stok real-time saat ini.</p>
+            <p className="text-isi text-blue-700/80 font-medium">
+              Periksa selisih yang diajukan.
+              {!buatanSendiri && " Menyetujui dokumen ini akan merubah stok real-time saat ini."}
+            </p>
             {buatanSendiri && <p className="mt-1 text-isi font-bold text-blue-900">{PESAN_PEMBUAT_OPNAME}</p>}
           </div>
           <div className="flex flex-wrap items-center gap-3 pt-2">

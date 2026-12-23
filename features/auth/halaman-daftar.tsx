@@ -8,6 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Check, ChevronLeft, ChevronRight, Loader2, Minus } from "lucide-react";
 import { IsianPassword } from "@/components/isian-password";
 import { isRateLimited, pesanError } from "@/lib/api/error";
+import { VERSI_SYARAT } from "@/features/legal/berlaku";
+import { KotakPersetujuan } from "@/features/syarat-layanan/kotak-persetujuan";
 import { useDaftarAkun } from "./hooks";
 import { titipKredensial } from "./kredensial-daftar";
 import { LangkahDaftar } from "./langkah-daftar";
@@ -156,6 +158,7 @@ function PilihanPlan() {
  */
 export function HalamanDaftar() {
   const [galat, setGalat] = useState("");
+  const [setuju, setSetuju] = useState(false);
   const router = useRouter();
   const {
     register,
@@ -171,7 +174,7 @@ export function HalamanDaftar() {
   const kirim = ({ email, password }: NilaiDaftarAkun) => {
     setGalat("");
     daftar.mutate(
-      { email, password },
+      { email, password, ...(VERSI_SYARAT && { versiSyarat: VERSI_SYARAT }) },
       {
         onSuccess: () => {
           titipKredensial({ email, password });
@@ -271,6 +274,10 @@ export function HalamanDaftar() {
               <PesanIsian pesan={errors.ulangiPassword?.message} />
             </div>
 
+            {VERSI_SYARAT && (
+              <KotakPersetujuan id="setuju-syarat" dicentang={setuju} onUbah={setSetuju} disabled={memuat} />
+            )}
+
             {galat && (
               <div className="flex items-center gap-2 rounded-lg bg-destructive/10 p-3 text-kecil font-medium text-destructive border border-destructive/20">
                 <AlertCircle className="h-4 w-4 shrink-0" />
@@ -280,7 +287,7 @@ export function HalamanDaftar() {
 
             <button
               type="submit"
-              disabled={memuat}
+              disabled={memuat || (VERSI_SYARAT !== null && !setuju)}
               className="inline-flex h-[54px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-navy text-besar font-semibold text-gading transition-colors hover:bg-navy/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-karamel focus-visible:ring-offset-2 focus-visible:ring-offset-permukaan disabled:pointer-events-none disabled:opacity-60"
             >
               {memuat ? (
