@@ -4,9 +4,11 @@ import Image from "next/image";
 import { Download, RotateCw } from "lucide-react";
 import { KerangkaPublik } from "@/components/kerangka-publik";
 import { cn } from "@/lib/utils";
+import { BagianSyaratSistem } from "./bagian-syarat-sistem";
 import { useVersiAndroid } from "./hooks";
 import { LANGKAH_PANDUAN } from "./panduan";
-import { SYARAT_ANDROID, type VersiAndroid } from "./versi";
+import { SYARAT_SISTEM, teksSyaratAndroid, type SyaratSistem } from "./syarat-sistem";
+import type { VersiAndroid } from "./versi";
 
 /**
  * Laman unduhan aplikasi Android di /unduh (PW95, frontend-web#26).
@@ -21,12 +23,11 @@ import { SYARAT_ANDROID, type VersiAndroid } from "./versi";
 const TOMBOL =
   "inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-isi font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50";
 
-function RincianVersi({ versi }: { versi: VersiAndroid }) {
-  const baris: { label: string; nilai: string; mono?: boolean }[] = [
+function RincianVersi({ versi, syarat }: { versi: VersiAndroid; syarat: SyaratSistem | null }) {
+  const baris: { label: string; nilai: string }[] = [
     ...(versi.tanggal ? [{ label: "Tanggal rilis", nilai: versi.tanggal }] : []),
     ...(versi.ukuran ? [{ label: "Ukuran", nilai: versi.ukuran }] : []),
-    { label: "Syarat", nilai: SYARAT_ANDROID },
-    ...(versi.sha256 ? [{ label: "SHA-256", nilai: versi.sha256, mono: true }] : []),
+    { label: "Syarat", nilai: teksSyaratAndroid(syarat) },
   ];
   return (
     <div className="flex flex-col gap-5">
@@ -40,7 +41,7 @@ function RincianVersi({ versi }: { versi: VersiAndroid }) {
         {baris.map((b) => (
           <div key={b.label} className="flex flex-col gap-1 border-t border-navy/15 py-2.5 sm:flex-row sm:gap-4">
             <dt className="shrink-0 font-semibold text-navy/70 sm:w-28">{b.label}</dt>
-            <dd className={cn("min-w-0", b.mono && "font-mono text-kecil break-all")}>{b.nilai}</dd>
+            <dd className="min-w-0">{b.nilai}</dd>
           </div>
         ))}
       </dl>
@@ -58,7 +59,7 @@ function RincianVersi({ versi }: { versi: VersiAndroid }) {
   );
 }
 
-function KartuVersi() {
+function KartuVersi({ syarat }: { syarat: SyaratSistem | null }) {
   const kueri = useVersiAndroid();
   return (
     <section
@@ -91,7 +92,7 @@ function KartuVersi() {
           </button>
         </div>
       )}
-      {kueri.isSuccess && <RincianVersi versi={kueri.data} />}
+      {kueri.isSuccess && <RincianVersi versi={kueri.data} syarat={syarat} />}
     </section>
   );
 }
@@ -139,7 +140,7 @@ function Panduan() {
   );
 }
 
-export function HalamanUnduh() {
+export function HalamanUnduh({ syarat = SYARAT_SISTEM }: { syarat?: SyaratSistem | null }) {
   return (
     <KerangkaPublik>
       <div className="flex flex-col gap-2 md:gap-3">
@@ -152,7 +153,9 @@ export function HalamanUnduh() {
         </p>
       </div>
       <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-12">
-        <KartuVersi />
+        <KartuVersi syarat={syarat} />
+        {/* Di HP sebelum panduan, dari 768 px selebar halaman di bawahnya (SS1a). */}
+        {syarat && <BagianSyaratSistem syarat={syarat} className="md:order-last md:col-span-2" />}
         <Panduan />
       </div>
     </KerangkaPublik>
