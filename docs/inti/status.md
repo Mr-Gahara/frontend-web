@@ -43,6 +43,12 @@ CV24a), dan spasi pembungkus halaman diseragamkan 18 November 2026
 
 ### Mulai di sini (keadaan 22 Desember 2026)
 
+**PW113 (`frontend-web#68`, 22 Desember 2026):** isi sel `DataTable`
+tidak lagi dipasang ulang setiap render (PW113 di `modul/ui-ux.md`).
+Sebelumnya isian Stok Fisik, catatan opname, dan jumlah revisi surat
+jalan kehilangan fokus sesudah satu ketikan, dan menu baris Pelanggan
+tertutup saat data lain tiba. Bug ini ada di produksi `3d06c8f`.
+
 **PW91 (`frontend-web#18`, 19 dan 21 Desember 2026):** halaman setup
 selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
 `modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
@@ -53,6 +59,10 @@ aplikasi menerima intent dari browser (`frontend-flutter#82`).
 koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,
 Profil Toko, dan Akun Toko (`modul/laman-legal.md`). `TANGGAL_BERLAKU`
 diisi 1 Januari 2027, jadwal rilis web dari Ridho (`frontend-web#2`).
+
+**PW112 (`frontend-web#66`, 22 Desember 2026):** alamat CV di Kebijakan
+Privasi dibetulkan sesuai OSS (LG5a di `modul/laman-legal.md`). Perlu
+tayang sebelum 1 Januari 2027.
 
 **PW111 (`frontend-web#62`, 22 Desember 2026):** pembuat opname yang
 bukan Owner melihat keterangan, bukan tombol Setujui (OP1a di

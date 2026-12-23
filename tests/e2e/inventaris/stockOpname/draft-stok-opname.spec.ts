@@ -104,6 +104,20 @@ test.describe("Draft stock opname outlet", () => {
       await expect(baris.getByPlaceholder("0")).toHaveValue("");
     });
 
+    await test.step("angka dan catatan yang diketik per tombol tersimpan utuh di isian (PW113)", async () => {
+      // fill() mengisi sekaligus, sehingga tidak menangkap isian yang
+      // kehilangan fokus sesudah satu ketikan.
+      const baris = page.locator("table tbody tr").nth(0);
+      await baris.getByPlaceholder("0").first().click();
+      await page.keyboard.type("125");
+      await expect(baris.getByPlaceholder("0").first()).toHaveValue("125");
+      await baris.getByPlaceholder("Jika ada selisih, beri alasan...").click();
+      await page.keyboard.type("pecah satu");
+      await expect(baris.getByPlaceholder("Jika ada selisih, beri alasan...")).toHaveValue("pecah satu");
+      await page.reload();
+      await expect(baris.getByPlaceholder("0").first()).toHaveValue("");
+    });
+
     await test.step("hitung per kemasan: 1 kaleng + 10 ml dikirim sebagai rincianFisik (B366)", async () => {
       // Bahan fixture "E2E Bahan Kaleng" (ml, kaleng = 290) dari spec konversi satuan.
       const kaleng = detail.items.find((i) => i.namaSnapshot === "E2E Bahan Kaleng");
