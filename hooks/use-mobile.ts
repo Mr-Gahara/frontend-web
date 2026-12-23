@@ -2,18 +2,17 @@ import * as React from "react"
 
 const MOBILE_BREAKPOINT = 1025  // cover iPad (768px) dan iPad Pro (1024px)
 
+function langganan(ubah: () => void) {
+  const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
+  mql.addEventListener("change", ubah)
+  return () => mql.removeEventListener("change", ubah)
+}
+
+/** False di server dan saat hidrasi, lalu mengikuti lebar layar. */
 export function useIsMobile() {
-  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)
-
-  React.useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
-    const onChange = () => {
-      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
-    }
-    mql.addEventListener("change", onChange)
-    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
-    return () => mql.removeEventListener("change", onChange)
-  }, [])
-
-  return !!isMobile
+  return React.useSyncExternalStore(
+    langganan,
+    () => window.innerWidth < MOBILE_BREAKPOINT,
+    () => false,
+  )
 }

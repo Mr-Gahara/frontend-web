@@ -68,11 +68,15 @@ export function useKartuBilaTakMuat(pemicu: string) {
     if (tabelMeluber(w.scrollWidth, w.clientWidth)) setKartu(true);
   }, []);
 
+  // Lebar alami tabel hanya dapat diukur dari DOM, sehingga kedua efek ini
+  // memang mengubah state sebelum layar dicat.
   React.useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setKartu(false);
   }, [pemicu]);
 
   React.useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!kartu) ukur();
   });
 
