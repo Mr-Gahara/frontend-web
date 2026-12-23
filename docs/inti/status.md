@@ -54,6 +54,10 @@ koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,
 Profil Toko, dan Akun Toko (`modul/laman-legal.md`). `TANGGAL_BERLAKU`
 diisi 1 Januari 2027, jadwal rilis web dari Ridho (`frontend-web#2`).
 
+**PW112 (`frontend-web#66`, 22 Desember 2026):** alamat CV di Kebijakan
+Privasi dibetulkan sesuai OSS (LG5a di `modul/laman-legal.md`). Perlu
+tayang sebelum 1 Januari 2027.
+
 **PW111 (`frontend-web#62`, 22 Desember 2026):** pembuat opname yang
 bukan Owner melihat keterangan, bukan tombol Setujui (OP1a di
 `modul/inventaris.md`), mengikuti backend `yoga` `5c5a1a4` (butir 205).
