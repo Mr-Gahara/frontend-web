@@ -158,6 +158,20 @@ test.describe("E2E - Manajemen Produk (CRUD + Business Logic)", () => {
     await expect(page).toHaveURL(/\/dashboard\/outlet\/inventaris\/produk$/);
   });
 
+  // Bug cache rute Next.js 16.2.3 (vercel/next.js#94144, PW114). Hanya merah
+  // terhadap hasil build; next dev tidak menyimpan rute statis.
+  test("sesudah ?tab=stok-kritis, menu Produk Jualan membuka Semua Produk tanpa parameter lama (PW114)", async ({ page }) => {
+    await login(page);
+    await page.goto("/dashboard/outlet/inventaris/produk?tab=stok-kritis", { waitUntil: "commit" });
+    await expect(page.getByRole("button", { name: "Stok Kritis" })).toHaveClass(/bg-rose-500/);
+    await page.getByRole("link", { name: "Kategori", exact: true }).click();
+    await page.waitForURL("**/inventaris/kategori");
+    await page.getByRole("link", { name: "Produk Jualan", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Data Produk" })).toBeVisible();
+    await expect(page).toHaveURL(/\/dashboard\/outlet\/inventaris\/produk$/);
+    await expect(page.getByRole("button", { name: "Stok Kritis" })).not.toHaveClass(/bg-rose-500/);
+  });
+
   // ----------------------------------------------------------
   // [1] HAPPY PATH: Tambah produk sederhana (tanpa resep)
   // ----------------------------------------------------------
