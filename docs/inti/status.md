@@ -54,11 +54,12 @@ selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
 `modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
 aplikasi menerima intent dari browser (`frontend-flutter#82`).
 
-**PW109 (`frontend-web#57`, 22 Desember 2026):** laman
+**PW109 (`frontend-web#57`, 22 dan 24 Desember 2026):** laman
 `/syarat-layanan`, kotak persetujuan di `/daftar`, serta dialog dan
-penahan bagi Owner toko lama sudah ada, tetapi tidak tampil sampai
-`VERSI_SYARAT` dan teks finalnya diisi (SY1a sampai SY3a di
-`modul/laman-legal.md`). Tayang sebelum 16 Januari 2027. Sejak PW116
+penahan bagi Owner toko lama (SY1a sampai SY3a di
+`modul/laman-legal.md`). Teks final Ridho terpasang dengan
+`VERSI_SYARAT` `2027-01-16`; ikut rilis web kedua (`frontend-web#75`)
+sebelum 16 Januari 2027. Sejak PW116
 (`frontend-web#76`) Nanti saja berlaku di semua tab.
 
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
@@ -291,7 +292,7 @@ Keadaan 22 Desember 2026; yang berlaku label dan papan tiket:
    dan 210, `frontend-web#4`), dan PW85 (tinggal butir 206, `#5`).
    Backendnya sudah di `yoga` dan menunggu rilis produksi: PW99
    (`/unduh`, `#38`), PW107 (perangkat sendiri, `#54`), dan PW109
-   (syarat layanan, `#57`, juga menunggu teks final Ridho). Langkah
+   (syarat layanan, `#57`). Langkah
    pertama setiap sesi tetap memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu
    petakan paket baru di `referensi/antrean-web.md`. Backend dijalankan
