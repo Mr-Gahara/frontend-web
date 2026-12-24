@@ -61,8 +61,9 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
   `frontend-web#13`).
 - Teks bagian gaji tayang sesudah `backend-js#63` dirilis (catatan
   Ridho di `frontend-web#14`); lamannya tidak menunggu.
-- `VERSI_SYARAT` dan `TEKS_SYARAT_LAYANAN` menunggu teks final dari Ridho
-  (`frontend-web#57`).
+- Bagian 12 syarat layanan menjanjikan penghapusan otomatis sesudah 6
+  bulan beserta emailnya, sama dengan Kebijakan Privasi. Backendnya
+  belum ada (`backend-js#60`).
 
 ## Syarat layanan (PW109, dialog Nizar, 22 Desember 2026)
 
@@ -71,10 +72,11 @@ Dari `frontend-web#57`: persetujuan diambil di web, Owner lama diingatkan
 backend (`yoga` `7a1e61b`).
 
 - **SY1a: saklar versi.** `VERSI_SYARAT` (`features/legal/berlaku.ts`)
-  dan `TEKS_SYARAT_LAYANAN` (`teks-syarat-layanan.tsx`) null sampai teks
-  final Ridho tiba. Selama null, `/syarat-layanan` 404, dan tautan, kotak
-  persetujuan, pengingat, serta penahan tidak tampil. Keduanya diisi
-  dalam satu PR; uji unit menolak bila hanya satu yang terisi.
+  dan `TEKS_SYARAT_LAYANAN` (`teks-syarat-layanan.tsx`) diisi dalam satu
+  PR; uji unit menolak bila hanya satu yang terisi. Bila null,
+  `/syarat-layanan` 404, dan tautan, kotak persetujuan, pengingat, serta
+  penahan tidak tampil. Terisi 24 Desember 2026 dengan teks final Ridho,
+  kata per kata: `2027-01-16`, nomor versi 1.0 (`NOMOR_VERSI_SYARAT`).
 - **SY2a: dialog saat masuk.** Muncul sekali setiap kali masuk, dengan
   Setujui dan Nanti saja. Tampilnya dialog memanggil
   `POST /akun/syarat/pengingat`, yang memulai hitungan 14 hari di server.
@@ -97,12 +99,12 @@ Penerapannya:
 env diisi versi yang sama persis dengan `VERSI_SYARAT` (`backend-js#67`).
 Env yang diisi lebih dulu membuat pendaftaran dijawab 400.
 
-**Saat versinya berganti:** `VERSI_SYARAT`, teksnya, dan env
-`SYARAT_LAYANAN_VERSI` diganti dalam satu sesi rilis. Selama keduanya
+**Saat versinya berganti:** `VERSI_SYARAT`, `NOMOR_VERSI_SYARAT`, teksnya,
+dan env `SYARAT_LAYANAN_VERSI` diganti dalam satu sesi rilis. Selama keduanya
 berbeda, pendaftaran toko baru dijawab 409 `SYARAT_VERSI_BERUBAH`, dan
 Owner lama tidak diminta menyetujui.
 
-**Menguji di lokal:** isi sementara kedua konstanta, jalankan backend
-dengan env `SYARAT_LAYANAN_VERSI` yang sama, lalu
-`tests/e2e/legal/syarat-layanan.spec.ts`; bagian versi terisi dilewati
-selama `VERSI_SYARAT` null.
+**Menguji di lokal:** jalankan `tests/e2e/legal/syarat-layanan.spec.ts`;
+bagian versi belum diisi dilewati selama `VERSI_SYARAT` terisi. Untuk
+memeriksa jawaban server sungguhan, jalankan backend dengan env
+`SYARAT_LAYANAN_VERSI` yang sama dengan `VERSI_SYARAT`.
