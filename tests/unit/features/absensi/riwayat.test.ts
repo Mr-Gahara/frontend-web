@@ -1,0 +1,140 @@
+import { describe, expect, it } from "vitest";
+import {
+  aksiAbsensi,
+  isianKoreksi,
+  isianManual,
+  isoWIB,
+  paramRiwayat,
+  payloadKoreksi,
+  payloadManual,
+  pecahWIB,
+  periodeBawaan,
+  teksDurasi,
+  teksStatus,
+} from "@/features/absensi/riwayat";
+import type { Absensi } from "@/types/absensi";
+
+/** 08.00.42 WIB sampai 17.05.10 WIB, 23 Desember 2026. */
+const ABSEN: Absensi = {
+  id: "a1",
+  penggunaID: { id: "u1", nama: "Sari" },
+  lokasiID: { id: "l1", nama: "Outlet Pusat" },
+  statusAbsensi: "Tepat Waktu",
+  menitTerlambat: 0,
+  menitPulangAwal: 0,
+  waktuMasuk: "2026-12-23T01:00:42.000Z",
+  waktuSelesai: "2026-12-23T10:05:10.000Z",
+  durasiKerja: 9.07,
+  keterangan: null,
+  manual: false,
+  dikoreksi: false,
+};
+const TERBUKA: Absensi = { ...ABSEN, waktuSelesai: null, durasiKerja: 0 };
+const SEKARANG = new Date("2026-12-24T03:00:00.000Z");
+
+describe("saringan riwayat (RA1a)", () => {
+  it("bawaan awal bulan sampai hari ini, dikirim sebagai tanggal beserta lokasi ruang", () => {
+    const { dari, sampai } = periodeBawaan(new Date(2026, 11, 24));
+    expect(paramRiwayat({ dari, sampai, penggunaId: null }, "l1", 1)).toEqual({
+      locationID: "l1",
+      dari: "2026-12-01",
+      sampai: "2026-12-24",
+      page: "1",
+      limit: "20",
+    });
+    expect(paramRiwayat({ dari, sampai, penggunaId: "u1" }, "l1", 3)).toMatchObject({ penggunaID: "u1", page: "3" });
+  });
+});
+
+describe("izin aksi (RA4a, W20)", () => {
+  const SEMUA = ["read-absensi", "create-absensi", "update-absensi", "read-pengguna"];
+  it("absen sendiri tidak dapat dikoreksi kecuali Owner", () => {
+    expect(aksiAbsensi(SEMUA, "u1", 50).koreksi(ABSEN)).toBe(false);
+    expect(aksiAbsensi(SEMUA, "u2", 50).koreksi(ABSEN)).toBe(true);
+    expect(aksiAbsensi(SEMUA, "u1", 100).koreksi(ABSEN)).toBe(true);
+  });
+  it("mengikuti izin; absen manual juga menuntut read-pengguna untuk memilih staf", () => {
+    expect(aksiAbsensi(["read-absensi"], "u2", 50)).toMatchObject({ manual: false, bacaStaf: false });
+    expect(aksiAbsensi(["read-absensi"], "u2", 50).koreksi(ABSEN)).toBe(false);
+    expect(aksiAbsensi(["create-absensi"], "u2", 50).manual).toBe(false);
+    expect(aksiAbsensi(SEMUA, "u2", 50).manual).toBe(true);
+  });
+});
+
+describe("waktu WIB", () => {
+  it("memecah dan menyusun ulang waktu, termasuk lewat tengah malam WIB", () => {
+    const w = pecahWIB("2026-12-23T17:30:00.000Z");
+    expect(isoWIB(w.tanggal, w.jam)).toBe("2026-12-24T00:30:00+07:00");
+    expect(isoWIB(w.tanggal, { jam: "8", menit: "" })).toBeNull();
+  });
+  it("menulis durasi dan status", () => {
+    expect(teksDurasi(ABSEN)).toBe("9 jam 4 mnt");
+    expect(teksDurasi(TERBUKA)).toBe("-");
+    expect(teksDurasi({ ...ABSEN, durasiKerja: 0.5 })).toBe("30 mnt");
+    expect(teksStatus({ statusAbsensi: "Terlambat", menitTerlambat: 12 })).toBe("Terlambat 12 mnt");
+    expect(teksStatus({ statusAbsensi: null, menitTerlambat: 0 })).toBe("-");
+  });
+});
+
+describe("payload koreksi (RA3a)", () => {
+  const isian = { ...isianKoreksi(ABSEN), alasan: " Lupa " };
+
+  it("hanya mengirim yang berubah; detik absen asli tidak dianggap perubahan", () => {
+    expect(payloadKoreksi(ABSEN, isian, SEKARANG).galat).toBe("Belum ada yang diubah.");
+    expect(payloadKoreksi(ABSEN, { ...isian, keterangan: "Lembur" }, SEKARANG).payload).toEqual({
+      keterangan: "Lembur",
+      alasan: "Lupa",
+    });
+    expect(payloadKoreksi(ABSEN, { ...isian, pulangJam: { jam: "18", menit: "00" } }, SEKARANG).payload).toEqual({
+      waktuSelesai: "2026-12-23T18:00:00+07:00",
+      alasan: "Lupa",
+    });
+  });
+
+  it("mengosongkan keterangan lama dikirim sebagai teks kosong", () => {
+    const a = { ...ABSEN, keterangan: "Salah" };
+    expect(payloadKoreksi(a, { ...isianKoreksi(a), keterangan: "", alasan: "x" }, SEKARANG).payload).toEqual({
+      keterangan: "",
+      alasan: "x",
+    });
+  });
+
+  it("sesi terbuka boleh tetap terbuka atau ditutup; sesi tertutup tidak dapat dibuka lagi", () => {
+    const i = { ...isianKoreksi(TERBUKA), alasan: "Lupa" };
+    expect(payloadKoreksi(TERBUKA, { ...i, masukJam: { jam: "07", menit: "55" } }, SEKARANG).payload).toEqual({
+      waktuMasuk: "2026-12-23T07:55:00+07:00",
+      alasan: "Lupa",
+    });
+    expect(payloadKoreksi(TERBUKA, { ...i, pulangJam: { jam: "17", menit: "00" } }, SEKARANG).payload).toEqual({
+      waktuSelesai: "2026-12-23T17:00:00+07:00",
+      alasan: "Lupa",
+    });
+    expect(payloadKoreksi(ABSEN, { ...isian, pulangJam: { jam: "", menit: "" } }, SEKARANG).galat).toMatch(/tidak dapat dikosongkan/);
+  });
+
+  it("menolak waktu belum lengkap, terbalik, masa depan, dan tanpa alasan", () => {
+    const galat = (ubah: Partial<typeof isian>) => payloadKoreksi(ABSEN, { ...isian, ...ubah }, SEKARANG).galat;
+    expect(galat({ masukJam: { jam: "", menit: "" } })).toBe("Lengkapi jam masuk.");
+    expect(galat({ pulangJam: { jam: "8", menit: "" } })).toBe("Lengkapi jam pulang.");
+    expect(galat({ pulangJam: { jam: "07", menit: "00" } })).toBe("Waktu pulang harus sesudah waktu masuk.");
+    expect(galat({ pulangTanggal: new Date(2026, 11, 25) })).toBe("Waktu pulang tidak boleh di masa depan.");
+    expect(galat({ keterangan: "x", alasan: "  " })).toBe("Alasan wajib diisi.");
+  });
+});
+
+describe("payload absen manual (RA3a)", () => {
+  const isian = { ...isianManual(new Date(2026, 11, 24)), masukJam: { jam: "08", menit: "00" }, alasan: "HP rusak" };
+  it("jam pulang opsional", () => {
+    expect(payloadManual(isian, SEKARANG).payload).toEqual({ waktuMasuk: "2026-12-24T08:00:00+07:00", alasan: "HP rusak" });
+    expect(payloadManual({ ...isian, pulangJam: { jam: "09", menit: "30" }, keterangan: "Izin pagi" }, SEKARANG).payload).toEqual({
+      waktuMasuk: "2026-12-24T08:00:00+07:00",
+      waktuSelesai: "2026-12-24T09:30:00+07:00",
+      keterangan: "Izin pagi",
+      alasan: "HP rusak",
+    });
+  });
+  it("alasan wajib dan pulang sesudah masuk", () => {
+    expect(payloadManual({ ...isian, alasan: "" }, SEKARANG).galat).toBe("Alasan wajib diisi.");
+    expect(payloadManual({ ...isian, pulangJam: { jam: "08", menit: "00" } }, SEKARANG).galat).toMatch(/sesudah waktu masuk/);
+  });
+});

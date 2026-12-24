@@ -1,0 +1,158 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import "@testing-library/jest-dom";
+import { TabRiwayatAbsensi } from "@/features/absensi/tab-riwayat";
+import { ApiError } from "@/lib/api/error";
+import type { AbsensiDetail } from "@/types/absensi";
+
+const { api, sesi } = vi.hoisted(() => ({
+  api: { riwayat: vi.fn(), detail: vi.fn(), koreksi: vi.fn(), manual: vi.fn() },
+  sesi: { permissions: [] as string[], pengguna: { id: "atasan", role: "Manajer" } },
+}));
+vi.mock("@/features/absensi/api", () => ({ absensiApi: api }));
+vi.mock("@/lib/auth/useSession", () => ({ useSession: () => sesi }));
+vi.mock("@/features/inventaris/hooks", () => ({
+  useLokasiRuang: () => ({ lokasiId: "l1", memuat: false, gagal: false }),
+}));
+vi.mock("@/features/pengguna/hooks", () => ({
+  useDaftarPengguna: () => ({
+    data: [
+      { id: "u1", nama: "Sari", status: "aktif" },
+      { id: "atasan", nama: "Budi", status: "aktif" },
+    ],
+  }),
+}));
+
+const absen = (id: string, staf: { id: string; nama: string }): AbsensiDetail => ({
+  id,
+  penggunaID: staf,
+  lokasiID: { id: "l1", nama: "Outlet Pusat" },
+  statusAbsensi: "Terlambat",
+  menitTerlambat: 12,
+  menitPulangAwal: 0,
+  waktuMasuk: "2026-12-01T01:12:00.000Z",
+  waktuSelesai: "2026-12-01T10:00:00.000Z",
+  durasiKerja: 8.8,
+  keterangan: null,
+  manual: false,
+  dikoreksi: true,
+  riwayatKoreksi: [
+    {
+      oleh: null,
+      pada: "2026-12-02T01:00:00.000Z",
+      alasan: "Lupa absen pulang",
+      sebelum: { waktuMasuk: "2026-12-01T01:12:00.000Z", waktuSelesai: null, keterangan: null },
+      sesudah: { waktuMasuk: "2026-12-01T01:12:00.000Z", waktuSelesai: "2026-12-01T10:00:00.000Z", keterangan: null },
+    },
+  ],
+});
+const SARI = absen("a1", { id: "u1", nama: "Sari" });
+const BUDI = absen("a2", { id: "atasan", nama: "Budi" });
+
+function pasang() {
+  const klien = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <QueryClientProvider client={klien}>
+      <TabRiwayatAbsensi />
+    </QueryClientProvider>,
+  );
+  return userEvent.setup();
+}
+const bukaDetail = async (user: ReturnType<typeof userEvent.setup>, nama: string) => {
+  await user.click(await screen.findByRole("button", { name: new RegExp(`Detail absen ${nama}`) }));
+  return screen.findByRole("dialog", { name: "Detail absen" });
+};
+
+describe("tab Riwayat absensi (PW83)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    sesi.permissions = ["read-absensi", "create-absensi", "update-absensi", "read-pengguna"];
+    api.riwayat.mockResolvedValue({ page: 1, limit: 20, hasMore: false, data: [SARI, BUDI] });
+    api.detail.mockImplementation(async (id: string) => (id === "a1" ? SARI : BUDI));
+  });
+
+  it("detail memuat riwayat koreksi, lalu koreksi mengirim yang berubah saja", async () => {
+    api.koreksi.mockResolvedValue(SARI);
+    const user = pasang();
+    const detail = await bukaDetail(user, "Sari");
+    expect(await within(detail).findByText("Alasan: Lupa absen pulang")).toBeInTheDocument();
+    expect(within(detail).getByText(/Pulang: Belum pulang menjadi/)).toBeInTheDocument();
+
+    await user.click(within(detail).getByRole("button", { name: "Koreksi" }));
+    const dialog = await screen.findByRole("dialog", { name: "Koreksi absen" });
+    const jam = within(dialog).getByRole("textbox", { name: "Jam masuk (jam)" });
+    expect(jam).toHaveValue("08");
+    await user.clear(within(dialog).getByRole("textbox", { name: "Jam masuk (menit)" }));
+    await user.type(within(dialog).getByRole("textbox", { name: "Jam masuk (menit)" }), "00");
+    await user.click(within(dialog).getByRole("button", { name: "Simpan koreksi" }));
+    expect(within(dialog).getByRole("alert")).toHaveTextContent("Alasan wajib diisi.");
+    expect(api.koreksi).not.toHaveBeenCalled();
+
+    await user.type(within(dialog).getByRole("textbox", { name: "Alasan" }), "Mesin absen macet");
+    await user.click(within(dialog).getByRole("button", { name: "Simpan koreksi" }));
+    await waitFor(() =>
+      expect(api.koreksi).toHaveBeenCalledWith("a1", {
+        waktuMasuk: "2026-12-01T08:00:00+07:00",
+        alasan: "Mesin absen macet",
+      }),
+    );
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(api.riwayat).toHaveBeenCalledTimes(2);
+  });
+
+  it("penolakan backend tampil di dialog koreksi, isian tetap ada", async () => {
+    api.koreksi.mockRejectedValue(new ApiError(400, "Waktu absen tumpang tindih dengan sesi absen lain."));
+    const user = pasang();
+    const detail = await bukaDetail(user, "Sari");
+    await user.click(await within(detail).findByRole("button", { name: "Koreksi" }));
+    const dialog = await screen.findByRole("dialog", { name: "Koreksi absen" });
+    await user.type(within(dialog).getByRole("textbox", { name: /Keterangan/ }), "Lembur");
+    await user.type(within(dialog).getByRole("textbox", { name: "Alasan" }), "Uji");
+    await user.click(within(dialog).getByRole("button", { name: "Simpan koreksi" }));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("tumpang tindih");
+    expect(within(dialog).getByRole("textbox", { name: "Alasan" })).toHaveValue("Uji");
+  });
+
+  it("absen sendiri tanpa tombol Koreksi bagi selain Owner", async () => {
+    const user = pasang();
+    const detail = await bukaDetail(user, "Budi");
+    expect(await within(detail).findByText("Riwayat koreksi")).toBeInTheDocument();
+    expect(within(detail).queryByRole("button", { name: "Koreksi" })).not.toBeInTheDocument();
+  });
+
+  it("hanya read-absensi: tanpa absen manual, koreksi, dan saringan staf", async () => {
+    sesi.permissions = ["read-absensi"];
+    const user = pasang();
+    const detail = await bukaDetail(user, "Sari");
+    await within(detail).findByText("Riwayat koreksi");
+    expect(within(detail).queryByRole("button", { name: "Koreksi" })).not.toBeInTheDocument();
+    await user.click(within(detail).getByRole("button", { name: "Tutup" }));
+    expect(screen.queryByRole("button", { name: "Absen manual" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Staf" })).not.toBeInTheDocument();
+  });
+
+  it("halaman berikutnya yang kosong tetap dapat kembali (hasMore saat halaman tepat penuh)", async () => {
+    api.riwayat.mockImplementation(async (p: { page: string }) =>
+      p.page === "1"
+        ? { page: 1, limit: 20, hasMore: true, data: [SARI] }
+        : { page: 2, limit: 20, hasMore: false, data: [] },
+    );
+    const user = pasang();
+    await user.click(await screen.findByRole("button", { name: "Halaman berikutnya" }));
+    expect(await screen.findByText("Tidak ada absen lagi")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Halaman sebelumnya" }));
+    expect(await screen.findByRole("button", { name: /Detail absen Sari/ })).toBeInTheDocument();
+  });
+
+  it("absen manual menuntut staf dan jam masuk", async () => {
+    const user = pasang();
+    await screen.findByRole("button", { name: /Detail absen Sari/ });
+    await user.click(screen.getByRole("button", { name: "Absen manual" }));
+    const dialog = await screen.findByRole("dialog", { name: "Absen manual" });
+    await user.click(within(dialog).getByRole("button", { name: "Simpan absen" }));
+    expect(within(dialog).getByRole("alert")).toHaveTextContent("Pilih staf.");
+    expect(api.manual).not.toHaveBeenCalled();
+  });
+});
