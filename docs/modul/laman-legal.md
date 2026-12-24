@@ -84,6 +84,12 @@ backend (`yoga` `7a1e61b`).
 - **SY3a: isi halaman diganti.** Sesudah `lewatBatas`, isi setiap menu
   diganti kartu persetujuan di luar `GerbangRute`; sidebar tetap ada
   sehingga Keluar tersedia. Akun Toko tetap terbuka untuk hapus akun.
+- **SY4a: diingatkan lagi di 3 hari terakhir, sekali sehari** (dialog
+  Nizar, 24 Desember 2026, PW116 `frontend-web#76`). Owner yang tidak
+  pernah keluar sebelumnya hanya melihat dialog sekali, lalu tertahan
+  tanpa peringatan. Pada tanggal batas dan dua hari sebelumnya, Nanti
+  saja hanya berlaku sampai hari berganti (`tundaBerlaku`,
+  `features/syarat-layanan/tunda.ts`).
 
 Penerapannya:
 
