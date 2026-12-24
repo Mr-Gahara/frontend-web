@@ -110,7 +110,7 @@ export function TabRiwayatAbsensi() {
             size="aksi"
             onClick={() => setDialog({ jenis: "manual" })}
             disabled={!riwayat.lokasiId || !karyawan.data || memuatLevel}
-            className="w-full cursor-pointer lg:w-auto"
+            className="w-full cursor-pointer bg-navy text-gading shadow-sm hover:bg-navy/90 lg:w-auto"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Absen manual
@@ -193,7 +193,11 @@ export function TabRiwayatAbsensi() {
   );
 }
 
-const rentangJam = (a: Absensi) => `${jamWIB(a.waktuMasuk)} – ${a.waktuSelesai ? jamWIB(a.waktuSelesai) : "belum pulang"}`;
+/** "08:00 – 17:00 WIB", atau "08:00 WIB – belum pulang". */
+const rentangJam = (a: Absensi) =>
+  a.waktuSelesai
+    ? `${jamWIB(a.waktuMasuk).replace(" WIB", "")} – ${jamWIB(a.waktuSelesai)}`
+    : `${jamWIB(a.waktuMasuk)} – belum pulang`;
 
 function LencanaAbsen({ a }: { a: Absensi }) {
   return (

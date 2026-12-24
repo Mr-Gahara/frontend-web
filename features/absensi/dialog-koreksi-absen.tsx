@@ -58,7 +58,7 @@ export function DialogKoreksiAbsen({ absen, onTutup }: { absen: Absensi; onTutup
             <Button type="button" variant="outline" onClick={onTutup} disabled={memuat}>
               Batal
             </Button>
-            <Button type="submit" disabled={memuat}>
+            <Button type="submit" disabled={memuat} className="bg-navy text-gading hover:bg-navy/90">
               {memuat ? "Menyimpan..." : "Simpan koreksi"}
             </Button>
           </DialogFooter>

@@ -50,7 +50,7 @@ export function DialogDetailAbsen({
             Tutup
           </Button>
           {bolehKoreksi && detail.data && (
-            <Button type="button" onClick={() => onKoreksi(detail.data)}>
+            <Button type="button" onClick={() => onKoreksi(detail.data)} className="bg-navy text-gading hover:bg-navy/90">
               Koreksi
             </Button>
           )}

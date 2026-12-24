@@ -54,7 +54,7 @@ function IsiHalamanAbsensi() {
           </p>
         </div>
       </div>
-      <Tabs value={tab} onValueChange={(nilai) => pilihTab(nilai as TabAbsensi)} className="gap-6">
+      <Tabs value={tab} onValueChange={(nilai) => pilihTab(nilai as TabAbsensi)} className="flex w-full flex-col gap-6">
         <TabsList aria-label="Absensi" className="grid h-auto! w-full grid-cols-2 gap-1 rounded-xl bg-krem p-1 sm:max-w-90">
           <TabsTrigger value="rekap" className={KELAS_TRIGGER}>
             Rekap bulanan
