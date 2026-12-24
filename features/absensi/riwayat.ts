@@ -3,6 +3,8 @@ import { IZIN } from "@/lib/auth/permissions";
 import type { SlugTab } from "@/lib/tab-url";
 import { gabungTeksWaktu, keTanggalLokal, keTeksWaktu, waktuLengkap, WAKTU_KOSONG, type NilaiWaktu } from "@/lib/waktu";
 import type { Absensi, PayloadKoreksiAbsensi } from "@/types/absensi";
+import type { PenggunaItem } from "@/types/pengguna";
+import type { Role } from "@/types/role";
 
 /** Aturan tab Riwayat absensi: saringan, izin, dan isian koreksi (PW83, RA1a sampai RA5a). */
 export type TabAbsensi = "rekap" | "riwayat";
@@ -46,12 +48,39 @@ export const namaStaf = (a: Pick<Absensi, "penggunaID">) =>
 export const namaLokasi = (a: Pick<Absensi, "lokasiID">) =>
   (typeof a.lokasiID === "object" && a.lokasiID?.nama) || "-";
 
+/** Level role per id staf. Staf yang rolenya tidak ditemukan tidak dimuat. */
+export function petaLevelStaf(
+  staf: readonly Pick<PenggunaItem, "id" | "roleID">[],
+  role: readonly Pick<Role, "id" | "level">[],
+): ReadonlyMap<string, number> {
+  const levelRole = new Map(role.map((r) => [r.id, r.level]));
+  const peta = new Map<string, number>();
+  for (const s of staf) {
+    const level = levelRole.get(typeof s.roleID === "string" ? s.roleID : s.roleID?.id);
+    if (level !== undefined) peta.set(s.id, level);
+  }
+  return peta;
+}
+
 /**
- * Aksi di tab Riwayat. Absen sendiri hanya dapat dicatat atau dikoreksi Owner;
- * backend menjawab 403 bagi yang lain (P103), sehingga aksinya disembunyikan.
+ * Aksi di tab Riwayat. Selain Owner, absen sendiri dan absen staf berlevel role
+ * setara atau lebih tinggi dijawab 403 (P103, B422), sehingga aksinya
+ * disembunyikan. Level yang tidak terbaca (tanpa read-role) tidak menyembunyikan
+ * apa pun; penolakan backend tampil di dialognya.
  */
-export function aksiAbsensi(izin: readonly string[], penggunaId: string | undefined, level: number) {
-  const bolehUntuk = (staf: string | null) => level >= LEVEL_OWNER || (staf !== null && staf !== penggunaId);
+export function aksiAbsensi(
+  izin: readonly string[],
+  penggunaId: string | undefined,
+  level: number,
+  levelStaf: ReadonlyMap<string, number> = new Map(),
+) {
+  const bolehUntuk = (staf: string | null) => {
+    if (level >= LEVEL_OWNER) return true;
+    if (staf === null || staf === penggunaId) return false;
+    const levelnya = levelStaf.get(staf);
+    // Level 0 berarti role pelakunya sendiri tidak terbaca.
+    return level === 0 || levelnya === undefined || levelnya < level;
+  };
   const ubah = izin.includes(IZIN.ubahAbsensi);
   // Absen manual memilih staf dari GET /pengguna, yang menuntut read-pengguna.
   const bacaStaf = izin.includes(IZIN.pengguna);

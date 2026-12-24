@@ -8,9 +8,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useDaftarPengguna } from "@/features/pengguna/hooks";
-import { useLevelPenggunaAktif } from "@/features/role/hooks";
+import { useDaftarRole, useLevelPenggunaAktif } from "@/features/role/hooks";
 import { useTanggalHariIni } from "@/hooks/use-hari-ini";
 import { isForbidden, pesanError } from "@/lib/api/error";
+import { IZIN } from "@/lib/auth/permissions";
 import { useSession } from "@/lib/auth/useSession";
 import { cn } from "@/lib/utils";
 import type { Absensi } from "@/types/absensi";
@@ -19,7 +20,7 @@ import { DialogDetailAbsen } from "./dialog-detail-absen";
 import { DialogKoreksiAbsen } from "./dialog-koreksi-absen";
 import { useRiwayatAbsensi } from "./hooks";
 import { jamWIB } from "./ringkasan";
-import { aksiAbsensi, namaStaf, periodeBawaan, tanggalWIB, teksDurasi, teksStatus } from "./riwayat";
+import { aksiAbsensi, namaStaf, periodeBawaan, petaLevelStaf, tanggalWIB, teksDurasi, teksStatus } from "./riwayat";
 
 const SEMUA = "semua";
 type DialogTerbuka = { jenis: "detail" | "koreksi"; absen: Absensi } | { jenis: "manual" } | null;
@@ -32,7 +33,13 @@ type DialogTerbuka = { jenis: "detail" | "koreksi"; absen: Absensi } | { jenis: 
 export function TabRiwayatAbsensi() {
   const hariIni = useTanggalHariIni();
   const { permissions, pengguna } = useSession();
-  const aksi = aksiAbsensi(permissions, pengguna?.id, useLevelPenggunaAktif());
+  const karyawan = useDaftarPengguna("outlet", { enabled: permissions.includes(IZIN.pengguna) });
+  const role = useDaftarRole({ enabled: permissions.includes(IZIN.role) });
+  const level = useLevelPenggunaAktif(role.data);
+  const levelStaf = useMemo(() => petaLevelStaf(karyawan.data ?? [], role.data ?? []), [karyawan.data, role.data]);
+  const aksi = aksiAbsensi(permissions, pengguna?.id, level, levelStaf);
+  // Sebelum level terbaca, tombol yang pasti ditolak akan tampil sekejap.
+  const memuatLevel = karyawan.isLoading || role.isLoading;
   // null berarti periode bawaan, yang ikut berganti saat hari berganti.
   const [periode, setPeriode] = useState<{ dari: Date; sampai: Date } | null>(null);
   const { dari, sampai } = periode ?? periodeBawaan(hariIni);
@@ -40,10 +47,9 @@ export function TabRiwayatAbsensi() {
   const [halaman, setHalaman] = useState(1);
   const [dialog, setDialog] = useState<DialogTerbuka>(null);
 
-  const karyawan = useDaftarPengguna("outlet", { enabled: aksi.bacaStaf });
-  const stafManual = useMemo(() => (karyawan.data ?? []).filter((s) => s.status === "aktif"), [karyawan.data]).filter((s) =>
-    aksi.bolehUntuk(s.id),
-  );
+  const stafManual = (karyawan.data ?? []).filter((s) => s.status === "aktif" && aksi.bolehUntuk(s.id));
+  // Tanpa satu pun staf di bawahnya, absen manual pasti ditolak.
+  const tampilManual = aksi.manual && (memuatLevel || !karyawan.data || stafManual.length > 0);
   const riwayat = useRiwayatAbsensi({ dari, sampai, penggunaId }, halaman, "outlet");
   const daftar = riwayat.data?.data ?? [];
 
@@ -98,12 +104,12 @@ export function TabRiwayatAbsensi() {
             </Select>
           )}
         </div>
-        {aksi.manual && (
+        {tampilManual && (
           <Button
             type="button"
             size="aksi"
             onClick={() => setDialog({ jenis: "manual" })}
-            disabled={!riwayat.lokasiId || !karyawan.data}
+            disabled={!riwayat.lokasiId || !karyawan.data || memuatLevel}
             className="w-full cursor-pointer lg:w-auto"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
@@ -174,7 +180,7 @@ export function TabRiwayatAbsensi() {
       {dialog?.jenis === "detail" && (
         <DialogDetailAbsen
           absen={dialog.absen}
-          bolehKoreksi={aksi.koreksi(dialog.absen)}
+          bolehKoreksi={!memuatLevel && aksi.koreksi(dialog.absen)}
           onKoreksi={(absen) => setDialog({ jenis: "koreksi", absen })}
           onTutup={() => setDialog(null)}
         />

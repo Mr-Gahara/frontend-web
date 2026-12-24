@@ -9,6 +9,7 @@ import {
   payloadManual,
   pecahWIB,
   periodeBawaan,
+  petaLevelStaf,
   teksDurasi,
   teksStatus,
 } from "@/features/absensi/riwayat";
@@ -58,6 +59,28 @@ describe("izin aksi (RA4a, W20)", () => {
     expect(aksiAbsensi(["read-absensi"], "u2", 50).koreksi(ABSEN)).toBe(false);
     expect(aksiAbsensi(["create-absensi"], "u2", 50).manual).toBe(false);
     expect(aksiAbsensi(SEMUA, "u2", 50).manual).toBe(true);
+  });
+});
+
+describe("level role (RA4a, B422)", () => {
+  const SEMUA = ["read-absensi", "create-absensi", "update-absensi", "read-pengguna"];
+  const role = [
+    { id: "r40", level: 40 },
+    { id: "r50", level: 50 },
+    { id: "r80", level: 80 },
+  ];
+  const untuk = (roleID: string) => petaLevelStaf([{ id: "u1", roleID }], role);
+
+  it("hanya untuk staf di bawah pelakunya; Owner bebas", () => {
+    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("r40")).koreksi(ABSEN)).toBe(true);
+    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("r50")).koreksi(ABSEN)).toBe(false);
+    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("r80")).koreksi(ABSEN)).toBe(false);
+    expect(aksiAbsensi(SEMUA, "u2", 100, untuk("r80")).koreksi(ABSEN)).toBe(true);
+  });
+  it("level yang tidak terbaca tidak menyembunyikan aksi", () => {
+    expect(untuk("terhapus").size).toBe(0);
+    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("terhapus")).koreksi(ABSEN)).toBe(true);
+    expect(aksiAbsensi(SEMUA, "u2", 0, untuk("r80")).koreksi(ABSEN)).toBe(true);
   });
 });
 
