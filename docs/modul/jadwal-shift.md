@@ -426,8 +426,11 @@ modul ini yang memakai `apiClient`.
 ## Utang terbuka
 
 - Foto absen di detail menunggu backend (RA2a, butir 214).
-- Riwayat, koreksi, dan absen manual baru diuji dengan data tiruan; uji
-  e2e dengan backend `yoga` belum dijalankan (PW83).
+- Uji riwayat dan koreksi absensi butuh backend `yoga` sesudah B422
+  (PR `backend-js#102`); di backend sebelumnya `jadwal/riwayat-absensi`
+  dan `tests/peran/riwayat-absensi.spec.ts` gagal. Setiap run menambah absen
+  manual permanen (satu di e2e, tiga di uji peran), karena absensi tidak
+  dapat dihapus (PW83).
 
 Utang lain yang selesai dipindah ke `arsip/catatan-putaran.md` (Utang
 modul yang selesai, dipindah 24 November 2026).
