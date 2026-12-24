@@ -51,14 +51,21 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
   pendaftaran PSE dan D-U-N-S. Laman syarat layanan
   (`frontend-web#57`) memakai alamat yang sama.
 
+### Dari tiket (Ridho, 24 Desember 2026)
+
+- **LG6a: data yang dihapus toko benar-benar hilang** (PW119,
+  `frontend-web#83`). Butir penghapusan di bagian 6 diganti kata per
+  kata, mengikuti AR114 backend (`yoga` `5419502`). Laman hapus akun
+  sudah dicocokkan dan tidak berubah: isinya tentang penghapusan
+  seluruh akun toko. Teks ini baru boleh tayang sesudah migrasi
+  `hapusDataPribadi` diterapkan di produksi, pada rilis web kedua
+  (`frontend-web#75`).
+
 ## Utang terbuka
 
 - `TANGGAL_BERLAKU` diisi `2027-01-01`, tanggal rilis web pertama (Ridho,
   21 Desember 2026, `frontend-web#2`). Bila rilisnya bergeser, tanggal
   ini ikut diubah sebelum image web dibangun (LG2a).
-- Bagian 6 dan laman hapus akun perlu diperbarui bila
-  `backend-js#41` mengubah cara penghapusan data (catatan Ridho di
-  `frontend-web#13`).
 - Teks bagian gaji tayang sesudah `backend-js#63` dirilis (catatan
   Ridho di `frontend-web#14`); lamannya tidak menunggu.
 - `VERSI_SYARAT` dan `TEKS_SYARAT_LAYANAN` menunggu teks final dari Ridho
