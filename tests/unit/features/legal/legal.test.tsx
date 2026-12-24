@@ -51,6 +51,17 @@ describe("isi teks sesuai koreksi Ridho 20 Desember 2026", () => {
     expect(within(bagian6 as HTMLElement).getByRole("link", { name: "Hapus Akun dan Data" }).getAttribute("href")).toBe("/hapus-akun");
   });
 
+  it("kebijakan privasi: bagian 6 menulis data yang dihapus toko benar-benar hilang (PW119, frontend-web#83)", () => {
+    const { container } = render(<HalamanKebijakanPrivasi />);
+    expect(container.textContent).toContain(
+      "Bila toko menghapus pelanggan, nama, nomor HP, email, dan alamatnya dihapus; transaksinya tetap tersimpan " +
+        "tanpa data itu. Data pegawai yang memiliki riwayat absensi dapat tetap tersimpan sampai akun toko dihapus, " +
+        "sedangkan data kerja pegawai lain ikut terhapus bersama pegawainya. Data perangkat yang dicabut atau " +
+        "kedaluwarsa dikosongkan sesudah 90 hari, kecuali ID dan status pencabutannya.",
+    );
+    expect(container.textContent).not.toContain("tidak lagi tampil sebagai pelanggan aktif");
+  });
+
   it("kebijakan privasi: alamat CV sama dengan yang terdaftar di OSS (PW112, frontend-web#66)", () => {
     const { container } = render(<HalamanKebijakanPrivasi />);
     expect(container.textContent).toContain(
