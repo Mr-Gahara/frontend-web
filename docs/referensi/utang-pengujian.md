@@ -47,8 +47,9 @@ stok saat ini.
   sesudah backend memutuskan izin bacanya, bersama butir 200 (diskon,
   `backend-js#4`).
 - **Riwayat dan koreksi absensi** (butir 209 dan 210, `backend-js#12` dan `#13`, PW83): laman dan
-  ujinya dibuat sesudah backend menyediakan saring dan pembatasan lokasi
-  kerja di `GET /absensi` dan alur koreksi sesi tertutup. Masuk dan
+  ujinya dibuat di `frontend-web#4`. Saring dan pembatasan lokasi kerja
+  `GET /absensi` sudah di `yoga` `bf31472` dan tinggal dibuktikan web;
+  alur koreksi sesi tertutup masih menunggu butir 210. Masuk dan
   pulang lewat aplikasi tidak diuji dari web (butir 208,
   `backend-js#14`); uji PW81 hanya memakainya untuk menyiapkan data.
 - **`versi.json` sungguhan di `/unduh`** (PW95, AR108 `backend-js#27`):

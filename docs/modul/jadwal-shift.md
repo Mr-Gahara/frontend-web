@@ -327,8 +327,8 @@ laman Pengguna) dan Rekap Absensi bulanan.
 - **AB7a: riwayat absensi belum di web.** `GET /absensi` hanya
   berhalaman, tanpa saring staf, tanggal, maupun lokasi, dan tidak
   dibatasi lokasi kerja pembaca; dilaporkan sebagai
-  `kontrak/temuan.md` butir 209. Laman riwayat dibuat sesudah backend
-  menyediakan saring dan pembatasannya (PW83).
+  `kontrak/temuan.md` butir 209. Saring dan pembatasannya sudah ada di
+  `yoga` `bf31472` (belum dirilis); laman riwayat dibuat di PW83.
 - **AB8a: koreksi absensi belum di web.** Backend hanya mengizinkan
   pemegang `update-absensi` mengubah sesi yang belum pulang, dan absen
   atas nama staf lain wajib foto dan GPS; kebutuhan koreksi penuh
@@ -397,8 +397,8 @@ modul ini yang memakai `apiClient`.
 
 ## Utang terbuka
 
-- Riwayat dan koreksi absensi di web menunggu backend (AB7a, AB8a; butir
-  209 dan 210, PW83).
+- Riwayat dan koreksi absensi di web (AB7a, AB8a; PW83): butir 209 sudah
+  di `yoga` `bf31472`, koreksi masih menunggu butir 210.
 
 Utang lain yang selesai dipindah ke `arsip/catatan-putaran.md` (Utang
 modul yang selesai, dipindah 24 November 2026).
