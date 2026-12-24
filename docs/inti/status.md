@@ -288,9 +288,9 @@ Keadaan 22 Desember 2026; yang berlaku label dan papan tiket:
 3. **Menunggu rilis oleh Ridho:** PW63 (`frontend-web#2`, kirim ke
    produksi), dikerjakan sesudah seluruh pekerjaan frontend yang
    terbuka (Urutan rilis di `referensi/antrean-web.md`).
-4. **Menunggu backend:** PW83 (riwayat dan koreksi absensi,
-   `frontend-web#4`; butir 209 sudah di `yoga` `bf31472`, tinggal butir
-   210), dan PW85 (tinggal butir 206, `#5`).
+4. **Menunggu backend:** PW85 (tinggal butir 206, `#5`). PW83 (riwayat
+   dan koreksi absensi, `frontend-web#4`) tidak lagi menunggu: butir 209
+   dan 210 sudah di `yoga` `624ae20`, untuk rilis kedua.
    Backendnya sudah di `yoga` dan menunggu rilis produksi: PW99
    (`/unduh`, `#38`), PW107 (perangkat sendiri, `#54`), dan PW109
    (syarat layanan, `#57`, juga menunggu teks final Ridho). Langkah

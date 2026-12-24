@@ -12,18 +12,17 @@ riwayat baseline dan utang yang lunas di `arsip/riwayat-pengujian.md`.
 
 ## Baseline
 
-**Suite penuh 6 Desember 2026 siang, utuh** (web `36f5757`, backend
-`ridho` lokal `ec32023`, pukul 10.49 sampai 12.11 WIB, PW62, dengan
-charger tersambung dan `systemd-inhibit`): e2e 887 lolos dan 2 dilewati
-dari 889 dalam 82,0 menit, tanpa gagal maupun flaky; termasuk spec
-ber-OTP. Vitest 1455 lolos dari 165 berkas pada kode yang sama
-(`4eba5b1`; sesudahnya hanya dokumen). Baseline utuh pertama terhadap
-backend `ec32023` (B397), sesudah PW60, PW64, dan PW72; menggantikan
-PW58. Kedua yang dilewati sama dengan PW58, bersyarat data dan
-teridentifikasi dari laporan JSON: periode jurnal stok
-(`inventaris/jurnalStok/lihat-jurnal-stok`, FL11a) dan Terima Barang
-gudang di `tampilan/tautan-nomor-daftar` (`referensi/utang-pengujian.md`).
-Tidak ada perubahan kode atau harapan spec.
+**Suite penuh 24 Desember 2026, utuh** (web `d989ca1`, backend `yoga`
+`e7596ef`, `next dev`, mesin Nizar, pukul 14.00 sampai 16.36 WIB, akun
+uji Pro dan kredensial admin uji): e2e 905 lolos, 4 gagal, dan 11
+dilewati dari 920 dalam 156 menit; termasuk spec ber-OTP. Diulang
+sendiri, dua lolos: lonceng perangkat menunggu izin (respons sudah
+dibuang browser) dan tandai selesai booking (batas 30 detik). Dua gagal
+lagi: kartu akun admin di 640 px (cacat tampilan, PW121) dan ekspor
+stock opname bulan berjalan (data uji melewati batas 10.000 baris; bulan
+sebelumnya lolos). Yang dilewati: lima skenario syarat layanan
+(`frontend-web#57`), tiga syarat sistem (PW103), dan tiga bersyarat data.
+Menggantikan PW62.
 
 Baseline 16 dan 17 November 2026, dari penyesuaian backend `4a19be8`
 sampai suite penuh per penyesuaian backend `3570bd4`, dan baseline
@@ -42,7 +41,8 @@ suite penuh 27 November 2026 pada 28 November 2026, suite penuh
 sama, dan suite penuh utuh 2 Desember 2026 malam (PW46) pada
 3 Desember 2026, dan suite penuh utuh 3 Desember 2026 pagi (PW54) pada
 5 Desember 2026, dan suite penuh utuh 5 Desember 2026 siang (PW58) pada
-6 Desember 2026; yang tersisa di atas hanya suite penuh terbaru, yang
+6 Desember 2026, dan suite penuh utuh 6 Desember 2026 siang (PW62) pada
+24 Desember 2026; yang tersisa di atas hanya suite penuh terbaru, yang
 juga run utuh terakhir.
 
 **Kelompok uji per peran 6 Desember 2026** (PW64, web `2d978d9`

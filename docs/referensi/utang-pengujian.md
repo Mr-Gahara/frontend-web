@@ -17,7 +17,19 @@ kejadian sesekali yang tidak berulang ada di `arsip/riwayat-pengujian.md`.
 Hanya menyentuh frontend dan data uji; tidak menunggu backend maupun
 keputusan baru.
 
-Tidak ada sejak 9 Desember 2026 (PW82). Skenario khusus per peran
+- **Riwayat dan koreksi absensi** (PW83, `frontend-web#4`): saring
+  riwayat, koreksi, dan absen manual sudah di `yoga` `624ae20` (butir 209
+  dan 210) dan dibuktikan bersama lamannya. Masuk dan pulang lewat
+  aplikasi tidak diuji dari web (butir 208, `backend-js#14`); uji PW81
+  hanya memakainya untuk menyiapkan data.
+- **Kartu akun admin di 640 px** (PW121, `frontend-web#89`): skenario 640
+  px `admin/tampilan-admin` gagal karena cacat tampilan, bukan data.
+- **Ekspor stock opname bulan berjalan**: `unduh/ekspor-daftar` gagal bila
+  opname bulan itu melewati 10.000 baris di data uji (24.181 pada
+  24 Desember 2026), karena backend menolaknya dengan benar. Data uji
+  opname perlu dibersihkan, atau spec memilih bulan di bawah batas.
+
+Selain itu tidak ada sejak 9 Desember 2026 (PW82). Skenario khusus per peran
 PW66 sampai PW77 selesai, sisanya absensi menunggu keputusan PW81 (di
 bawah); kegagalan Kasir PW68 yang tidak terulang sesudah PW79 dicatat
 sebagai kejadian sesekali. Keduanya dipindah ke
@@ -28,7 +40,7 @@ sebagai kejadian sesekali. Keduanya dipindah ke
 Tidak ada sejak PW81 (9 Desember 2026, `dbea3eb`): monitoring dan rekap
 absensi diuji per peran dengan data nyata, dan keputusan riwayat serta
 koreksi absensi diambil (AB7a dan AB8a `modul/jadwal-shift.md`; uji
-keduanya menunggu backend, di bawah). Sebelumnya tidak ada sejak PW42
+keduanya bersama PW83, di atas). Sebelumnya tidak ada sejak PW42
 (1 Desember 2026: pil periode pada tanggal 1 dan 7 mengikuti pilihan
 pengguna, FL21a `modul/ui-ux.md`).
 Isi berkas Excel ekspor
@@ -46,12 +58,6 @@ stok saat ini.
   direkam statusnya di `api.spec.ts` tanpa dinilai. Harapannya ditulis
   sesudah backend memutuskan izin bacanya, bersama butir 200 (diskon,
   `backend-js#4`).
-- **Riwayat dan koreksi absensi** (butir 209 dan 210, `backend-js#12` dan `#13`, PW83): laman dan
-  ujinya dibuat di `frontend-web#4`. Saring dan pembatasan lokasi kerja
-  `GET /absensi` sudah di `yoga` `bf31472` dan tinggal dibuktikan web;
-  alur koreksi sesi tertutup masih menunggu butir 210. Masuk dan
-  pulang lewat aplikasi tidak diuji dari web (butir 208,
-  `backend-js#14`); uji PW81 hanya memakainya untuk menyiapkan data.
 - **`versi.json` sungguhan di `/unduh`** (PW95, AR108 `backend-js#27`):
   spec `unduh-android` membuktikan keadaan berhasil dengan `versi.json`
   tiruan (`// simulasi:`), karena berkasnya disajikan Caddy, bukan Next.
@@ -65,47 +71,6 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
 26 November 2026; `arsip/riwayat-pengujian.md`).
 
 ## Tidak dapat dibuktikan dengan data atau lingkungan sekarang
-
-- **Tombol aplikasi di setup selesai (PW91, BA1a) belum terbukti e2e.**
-  Langkahnya ada di `setup/setup` (tautan "Unduh aplikasi Android" ke
-  `/unduh`), yang dilewati selama `.env.e2e` mesin Nizar kosong.
-  Tombolnya terbukti unit
-  (`tests/unit/features/setup/tombol-aplikasi.test.tsx`).
-
-- **Halaman tidak melebar (PW98) belum terbukti untuk 45 rute plan
-  Advanced dan Pro, 8 rute ber-[id] tanpa data, dan panel admin.** Akun
-  uji lokal Nizar ber-plan Basic (dibuat ulang 18 Desember 2026), sehingga
-  `tampilan/tanpa-melebar` melewati 11 rute sesi booking dan 34 rute
-  gudang/WMS. Tanpa penjualan, sesi kasir, opname, penyesuaian, pembelian,
-  dan bahan baku, 8 rute ber-[id] dibuka dengan `ID_UJI` sehingga yang
-  diperiksa tampilan tidak ditemukan. Panel admin dilewati selama
-  `.env.e2e` kosong. `/setup` mengalihkan ke dashboard karena setup
-  akun uji sudah selesai. Semuanya tercakup otomatis di suite penuh dengan
-  akun Pro, data uji, dan kredensial admin; anotasi spec menyebut rute
-  yang dilewati.
-
-- **Tombol Tampilkan password di `/lupa-password` dan Ubah akun admin
-  (PW102, TP9a) belum dijalankan.** Langkahnya ada di spec ber-OTP
-  `auth/verifikasi-lupa-password` (hanya suite penuh) dan di
-  `admin/kelola-akun`, yang dilewati selama `.env.e2e` mesin Nizar kosong
-  (kredensial admin dipegang Ridho). Komponennya sama dengan yang teruji
-  di `pengaturan/akun-toko`, `auth/tampilan-login-akun`, `auth/daftar`
-  (skenario validasi tanpa permintaan), dan unit test
-  `tests/unit/components/isian-password.test.tsx`; keduanya terbukti di
-  suite penuh berikutnya dengan kredensial admin. Akun uji
-  `toko@gmail.com` dibuat ulang di basis data lokal Nizar lewat `/daftar`
-  dan wizard setup (18 Desember 2026, saran Ridho): plan Basic, Owner
-  Ridho, satu outlet, satu produk, dan pajak PB1.
-
-- **Keterangan pelaku batas minimum di inventaris gudang (PW104, PL1a)
-  belum terbukti e2e.** Langkahnya ada di `inventaris/stok/lihat-stok`
-  (ubahan kedua di "Inventaris gudang"), tetapi seluruh skenario gudang
-  spec itu gagal di akun uji lokal Basic, sama persis di `main`, karena
-  ruang gudang butuh plan Pro. Dialognya sama dengan dialog outlet, yang
-  lolos bersama form Edit Master Bahan Baku
-  (`inventaris/bahanBaku/crud-bahan-baku`). Keterangan "pengguna yang
-  sudah dihapus" hanya terbukti unit
-  (`tests/unit/components/keterangan-diubah.test.tsx`).
 
 - **Tautan nomor Terima Barang gudang (PW39, TD3a) dilewati bersyarat**
   di `tampilan/tautan-nomor-daftar` selama tidak ada pengembalian outlet

@@ -332,8 +332,9 @@ laman Pengguna) dan Rekap Absensi bulanan.
 - **AB8a: koreksi absensi belum di web.** Backend hanya mengizinkan
   pemegang `update-absensi` mengubah sesi yang belum pulang, dan absen
   atas nama staf lain wajib foto dan GPS; kebutuhan koreksi penuh
-  dilaporkan sebagai butir 210. Staf yang lupa absen pulang tetap ditutup
-  lewat aplikasi.
+  dilaporkan sebagai butir 210. Alurnya sudah ada di `yoga` `624ae20`
+  (P103, belum dirilis); koreksi dan absen manual di web dibuat di PW83.
+  Sampai itu dirilis, staf yang lupa absen pulang ditutup lewat aplikasi.
 - **AB9a: uji per peran absensi memakai data nyata setiap run.** Owner
   mengabsenkan masuk lalu pulang dua pengguna uji yang dipakai ulang
   ("E2E Peran Staff" di outlet, "E2E Lokasi Gudang" di gudang), dan
@@ -397,8 +398,9 @@ modul ini yang memakai `apiClient`.
 
 ## Utang terbuka
 
-- Riwayat dan koreksi absensi di web (AB7a, AB8a; PW83): butir 209 sudah
-  di `yoga` `bf31472`, koreksi masih menunggu butir 210.
+- Riwayat dan koreksi absensi di web (AB7a, AB8a; PW83): butir 209
+  dan 210 sudah di `yoga` `624ae20`, webnya dikerjakan di
+  `frontend-web#4`.
 
 Utang lain yang selesai dipindah ke `arsip/catatan-putaran.md` (Utang
 modul yang selesai, dipindah 24 November 2026).
