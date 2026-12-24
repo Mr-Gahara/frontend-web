@@ -16,6 +16,10 @@ Seluruh path di bagian 3 sampai 5 dan Lampiran A ditulis relatif terhadap `/api`
 
 | Method | Path backend | Auth | Permission | Envelope | ID | Dipakai di |
 |---|---|---|---|---|---|---|
+| GET | `/absensi` | authPengguna | `read-absensi` | `{ page, limit, hasMore, data }` | - | `features/absensi/api.ts` (query `locationID`, `dari`, `sampai`, `penggunaID`, `page`, `limit`; B420) |
+| POST | `/absensi/manual` | authPengguna | `create-absensi` | `{ data, message }` | - | `features/absensi/api.ts` (JSON, waktu ISO berzona, `alasan` wajib; B421) |
+| GET | `/absensi/:id` | authPengguna | `read-absensi` atau pemilik absen | `{ data }` | - | `features/absensi/api.ts` (memuat `riwayatKoreksi`) |
+| PATCH | `/absensi/:id/koreksi` | authPengguna | `update-absensi` | `{ data, message }` | - | `features/absensi/api.ts` (hanya field yang berubah; B421) |
 | GET | `/absensi/monitoring` | authPengguna | `read-absensi` (B141) | `{ data }` | - | `features/absensi/api.ts` (query `tanggal` dan `locationID` lokasi ruang, B183; tanpa `locationID` seluruh staf toko) |
 
 #### `/akun`
