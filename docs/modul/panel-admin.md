@@ -147,6 +147,12 @@ Diputuskan pemilik proyek pada 24 November 2026 dari kanvas desain
 
 ## Catatan
 
+- PW121 (`frontend-web#89`): isi kolom Akun di daftar akun berlebar
+  minimum 176 px dalam susunan tabel. Email boleh terpotong di mana pun,
+  sehingga tanpa batas itu kolomnya menyempit terus dan tabel tidak pernah
+  berganti menjadi kartu (LT1a `modul/ui-ux.md`). Kolom baru yang memakai
+  `overflow-wrap: anywhere` di DataTable butuh batas yang sama.
+
 ### Catatan dari rombak UI/UX panel admin
 
 - Temuan lama yang dibetulkan di putaran ini: padding isi 24 px di HP

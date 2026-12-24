@@ -33,10 +33,15 @@ import {
 
 const PILIHAN_UKURAN = [10, 20, 50] as const;
 
-/** Email bertaut ke detail, penanda Admin, dan baris kedua (username, atau toko di susunan ringkas). */
+/**
+ * Email bertaut ke detail, penanda Admin, dan baris kedua (username, atau toko
+ * di susunan ringkas). Email boleh terpotong di mana pun, sehingga tanpa lebar
+ * minimum kolomnya menyempit terus dan tabel tidak pernah dianggap tidak muat
+ * (LT1a, PW121).
+ */
 function SelAkun({ akun, bawah }: { akun: AkunAdmin; bawah: string }) {
   return (
-    <div className="min-w-0">
+    <div className="min-w-0 tabel:min-w-44">
       <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
         <Link
           href={urlDetailAkun(akun.id)}
