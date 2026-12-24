@@ -7,6 +7,56 @@ Lapis arsip: kirim hanya bila riwayatnya dibutuhkan. Dibuat 25 Oktober 2026 dari
 Riwayat baseline, riwayat pelepasan fixme, utang pengujian yang lunas, dan
 kejadian sesekali yang tidak berulang.
 
+## Utang yang dilunasi 24 Desember 2026
+
+Terbukti di suite penuh 24 Desember 2026 (web `d989ca1`, backend
+`e7596ef`) dengan akun uji Pro dan kredensial admin uji. Teks di bawah
+dipindah apa adanya dari `referensi/utang-pengujian.md`. PW98: 105 rute
+dashboard, 11 rute publik, dan 4 rute admin diperiksa; tiga rute edit
+transfer, pengajuan, dan pengiriman masih memakai `ID_UJI`. PW104:
+keterangan pelaku yang akunnya sudah dihapus tetap hanya terbukti unit.
+
+- **Tombol aplikasi di setup selesai (PW91, BA1a) belum terbukti e2e.**
+  Langkahnya ada di `setup/setup` (tautan "Unduh aplikasi Android" ke
+  `/unduh`), yang dilewati selama `.env.e2e` mesin Nizar kosong.
+  Tombolnya terbukti unit
+  (`tests/unit/features/setup/tombol-aplikasi.test.tsx`).
+
+- **Halaman tidak melebar (PW98) belum terbukti untuk 45 rute plan
+  Advanced dan Pro, 8 rute ber-[id] tanpa data, dan panel admin.** Akun
+  uji lokal Nizar ber-plan Basic (dibuat ulang 18 Desember 2026), sehingga
+  `tampilan/tanpa-melebar` melewati 11 rute sesi booking dan 34 rute
+  gudang/WMS. Tanpa penjualan, sesi kasir, opname, penyesuaian, pembelian,
+  dan bahan baku, 8 rute ber-[id] dibuka dengan `ID_UJI` sehingga yang
+  diperiksa tampilan tidak ditemukan. Panel admin dilewati selama
+  `.env.e2e` kosong. `/setup` mengalihkan ke dashboard karena setup
+  akun uji sudah selesai. Semuanya tercakup otomatis di suite penuh dengan
+  akun Pro, data uji, dan kredensial admin; anotasi spec menyebut rute
+  yang dilewati.
+
+- **Tombol Tampilkan password di `/lupa-password` dan Ubah akun admin
+  (PW102, TP9a) belum dijalankan.** Langkahnya ada di spec ber-OTP
+  `auth/verifikasi-lupa-password` (hanya suite penuh) dan di
+  `admin/kelola-akun`, yang dilewati selama `.env.e2e` mesin Nizar kosong
+  (kredensial admin dipegang Ridho). Komponennya sama dengan yang teruji
+  di `pengaturan/akun-toko`, `auth/tampilan-login-akun`, `auth/daftar`
+  (skenario validasi tanpa permintaan), dan unit test
+  `tests/unit/components/isian-password.test.tsx`; keduanya terbukti di
+  suite penuh berikutnya dengan kredensial admin. Akun uji
+  `toko@gmail.com` dibuat ulang di basis data lokal Nizar lewat `/daftar`
+  dan wizard setup (18 Desember 2026, saran Ridho): plan Basic, Owner
+  Ridho, satu outlet, satu produk, dan pajak PB1.
+
+- **Keterangan pelaku batas minimum di inventaris gudang (PW104, PL1a)
+  belum terbukti e2e.** Langkahnya ada di `inventaris/stok/lihat-stok`
+  (ubahan kedua di "Inventaris gudang"), tetapi seluruh skenario gudang
+  spec itu gagal di akun uji lokal Basic, sama persis di `main`, karena
+  ruang gudang butuh plan Pro. Dialognya sama dengan dialog outlet, yang
+  lolos bersama form Edit Master Bahan Baku
+  (`inventaris/bahanBaku/crud-bahan-baku`). Keterangan "pengguna yang
+  sudah dihapus" hanya terbukti unit
+  (`tests/unit/components/keterangan-diubah.test.tsx`).
+
 ## Utang yang dilunasi 9 Desember 2026
 
 Dipindah dari `referensi/utang-pengujian.md` (Dapat dikerjakan
@@ -138,6 +188,22 @@ ditulis menurut letak lamanya di `referensi/playwright.md` dan
 Dipindah dari `inti/pengujian.md` pada 24 November 2026 saat
 bersih-bersih dokumentasi: baseline 18 sampai 24 November 2026, terbaru
 lebih dulu.
+
+Suite penuh 6 Desember 2026 dipindah pada 24 Desember 2026, digantikan
+suite penuh hari itu:
+
+**Suite penuh 6 Desember 2026 siang, utuh** (web `36f5757`, backend
+`ridho` lokal `ec32023`, pukul 10.49 sampai 12.11 WIB, PW62, dengan
+charger tersambung dan `systemd-inhibit`): e2e 887 lolos dan 2 dilewati
+dari 889 dalam 82,0 menit, tanpa gagal maupun flaky; termasuk spec
+ber-OTP. Vitest 1455 lolos dari 165 berkas pada kode yang sama
+(`4eba5b1`; sesudahnya hanya dokumen). Baseline utuh pertama terhadap
+backend `ec32023` (B397), sesudah PW60, PW64, dan PW72; menggantikan
+PW58. Kedua yang dilewati sama dengan PW58, bersyarat data dan
+teridentifikasi dari laporan JSON: periode jurnal stok
+(`inventaris/jurnalStok/lihat-jurnal-stok`, FL11a) dan Terima Barang
+gudang di `tampilan/tautan-nomor-daftar` (`referensi/utang-pengujian.md`).
+Tidak ada perubahan kode atau harapan spec.
 
 Suite penuh 24 November 2026 dipindah dari `inti/pengujian.md` pada
 26 November 2026, digantikan suite penuh 25 November 2026; suite penuh

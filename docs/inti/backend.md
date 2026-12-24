@@ -193,7 +193,8 @@ masih `d4b8967`; terungkap saat PW55. Perintah SSH itu dapat ditolak izin
 sesi Claude Code (PW57); bila ditolak, minta pemilik proyek menjalankannya
 lewat awalan `!`, atau tulis commit produksi sebagai klaim backend
 (`docs/klien/web.md` W1) beserta keterangan belum dicek.
-Backend acuan `yoga` `0382107` (22 Desember 2026, PW108). Pemetaan route
+Backend acuan `yoga` `e7596ef` (23 Desember 2026), commit yang disepakati
+untuk suite penuh dan rilis 1 Januari 2027 (`frontend-web#2`). Pemetaan route
 penuh terakhir terhadap `ridho` `ec32023`, 5 Desember 2026 (PW60);
 sesudahnya setiap perubahan dipetakan di tiketnya masing-masing, dan izin
 route untuk uji per peran dibangkitkan ulang di PW110.
