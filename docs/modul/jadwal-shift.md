@@ -361,7 +361,10 @@ kontrak backend.
   dalam WIB, apa pun zona browsernya.
 - **RA4a: aksi disembunyikan bila pasti ditolak.** Koreksi menuntut
   `update-absensi` dan absen manual `create-absensi` beserta
-  `read-pengguna`. Absen sendiri tanpa aksi, kecuali bagi Owner (P103).
+  `read-pengguna`. Absen sendiri serta absen staf berlevel role setara
+  atau lebih tinggi tanpa aksi, kecuali bagi Owner (P103, B422). Level
+  dibaca dari `GET /role`; tanpa `read-role` aksinya tetap tampil dan
+  penolakan backend muncul di dialog.
 - **RA5a: periode bawaan awal bulan sampai hari ini.** Halaman tanpa
   jumlah total, karena backend hanya mengirim `hasMore`.
 
