@@ -43,7 +43,8 @@ export function tundaBerlaku(tersimpan: string | null, penggunaId: string, batas
   if (id !== penggunaId) return false;
   if (!batasPada) return true;
   const awal = keTanggalLokal(new Date(new Date(batasPada).getTime() - (HARI_PENGINGAT_AKHIR - 1) * HARI_MS));
-  return hariIni < awal || hariTunda === hariIni;
+  // Lebih baru dari hariIni: menunda lewat tengah malam selagi useHariIni belum berganti.
+  return hariIni < awal || hariTunda >= hariIni;
 }
 
 export function langgananTunda(fn: () => void): () => void {

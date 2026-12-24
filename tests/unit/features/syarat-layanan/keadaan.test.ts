@@ -91,6 +91,10 @@ describe("pengingat ulang 3 hari terakhir (SY4a)", () => {
     expect(pada("2027-01-23", "p1|2027-01-22")).toBe(false);
   });
 
+  it("menunda lewat tengah malam tetap menutup dialog walau hariIni belum berganti", () => {
+    expect(pada("2027-01-22", "p1|2027-01-23")).toBe(true);
+  });
+
   it("hanya bagi yang menunda, dan bertahan selama batasnya belum diketahui", () => {
     expect(pada("2027-01-10", "p2|2027-01-10")).toBe(false);
     expect(pada("2027-01-10", null)).toBe(false);
