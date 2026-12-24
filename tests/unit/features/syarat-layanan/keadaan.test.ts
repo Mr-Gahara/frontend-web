@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { StatusSyarat } from "@/features/syarat-layanan/api";
 import { keadaanSyarat, ruteBebasSyarat } from "@/features/syarat-layanan/keadaan";
-import { bacaTunda, langgananTunda, lupakanTundaSyarat, tundaSyarat } from "@/features/syarat-layanan/tunda";
+import { bacaTunda, langgananTunda, lupakanTundaSyarat, tundaBerlaku, tundaSyarat } from "@/features/syarat-layanan/tunda";
 
 const V = "2027-01-10";
 const status = (u: Partial<StatusSyarat> = {}): StatusSyarat => ({
@@ -51,16 +51,16 @@ describe("keadaanSyarat (PW109)", () => {
 
 describe("tunda Nanti saja", () => {
   afterEach(() => lupakanTundaSyarat());
-  it("menyimpan id penunda dan dibuang saat login", () => {
+  it("menyimpan id penunda beserta harinya dan dibuang saat login", () => {
     tundaSyarat("p1");
-    expect(bacaTunda()).toBe("p1");
+    expect(bacaTunda()).toMatch(/^p1\|\d{4}-\d{2}-\d{2}$/);
     lupakanTundaSyarat();
     expect(bacaTunda()).toBeNull();
   });
 
   it("berlaku di semua tab: tersimpan di localStorage, dan perubahan dari tab lain dikabarkan", () => {
     tundaSyarat("p1");
-    expect(Object.values(localStorage)).toContain("p1");
+    expect(Object.values(localStorage)).toContain(bacaTunda());
     const kabar = vi.fn();
     const berhenti = langgananTunda(kabar);
     window.dispatchEvent(new StorageEvent("storage", { key: "tachyon.syarat.ditunda" }));
@@ -69,5 +69,31 @@ describe("tunda Nanti saja", () => {
     berhenti();
     window.dispatchEvent(new StorageEvent("storage", { key: "tachyon.syarat.ditunda" }));
     expect(kabar).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("pengingat ulang 3 hari terakhir (SY4a)", () => {
+  const BATAS = "2027-01-24T03:00:00.000Z";
+  const pada = (hariIni: string, tersimpan: string | null = "p1|2027-01-10") => tundaBerlaku(tersimpan, "p1", BATAS, hariIni);
+
+  it("Nanti saja bertahan sampai 4 hari sebelum batas lewat, lalu berakhir di 3 hari terakhir", () => {
+    expect(["2027-01-10", "2027-01-21", "2027-01-22", "2027-01-23", "2027-01-24"].map((h) => pada(h))).toEqual([
+      true,
+      true,
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  it("menunda di 3 hari terakhir berlaku sampai hari berganti", () => {
+    expect(pada("2027-01-22", "p1|2027-01-22")).toBe(true);
+    expect(pada("2027-01-23", "p1|2027-01-22")).toBe(false);
+  });
+
+  it("hanya bagi yang menunda, dan bertahan selama batasnya belum diketahui", () => {
+    expect(pada("2027-01-10", "p2|2027-01-10")).toBe(false);
+    expect(pada("2027-01-10", null)).toBe(false);
+    expect(tundaBerlaku("p1|2027-01-10", "p1", null, "2027-01-30")).toBe(true);
   });
 });
