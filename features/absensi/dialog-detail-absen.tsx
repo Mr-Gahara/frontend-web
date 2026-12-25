@@ -49,8 +49,14 @@ export function DialogDetailAbsen({
           <Button type="button" variant="outline" onClick={onTutup}>
             Tutup
           </Button>
-          {bolehKoreksi && detail.data && (
-            <Button type="button" onClick={() => onKoreksi(detail.data)} className="bg-navy text-gading hover:bg-navy/90">
+          {/* Menunggu data terbaru, agar koreksi tidak menimpa jam pulang yang baru masuk. */}
+          {bolehKoreksi && detail.isSuccess && (
+            <Button
+              type="button"
+              onClick={() => onKoreksi(detail.data)}
+              disabled={detail.isFetching}
+              className="bg-navy text-gading hover:bg-navy/90"
+            >
               Koreksi
             </Button>
           )}

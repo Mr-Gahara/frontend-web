@@ -119,8 +119,10 @@ export const tanggalWIB = (iso: string) => FORMAT_TANGGAL_WIB.format(new Date(is
 
 /** "8 jam 5 mnt" dari durasiKerja (jam desimal); "-" selama belum pulang. */
 export function teksDurasi(a: Pick<Absensi, "waktuSelesai" | "durasiKerja">): string {
-  if (!a.waktuSelesai) return "-";
-  const menit = Math.round(a.durasiKerja * 60);
+  return a.waktuSelesai ? teksMenit(Math.round(a.durasiKerja * 60)) : "-";
+}
+
+function teksMenit(menit: number): string {
   const jam = Math.floor(menit / 60);
   const sisa = menit % 60;
   if (jam === 0) return `${sisa} mnt`;
@@ -162,6 +164,29 @@ export function isianKoreksi(a: Absensi): IsianAbsen {
     keterangan: a.keterangan ?? "",
     alasan: "",
   };
+}
+
+const HARI_MS = 24 * JAM_MS;
+/**
+ * Mengganti tanggal masuk menggeser tanggal pulang sebanyak hari yang sama,
+ * sehingga absen hari lain tidak tersimpan berhari-hari dan shift lewat tengah
+ * malam tetap berselisih satu hari (RA3a). Dibulatkan karena panjang hari
+ * dapat berbeda di zona browser yang memakai waktu musim panas.
+ */
+export function gantiTanggalMasuk(i: IsianAbsen, masukTanggal: Date): IsianAbsen {
+  if (!i.masukTanggal || !i.pulangTanggal) return { ...i, masukTanggal };
+  const geser = Math.round((masukTanggal.getTime() - i.masukTanggal.getTime()) / HARI_MS);
+  const p = i.pulangTanggal;
+  return { ...i, masukTanggal, pulangTanggal: new Date(p.getFullYear(), p.getMonth(), p.getDate() + geser) };
+}
+
+/** Durasi dari isian; "-" selama belum lengkap atau pulang tidak sesudah masuk. */
+export function durasiIsian(i: IsianAbsen): string {
+  const masuk = isoWIB(i.masukTanggal, i.masukJam);
+  const pulang = isoWIB(i.pulangTanggal, i.pulangJam);
+  if (!masuk || !pulang) return "-";
+  const menit = menitDari(pulang) - menitDari(masuk);
+  return menit > 0 ? teksMenit(menit) : "-";
 }
 
 type Hasil<T> = { payload: T; galat: null } | { payload: null; galat: string };

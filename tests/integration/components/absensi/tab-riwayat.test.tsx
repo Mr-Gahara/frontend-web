@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import "@testing-library/jest-dom";
 import { TabRiwayatAbsensi } from "@/features/absensi/tab-riwayat";
 import { ApiError } from "@/lib/api/error";
@@ -68,6 +68,12 @@ function pasang() {
   );
   return userEvent.setup();
 }
+/** Tanggal "20 Des 2026" dipilih di kalender bulan yang sedang tampil. */
+async function pilihTanggal(user: ReturnType<typeof userEvent.setup>, dialog: HTMLElement, label: string, hari: number) {
+  await user.click(within(dialog).getByRole("button", { name: new RegExp(`^${label}, `) }));
+  const kotak = (await screen.findAllByRole("gridcell")).filter((k) => k.textContent === String(hari));
+  await user.click(within(kotak[0]).getByRole("button"));
+}
 const bukaDetail = async (user: ReturnType<typeof userEvent.setup>, nama: string) => {
   await user.click(await screen.findByRole("button", { name: new RegExp(`Detail absen ${nama}`) }));
   return screen.findByRole("dialog", { name: "Detail absen" });
@@ -109,6 +115,41 @@ describe("tab Riwayat absensi (PW83)", () => {
     );
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(api.riwayat).toHaveBeenCalledTimes(2);
+  });
+
+  it("mengganti tanggal masuk ikut menggeser tanggal pulang, dan durasinya tampil", async () => {
+    api.koreksi.mockResolvedValue(SARI);
+    const user = pasang();
+    const detail = await bukaDetail(user, "Sari");
+    await user.click(await within(detail).findByRole("button", { name: "Koreksi" }));
+    const dialog = await screen.findByRole("dialog", { name: "Koreksi absen" });
+    expect(within(dialog).getByText("Durasi kerja: 8 jam 48 mnt")).toBeInTheDocument();
+    await pilihTanggal(user, dialog, "Tanggal masuk", 3);
+    expect(within(dialog).getByRole("button", { name: "Tanggal pulang, 03 Des 2026" })).toBeInTheDocument();
+    expect(within(dialog).getByText("Durasi kerja: 8 jam 48 mnt")).toBeInTheDocument();
+    // Tanggal pulang yang diganti sendiri tidak menggeser tanggal masuk.
+    await pilihTanggal(user, dialog, "Tanggal pulang", 4);
+    expect(within(dialog).getByRole("button", { name: "Tanggal masuk, 03 Des 2026" })).toBeInTheDocument();
+    expect(within(dialog).getByText("Durasi kerja: 32 jam 48 mnt")).toBeInTheDocument();
+  });
+
+  it("detail yang dibuka ulang mengambil data terbaru sebelum dapat dikoreksi", async () => {
+    const user = pasang();
+    const terbuka = { ...SARI, waktuSelesai: null, durasiKerja: 0 };
+    api.detail.mockResolvedValueOnce(terbuka);
+    const detail = await bukaDetail(user, "Sari");
+    expect(await within(detail).findByText("Belum pulang")).toBeInTheDocument();
+    await user.click(within(detail).getByRole("button", { name: "Tutup" }));
+
+    let jawab: (a: AbsensiDetail) => void = () => {};
+    api.detail.mockImplementationOnce(() => new Promise((r) => (jawab = r)));
+    const lagi = await bukaDetail(user, "Sari");
+    expect(within(lagi).getByRole("button", { name: "Koreksi" })).toBeDisabled();
+    jawab(SARI);
+    await waitFor(() => expect(within(lagi).getByRole("button", { name: "Koreksi" })).toBeEnabled());
+    await user.click(within(lagi).getByRole("button", { name: "Koreksi" }));
+    const dialog = await screen.findByRole("dialog", { name: "Koreksi absen" });
+    expect(within(dialog).getByRole("textbox", { name: "Jam pulang (jam)" })).toHaveValue("17");
   });
 
   it("penolakan backend tampil di dialog koreksi, isian tetap ada", async () => {
@@ -201,5 +242,44 @@ describe("tab Riwayat absensi (PW83)", () => {
     await user.click(within(dialog).getByRole("button", { name: "Simpan absen" }));
     expect(within(dialog).getByRole("alert")).toHaveTextContent("Pilih staf.");
     expect(api.manual).not.toHaveBeenCalled();
+  });
+
+  describe("absen manual hari sebelumnya", () => {
+    // Contoh tinjauan PR #91: 24 Desember 18.00 WIB mencatat absen 20 Desember.
+    beforeEach(() => void vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-24T11:00:00.000Z") }));
+    afterEach(() => void vi.useRealTimers());
+
+    it("tanggal pulang mengikuti tanggal masuk", async () => {
+      api.manual.mockResolvedValue(SARI);
+      const user = pasang();
+      await screen.findByRole("button", { name: /Detail absen Sari/ });
+      await user.click(screen.getByRole("button", { name: "Absen manual" }));
+      const dialog = await screen.findByRole("dialog", { name: "Absen manual" });
+      Element.prototype.scrollIntoView ??= () => {};
+      within(dialog).getByRole("combobox", { name: "Staf" }).focus();
+      await user.keyboard("{Enter}");
+      (await screen.findByRole("option", { name: "Sari" })).focus();
+      await user.keyboard("{Enter}");
+      expect(within(dialog).getByText("Durasi kerja: -")).toBeInTheDocument();
+
+      await pilihTanggal(user, dialog, "Tanggal masuk", 20);
+      const isi = (nama: string, teks: string) => user.type(within(dialog).getByRole("textbox", { name: nama }), teks);
+      await isi("Jam masuk (jam)", "08");
+      await isi("Jam masuk (menit)", "00");
+      await isi("Jam pulang (jam)", "17");
+      await isi("Jam pulang (menit)", "00");
+      await isi("Alasan", "HP rusak");
+      expect(within(dialog).getByText("Durasi kerja: 9 jam")).toBeInTheDocument();
+      await user.click(within(dialog).getByRole("button", { name: "Simpan absen" }));
+      await waitFor(() =>
+        expect(api.manual).toHaveBeenCalledWith({
+          penggunaID: "u1",
+          lokasiID: "l1",
+          waktuMasuk: "2026-12-20T08:00:00+07:00",
+          waktuSelesai: "2026-12-20T17:00:00+07:00",
+          alasan: "HP rusak",
+        }),
+      );
+    });
   });
 });

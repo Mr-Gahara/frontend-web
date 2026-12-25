@@ -4,7 +4,7 @@ import { InputWaktu } from "@/components/input-waktu";
 import { PilihTanggal } from "@/components/pilih-tanggal";
 import { Textarea } from "@/components/ui/textarea";
 import type { NilaiWaktu } from "@/lib/waktu";
-import { BATAS_TEKS, type IsianAbsen } from "./riwayat";
+import { BATAS_TEKS, durasiIsian, gantiTanggalMasuk, type IsianAbsen } from "./riwayat";
 
 const KELAS_LABEL = "text-isi font-bold text-navy";
 
@@ -31,7 +31,7 @@ export function IsianWaktuAbsen({
         jam={isian.masukJam}
         hariIni={hariIni}
         memuat={memuat}
-        onTanggal={(masukTanggal) => atur({ masukTanggal })}
+        onTanggal={(tanggal) => onUbah(gantiTanggalMasuk(isian, tanggal))}
         onJam={(masukJam) => atur({ masukJam })}
       />
       <BarisWaktu
@@ -44,6 +44,9 @@ export function IsianWaktuAbsen({
         onTanggal={(pulangTanggal) => atur({ pulangTanggal })}
         onJam={(pulangJam) => atur({ pulangJam })}
       />
+      <p role="status" className="text-isi font-bold text-navy">
+        Durasi kerja: {durasiIsian(isian)}
+      </p>
       <div className="flex flex-col gap-2">
         <label htmlFor="keterangan-absen" className={KELAS_LABEL}>
           Keterangan <span className="font-medium text-navy/70">(Opsional)</span>

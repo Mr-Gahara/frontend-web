@@ -102,6 +102,26 @@ test.describe("Riwayat absensi", () => {
     await expect(manual.getByRole("alert")).toContainText("tumpang tindih");
   });
 
+  test("tanggal masuk kemarin menggeser tanggal pulang, dan durasinya tampil sebelum disimpan", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await bukaDenganAuth(page, RUTE_RIWAYAT);
+    await page.getByRole("button", { name: "Absen manual" }).click();
+    const manual = page.getByRole("dialog", { name: "Absen manual" });
+    await isiJam(manual, "Jam masuk", { jam: "08", menit: "00" });
+    await isiJam(manual, "Jam pulang", { jam: "17", menit: "00" });
+    await expect(manual.getByText("Durasi kerja: 9 jam")).toBeVisible();
+
+    const [t, b, h] = hariWIB(new Date(Date.now() - 24 * 60 * 60_000)).split("-").map(Number);
+    await manual.getByRole("button", { name: /^Tanggal masuk, / }).click();
+    await page.locator(`button[data-day="${b}/${h}/${t}"]`).click();
+    const teks = (await manual.getByRole("button", { name: /^Tanggal masuk, / }).getAttribute("aria-label"))!;
+    expect(teks).toContain(String(h).padStart(2, "0"));
+    await expect(manual.getByRole("button", { name: teks.replace("masuk", "pulang"), exact: true })).toBeVisible();
+    await expect(manual.getByText("Durasi kerja: 9 jam")).toBeVisible();
+    expect(await manual.evaluate((e) => e.scrollWidth <= e.clientWidth), "dialog tidak melebar di 390 px").toBe(true);
+    await manual.getByRole("button", { name: "Batal" }).click();
+  });
+
   for (const lebar of [390, 768, 1024, 1280]) {
     test(`tanpa luberan di ${lebar} px`, async ({ page }) => {
       await page.setViewportSize({ width: lebar, height: 900 });

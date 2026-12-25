@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   aksiAbsensi,
+  durasiIsian,
+  gantiTanggalMasuk,
   isianKoreksi,
   isianManual,
   isoWIB,
@@ -142,6 +144,29 @@ describe("payload koreksi (RA3a)", () => {
     expect(galat({ pulangJam: { jam: "07", menit: "00" } })).toBe("Waktu pulang harus sesudah waktu masuk.");
     expect(galat({ pulangTanggal: new Date(2026, 11, 25) })).toBe("Waktu pulang tidak boleh di masa depan.");
     expect(galat({ keterangan: "x", alasan: "  " })).toBe("Alasan wajib diisi.");
+  });
+});
+
+describe("tanggal pulang mengikuti tanggal masuk (RA3a)", () => {
+  const hari = (h: number, b = 11) => new Date(2026, b, h);
+  const jam = (j: string) => ({ jam: j, menit: "00" });
+  const shift = { ...isianManual(hari(24)), masukJam: jam("08"), pulangJam: jam("17") };
+
+  it("bergeser sebanyak hari yang sama, juga melewati batas bulan", () => {
+    expect(gantiTanggalMasuk(shift, hari(20))).toMatchObject({ masukTanggal: hari(20), pulangTanggal: hari(20) });
+    expect(gantiTanggalMasuk(shift, hari(30, 10)).pulangTanggal).toEqual(hari(30, 10));
+  });
+  it("shift lewat tengah malam tetap berselisih satu hari", () => {
+    const malam = { ...shift, masukJam: jam("22"), pulangTanggal: hari(25), pulangJam: jam("06") };
+    const baru = gantiTanggalMasuk(malam, hari(20));
+    expect(baru.pulangTanggal).toEqual(hari(21));
+    expect(durasiIsian(baru)).toBe("8 jam");
+  });
+  it("durasi kosong selama belum lengkap atau terbalik", () => {
+    expect(durasiIsian(shift)).toBe("9 jam");
+    expect(durasiIsian({ ...shift, pulangJam: { jam: "", menit: "" } })).toBe("-");
+    expect(durasiIsian({ ...shift, pulangJam: jam("08") })).toBe("-");
+    expect(durasiIsian({ ...shift, masukTanggal: hari(20) })).toBe("105 jam");
   });
 });
 

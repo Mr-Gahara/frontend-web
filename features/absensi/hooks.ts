@@ -83,10 +83,12 @@ export function useRiwayatAbsensi(filter: FilterRiwayat, halaman: number, ruang:
   };
 }
 
+/** Selalu diambil ulang saat dibuka: staf dapat absen pulang dari aplikasi di antaranya. */
 export function useDetailAbsensi(id: string) {
   return useQuery({
     queryKey: queryKeys.absensi.detail(id),
     queryFn: () => absensiApi.detail(id),
+    staleTime: 0,
     retry: ulangKecuali4xx(3),
   });
 }
