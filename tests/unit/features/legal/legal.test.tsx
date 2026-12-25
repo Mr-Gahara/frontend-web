@@ -15,7 +15,7 @@ describe("tanggalBerlaku", () => {
 
   // Pengingat tanpa membuat CI merah (keputusan Nizar, frontend-web#14).
   if (!TANGGAL_BERLAKU) it.todo("TANGGAL_BERLAKU belum diisi: isi lewat PR sebelum laporan siap dirilis (frontend-web#2)");
-  else it("TANGGAL_BERLAKU sah: tanggal rilis web 1 Januari 2027", () => expect(tanggalBerlaku()).toBe("1 Januari 2027"));
+  else it("TANGGAL_BERLAKU sah: 16 Januari 2027, sama dengan Syarat Layanan (PW119)", () => expect(tanggalBerlaku()).toBe("16 Januari 2027"));
 });
 
 describe.each([
@@ -49,6 +49,17 @@ describe("isi teks sesuai koreksi Ridho 20 Desember 2026", () => {
     expect(teks).toContain(TANGGAL_BERLAKU ? "Berlaku sejak:" : "Berlaku sejak tanggal rilis");
     const bagian6 = screen.getByRole("heading", { level: 2, name: "6. Penyimpanan" }).closest("section");
     expect(within(bagian6 as HTMLElement).getByRole("link", { name: "Hapus Akun dan Data" }).getAttribute("href")).toBe("/hapus-akun");
+  });
+
+  it("kebijakan privasi: bagian 6 menulis data yang dihapus toko benar-benar hilang (PW119, frontend-web#83)", () => {
+    const { container } = render(<HalamanKebijakanPrivasi />);
+    expect(container.textContent).toContain(
+      "Bila toko menghapus pelanggan, nama, nomor HP, email, dan alamatnya dihapus; transaksinya tetap tersimpan " +
+        "tanpa data itu. Data pegawai yang memiliki riwayat absensi dapat tetap tersimpan sampai akun toko dihapus, " +
+        "sedangkan data kerja pegawai lain ikut terhapus bersama pegawainya. Data perangkat yang dicabut atau " +
+        "kedaluwarsa dikosongkan sesudah 90 hari, kecuali ID dan status pencabutannya.",
+    );
+    expect(container.textContent).not.toContain("tidak lagi tampil sebagai pelanggan aktif");
   });
 
   it("kebijakan privasi: alamat CV sama dengan yang terdaftar di OSS (PW112, frontend-web#66)", () => {

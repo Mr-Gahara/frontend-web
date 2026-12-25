@@ -1,10 +1,9 @@
 /**
- * Tanggal berlaku Kebijakan Privasi (PW87, keputusan Nizar 21 Desember 2026):
- * tanggal rilis web yang pertama kali memuat teks ini, ditulis "YYYY-MM-DD".
- * Diisi lewat PR kecil sebelum laporan "siap dirilis" di frontend-web#2,
- * dan diganti hanya bila isi kebijakan berubah.
+ * Tanggal berlaku Kebijakan Privasi, ditulis "YYYY-MM-DD" (LG2a). Diganti
+ * hanya bila isi kebijakan berubah. Sejak teks bagian 6 yang baru (PW119):
+ * 16 Januari 2027, sama dengan Syarat Layanan (Ridho, 25 Desember 2026).
  */
-export const TANGGAL_BERLAKU: string | null = "2027-01-01";
+export const TANGGAL_BERLAKU: string | null = "2027-01-16";
 
 /** "21 Desember 2026" untuk "YYYY-MM-DD"; null bila belum diisi atau tidak sah. */
 export function tanggalBerlaku(nilai: string | null = TANGGAL_BERLAKU): string | null {

@@ -65,7 +65,13 @@ penahan bagi Owner toko lama sudah ada, tetapi tidak tampil sampai
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
 koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,
 Profil Toko, dan Akun Toko (`modul/laman-legal.md`). `TANGGAL_BERLAKU`
-diisi 1 Januari 2027, jadwal rilis web dari Ridho (`frontend-web#2`).
+rilis pertama 1 Januari 2027 (`frontend-web#2`), lalu berganti di PW119.
+
+**PW119 (`frontend-web#83`, 24 dan 25 Desember 2026):** Kebijakan Privasi
+bagian 6 menulis data yang dihapus toko benar-benar hilang (LG6a di
+`modul/laman-legal.md`), mengikuti AR114 backend (`yoga` `5419502`), dan
+berlaku 16 Januari 2027. Ikut rilis web kedua (`frontend-web#75`),
+sesudah migrasi `hapusDataPribadi` diterapkan di produksi.
 
 **PW112 (`frontend-web#66`, 22 Desember 2026):** alamat CV di Kebijakan
 Privasi dibetulkan sesuai OSS (LG5a di `modul/laman-legal.md`). Perlu
