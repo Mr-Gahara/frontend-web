@@ -358,7 +358,11 @@ kontrak backend.
 - **RA3a: koreksi dan absen manual lewat dialog dengan alasan wajib.**
   Koreksi hanya mengirim yang berubah. Waktu dibandingkan per menit,
   karena detik absen asli tidak ada di isian. Jam ditulis dan dikirim
-  dalam WIB, apa pun zona browsernya.
+  dalam WIB, apa pun zona browsernya. Mengganti tanggal masuk menggeser
+  tanggal pulang sebanyak hari yang sama, dan durasinya tampil sebelum
+  disimpan, karena backend tidak membatasi durasi dan absen tidak dapat
+  dihapus. Detail diambil ulang setiap dibuka, dan Koreksi menunggu data
+  itu (tinjauan PR #91, 25 Desember 2026).
 - **RA4a: aksi disembunyikan bila pasti ditolak.** Koreksi menuntut
   `update-absensi` dan absen manual `create-absensi` beserta
   `read-pengguna`. Absen sendiri serta absen staf berlevel role setara
