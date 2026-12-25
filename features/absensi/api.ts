@@ -4,10 +4,18 @@
  * berjadwal shift di lokasi itu pada tanggal tersebut ditambah yang absen
  * di sana, dan hanya sesi di lokasi itu yang dihitung.
  */
-import { apiData } from "@/lib/api/client";
+import { apiData, apiMentah } from "@/lib/api/client";
 import { EP } from "@/lib/api/endpoints";
+import { normalizeId } from "@/lib/api/normalize";
 import { apiClient } from "@/lib/apiClient";
-import type { MonitoringAbsensiResponse, RekapAbsensiResponse } from "@/types/absensi";
+import type {
+  AbsensiDetail,
+  HalamanAbsensi,
+  MonitoringAbsensiResponse,
+  PayloadAbsenManual,
+  PayloadKoreksiAbsensi,
+  RekapAbsensiResponse,
+} from "@/types/absensi";
 import type { FormatDaftar } from "@/lib/unduh";
 
 export const absensiApi = {
@@ -21,4 +29,18 @@ export const absensiApi = {
   /** Berkas rekap-absensi_<bulan> CSV atau Excel, ditutup baris TOTAL (B358, P85). */
   unduhRekap: (bulan: string, locationID: string, format: FormatDaftar) =>
     apiClient.unduh(EP.absensi.rekap, { bulan, locationID, format }, `rekap-absensi_${bulan}.${format}`, "pengguna"),
+
+  /** Riwayat berhalaman (B420); hasMore di luar data, sehingga envelope dibaca utuh. */
+  riwayat: async (params: Record<string, string>): Promise<HalamanAbsensi> =>
+    normalizeId(await apiMentah.get<HalamanAbsensi>(EP.absensi.daftar, params)),
+
+  /** Detail beserta riwayatKoreksi. */
+  detail: (id: string) => apiData.get<AbsensiDetail>(EP.absensi.detail(id)),
+
+  /** Koreksi waktu dan keterangan (B421, update-absensi). */
+  koreksi: (id: string, payload: PayloadKoreksiAbsensi) =>
+    apiData.patch<AbsensiDetail>(EP.absensi.koreksi(id), payload),
+
+  /** Absen staf lain tanpa foto dan GPS (B421, create-absensi). */
+  manual: (payload: PayloadAbsenManual) => apiData.post<AbsensiDetail>(EP.absensi.manual, payload),
 };

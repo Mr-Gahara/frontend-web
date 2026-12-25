@@ -340,6 +340,38 @@ laman Pengguna) dan Rekap Absensi bulanan.
   staf tersaring diuji sebagai penyaringan per lokasi, tanpa fitur cari
   staf baru (`referensi/peta-uji-peran.md`, Skenario PW81).
 
+### Riwayat dan koreksi absensi (24 Desember 2026)
+
+PW83, sesudah backend menyediakan saring riwayat (B420, butir 209) serta
+koreksi dan absen manual (B421, butir 210). Menggantikan AB7a dan AB8a.
+RA1a dan RA2a dipilih pemegang web lewat dialog; RA3a sampai RA5a mengikuti
+kontrak backend.
+
+- **RA1a: riwayat menjadi tab di laman Rekap Absensi.** Laman berjudul
+  "Absensi" dengan tab Rekap bulanan (bawaan) dan Riwayat
+  (`?tab=riwayat`), sehingga menu tidak bertambah. Riwayat disaring
+  menurut rentang tanggal dan staf, dan selalu mengirim `locationID`
+  ruang seperti rekap.
+- **RA2a: detail absen memuat riwayat koreksi dan foto.** Fotonya
+  menyusul, karena jalurnya di luar `/api` sehingga tidak terjangkau dari
+  domain web (`kontrak/temuan.md` butir 214).
+- **RA3a: koreksi dan absen manual lewat dialog dengan alasan wajib.**
+  Koreksi hanya mengirim yang berubah. Waktu dibandingkan per menit,
+  karena detik absen asli tidak ada di isian. Jam ditulis dan dikirim
+  dalam WIB, apa pun zona browsernya. Mengganti tanggal masuk menggeser
+  tanggal pulang sebanyak hari yang sama, dan durasinya tampil sebelum
+  disimpan, karena backend tidak membatasi durasi dan absen tidak dapat
+  dihapus. Detail diambil ulang setiap dibuka, dan Koreksi menunggu data
+  itu (tinjauan PR #91, 25 Desember 2026).
+- **RA4a: aksi disembunyikan bila pasti ditolak.** Koreksi menuntut
+  `update-absensi` dan absen manual `create-absensi` beserta
+  `read-pengguna`. Absen sendiri serta absen staf berlevel role setara
+  atau lebih tinggi tanpa aksi, kecuali bagi Owner (P103, B422). Level
+  dibaca dari `GET /role`; tanpa `read-role` aksinya tetap tampil dan
+  penolakan backend muncul di dialog.
+- **RA5a: periode bawaan awal bulan sampai hari ini.** Halaman tanpa
+  jumlah total, karena backend hanya mengirim `hasMore`.
+
 ## Catatan
 
 - Sejak PW18 (`041238b`, KS12a di `modul/pemberitahuan.md`): dialog Pola
@@ -397,8 +429,12 @@ modul ini yang memakai `apiClient`.
 
 ## Utang terbuka
 
-- Riwayat dan koreksi absensi di web menunggu backend (AB7a, AB8a; butir
-  209 dan 210, PW83).
+- Foto absen di detail menunggu backend (RA2a, butir 214).
+- Uji riwayat dan koreksi absensi butuh backend `yoga` sesudah B422
+  (PR `backend-js#102`); di backend sebelumnya `jadwal/riwayat-absensi`
+  dan `tests/peran/riwayat-absensi.spec.ts` gagal. Setiap run menambah absen
+  manual permanen (satu di e2e, tiga di uji peran), karena absensi tidak
+  dapat dihapus (PW83).
 
 Utang lain yang selesai dipindah ke `arsip/catatan-putaran.md` (Utang
 modul yang selesai, dipindah 24 November 2026).
