@@ -148,8 +148,8 @@ Redis lokal, Mailpit, dan `.env.e2e`.
 PW101 (`frontend-web#41`, 18 Desember 2026, Nizar): pencarian koordinat
 Setup dan isian lokasi berbatas 15 detik, berpenanda, dan berpesan per
 sebab lewat `useAmbilKoordinat` (`modul/setup-akun.md`, KO1a).
-Skenario e2e timeout belum ditulis, karena spec setup dan profil toko
-tidak dapat dijalankan di mesin Nizar (`referensi/utang-pengujian.md`).
+Skenario e2e-nya ada di `setup/setup` sejak PW123 (`frontend-web#93`, 25
+Desember 2026).
 
 **PW110 (`frontend-web#59`, 22 Desember 2026):** uji per peran lewat API
 mengikuti backend `yoga` `811cabb`: API kontrak kompensasi ditutup

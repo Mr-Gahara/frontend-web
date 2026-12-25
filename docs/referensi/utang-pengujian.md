@@ -124,15 +124,6 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
   Terima Pembayaran dilewati bersyarat bila 100 penjualan terakhir tidak
   memuat yang Belum Bayar.
 
-- **Pencarian koordinat berbatas waktu (PW101, KO1a) hanya terbukti di
-  unit test** `tests/unit/features/inventaris/ambil-koordinat.test.tsx`
-  (berhasil, tiga kode galat, browser tanpa geolocation, petunjuk 8
-  detik, callback sesudah dilepas, dan tombol Setup). Skenario e2e timeout dengan
-  geolocation tiruan belum ditulis: `setup/setup` butuh kredensial admin
-  dan `pengaturan/profil-toko` butuh akun uji `toko@gmail.com`, yang
-  keduanya tidak ada di mesin Nizar (18 Desember 2026). Ditulis dan
-  dijalankan di mesin yang memuat data uji itu.
-
 - **Lonceng diskon per templat peran (PW105) belum terbukti lewat
   `akses/template-bawaan`.** Di akun uji lokal Nizar (plan Basic, toko
   baru 18 Desember 2026) empat skenario spec itu dan satu skenario
@@ -149,7 +140,8 @@ sebelumnya (butir 191, 192, 193) lolos sesudah backend `6478d29` (PW02,
   sesudah detail termuat di ketiganya belum tertelusuri.
 
 - **Batas 10.000 baris ekspor (400)** tidak dapat dibuat deterministik
-  dari web.
+  dari web. `unduh/ekspor-daftar` memeriksa pesannya hanya bila data uji
+  bulan itu memang melewati batas (PW123).
 
 Batas cakupan yang diterima: MVP satu outlet, data yang hanya dibuat
 aplikasi, keadaan yang hanya dapat dibuat lewat simulasi bertanda,

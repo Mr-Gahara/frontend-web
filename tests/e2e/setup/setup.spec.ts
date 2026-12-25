@@ -17,6 +17,7 @@ import {
   lanjut,
   tunggu,
 } from "../../helpers/setup-uji";
+import { TEKS_MASIH_MENCARI, TEKS_MENCARI_LOKASI, pesanGagalLokasi } from "../../../features/inventaris/ambil-koordinat";
 
 /*
  * Wizard setup /setup tersambung ke backend (B219 sampai B223, keputusan
@@ -27,6 +28,25 @@ import {
  */
 test.use({ geolocation: { latitude: -0.02633, longitude: 109.342503 }, permissions: ["geolocation"] });
 test.describe.configure({ timeout: 120_000 });
+
+/**
+ * Geolocation tiruan: pencarian pertama tidak menemukan posisi dan, seperti
+ * browser, baru menjawab TIMEOUT (kode 3) sesudah `timeout` yang dikirim
+ * halaman. Tanpa `timeout` tidak pernah menjawab. Pencarian berikutnya
+ * memakai koordinat Playwright.
+ */
+async function lokasiHabisWaktuSekali(page: Page) {
+  await page.addInitScript(() => {
+    const asli = Geolocation.prototype.getCurrentPosition;
+    let ke = 0;
+    Geolocation.prototype.getCurrentPosition = function (berhasil, gagal, opsi) {
+      if (ke++ > 0) return asli.call(this, berhasil, gagal, opsi);
+      if (opsi?.timeout === undefined) return;
+      const galat = { code: 3, message: "Timeout expired", PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3 };
+      setTimeout(() => gagal?.(galat as GeolocationPositionError), opsi.timeout);
+    };
+  });
+}
 
 async function isiLokasi(page: Page, jenis: "outlet" | "gudang", nama: string) {
   await page.getByLabel(jenis === "outlet" ? "Nama outlet" : "Nama gudang").fill(nama);
@@ -396,6 +416,31 @@ test.describe("Wizard setup", () => {
       await expect(dialog).toBeHidden();
       await expect(langkahAktif(page)).toContainText("Lokasi outlet");
       expect(terkirim, "Batal tidak menyimpan lokasi").toBe(0);
+    } finally {
+      await hapusAkunKlienUji(id, wajibAdmin());
+    }
+  });
+
+  test("koordinat yang habis waktu berhenti mencari dan dapat dicoba lagi (PW101, KO1a)", async ({ page }) => {
+    await lokasiHabisWaktuSekali(page);
+    const { id } = await akunBaru(page, "habiswaktu");
+    try {
+      await isiTokoDanOwner(page);
+      await page.getByRole("button", { name: "Ambil koordinat dari perangkat ini" }).click();
+      const mencari = page.getByRole("button", { name: "Mencari lokasi..." });
+      await expect(mencari).toBeDisabled();
+      await expect(page.getByText(TEKS_MENCARI_LOKASI)).toBeVisible();
+      // Petunjuk tambahan sesudah 8 detik, lalu berhenti di detik ke-15.
+      await expect(page.getByText(TEKS_MASIH_MENCARI)).toBeVisible({ timeout: 12_000 });
+      await expect(page.getByText(pesanGagalLokasi("habis-waktu"))).toBeVisible({ timeout: 12_000 });
+      await expect(mencari).toHaveCount(0);
+      await expect(page.getByLabel("Latitude")).toHaveValue("");
+      await expect(page.getByLabel("Longitude")).toHaveValue("");
+
+      await page.getByRole("button", { name: "Coba lagi" }).click();
+      await expect(page.getByLabel("Latitude")).toHaveValue("-0.02633");
+      await expect(page.getByLabel("Longitude")).toHaveValue("109.342503");
+      await expect(page.getByText(pesanGagalLokasi("habis-waktu"))).toHaveCount(0);
     } finally {
       await hapusAkunKlienUji(id, wajibAdmin());
     }

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import ExcelJS from "exceljs";
-import { expect, test, type Download, type Page, type Response } from "@playwright/test";
+import { expect, test, type Download, type Locator, type Page, type Response } from "@playwright/test";
 import { bukaDenganAuth, login } from "../../helpers/transfer-uji";
 import { bukaPanelFilter, terapkanPanelFilter } from "../../helpers/filter-uji";
 import { tanpaLuberWadah } from "../../helpers/tata-letak-uji";
@@ -144,12 +144,38 @@ const DAFTAR: Daftar[] = [
 
 const query = (r: Response) => new URL(r.url()).searchParams;
 
+/** BATAS_BARIS_EKSPOR backend (utils/eksporDaftar.js). */
+const BATAS_BARIS = 10_000;
+/** Paling jauh mundur dari bulan awal saat mencari bulan di bawah batas. */
+const MAKS_MUNDUR = 6;
+
+/**
+ * Bulan yang melewati batas ditolak 400: pesan server tampil di dialog, yang
+ * tetap terbuka. Penolakan lain, atau jumlah yang tidak melewati batas, gagal.
+ */
+async function periksaDitolakBatas(d: Daftar, dialog: Locator, res: Response) {
+  expect(res.status(), `${d.nama}: 200, atau 400 karena batas baris`).toBe(400);
+  const { message } = (await res.json()) as { message: string };
+  const jumlah = /^Ekspor paling banyak 10000 baris; bulan ini (\d+)\./.exec(message)?.[1];
+  expect(Number(jumlah), `${d.nama}: ${message}`).toBeGreaterThan(BATAS_BARIS);
+  await expect(dialog.getByRole("alert")).toHaveText(message);
+}
+
+/**
+ * Mengunduh bulan yang digeser sebanyak `geser`. Data uji bertambah setiap
+ * suite dijalankan, sehingga satu bulan dapat melewati batas baris (opname
+ * Desember 2026). Bulan itu diperiksa penolakannya, lalu bulan sebelumnya
+ * dicoba di dialog yang sama (PW123). `bulan` adalah bulan yang terunduh.
+ */
 async function unduhLewatDialog(
   page: Page,
   d: Daftar,
   format: "CSV" | "Excel",
   geser = 0,
-): Promise<Response & { berkas: Download }> {
+): Promise<Response & { berkas: Download; bulan: string }> {
+  const unduhan: Download[] = [];
+  const catat = (b: Download) => unduhan.push(b);
+  page.on("download", catat);
   await page.getByRole("button", { name: "Unduh", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: `Unduh ${d.nama}` });
   await expect(dialog).toBeVisible();
@@ -162,13 +188,25 @@ async function unduhLewatDialog(
   }
   await dialog.getByText(format, { exact: true }).click();
   const kode = format === "CSV" ? "csv" : "xlsx";
-  const tRes = page.waitForResponse((r) => d.pola.test(r.url()) && query(r).get("format") === kode);
-  const tBerkas = page.waitForEvent("download");
-  await dialog.getByRole("button", { name: "Unduh", exact: true }).click();
-  const res = await tRes;
-  const berkas = await tBerkas;
+  const kirim = async () => {
+    const tRes = page.waitForResponse((r) => d.pola.test(r.url()) && query(r).get("format") === kode);
+    await dialog.getByRole("button", { name: "Unduh", exact: true }).click();
+    return tRes;
+  };
+  const awal = geser;
+  let res = await kirim();
+  while (!d.tanpaBulan && res.status() !== 200 && geser - awal < MAKS_MUNDUR) {
+    expect(query(res).get("bulan")).toBe(keBulan(geserBulan(new Date(), -geser)));
+    await periksaDitolakBatas(d, dialog, res);
+    await dialog.getByRole("button", { name: "Bulan sebelumnya" }).click();
+    geser++;
+    res = await kirim();
+  }
+  expect(res.status(), `${d.nama} ${kode}`).toBe(200);
   await expect(dialog).toBeHidden();
-  return Object.assign(res, { berkas });
+  await expect.poll(() => unduhan.length, { message: `${d.nama} ${kode}: tepat satu berkas` }).toBe(1);
+  page.off("download", catat);
+  return Object.assign(res, { berkas: unduhan[0], bulan: keBulan(geserBulan(new Date(), -geser)) });
 }
 
 test.describe("ekspor daftar per bulan (P85)", () => {
@@ -182,12 +220,11 @@ test.describe("ekspor daftar per bulan (P85)", () => {
       await expect(page.getByRole("button", { name: "Unduh", exact: true })).toBeVisible({ timeout: 15_000 });
 
       const res = await unduhLewatDialog(page, d, "CSV");
-      expect(res.status(), `${d.nama} csv`).toBe(200);
       expect(res.headers()["content-type"]).toMatch(/text\/csv/);
       const q = query(res);
       for (const k of ["page", "limit", ...d.tanggal]) expect(q.has(k), `${d.nama} tanpa ${k}`).toBe(false);
       if (d.tanpaBulan) expect(q.has("bulan")).toBe(false);
-      else expect(q.get("bulan")).toBe(keBulan(new Date()));
+      else expect(q.get("bulan")).toBe(res.bulan);
 
       // Isi berkas yang diunduh: judul kolom, baris data selebar judul, lalu TOTAL.
       const isi = bacaCsv(readFileSync(await res.berkas.path(), "utf8"));
@@ -201,12 +238,12 @@ test.describe("ekspor daftar per bulan (P85)", () => {
       for (const [i, b] of data.entries()) expect(b.length, `${d.nama}: lebar baris ${i + 1}`).toBe(judul.length);
       if (d.totalJumlahBaris) expect(Number(total[1]), `${d.nama}: TOTAL menghitung baris`).toBe(data.length);
 
-      // Excel: bulan lalu untuk daftar berbulan, sekarang untuk stok saat ini;
-      // isinya dibaca exceljs (pemilik proyek, 25 November 2026).
+      // Excel: bulan lalu untuk daftar berbulan (lebih lama bila melewati
+      // batas), sekarang untuk stok saat ini; isinya dibaca exceljs
+      // (pemilik proyek, 25 November 2026).
       const excel = await unduhLewatDialog(page, d, "Excel", d.tanpaBulan ? 0 : 1);
-      expect(excel.status(), `${d.nama} xlsx`).toBe(200);
       expect(excel.headers()["content-type"]).toMatch(/spreadsheetml/);
-      if (!d.tanpaBulan) expect(query(excel).get("bulan")).toBe(keBulan(geserBulan(new Date(), -1)));
+      if (!d.tanpaBulan) expect(query(excel).get("bulan")).toBe(excel.bulan);
       await periksaXlsx(d, excel.berkas, judul);
     });
   }
