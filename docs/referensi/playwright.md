@@ -1354,7 +1354,12 @@ bersyarat).
   dan tipe konten) bersama `page.waitForEvent("download")`, karena berkas
   disimpan lewat Blob dan tautan sementara. Satu tabel `DAFTAR` menjalankan
   skenario yang sama untuk delapan halaman beserta kunci tanggal yang
-  harus absen dari query ekspor.
+  harus absen dari query ekspor. Bulan yang melewati 10.000 baris tidak
+  menggagalkan spec: penolakan 400 dan pesannya diperiksa, lalu bulan
+  sebelumnya dicoba, paling jauh enam bulan (PW123, 25 Desember 2026).
+  Opname uji Desember 2026 naik dari 24.181 baris (24 Desember) ke
+  32.626 (25 Desember), hampir semuanya CANCELLED buatan spec, sehingga
+  membersihkan data hanya menunda kegagalannya.
 - `tests/e2e/tampilan/label-pembaca-layar.spec.ts` (PW40): setiap halaman
   yang diperbaiki diperiksa aturan nama axe-core dan label tersambung,
   lalu nama yang dibacakan dibuktikan lewat `getByRole({ name })`,
