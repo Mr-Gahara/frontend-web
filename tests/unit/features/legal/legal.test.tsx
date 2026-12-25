@@ -15,7 +15,7 @@ describe("tanggalBerlaku", () => {
 
   // Pengingat tanpa membuat CI merah (keputusan Nizar, frontend-web#14).
   if (!TANGGAL_BERLAKU) it.todo("TANGGAL_BERLAKU belum diisi: isi lewat PR sebelum laporan siap dirilis (frontend-web#2)");
-  else it("TANGGAL_BERLAKU sah: tanggal rilis web 1 Januari 2027", () => expect(tanggalBerlaku()).toBe("1 Januari 2027"));
+  else it("TANGGAL_BERLAKU sah: 16 Januari 2027, sama dengan Syarat Layanan (PW119)", () => expect(tanggalBerlaku()).toBe("16 Januari 2027"));
 });
 
 describe.each([
