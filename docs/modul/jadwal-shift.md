@@ -352,9 +352,13 @@ kontrak backend.
   (`?tab=riwayat`), sehingga menu tidak bertambah. Riwayat disaring
   menurut rentang tanggal dan staf, dan selalu mengirim `locationID`
   ruang seperti rekap.
-- **RA2a: detail absen memuat riwayat koreksi dan foto.** Fotonya
-  menyusul, karena jalurnya di luar `/api` sehingga tidak terjangkau dari
-  domain web (`kontrak/temuan.md` butir 214).
+- **RA2a: detail absen memuat riwayat koreksi dan foto.** Foto masuk dan
+  pulang berdampingan di atas rincian, dan diketuk untuk melihat ukuran
+  penuh (PW122, dialog 26 Desember 2026). Berkasnya diambil dengan token
+  lewat `GET /absensi/:id/foto/:jenis` (butir 214, B423) hanya bila
+  field fotonya terisi, dan tidak disimpan sesudah dialog ditutup.
+  Path tetap terisi sesudah berkasnya dihapus otomatis (6 bulan),
+  sehingga 404 ditampilkan sebagai keterangan, bukan galat.
 - **RA3a: koreksi dan absen manual lewat dialog dengan alasan wajib.**
   Koreksi hanya mengirim yang berubah. Waktu dibandingkan per menit,
   karena detik absen asli tidak ada di isian. Jam ditulis dan dikirim
@@ -429,7 +433,10 @@ modul ini yang memakai `apiClient`.
 
 ## Utang terbuka
 
-- Foto absen di detail menunggu backend (RA2a, butir 214).
+- Foto absen (RA2a) butuh backend yang memuat `a9b2145`. Di backend
+  sebelumnya jalurnya belum ada dan dijawab 404, sehingga setiap foto
+  tampak sudah dihapus. Uji fotonya menambah satu absen berfoto permanen
+  setiap run (PW122).
 - Uji riwayat dan koreksi absensi butuh backend `yoga` sesudah B422
   (PR `backend-js#102`); di backend sebelumnya `jadwal/riwayat-absensi`
   dan `tests/peran/riwayat-absensi.spec.ts` gagal. Setiap run menambah absen
