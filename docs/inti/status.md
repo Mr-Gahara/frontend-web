@@ -89,6 +89,15 @@ menu "Hapus dari gudang" di baris stok 0 bagi pemegang
 atau bersama backend yang memuat `b2664a5`: backend lama menghapus baris
 stok 0 tanpa memeriksa riwayatnya.
 
+**PW83 (`frontend-web#4`, 24 dan 25 Desember 2026):** laman Absensi
+punya tab Riwayat dengan detail, koreksi, dan absen manual (RA1a sampai
+RA5a di `modul/jadwal-shift.md`). Butuh backend `yoga` `dad94da`; ikut
+rilis web kedua (`frontend-web#75`).
+
+**PW122 (`frontend-web#92`, 26 Desember 2026):** detail absen memuat foto
+masuk dan pulang (RA2a). Dirilis sesudah atau bersama backend yang memuat
+`a9b2145`, yang belum termasuk commit uji rilis kedua (`dad94da`).
+
 **PW118 (`frontend-web#79`, 23 Desember 2026):** uji `/unduh` tidak lagi
 habis waktu saat `versi.json` belum ada (isi jawaban gagal dibatalkan di
 `hooks.ts`), dan uji gudang per peran dapat diulang di basis data yang
