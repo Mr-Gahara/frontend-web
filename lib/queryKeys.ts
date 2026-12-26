@@ -239,6 +239,7 @@ export const queryKeys = {
     rekap: (bulan: string, lokasiId: string) => ["absensi", "rekap", bulan, lokasiId] as const,
     riwayat: (params: Filter) => ["absensi", "riwayat", params] as const,
     detail: (id: string) => ["absensi", "detail", id] as const,
+    foto: (id: string, jenis: string, jalur: string) => ["absensi", "foto", id, jenis, jalur] as const,
   },
   izinCuti: {
     semua: kunci(["izinCuti"] as const),

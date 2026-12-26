@@ -1,8 +1,9 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import { api, bukaDenganAuth, login } from "../../helpers/transfer-uji";
 import { tanpaLuberWadah } from "../../helpers/tata-letak-uji";
 import {
   type AbsenUji,
+  absenMasukBerfoto,
   celahKosong,
   hariWIB,
   idPengguna,
@@ -24,6 +25,10 @@ import { peranTemplate } from "../../helpers/peran-uji";
  * tests/peran/riwayat-absensi.spec.ts.
  */
 const STAF = peranTemplate("staff");
+
+/** Gambar benar-benar terbaca, bukan hanya elemennya ada. */
+const terbaca = (foto: Locator) =>
+  expect.poll(() => foto.evaluate((e) => (e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 
 test.describe("Riwayat absensi", () => {
   test.beforeEach(async ({ page }) => {
@@ -74,6 +79,7 @@ test.describe("Riwayat absensi", () => {
     const detail = page.getByRole("dialog", { name: "Detail absen" });
     await expect(detail.getByText("Dicatat sebagai absen manual")).toBeVisible();
     await expect(detail.getByText("Alasan: Uji absen manual")).toBeVisible();
+    await expect(detail.getByText("Absen manual, tanpa foto")).toHaveCount(2);
 
     await detail.getByRole("button", { name: "Koreksi" }).click();
     const koreksi = page.getByRole("dialog", { name: "Koreksi absen" });
@@ -120,6 +126,48 @@ test.describe("Riwayat absensi", () => {
     await expect(manual.getByText("Durasi kerja: 9 jam")).toBeVisible();
     expect(await manual.evaluate((e) => e.scrollWidth <= e.clientWidth), "dialog tidak melebar di 390 px").toBe(true);
     await manual.getByRole("button", { name: "Batal" }).click();
+  });
+
+  test("foto masuk dan pulang tampil di detail, dapat diperbesar, dan yang sudah dihapus dijelaskan", async ({ page }) => {
+    await siapkanPeranDanPengguna(page, STAF);
+    const auth = await bukaDenganAuth(page, RUTE_RIWAYAT);
+    const id = await idPengguna(page, auth, STAF.nama);
+    const { absen, pulang } = await absenMasukBerfoto(page, auth, id);
+    const jam = new Date(absen.waktuMasuk).toLocaleTimeString("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" });
+    const detail = page.getByRole("dialog", { name: "Detail absen" });
+    const fotoMasuk = detail.getByRole("img", { name: /^Foto masuk / });
+    try {
+      await saringStaf(page, STAF.nama, id);
+      await tombolAbsen(page, STAF.nama, jam).click();
+      await terbaca(fotoMasuk);
+      await expect(detail.getByText("Belum absen pulang")).toBeVisible();
+      await detail.getByRole("button", { name: "Tutup" }).click();
+      await expect(detail).toBeHidden();
+    } finally {
+      await pulang();
+    }
+
+    await tombolAbsen(page, STAF.nama, jam).click();
+    await terbaca(fotoMasuk);
+    await terbaca(detail.getByRole("img", { name: /^Foto pulang / }));
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await detail.evaluate((e) => e.scrollWidth <= e.clientWidth), "dialog tidak melebar di 390 px").toBe(true);
+    await detail.getByRole("button", { name: "Perbesar foto pulang" }).click();
+    const besar = page.getByRole("dialog", { name: "Foto pulang" });
+    await terbaca(besar.getByRole("img"));
+    await page.keyboard.press("Escape");
+    await expect(besar).toBeHidden();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await detail.getByRole("button", { name: "Tutup" }).click();
+    await expect(detail).toBeHidden();
+
+    // simulasi: foto dihapus otomatis baru sesudah 6 bulan, sehingga 404-nya dibuat di sini
+    await page.route(/\/api\/absensi\/[^/]+\/foto\/masuk$/, (r) =>
+      r.fulfill({ status: 404, json: { status: "error", message: "Foto tidak ditemukan." } }),
+    );
+    await tombolAbsen(page, STAF.nama, jam).click();
+    await expect(detail.getByText("Foto tidak tersedia lagi.")).toBeVisible();
+    await terbaca(detail.getByRole("img", { name: /^Foto pulang / }));
   });
 
   for (const lebar of [390, 768, 1024, 1280]) {
