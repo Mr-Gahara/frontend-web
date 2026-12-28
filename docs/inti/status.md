@@ -76,6 +76,12 @@ bukan Owner melihat keterangan, bukan tombol Setujui (OP1a di
 `modul/inventaris.md`), mengikuti backend `yoga` `5c5a1a4` (butir 205).
 Uji per peran outlet dan gudang disesuaikan; butir 207 juga terbukti.
 
+**PW129 (`frontend-web#101`, 28 Desember 2026):** paket yang dilaporkan
+`npm audit` diperbarui tanpa versi mayor (`zod` 4.6.7, `es-toolkit`
+1.54.0, `source-map-js` 1.3.0). Paket produksi 0 kerentanan. Yang tersisa
+hanya `exceljs` beserta `unzipper` dan `uuid`, karena hanya dipakai uji
+dan perbaikannya versi mayor.
+
 **PW106 (`frontend-web#49`, 19 Desember 2026):** keterangan LR7a di
 laman Arus Kas dicabut. Sejak backend `yoga` `b60067f` (P94, butir 201)
 staf berlokasi kerja menerima arus kas seluruh toko, sehingga laman
