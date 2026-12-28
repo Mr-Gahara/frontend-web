@@ -51,16 +51,15 @@ describe("saringan riwayat (RA1a)", () => {
   });
 });
 
-describe("izin aksi (RA4a, W20)", () => {
+describe("izin absen manual (RA4a, W20)", () => {
   const SEMUA = ["read-absensi", "create-absensi", "update-absensi", "read-pengguna"];
-  it("absen sendiri tidak dapat dikoreksi kecuali Owner", () => {
-    expect(aksiAbsensi(SEMUA, "u1", 50).koreksi(ABSEN)).toBe(false);
-    expect(aksiAbsensi(SEMUA, "u2", 50).koreksi(ABSEN)).toBe(true);
-    expect(aksiAbsensi(SEMUA, "u1", 100).koreksi(ABSEN)).toBe(true);
+  it("diri sendiri tidak dapat dipilih kecuali oleh Owner", () => {
+    expect(aksiAbsensi(SEMUA, "u1", 50).bolehUntuk("u1")).toBe(false);
+    expect(aksiAbsensi(SEMUA, "u2", 50).bolehUntuk("u1")).toBe(true);
+    expect(aksiAbsensi(SEMUA, "u1", 100).bolehUntuk("u1")).toBe(true);
   });
   it("mengikuti izin; absen manual juga menuntut read-pengguna untuk memilih staf", () => {
     expect(aksiAbsensi(["read-absensi"], "u2", 50)).toMatchObject({ manual: false, bacaStaf: false });
-    expect(aksiAbsensi(["read-absensi"], "u2", 50).koreksi(ABSEN)).toBe(false);
     expect(aksiAbsensi(["create-absensi"], "u2", 50).manual).toBe(false);
     expect(aksiAbsensi(SEMUA, "u2", 50).manual).toBe(true);
   });
@@ -76,15 +75,15 @@ describe("level role (RA4a, B422)", () => {
   const untuk = (roleID: string) => petaLevelStaf([{ id: "u1", roleID }], role);
 
   it("hanya untuk staf di bawah pelakunya; Owner bebas", () => {
-    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("r40")).koreksi(ABSEN)).toBe(true);
-    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("r50")).koreksi(ABSEN)).toBe(false);
-    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("r80")).koreksi(ABSEN)).toBe(false);
-    expect(aksiAbsensi(SEMUA, "u2", 100, untuk("r80")).koreksi(ABSEN)).toBe(true);
+    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("r40")).bolehUntuk("u1")).toBe(true);
+    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("r50")).bolehUntuk("u1")).toBe(false);
+    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("r80")).bolehUntuk("u1")).toBe(false);
+    expect(aksiAbsensi(SEMUA, "u2", 100, untuk("r80")).bolehUntuk("u1")).toBe(true);
   });
-  it("level yang tidak terbaca tidak menyembunyikan aksi", () => {
+  it("level yang tidak terbaca tidak menyembunyikan staf", () => {
     expect(untuk("terhapus").size).toBe(0);
-    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("terhapus")).koreksi(ABSEN)).toBe(true);
-    expect(aksiAbsensi(SEMUA, "u2", 0, untuk("r80")).koreksi(ABSEN)).toBe(true);
+    expect(aksiAbsensi(SEMUA, "u2", 50, untuk("terhapus")).bolehUntuk("u1")).toBe(true);
+    expect(aksiAbsensi(SEMUA, "u2", 0, untuk("r80")).bolehUntuk("u1")).toBe(true);
   });
 });
 

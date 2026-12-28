@@ -28,7 +28,7 @@ vi.mock("@/features/pengguna/hooks", () => ({
   }),
 }));
 
-const absen = (id: string, staf: { id: string; nama: string }): AbsensiDetail => ({
+const absen = (id: string, staf: { id: string; nama: string }, dapatDikoreksi: boolean): AbsensiDetail => ({
   id,
   penggunaID: staf,
   lokasiID: { id: "l1", nama: "Outlet Pusat" },
@@ -41,6 +41,7 @@ const absen = (id: string, staf: { id: string; nama: string }): AbsensiDetail =>
   keterangan: null,
   manual: false,
   dikoreksi: true,
+  dapatDikoreksi,
   riwayatKoreksi: [
     {
       oleh: null,
@@ -51,9 +52,9 @@ const absen = (id: string, staf: { id: string; nama: string }): AbsensiDetail =>
     },
   ],
 });
-const SARI = absen("a1", { id: "u1", nama: "Sari" });
-const BUDI = absen("a2", { id: "atasan", nama: "Budi" });
-const RINA = absen("a3", { id: "u3", nama: "Rina" });
+const SARI = absen("a1", { id: "u1", nama: "Sari" }, true);
+const BUDI = absen("a2", { id: "atasan", nama: "Budi" }, false);
+const RINA = absen("a3", { id: "u3", nama: "Rina" }, false);
 const ROLE = [
   { id: "r-kasir", namaRole: "Kasir", level: 40 },
   { id: "r-manajer", namaRole: "Manajer", level: 50 },
@@ -220,21 +221,24 @@ describe("tab Riwayat absensi (PW83)", () => {
     expect(within(dialog).getByRole("textbox", { name: "Alasan" })).toHaveValue("Uji");
   });
 
-  it("absen sendiri tanpa tombol Koreksi bagi selain Owner", async () => {
+  it("tombol Koreksi mengikuti dapatDikoreksi detail terbaru, bukan baris daftar (B424)", async () => {
+    api.detail.mockResolvedValue({ ...SARI, dapatDikoreksi: false });
     const user = pasang();
-    const detail = await bukaDetail(user, "Budi");
+    const detail = await bukaDetail(user, "Sari");
     expect(await within(detail).findByText("Riwayat koreksi")).toBeInTheDocument();
     expect(within(detail).queryByRole("button", { name: "Koreksi" })).not.toBeInTheDocument();
   });
 
-  it("rekan selevel tanpa tombol Koreksi dan tidak ditawarkan di absen manual (B422)", async () => {
+  it("backend tanpa dapatDikoreksi: tombol Koreksi tidak tampil", async () => {
+    api.detail.mockResolvedValue({ ...SARI, dapatDikoreksi: undefined });
     const user = pasang();
-    const detail = await bukaDetail(user, "Rina");
+    const detail = await bukaDetail(user, "Sari");
     expect(await within(detail).findByText("Riwayat koreksi")).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByText("Absen manual").closest("button")).toBeEnabled());
     expect(within(detail).queryByRole("button", { name: "Koreksi" })).not.toBeInTheDocument();
-    await user.click(within(detail).getByRole("button", { name: "Tutup" }));
+  });
 
+  it("diri sendiri dan rekan selevel tidak ditawarkan di absen manual (B422)", async () => {
+    const user = pasang();
     await user.click(await screen.findByRole("button", { name: "Absen manual" }));
     const dialog = await screen.findByRole("dialog", { name: "Absen manual" });
     // Klik pilihan Radix menuntut pointer capture, yang tidak ada di jsdom.
@@ -244,17 +248,15 @@ describe("tab Riwayat absensi (PW83)", () => {
     expect((await screen.findAllByRole("option")).map((o) => o.textContent)).toEqual(["Sari"]);
   });
 
-  it("tanpa read-role: daftar role tidak diminta, dan penolakan 403 tampil di dialog", async () => {
+  it("tanpa read-role: Koreksi tetap hanya untuk staf di bawahnya, dan daftar role tidak diminta", async () => {
     sesi.permissions = ["read-absensi", "update-absensi", "read-pengguna"];
-    api.koreksi.mockRejectedValue(new ApiError(403, "Absensi pengguna dengan role setara atau lebih tinggi"));
     const user = pasang();
-    const detail = await bukaDetail(user, "Rina");
-    await user.click(await within(detail).findByRole("button", { name: "Koreksi" }));
-    const dialog = await screen.findByRole("dialog", { name: "Koreksi absen" });
-    await user.type(within(dialog).getByRole("textbox", { name: /Keterangan/ }), "Lembur");
-    await user.type(within(dialog).getByRole("textbox", { name: "Alasan" }), "Uji");
-    await user.click(within(dialog).getByRole("button", { name: "Simpan koreksi" }));
-    expect(await within(dialog).findByRole("alert")).toHaveTextContent("role setara atau lebih tinggi");
+    const rina = await bukaDetail(user, "Rina");
+    expect(await within(rina).findByText("Riwayat koreksi")).toBeInTheDocument();
+    expect(within(rina).queryByRole("button", { name: "Koreksi" })).not.toBeInTheDocument();
+    await user.click(within(rina).getByRole("button", { name: "Tutup" }));
+    const sari = await bukaDetail(user, "Sari");
+    expect(await within(sari).findByRole("button", { name: "Koreksi" })).toBeEnabled();
     expect(roleApi.daftar).not.toHaveBeenCalled();
   });
 
@@ -267,6 +269,7 @@ describe("tab Riwayat absensi (PW83)", () => {
 
   it("hanya read-absensi: tanpa absen manual, koreksi, dan saringan staf", async () => {
     sesi.permissions = ["read-absensi"];
+    api.detail.mockResolvedValue({ ...SARI, dapatDikoreksi: false });
     const user = pasang();
     const detail = await bukaDetail(user, "Sari");
     await within(detail).findByText("Riwayat koreksi");

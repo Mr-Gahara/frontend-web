@@ -18,12 +18,10 @@ const waktuLengkapWIB = (iso: string | null) => (iso ? `${tanggalWIB(iso)}, ${ja
  */
 export function DialogDetailAbsen({
   absen,
-  bolehKoreksi,
   onKoreksi,
   onTutup,
 }: {
   absen: Absensi;
-  bolehKoreksi: boolean;
   /** Menerima data detail terbaru, bukan baris daftar. */
   onKoreksi: (absen: AbsensiDetail) => void;
   onTutup: () => void;
@@ -50,7 +48,7 @@ export function DialogDetailAbsen({
             Tutup
           </Button>
           {/* Menunggu data terbaru, agar koreksi tidak menimpa jam pulang yang baru masuk. */}
-          {bolehKoreksi && detail.isSuccess && (
+          {detail.isSuccess && detail.data.dapatDikoreksi && (
             <Button
               type="button"
               onClick={() => onKoreksi(detail.data)}

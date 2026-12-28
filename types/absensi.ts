@@ -76,6 +76,8 @@ export interface Absensi {
   keterangan: string | null;
   manual: boolean;
   dikoreksi: boolean;
+  /** true bila backend menerima koreksi absen ini dari pembacanya (B424); tidak ada sebelum `ab7b2cd`. */
+  dapatDikoreksi?: boolean;
 }
 
 interface NilaiKoreksi {

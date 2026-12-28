@@ -19,6 +19,7 @@ export interface AbsenUji {
   durasiKerja: number;
   manual: boolean;
   dikoreksi: boolean;
+  dapatDikoreksi?: boolean;
 }
 
 const MENIT = 60_000;

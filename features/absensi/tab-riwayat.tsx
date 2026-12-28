@@ -180,7 +180,6 @@ export function TabRiwayatAbsensi() {
       {dialog?.jenis === "detail" && (
         <DialogDetailAbsen
           absen={dialog.absen}
-          bolehKoreksi={!memuatLevel && aksi.koreksi(dialog.absen)}
           onKoreksi={(absen) => setDialog({ jenis: "koreksi", absen })}
           onTutup={() => setDialog(null)}
         />

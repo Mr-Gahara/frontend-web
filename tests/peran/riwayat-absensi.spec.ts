@@ -1,6 +1,6 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { api, bukaDenganAuth, login } from "../helpers/transfer-uji";
-import { masukPeran, peranTemplate } from "../helpers/peran-uji";
+import { masukPeran, peranTemplate, type PeranTemplate } from "../helpers/peran-uji";
 import { siapkanPeranDanPengguna } from "../helpers/terkunci-uji";
 import { masukUlang } from "../helpers/masuk-uji";
 import {
@@ -15,12 +15,22 @@ import {
 } from "../helpers/riwayat-absensi-uji";
 
 /*
- * Koreksi absen menurut level role (PW83, RA4a; backend P103, B422): Manajer
- * hanya mengoreksi dan mencatat absen staf di bawahnya. Tombol yang hilang di
- * web dicocokkan dengan jawaban 403 backend untuk absen yang sama.
+ * Koreksi absen menurut level role (PW83, PW125, RA4a; backend P103, B422,
+ * B424): Manajer hanya mengoreksi dan mencatat absen staf di bawahnya. Tombol
+ * Koreksi dicocokkan dengan dapatDikoreksi dan dengan jawaban PATCH backend
+ * untuk absen yang sama, juga bagi peran yang tidak dapat membaca GET /role.
  */
-test("Manajer: koreksi hanya untuk staf di bawahnya, sama dengan jawaban backend", async ({ page }) => {
-  const manajer = peranTemplate("manajer");
+const MANAJER = peranTemplate("manajer");
+const TANPA_BACA_ROLE: PeranTemplate = {
+  ...MANAJER,
+  nama: "E2E Manajer Tanpa Baca Role",
+  pin: "864227",
+  deskripsi: "Peran uji e2e: izin template Manajer tanpa read-role",
+  izin: (n) => n !== "read-role" && MANAJER.izin(n),
+  izinDaftar: MANAJER.izinDaftar.filter((n) => n !== "read-role"),
+};
+
+async function periksaKoreksi(page: Page, manajer: PeranTemplate) {
   const atasan = peranTemplate("general-manajer");
   const bawahan = peranTemplate("staff");
   await login(page);
@@ -53,6 +63,8 @@ test("Manajer: koreksi hanya untuk staf di bawahnya, sama dengan jawaban backend
     [manajer, false],
   ] as const) {
     const a = absen[p.nama];
+    const tanda = await api<AbsenUji>(page, auth, "GET", `/absensi/${a.id}`);
+    expect(tanda.data.dapatDikoreksi, `dapatDikoreksi, ${p.nama}`).toBe(boleh);
     const backend = await api(page, auth, "PATCH", `/absensi/${a.id}/koreksi`, { keterangan: "Uji level", alasan: "Uji level role" });
     expect(backend.status, `backend, ${p.nama}: ${backend.pesan}`).toBe(boleh ? 200 : 403);
 
@@ -64,13 +76,22 @@ test("Manajer: koreksi hanya untuk staf di bawahnya, sama dengan jawaban backend
     await detail.getByRole("button", { name: "Tutup" }).click();
     await expect(detail).toBeHidden();
   }
+  return { absen, atasan, bawahan };
+}
+
+test("Manajer tanpa read-role: tombol Koreksi tetap sama dengan jawaban backend", async ({ page }) => {
+  await periksaKoreksi(page, TANPA_BACA_ROLE);
+});
+
+test("Manajer: koreksi hanya untuk staf di bawahnya, sama dengan jawaban backend", async ({ page }) => {
+  const { absen, atasan, bawahan } = await periksaKoreksi(page, MANAJER);
 
   await page.getByRole("button", { name: "Absen manual" }).click();
   await page.getByRole("dialog", { name: "Absen manual" }).getByRole("combobox", { name: "Staf" }).click();
   const pilihan = await page.getByRole("option").allInnerTexts();
   expect(pilihan).toContain(bawahan.nama);
   expect(pilihan).not.toContain(atasan.nama);
-  expect(pilihan).not.toContain(manajer.nama);
+  expect(pilihan).not.toContain(MANAJER.nama);
 
   // Foto mengikuti izin detail absennya (RA2a, B423): Staff tanpa read-absensi
   // ditolak untuk absen orang lain; absen manualnya sendiri memang tanpa foto.
