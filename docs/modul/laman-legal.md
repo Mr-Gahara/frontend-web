@@ -77,6 +77,9 @@ backend (`yoga` `7a1e61b`).
   `/syarat-layanan` 404, dan tautan, kotak persetujuan, pengingat, serta
   penahan tidak tampil. Terisi 24 Desember 2026 dengan teks final Ridho,
   kata per kata: `2027-01-16`, nomor versi 1.0 (`NOMOR_VERSI_SYARAT`).
+  Sejak 27 Desember 2026 cadangan foto absensi dan logo merujuk Kebijakan
+  Privasi (Ridho, `frontend-web#57`), sehingga saat cadangannya dinyalakan
+  (`frontend-web#98`) teks syarat dan versinya tidak berubah.
 - **SY2a: dialog saat masuk.** Muncul sekali setiap kali masuk, dengan
   Setujui dan Nanti saja. Tampilnya dialog memanggil
   `POST /akun/syarat/pengingat`, yang memulai hitungan 14 hari di server.
