@@ -98,6 +98,11 @@ rilis web kedua (`frontend-web#75`).
 masuk dan pulang (RA2a). Dirilis sesudah atau bersama backend yang memuat
 `a9b2145`, yang belum termasuk commit uji rilis kedua (`dad94da`).
 
+**PW125 (`frontend-web#96`, 28 Desember 2026):** tombol Koreksi absen
+mengikuti `dapatDikoreksi` dari backend (RA4a). Dirilis sesudah backend
+yang memuat `ab7b2cd` (`backend-js#112`), lewat rilis web ketiga
+(`frontend-web#99`); di backend lama tombolnya hilang bagi semua peran.
+
 **PW118 (`frontend-web#79`, 23 Desember 2026):** uji `/unduh` tidak lagi
 habis waktu saat `versi.json` belum ada (isi jawaban gagal dibatalkan di
 `hooks.ts`), dan uji gudang per peran dapat diulang di basis data yang
