@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import "@testing-library/jest-dom";
 import { KerangkaPublik } from "@/components/kerangka-publik";
 import { VERSI_SYARAT } from "@/features/legal/berlaku";
 import { HalamanSyaratLayanan } from "@/features/legal/halaman-syarat-layanan";
@@ -31,6 +32,15 @@ describe("versi dan teks syarat layanan", () => {
       [2, 5],
       [3, 4],
     ]);
+  });
+
+  it("cadangan foto dan logo merujuk Kebijakan Privasi, tanpa pernyataan sendiri (Ridho, 27 Desember 2026)", () => {
+    const { container } = render(<>{TEKS_SYARAT_LAYANAN}</>);
+    const kalimat = screen.getByText(/Cadangan foto absensi dan logo mengikuti/);
+    expect(kalimat).toHaveTextContent(/Cadangan foto absensi dan logo mengikuti Kebijakan Privasi\.$/);
+    expect(within(kalimat).getByRole("link", { name: "Kebijakan Privasi" })).toHaveAttribute("href", "/kebijakan-privasi");
+    expect(screen.getByRole("row", { name: "Backblaze Cadangan data terenkripsi Amerika Serikat" })).toBeInTheDocument();
+    expect(container).not.toHaveTextContent("tidak termasuk cadangan");
   });
 
   it("kaki laman publik menautkannya hanya bila versinya terisi", () => {

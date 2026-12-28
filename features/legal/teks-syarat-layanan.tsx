@@ -110,8 +110,12 @@ export const TEKS_SYARAT_LAYANAN: ReactNode | null = (
     <Bagian judul="9. Ketersediaan">
       <P>
         Kami berupaya menjaga layanan tetap tersedia dan membuat cadangan basis data setiap hari. Layanan dapat terhenti
-        sementara karena pemeliharaan, gangguan, atau keadaan di luar kendali yang wajar. Foto absensi dan logo tidak
-        termasuk cadangan.
+        sementara karena pemeliharaan, gangguan, atau keadaan di luar kendali yang wajar. Cadangan foto absensi dan
+        logo mengikuti{" "}
+        <Link href={URL_KEBIJAKAN_PRIVASI} className={TAUTAN}>
+          Kebijakan Privasi
+        </Link>
+        .
       </P>
     </Bagian>
 
@@ -185,7 +189,7 @@ export const TEKS_SYARAT_LAYANAN: ReactNode | null = (
         kepala={["Penyedia", "Kegunaan", "Lokasi"]}
         baris={[
           ["VPSMurah", "Server, basis data, foto, dan logo", "Jakarta, Indonesia"],
-          ["Backblaze", "Cadangan basis data terenkripsi", "Amerika Serikat"],
+          ["Backblaze", "Cadangan data terenkripsi", "Amerika Serikat"],
           ["Brevo", "Email kode verifikasi dan pemberitahuan", "Uni Eropa dan negara subprosesornya"],
           ["Google Firebase", "Notifikasi, laporan crash, dan performa aplikasi", "Negara tempat Google beroperasi"],
         ]}
