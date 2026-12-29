@@ -105,7 +105,40 @@ profil di 1280, 768, dan 390 px serta popup terbuka di desktop dan HP).
 - Diterapkan tanpa ditanyakan: pesan PIN baru kosong menjadi "PIN baru
   wajib diisi", karena form PIN kini berdiri sendiri.
 
+### Sesi saat server terganggu
+
+Diputuskan pemegang web pada 29 Desember 2026 (PW134,
+`frontend-web#110`).
+
+- **SG1a: sesi hanya diakhiri bila perpanjangannya ditolak 401 atau 403.**
+  Jawaban lain dan jaringan putus dianggap gangguan. Di tengah pemakaian
+  permintaannya gagal dengan "Server sedang terganggu. Coba lagi beberapa
+  saat lagi.", dan pengguna tetap di halamannya.
+- **SG2a: saat halaman dimuat, pesan dan percobaan otomatis.** Dashboard,
+  panel admin, dan setup menampilkan "Server sedang terganggu" (halaman
+  galat 503, desain GR8a) dengan tombol Coba lagi. Web juga mencoba
+  sendiri sesudah 5, 10, 20, lalu setiap 30 detik, dan segera saat
+  jaringan perangkat tersambung lagi. Begitu pulih, halaman yang sama
+  terbuka tanpa klik. Tidak dipilih: tombol saja.
+- **SG3a: `/login` dengan sesi yang masih berlaku langsung menuju
+  dashboard**, atau panel admin bagi admin, sama dengan
+  `/login/pengguna`. Tidak dipilih: tombol lanjut di atas formulir, atau
+  tidak diubah. Pengecualian yang diterapkan tanpa ditanyakan: sesudah
+  sesi diakhiri karena akun, toko, atau pengguna dinonaktifkan, formulir
+  tetap tampil. Cookie-nya bisa masih diterima backend, sehingga tanpa
+  pengecualian ini halaman berputar antara `/login` dan dashboard.
+
 ## Catatan
+
+### Catatan dari sesi saat server terganggu
+
+- Backend sebelum `backend-js#117` menghapus cookie sesi akun pada galat
+  apa pun, termasuk 500. Selama backend itu belum dirilis, gangguan yang
+  dijawab backend sendiri tetap berakhir di `/login` pada percobaan
+  berikutnya; gangguan yang tidak sampai ke backend (502, jaringan putus)
+  sudah pulih tanpa login ulang.
+- Tab yang menunggu perpanjangan tab lain kini memasang token hasilnya.
+  Sebelumnya permintaannya diulang dengan token lama.
 
 ### Catatan dari revisi laman profil dan menu popup profil
 

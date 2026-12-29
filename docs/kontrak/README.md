@@ -259,7 +259,7 @@ Semua error berbentuk `{ status: "error", message, errors? }`; `errors` hanya ad
 | Status | Arti | Tindakan frontend |
 |---|---|---|
 | 400 | Payload tidak valid | Tampilkan `errors` atau `message` di form |
-| 401 | Token kedaluwarsa atau sesi diambil alih | Refresh sekali; bila gagal, kembali ke login |
+| 401 | Token kedaluwarsa atau sesi diambil alih | Refresh sekali. Refresh dijawab 401 atau 403: kembali ke login; 5xx atau jaringan putus: sesi dibiarkan dan permintaannya gagal dengan pesan (PW134) |
 | 403 | Izin ditolak, pengguna nonaktif, atau tenant/akun dibekukan | Jangan refresh; tampilkan pesan akses ditolak |
 | 404 | Data tidak ada atau id tidak valid | Tampilkan keadaan tidak ditemukan |
 | 409 | Duplikat atau data masih dipakai | Tampilkan pesan konflik. Tidak semua modul memakainya: duplikat kategori dijawab 400 (`temuan.md` butir 14), sedangkan opname aktif ganda di satu lokasi dijawab 409 (`payload.md`, `POST /stockopname`), begitu pula nama tipe aset ganda dan tipe aset yang masih dipakai sejak backend `465b438` |

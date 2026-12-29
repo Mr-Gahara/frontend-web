@@ -20,7 +20,7 @@ dan urutan migrasi satu modul.
 |---|---|
 | `app/` | Rute Next.js. Idealnya tipis: tata letak dan interaksi saja |
 | `features/<modul>/` | Api, hooks, schema, komponen halaman dan form bersama, serta fungsi murni per modul |
-| `components/` | Komponen UI yang dipakai lintas modul, termasuk shadcn di `components/ui/`; kerangka dasbor `topbar.tsx` (pemicu sidebar, tanggal, tombol tur, dan lonceng `LoncengPemberitahuan`), `app-sidebar.tsx`, dan `gerbang-rute.tsx`; halaman galat bersama di `components/galat/` (GR8a); kerangka laman publik `kerangka-publik.tsx` (LG3a); unduhan bersama di `components/unduh/` (`DialogUnduhBulan`, `TombolUnduhLaporan`, `PemilihBulan`, P85) |
+| `components/` | Komponen UI yang dipakai lintas modul, termasuk shadcn di `components/ui/`; kerangka dasbor `topbar.tsx` (pemicu sidebar, tanggal, tombol tur, dan lonceng `LoncengPemberitahuan`), `app-sidebar.tsx`, dan `gerbang-rute.tsx`; halaman galat bersama di `components/galat/` (GR8a), termasuk `sesi-terganggu.tsx` yang menahan dashboard, panel admin, dan setup selama server terganggu (SG2a); kerangka laman publik `kerangka-publik.tsx` (LG3a); unduhan bersama di `components/unduh/` (`DialogUnduhBulan`, `TombolUnduhLaporan`, `PemilihBulan`, P85) |
 | `hooks/` | Hook lintas modul yang bukan milik satu domain: `use-debounce.ts`, `use-mobile.ts`, `use-sudah-hidrasi.ts` (deteksi hidrasi, `039ead4`), `use-url-objek.ts` (URL objek untuk Blob seperti logo toko, dicabut otomatis), `use-lebar-elemen.ts` (lebar wadah lewat ResizeObserver, untuk susunan kolom daftar akun admin; keputusan rancangan butir 31), `use-panel-filter.ts` (draf panel filter FL3a dan FL11a, `modul/ui-ux.md`), `use-tab-url.ts` (bagian di bawah), serta `use-hari-ini.ts` dan `use-jam-berjalan.ts` (hari dan jam yang berganti sendiri, `6d07b8d`, `7a08b63`; `inti/keputusan-rancangan.md` butir 28) |
 | `lib/` | Fondasi: `api/`, `auth/`, `queryKeys.ts`, `apiClient.ts`, `decodeToken.ts`, serta `panduan.ts` untuk tur sorotan (bagian Tur sorotan) |
 | `types/` | Tipe respons dan payload, diturunkan dari kontrak |
@@ -151,9 +151,12 @@ nilai yang bukan angka dibaca 0 (daftar penjualan sejak backend `465b438`).
 
 ### `lib/auth/`
 - `session.ts` — store token dan payload di memori. `tandaiKeluar()` hanya mengakhiri sesi pengguna; `akhiriSesi()` mengakhiri keduanya (logout).
+- `perpanjang-sesi.ts` — satu-satunya pemanggil kedua endpoint refresh; hasilnya `token`, `ditolak` (hanya 401 dan 403), atau `terganggu` (SG1a).
+- `pemulihan-sesi.ts` — memulihkan sesi saat halaman dimuat, dan mengulanginya berkala selama server terganggu (SG2a).
+- `penanda-ditolak.ts` — penanda di `sessionStorage` bahwa sesi diakhiri 403 pembekuan, agar `/login` tidak mengalihkan kembali (SG3a).
 - `sessionChannel.ts` — koordinasi refresh antar tab lewat `BroadcastChannel`.
 - `useSession.ts` — hook: `pengguna`, `permissions`, `status`, `sudahMasuk`, `adaTokenAkun`, `akun`, dan `adalahAdmin`.
-- `tujuan.ts` — aturan pengalihan guard sebagai fungsi murni: `tujuanGuardDashboard` dan `tujuanGuardAdmin` (`0f54b3c`).
+- `tujuan.ts` — aturan pengalihan guard sebagai fungsi murni: `tujuanGuardDashboard` dan `tujuanGuardAdmin` (`0f54b3c`), `tujuanLoginAkun` (SG3a), dan `sesiBelumPasti` untuk status `memuat` dan `terganggu`.
 - `pesan-login.ts` — pesan sekali pakai untuk area login (`titipPesanLogin`, `ambilPesanLogin`), ditampilkan `app/login/layout.tsx` setelah sesi diakhiri (keputusan PF7a).
 - `permissions.ts` — `IZIN`, `IZIN_HALAMAN`, `bolehBukaHalaman`, `bolehBukaGrup`, serta `IZIN_LINTAS_OUTLET` dan `bolehLintasOutlet` (izin lintas outlet; null sampai backend menetapkan namanya, keputusan rancangan butir 18; berisi `akses-lintas-outlet` sejak `2eb668a`, B142). Syarat di `IZIN_HALAMAN` berupa satu izin, atau array izin yang cukup dipenuhi salah satunya (`SyaratIzin`), untuk endpoint yang menerima izin alternatif (`inti/keputusan-rancangan.md` butir 16). Sejak `bc388c6`: `IZIN` memuat 23 izin tulis halaman form, `IZIN_HALAMAN` memuat seluruh 83 rute di bawah `/dashboard` dengan pola `[id]` untuk rute berparameter, `syaratRute` mencocokkan persis lalu pola bersegmen sama, dan `bolehBukaRute` dipakai gerbang rute (keputusan GR1a sampai GR7a). Sejak `dc0af1c` `IZIN` menjadi satu sumber nama izin (71 nama dalam tiga kelompok: ruang dan baca, tulis halaman form, dan aksi di dalam halaman); `features/<modul>/izin.ts`, layout, dan sidebar merujuk ke sana, dan hanya data template role yang tetap teks. Sejak `729c16a` 72 nama, bertambah `ubahBooking`. Sejak `f61e146` bertambah `stockAdjustmentOutlet` dan `stockAdjustmentGudang`, dan keempat entri stock adjustment memakai syarat alternatif (RH3a). Per `a7ceffd` 95 nama; sejak `90537c7` 107, bertambah 12 izin shift, pola roster, dan jadwal shift (B139, B140), dan delapan rute SDM menuntut `read-location`.
 
@@ -272,7 +275,8 @@ jalan.
   `ulangKecuali4xx(1)`: 4xx tidak diulang, jaringan dan 5xx sekali (PW37).
 - `session-provider.tsx` — memulihkan sesi saat aplikasi dimuat, dengan
   memanggil refresh akun lalu refresh pengguna; untuk akun admin refresh
-  pengguna dilewati (PA1a). Keduanya dipasang di
+  pengguna dilewati (PA1a). Alurnya di `lib/auth/pemulihan-sesi.ts`.
+  Keduanya dipasang di
   `app/layout.tsx`.
 
 ### Sidebar

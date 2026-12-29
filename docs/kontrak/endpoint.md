@@ -28,7 +28,7 @@ Seluruh path di bagian 3 sampai 5 dan Lampiran A ditulis relatif terhadap `/api`
 | POST | `/akun/auth/verifikasi-email/kirim` | public | - | - | - | `features/auth/api.ts` (`{ email }`, selalu 200; pembatas 5 per 15 menit; B232) |
 | POST | `/akun/auth/lupa-password` | public | - | - | - | `features/auth/api.ts` (`{ email }`, selalu 200 dengan pesan yang sama; B217) |
 | POST | `/akun/auth/reset-password` | public | - | - | - | `features/auth/api.ts` (`{ email, otp, passwordBaru }`; OTP salah dan email tak terdaftar 400 yang sama; memutus seluruh sesi akun; B217) |
-| POST | `/akun/auth/refreshtoken` | public | - | - | - | 2 file (lewat `fetch`: `lib/apiClient.ts` dan `components/providers/session-provider.tsx`) |
+| POST | `/akun/auth/refreshtoken` | public | - | - | - | `lib/auth/perpanjang-sesi.ts` (lewat `fetch`; hanya 401 dan 403 yang mengakhiri sesi, PW134) |
 | POST | `/akun/auth/logout` | public | - | - | - | `features/auth/api.ts` |
 | GET | `/akun/syarat` | authPengguna | `read-akun` | `{ data, message }` | - | `features/syarat-layanan/api.ts` (hanya Owner, peran lain 403; `data` sama di ketiga endpoint syarat; AR117) |
 | POST | `/akun/syarat/pengingat` | authPengguna | `read-akun` | `{ data, message }` | - | `features/syarat-layanan/api.ts` (hanya panggilan pertama per versi memulai 14 hari; AR117) |
@@ -284,7 +284,7 @@ Seluruh path di bagian 3 sampai 5 dan Lampiran A ditulis relatif terhadap `/api`
 | POST | `/pengguna/reset-pin-owner` | authAkun | - | - | - | `features/auth/api.ts` (`{ password, pinBaru, otp }`, token akun; Dicatat 20 November 2026 (KT1a)) |
 | POST | `/pengguna/register-owner` | authAkun | - | `{ accessToken, data, message, refreshToken, success }` | `id` | `features/setup/api.ts` (`{ nama, pin }` tanpa `installationId`: Owner web dan app; `accessToken` tingkat atas dipakai sebagai sesi pengguna; cookie refresh pengguna dipasang; B219) |
 | POST | `/pengguna/pin-logout` | authPengguna | - | - | - | `features/auth/api.ts` |
-| POST | `/pengguna/pin-refresh` | public | - | - | - | 2 file (lewat `fetch`: `lib/apiClient.ts` dan `components/providers/session-provider.tsx`) |
+| POST | `/pengguna/pin-refresh` | public | - | - | - | `lib/auth/perpanjang-sesi.ts` (lewat `fetch`; hanya 401 dan 403 yang mengakhiri sesi, PW134) |
 | POST | `/pengguna/register-pengguna` | authPengguna | `create-pengguna` | - | - | `features/pengguna/api.ts` |
 
 #### `/penjualan`
