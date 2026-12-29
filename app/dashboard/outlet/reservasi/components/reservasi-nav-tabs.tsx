@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Box, CalendarClock, Layers, Tags } from "lucide-react";
+import { bolehBukaHalaman } from "@/lib/auth/permissions";
+import { useSession } from "@/lib/auth/useSession";
 import { cn } from "@/lib/utils";
 
 const tabs = [
@@ -30,6 +32,9 @@ const tabs = [
 
 export function ReservasiNavTabs() {
   const pathname = usePathname();
+  const { permissions } = useSession();
+  // Tab yang lamannya ditolak gerbang rute tidak ditampilkan (PW135).
+  const tampil = tabs.filter((tab) => bolehBukaHalaman(tab.href, permissions));
 
   return (
     <div className="w-full mb-6">
@@ -37,7 +42,7 @@ export function ReservasiNavTabs() {
         className="flex flex-row overflow-x-auto overflow-y-hidden w-full border-b border-navy/10 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
         aria-label="Navigasi Reservasi"
       >
-        {tabs.map(({ label, href, icon: Icon }) => {
+        {tampil.map(({ label, href, icon: Icon }) => {
           // Logika Penting:
           // Karena base path "/dashboard/reservasi" akan selalu match dengan `startsWith` 
           // untuk sub-rute lainnya, kita pakai strict match (===) khusus untuk tab utama.
