@@ -12,12 +12,16 @@
  * seperti semula: setiap tab refresh sendiri.
  */
 
-const NAMA_KANAL = "tachyon-sesi";
+import type { HasilPerpanjangan } from "./perpanjang-sesi";
+
+// Nama berganti bersama bentuk pesannya (PW134), agar tab yang masih memuat
+// versi lama tidak salah membaca hasil.
+const NAMA_KANAL = "tachyon-sesi-2";
 const BATAS_TUNGGU_MS = 10_000;
 
 type Pesan =
   | { tipe: "mulai-refresh"; jenis: JenisToken; waktu: number }
-  | { tipe: "hasil-refresh"; jenis: JenisToken; token: string | null };
+  | { tipe: "hasil-refresh"; jenis: JenisToken; hasil: HasilPerpanjangan };
 
 export type JenisToken = "akun" | "pengguna";
 
@@ -29,7 +33,7 @@ const kanal =
 /** Tab lain sedang refresh: jenis token -> waktu mulai. */
 const sedangBerjalanDiTabLain = new Map<JenisToken, number>();
 /** Penunggu hasil di tab ini. */
-const penunggu = new Map<JenisToken, Array<(token: string | null) => void>>();
+const penunggu = new Map<JenisToken, Array<(hasil: HasilPerpanjangan) => void>>();
 
 kanal?.addEventListener("message", (e: MessageEvent<Pesan>) => {
   const pesan = e.data;
@@ -40,7 +44,7 @@ kanal?.addEventListener("message", (e: MessageEvent<Pesan>) => {
   sedangBerjalanDiTabLain.delete(pesan.jenis);
   const daftar = penunggu.get(pesan.jenis) ?? [];
   penunggu.set(pesan.jenis, []);
-  daftar.forEach((selesai) => selesai(pesan.token));
+  daftar.forEach((selesai) => selesai(pesan.hasil));
 });
 
 const masihHangat = (waktu?: number) =>
@@ -55,16 +59,16 @@ const masihHangat = (waktu?: number) =>
  */
 export function refreshTerkoordinasi(
   jenis: JenisToken,
-  jalankan: () => Promise<string | null>,
-): Promise<string | null> {
+  jalankan: () => Promise<HasilPerpanjangan>,
+): Promise<HasilPerpanjangan> {
   if (!kanal) return jalankan();
 
   if (masihHangat(sedangBerjalanDiTabLain.get(jenis))) {
     return new Promise((resolve) => {
       const daftar = penunggu.get(jenis) ?? [];
-      const selesai = (token: string | null) => {
+      const selesai = (hasil: HasilPerpanjangan) => {
         clearTimeout(pewaktu);
-        resolve(token);
+        resolve(hasil);
       };
       const pewaktu = setTimeout(() => {
         penunggu.set(
@@ -72,7 +76,7 @@ export function refreshTerkoordinasi(
           (penunggu.get(jenis) ?? []).filter((f) => f !== selesai),
         );
         sedangBerjalanDiTabLain.delete(jenis);
-        jalankan().then(resolve, () => resolve(null));
+        jalankan().then(resolve, () => resolve({ hasil: "terganggu" }));
       }, BATAS_TUNGGU_MS);
       daftar.push(selesai);
       penunggu.set(jenis, daftar);
@@ -81,12 +85,12 @@ export function refreshTerkoordinasi(
 
   kanal.postMessage({ tipe: "mulai-refresh", jenis, waktu: Date.now() } satisfies Pesan);
   return jalankan().then(
-    (token) => {
-      kanal.postMessage({ tipe: "hasil-refresh", jenis, token } satisfies Pesan);
-      return token;
+    (hasil) => {
+      kanal.postMessage({ tipe: "hasil-refresh", jenis, hasil } satisfies Pesan);
+      return hasil;
     },
     (e) => {
-      kanal.postMessage({ tipe: "hasil-refresh", jenis, token: null } satisfies Pesan);
+      kanal.postMessage({ tipe: "hasil-refresh", jenis, hasil: { hasil: "terganggu" } } satisfies Pesan);
       throw e;
     },
   );

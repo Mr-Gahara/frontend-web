@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { pesanError } from "@/lib/api/error";
-import { tujuanGuardSetup } from "@/lib/auth/tujuan";
+import { sesiBelumPasti, tujuanGuardSetup } from "@/lib/auth/tujuan";
 import { useSession } from "@/lib/auth/useSession";
 import { KotakKesiapan } from "@/features/notifikasi/kotak-kesiapan";
 import { KerangkaSetup } from "./kerangka-setup";
@@ -39,7 +39,7 @@ import {
 export function HalamanSetup() {
   const router = useRouter();
   const sesi = useSession();
-  const aktif = sesi.status !== "memuat" && sesi.adaTokenAkun && !sesi.adalahAdmin;
+  const aktif = !sesiBelumPasti(sesi.status) && sesi.adaTokenAkun && !sesi.adalahAdmin;
   const status = useStatusSetup(aktif);
   // Setelah bertindak di wizard, setup yang menjadi tuntas tidak lagi
   // mengalihkan ke dashboard, agar layar selesai tetap tampil.

@@ -31,7 +31,8 @@ export interface PenggunaSesi {
   plan: KunciPlan;
 }
 
-export type StatusSesi = "memuat" | "masuk" | "keluar";
+/** "terganggu": pemulihan belum berhasil karena server terganggu, bukan karena sesinya ditolak (PW134). */
+export type StatusSesi = "memuat" | "masuk" | "keluar" | "terganggu";
 
 /** Isi payload token akun: id, role, dan tenantID bila akun terikat toko. */
 export interface AkunSesi {
@@ -136,6 +137,12 @@ export function setTokenPengguna(token: string | null) {
  */
 export function tandaiKeluar() {
   sesi = { ...sesi, tokenPengguna: null, pengguna: null, status: "keluar" };
+  beriTahu();
+}
+
+/** Menandai pemulihan sesi tertunda karena server terganggu; guard tidak mengalihkan (PW134). */
+export function tandaiTerganggu() {
+  sesi = { ...sesi, status: "terganggu" };
   beriTahu();
 }
 

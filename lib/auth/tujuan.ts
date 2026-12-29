@@ -8,6 +8,9 @@
  */
 import type { StatusSesi } from "./session";
 
+/** Pemulihan sesi belum selesai, atau tertunda karena server terganggu (PW134): belum boleh mengalihkan. */
+export const sesiBelumPasti = (status: StatusSesi) => status === "memuat" || status === "terganggu";
+
 export interface KeadaanSesi {
   status: StatusSesi;
   adaTokenAkun: boolean;
@@ -23,7 +26,7 @@ export function tujuanGuardDashboard(k: KeadaanSesi): string | null {
 
 /** Tujuan pengalihan guard panel admin; null berarti tetap di halaman. */
 export function tujuanGuardAdmin(k: KeadaanSesi): string | null {
-  if (k.status === "memuat") return null;
+  if (sesiBelumPasti(k.status)) return null;
   if (!k.adaTokenAkun) return "/login";
   if (k.adalahAdmin) return null;
   return k.status === "masuk" ? "/dashboard" : "/login/pengguna";
@@ -60,7 +63,7 @@ export function denganKembali(path: string, kembali: string | null): string {
  * atau cookie habis) masuk lewat login PIN lalu kembali ke wizard.
  */
 export function tujuanGuardSetup(k: KeadaanSesi, setup: KeadaanSetup | null): string | null {
-  if (k.status === "memuat") return null;
+  if (sesiBelumPasti(k.status)) return null;
   if (!k.adaTokenAkun) return "/login";
   if (k.adalahAdmin) return "/admin";
   if (!setup) return null;
@@ -77,4 +80,13 @@ export function tujuanGuardSetup(k: KeadaanSesi, setup: KeadaanSetup | null): st
 export function tujuanBukaDashboard(k: KeadaanSesi): string | null {
   if (k.adaTokenAkun && k.adalahAdmin) return "/admin";
   return k.status === "masuk" ? "/dashboard" : null;
+}
+
+/**
+ * Tujuan pengalihan /login bila sesinya masih berlaku (PW134); null berarti
+ * formulir tetap tampil. Token akun wajib ada: sesi pengguna yang pulih tanpa
+ * token akun akan dikembalikan ke /login oleh permintaan akun pertama.
+ */
+export function tujuanLoginAkun(k: KeadaanSesi, ditolak: boolean): string | null {
+  return k.adaTokenAkun && !ditolak && !sesiBelumPasti(k.status) ? tujuanBukaDashboard(k) : null;
 }
