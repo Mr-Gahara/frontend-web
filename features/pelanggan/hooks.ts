@@ -68,12 +68,20 @@ export function usePerbaruiPelanggan(opsi: OpsiMutasi<Pelanggan, PerbaruiPelangg
   });
 }
 
+/**
+ * Akar membership ikut diinvalidasi: daftarnya memuat nama dan nomor HP yang
+ * disamarkan backend saat pelanggan dihapus, dan segar 5 menit (PW137).
+ */
 export function useHapusPelanggan(opsi: OpsiMutasi<unknown, string> = {}) {
+  const queryClient = useQueryClient();
   const invalidasi = useInvalidasiPelanggan();
   return useMutation({
     mutationFn: (id: string) => pelangganApi.hapus(id),
     onSuccess: async (...args) => {
-      await invalidasi();
+      await Promise.all([
+        invalidasi(),
+        queryClient.invalidateQueries({ queryKey: queryKeys.membership.semua }),
+      ]);
       opsi.onSuccess?.(...args);
     },
     onError: opsi.onError,
