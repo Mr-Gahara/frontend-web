@@ -361,16 +361,16 @@ input.no-spinner[type="number"] {
 }
 
 /*
- * Cetak struk dari browser (PW11, keputusan 8 rencana struk tutup kasir):
- * kertas 80 mm. Hanya area bertanda data-area-cetak (portal di body,
- * tersembunyi di layar) yang dicetak; seluruh aplikasi disembunyikan. Tinggi
- * kertas disetel setinggi struk saat beforeprint (features/sesi-kasir/
- * area-cetak-struk.tsx), karena "80mm auto" tidak sah dan diabaikan browser
- * (jatuh ke Letter); 297 mm di bawah hanya cadangan.
+ * Cetak struk dari browser (PW11, PW131): hanya area bertanda data-area-cetak
+ * (portal di body, tersembunyi di layar) yang dicetak; seluruh aplikasi
+ * disembunyikan. Ukuran kertas sengaja tidak ditulis: ukuran yang berbeda dari
+ * kertas printer membuat browser mengecilkan seluruh struk agar muat satu
+ * lembar (struk 575 mm di kertas 297 mm menjadi separuh, uji BP-LITE80L).
+ * Lebarnya mengikuti kertas printer, paling lebar 80 mm. Printer termal hanya
+ * punya hitam, sehingga warna navy dan abu-abu tercetak pudar.
  */
 @media print {
   @page {
-    size: 80mm 297mm;
     margin: 0;
   }
   html,
@@ -382,6 +382,18 @@ input.no-spinner[type="number"] {
   }
   [data-area-cetak] {
     display: block !important;
-    width: 80mm;
+    width: 100%;
+    max-width: 80mm;
+  }
+  [data-area-cetak] * {
+    color: #000 !important;
+    border-color: #000 !important;
+  }
+  /* Struk panjang berlanjut ke lembar berikutnya tanpa membelah baris. */
+  [data-area-cetak] :is(h2, h3, dl > div) {
+    break-inside: avoid;
+  }
+  [data-area-cetak] :is(h2, h3) {
+    break-after: avoid;
   }
 }
