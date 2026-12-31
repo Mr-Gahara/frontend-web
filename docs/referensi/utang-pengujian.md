@@ -304,11 +304,16 @@ skip bersyarat data, dan catatan proses.
   "Pengembalian dalam perjalanan ke gudang" lalu menerima surat jalan
   pengembalian yang dikirim GM lewat UI (`tests/peran/lintas-peran.spec.ts`);
   stok fixture PW76 net nol.
-- **Cetak struk ke printer sungguhan tidak diuji** (PW11): dialog cetak
-  browser tidak dapat dikendalikan Playwright, sehingga `window.print`
-  dicatat lewat pengganti, tampilan cetak dibuktikan dengan
-  `emulateMedia`, dan ukuran kertas dari PDF `@page` (80 mm, satu lembar
-  setinggi struk). Hasil di printer termal 80 mm nyata belum dicoba.
+- **Cetak struk ke printer sungguhan hanya diuji dengan tangan** (PW11,
+  PW131): dialog cetak browser tidak dapat dikendalikan Playwright,
+  sehingga `window.print` dicatat lewat pengganti, tampilan cetak
+  dibuktikan dengan `emulateMedia`, dan jumlah lembar dari PDF seukuran
+  kertas printer. Diuji 1 Januari 2027 di Blueprint BP-LITE80L (USB,
+  driver Windows V8, kertas bawaan 72,1 x 297 mm) dengan Microsoft Edge:
+  struk biasa satu lembar utuh, struk 30 produk dua lembar dengan ukuran
+  tulisan yang sama. Belum diuji: kertas panjang 3276 mm, Google Chrome,
+  dan printer 58 mm. BP-ECO58D memotong tulisan juga pada huruf bawaan
+  printernya sendiri, sehingga hasilnya tidak dipakai.
 - **Lihat semua di panel lonceng (LN19a) hanya teruji di test integrasi**
   (`tests/integration/components/notifikasi`), karena akun uji per
   25 November 2026 punya tepat lima pemberitahuan; spec

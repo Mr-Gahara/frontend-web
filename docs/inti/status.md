@@ -61,6 +61,11 @@ penahan bagi Owner toko lama sudah ada, tetapi tidak tampil sampai
 `modul/laman-legal.md`). Tayang sebelum 16 Januari 2027. Sejak PW116
 (`frontend-web#76`) Nanti saja berlaku di semua tab.
 
+**PW131 (`frontend-web#106`, 1 Januari 2027):** cetak struk Tutup Kasir
+diuji di printer termal 80 mm. Struk panjang tidak lagi mengecil: kertas
+mengikuti printer, teks hitam penuh, dan struk biasa muat satu lembar
+(`modul/keuangan.md`; yang belum diuji di `referensi/utang-pengujian.md`).
+
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
 koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,
