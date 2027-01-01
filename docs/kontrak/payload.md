@@ -174,7 +174,7 @@ Setiap operasi POST, PUT, dan PATCH yang dipanggil frontend. "Aturan" menunjukka
 #### `POST /akun/auth/refreshtoken`
 
 - Aturan: tanpa validator; refresh token dibaca dari cookie httpOnly. Ditambahkan 20 November 2026 terhadap backend `2790fc7` (KT1a)
-- Web memanggilnya lewat `fetch` langsung di `lib/apiClient.ts` dan `components/providers/session-provider.tsx`, tanpa body
+- Web memanggilnya lewat `fetch` langsung di `lib/auth/perpanjang-sesi.ts`, tanpa body
 - Diisi server: -
 
 #### `POST /akun/auth/register`
@@ -487,7 +487,7 @@ Setiap operasi POST, PUT, dan PATCH yang dipanggil frontend. "Aturan" menunjukka
 #### `POST /pengguna/pin-refresh`
 
 - Aturan: validatePenggunaSesi (validators/penggunaValidator.js), lewat `validateSesiRequest` di route sebelum `router.use(authPengguna)`; body opsional, `refreshToken` dan `installationId` bila dikirim harus teks. Ditambahkan 20 November 2026 terhadap backend `2790fc7` (KT1a)
-- Web memanggilnya lewat `fetch` langsung dengan body kosong; refresh token dari cookie (`lib/apiClient.ts`, `components/providers/session-provider.tsx`). Cookie lama diterima 30 detik sejak backend `3570bd4` (B345)
+- Web memanggilnya lewat `fetch` langsung dengan body kosong; refresh token dari cookie (`lib/auth/perpanjang-sesi.ts`). Cookie lama diterima 30 detik sejak backend `3570bd4` (B345)
 - Diisi server: -
 
 #### `POST /pengguna/register-owner`

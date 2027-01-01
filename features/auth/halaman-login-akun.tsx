@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { URL_HAPUS_AKUN, URL_KEBIJAKAN_PRIVASI, URL_SYARAT_LAYANAN } from "@/components/kerangka-publik";
 import { VERSI_SYARAT } from "@/features/legal/berlaku";
@@ -10,6 +10,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { isApiError, isRateLimited, pesanError } from "@/lib/api/error";
 import { setTokenAkun, setTokenPengguna } from "@/lib/auth/session";
+import { hapusSesiDitolak, sesiDitolak } from "@/lib/auth/penanda-ditolak";
+import { tujuanLoginAkun } from "@/lib/auth/tujuan";
+import { useSession } from "@/lib/auth/useSession";
 import { IsianPassword } from "@/components/isian-password";
 import { authApi } from "./api";
 import { useLoginAkun } from "./hooks";
@@ -38,12 +41,21 @@ export function HalamanLoginAkun() {
   });
   const masuk = useLoginAkun();
   const memuat = masuk.isPending;
+  const { status, adaTokenAkun, adalahAdmin } = useSession();
+
+  // Sesi yang masih berlaku tidak perlu login lagi (PW134).
+  useEffect(() => {
+    if (memuat) return;
+    const tujuan = tujuanLoginAkun({ status, adaTokenAkun, adalahAdmin }, sesiDitolak());
+    if (tujuan) router.replace(tujuan);
+  }, [status, adaTokenAkun, adalahAdmin, memuat, router]);
 
   const kirim = (nilai: NilaiLoginAkun) => {
     setGalat("");
     setTokenPengguna(null);
     masuk.mutate(nilai, {
       onSuccess: (res) => {
+        hapusSesiDitolak();
         // Akun admin platform tidak punya toko maupun pengguna: ruang
         // kerjanya panel admin, tanpa login pengguna (keputusan PA1a).
         if (res.data.role === "admin") {

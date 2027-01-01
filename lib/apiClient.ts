@@ -19,7 +19,8 @@ import {
   tokenAkun,
   tokenPengguna,
 } from "@/lib/auth/session";
-import { refreshTerkoordinasi } from "@/lib/auth/sessionChannel";
+import { tandaiSesiDitolak } from "@/lib/auth/penanda-ditolak";
+import { galatSesiTerganggu, perpanjangSesi } from "@/lib/auth/perpanjang-sesi";
 import { ApiError } from "@/lib/api/error";
 
 type TokenType = "akun" | "pengguna";
@@ -69,98 +70,26 @@ function getAuthHeaders(
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
-let isRefreshing = false;
-let refreshQueue: Array<(token: string | null) => void> = [];
-
-let isRefreshingPengguna = false;
-let refreshPenggunaQueue: Array<(token: string | null) => void> = [];
-
 /**
- * Refresh Token C (pengguna/web)
+ * Memperpanjang sesi sesudah 401, lalu mengembalikan setelah token baru
+ * terpasang. Sesi hanya diakhiri bila perpanjangannya ditolak (401 atau 403);
+ * saat server terganggu atau jaringan putus, permintaannya saja yang gagal
+ * dan pengguna tetap di halamannya (PW134).
  */
-async function tryRefreshPenggunaToken(): Promise<string | null> {
-  if (isRefreshingPengguna) {
-    return new Promise((resolve) => {
-      refreshPenggunaQueue.push((token) => resolve(token));
-    });
+async function perpanjangAtauLempar(jenis: TokenType): Promise<void> {
+  const hasil = await perpanjangSesi(jenis);
+  if (hasil.hasil === "terganggu") throw galatSesiTerganggu();
+  if (hasil.hasil === "token") {
+    if (jenis === "akun") setTokenAkun(hasil.token);
+    else setTokenPengguna(hasil.token);
+    return;
   }
-
-  isRefreshingPengguna = true;
-
-  try {
-    const res = await fetch(`${BASE_URL}/pengguna/pin-refresh`, {
-      method: "POST",
-      credentials: "include",
-      headers: { ...COMMON_HEADERS },
-      // Body kosong wajib: backend menjawab 500 bila req.body undefined.
-      body: "{}",
-    });
-
-    if (!res.ok) throw new Error("Refresh token pengguna invalid");
-
-    const data = await res.json();
-    const newToken = data.data.accessToken;
-
-    setTokenPengguna(newToken);
-    refreshPenggunaQueue.forEach((cb) => cb(newToken));
-    refreshPenggunaQueue = [];
-
-    return newToken;
-  } catch {
-    setTokenPengguna(null);
-    // Penunggu di antrean di-resolve dengan null agar request mereka
-    // tidak menggantung selamanya saat refresh gagal.
-    refreshPenggunaQueue.forEach((cb) => cb(null));
-    refreshPenggunaQueue = [];
-    if (typeof window !== "undefined") {
-      window.location.href = "/login/pengguna";
-    }
-    return null;
-  } finally {
-    isRefreshingPengguna = false;
+  if (jenis === "akun") akhiriSesi();
+  else setTokenPengguna(null);
+  if (typeof window !== "undefined") {
+    window.location.href = jenis === "akun" ? "/login" : "/login/pengguna";
   }
-}
-
-/**
- * Refresh Token A
- */
-async function tryRefreshToken(): Promise<string | null> {
-  if (isRefreshing) {
-    return new Promise((resolve) => {
-      refreshQueue.push((token) => resolve(token));
-    });
-  }
-
-  isRefreshing = true;
-
-  try {
-    const res = await fetch(`${BASE_URL}/akun/auth/refreshtoken`, {
-      method: "POST",
-      credentials: "include",
-      headers: { ...COMMON_HEADERS },
-    });
-
-    if (!res.ok) throw new Error("Refresh token invalid");
-
-    const data = await res.json();
-    const newToken = data.accessToken;
-
-    setTokenAkun(newToken);
-    refreshQueue.forEach((cb) => cb(newToken));
-    refreshQueue = [];
-
-    return newToken;
-  } catch {
-    akhiriSesi();
-    refreshQueue.forEach((cb) => cb(null));
-    refreshQueue = [];
-    if (typeof window !== "undefined") {
-      window.location.href = "/login";
-    }
-    return null;
-  } finally {
-    isRefreshing = false;
-  }
+  throw new ApiError(401, `Sesi ${jenis} telah berakhir.`);
 }
 
 /**
@@ -219,9 +148,8 @@ async function request<T>(
     !endpoint.includes("/pengguna/pin-refresh") &&
     !endpoint.includes("/pengguna/pin-login")
   ) {
-    const newToken = await refreshTerkoordinasi("pengguna", tryRefreshPenggunaToken);
-    if (newToken) return request<T>(endpoint, options, false, explicitTokenType, bacaSebagai);
-    throw new ApiError(401, "Sesi pengguna telah berakhir.");
+    await perpanjangAtauLempar("pengguna");
+    return request<T>(endpoint, options, false, explicitTokenType, bacaSebagai);
   }
 
   // Token A expired
@@ -233,9 +161,8 @@ async function request<T>(
     !endpoint.includes("/akun/auth/login") &&
     !endpoint.includes("/pengguna/pin-login")
   ) {
-    const newToken = await refreshTerkoordinasi("akun", tryRefreshToken);
-    if (newToken) return request<T>(endpoint, options, false, explicitTokenType, bacaSebagai);
-    throw new ApiError(401, "Sesi akun telah berakhir.");
+    await perpanjangAtauLempar("akun");
+    return request<T>(endpoint, options, false, explicitTokenType, bacaSebagai);
   }
 
   // pin-login memakai token akun. Tab lain yang menyegarkan sesi akun memutar
@@ -248,9 +175,8 @@ async function request<T>(
     endpoint.includes("/pengguna/pin-login") &&
     (await ditolakSesiAkun(res))
   ) {
-    const newToken = await refreshTerkoordinasi("akun", tryRefreshToken);
-    if (newToken) return request<T>(endpoint, options, false, explicitTokenType, bacaSebagai);
-    throw new ApiError(401, "Sesi akun telah berakhir.");
+    await perpanjangAtauLempar("akun");
+    return request<T>(endpoint, options, false, explicitTokenType, bacaSebagai);
   }
 
   if (!res.ok) {
@@ -289,6 +215,7 @@ async function request<T>(
       endpoint.includes("/pengguna/pin-login") && /akun pengguna sedang dinonaktifkan/i.test(pesan);
     if (res.status === 403 && !penggunaNonaktifSaatLogin && /dinonaktifkan|dibekukan|tidak aktif/i.test(pesan)) {
       akhiriSesi();
+      tandaiSesiDitolak();
       if (typeof window !== "undefined") window.location.href = "/login";
     }
 

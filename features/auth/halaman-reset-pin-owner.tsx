@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { pesanError } from "@/lib/api/error";
 import { titipPesanLogin } from "@/lib/auth/pesan-login";
-import { denganKembali } from "@/lib/auth/tujuan";
+import { denganKembali, sesiBelumPasti } from "@/lib/auth/tujuan";
 import { useSession } from "@/lib/auth/useSession";
 import { useAkunSaya } from "@/features/setup/hooks";
 import { hanyaAngka } from "@/features/pengguna/schema-profil";
@@ -298,7 +298,7 @@ export function HalamanResetPinOwner() {
   const urlLogin = denganKembali("/login/pengguna", useSearchParams().get("kembali"));
 
   useEffect(() => {
-    if (status === "memuat") return;
+    if (sesiBelumPasti(status)) return;
     if (adalahAdmin) router.replace("/admin");
     else if (!adaTokenAkun) router.replace("/login");
   }, [status, adaTokenAkun, adalahAdmin, router]);

@@ -9,7 +9,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth/useSession";
-import { tujuanGuardAdmin } from "@/lib/auth/tujuan";
+import { sesiBelumPasti, tujuanGuardAdmin } from "@/lib/auth/tujuan";
 
 export function useAdminGuard() {
   const router = useRouter();
@@ -20,5 +20,5 @@ export function useAdminGuard() {
     if (tujuan) router.replace(tujuan);
   }, [status, adaTokenAkun, adalahAdmin, router]);
 
-  return { siap: status !== "memuat" && adaTokenAkun && adalahAdmin };
+  return { siap: !sesiBelumPasti(status) && adaTokenAkun && adalahAdmin };
 }

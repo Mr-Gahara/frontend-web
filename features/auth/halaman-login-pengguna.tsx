@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { pesanError } from "@/lib/api/error";
 import { akhiriSesi, setTokenPengguna } from "@/lib/auth/session";
-import { denganKembali, tujuanSesudahLoginPengguna } from "@/lib/auth/tujuan";
+import { denganKembali, sesiBelumPasti, tujuanSesudahLoginPengguna } from "@/lib/auth/tujuan";
 import { useSession } from "@/lib/auth/useSession";
 import { hanyaAngka } from "@/features/pengguna/schema-profil";
 import { hasilLoginPengguna } from "./hasil";
@@ -55,7 +55,7 @@ export function HalamanLoginPengguna() {
   useEffect(() => {
     // Sesi dipulihkan lewat cookie refresh oleh SessionProvider, jadi
     // halaman ini hanya bereaksi terhadap hasilnya.
-    if (status === "memuat") return;
+    if (sesiBelumPasti(status)) return;
 
     // Sudah punya sesi pengguna: langsung ke dashboard.
     if (sudahMasuk) {

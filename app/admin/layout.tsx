@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useAdminGuard } from "@/app/hooks/useAdminGuard";
+import { PenahanSesiTerganggu } from "@/components/galat/sesi-terganggu";
 import { Toaster } from "@/components/ui/sonner";
 import { useLogoutAkun } from "@/features/auth/hooks";
 import { KepalaAdmin } from "@/features/admin-akun/kepala-admin";
@@ -33,10 +34,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (!siap) {
     return (
-      <div role="status" className="flex min-h-screen items-center justify-center bg-gading">
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-        <span className="sr-only">Memuat panel admin</span>
-      </div>
+      <PenahanSesiTerganggu>
+        <div role="status" className="flex min-h-screen items-center justify-center bg-gading">
+          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+          <span className="sr-only">Memuat panel admin</span>
+        </div>
+      </PenahanSesiTerganggu>
     );
   }
 

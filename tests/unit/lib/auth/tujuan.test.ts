@@ -5,6 +5,7 @@ import {
   tujuanGuardAdmin,
   tujuanGuardDashboard,
   tujuanGuardSetup,
+  tujuanLoginAkun,
   denganKembali,
   tujuanSesudahLoginPengguna,
 } from "@/lib/auth/tujuan";
@@ -159,5 +160,31 @@ describe("tujuanBukaDashboard (LU3a)", () => {
 
   it("admin platform ke panel admin", () => {
     expect(tujuanBukaDashboard({ status: "keluar", adaTokenAkun: true, adalahAdmin: true })).toBe("/admin");
+  });
+});
+
+describe("sesi terganggu (PW134)", () => {
+  const terganggu = { status: "terganggu", adaTokenAkun: false, adalahAdmin: false } as const;
+  it("tidak satu pun guard mengalihkan", () => {
+    expect(tujuanGuardDashboard(terganggu)).toBeNull();
+    expect(tujuanGuardAdmin(terganggu)).toBeNull();
+    expect(tujuanGuardSetup(terganggu, null)).toBeNull();
+    expect(tujuanLoginAkun({ ...terganggu, adaTokenAkun: true, adalahAdmin: true }, false)).toBeNull();
+  });
+});
+
+describe("tujuanLoginAkun (PW134)", () => {
+  it("sesi yang masih berlaku menuju dashboard, admin menuju panel admin", () => {
+    expect(tujuanLoginAkun({ status: "masuk", adaTokenAkun: true, adalahAdmin: false }, false)).toBe("/dashboard");
+    expect(tujuanLoginAkun({ status: "keluar", adaTokenAkun: true, adalahAdmin: true }, false)).toBe("/admin");
+  });
+  it.each([
+    ["belum masuk", { status: "keluar", adaTokenAkun: false, adalahAdmin: false }, false],
+    ["baru login akun, belum login pengguna", { status: "keluar", adaTokenAkun: true, adalahAdmin: false }, false],
+    ["masih dipulihkan", { status: "memuat", adaTokenAkun: true, adalahAdmin: true }, false],
+    ["sesi pengguna tanpa token akun", { status: "masuk", adaTokenAkun: false, adalahAdmin: false }, false],
+    ["sesi diakhiri karena dibekukan", { status: "masuk", adaTokenAkun: true, adalahAdmin: false }, true],
+  ] as const)("%s: formulir tetap tampil", (_nama, keadaan, ditolak) => {
+    expect(tujuanLoginAkun(keadaan, ditolak)).toBeNull();
   });
 });

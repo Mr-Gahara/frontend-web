@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { TandaTachyon } from "@/features/auth/tanda-tachyon";
 import { cn } from "@/lib/utils";
 
-export type KodeGalat = 400 | 403 | 404 | 500;
+export type KodeGalat = 400 | 403 | 404 | 500 | 503;
 
 /** Teks tiap kode galat (desain A, pemilik proyek 12 November 2026). */
 export const ISI_GALAT: Record<KodeGalat, { judul: string; isi: string }> = {
@@ -25,6 +25,11 @@ export const ISI_GALAT: Record<KodeGalat, { judul: string; isi: string }> = {
   500: {
     judul: "Terjadi kesalahan",
     isi: "Halaman ini gagal dimuat. Coba lagi; bila masih gagal, hubungi admin Tachyon dengan kode galat di bawah.",
+  },
+  // Sesi belum dapat dipulihkan karena server terganggu (PW134).
+  503: {
+    judul: "Server sedang terganggu",
+    isi: "Sesi Anda masih tersimpan, tidak perlu login ulang. Halaman ini terbuka sendiri begitu server kembali.",
   },
 };
 
@@ -59,14 +64,17 @@ export function HalamanGalat({
   kode,
   tertanam = false,
   onCobaLagi,
+  sedangMencoba = false,
   kodeGalat,
   penjelasan,
   rincian,
 }: {
   kode: KodeGalat;
   tertanam?: boolean;
-  /** 500: tombol utama menjadi "Coba lagi". */
+  /** 500 dan 503: tombol utama menjadi "Coba lagi". */
   onCobaLagi?: () => void;
+  /** 503: percobaan sedang berjalan, tombol dimatikan sementara. */
+  sedangMencoba?: boolean;
   /** 500: identitas galat server (digest) untuk dilaporkan ke admin. */
   kodeGalat?: string;
   /** Pengganti penjelasan bawaan, misalnya 403 yang menyebut halamannya. */
@@ -115,15 +123,20 @@ export function HalamanGalat({
           </div>
           {rincian}
           {onCobaLagi ? (
-            <button type="button" onClick={onCobaLagi} className={KELAS_TOMBOL}>
-              Coba lagi
+            <button
+              type="button"
+              onClick={onCobaLagi}
+              disabled={sedangMencoba}
+              className={cn(KELAS_TOMBOL, "disabled:pointer-events-none disabled:opacity-60")}
+            >
+              {sedangMencoba ? "Mencoba..." : "Coba lagi"}
             </button>
           ) : (
             <Link href="/dashboard" className={KELAS_TOMBOL}>
               Ke dashboard
             </Link>
           )}
-          {onCobaLagi ? (
+          {kode === 503 ? null : onCobaLagi ? (
             <Link href="/dashboard" className={cn(KELAS_TAUTAN, "self-start text-besar")}>
               Ke dashboard
             </Link>

@@ -49,6 +49,12 @@ Sebelumnya isian Stok Fisik, catatan opname, dan jumlah revisi surat
 jalan kehilangan fokus sesudah satu ketikan, dan menu baris Pelanggan
 tertutup saat data lain tiba. Bug ini ada di produksi `3d06c8f`.
 
+**PW134 (`frontend-web#110`, 29 Desember 2026):** gangguan server atau
+jaringan putus tidak lagi membuang pengguna ke `/login`; halaman
+menampilkan "Server sedang terganggu" dan terbuka sendiri begitu server
+kembali (SG1a sampai SG3a di `modul/profil-login.md`). Manfaat penuhnya
+sesudah backend `backend-js#117` ikut dirilis.
+
 **PW91 (`frontend-web#18`, 19 dan 21 Desember 2026):** halaman setup
 selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
 `modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
