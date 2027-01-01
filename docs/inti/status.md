@@ -70,7 +70,9 @@ penahan bagi Owner toko lama sudah ada, tetapi tidak tampil sampai
 **PW137 (`frontend-web#115`, 29 Desember 2026):** menghapus pelanggan
 ikut memuat ulang daftar member, sehingga nama dan nomor HP yang
 disamarkan backend mulai rilis kedua tidak tertahan 5 menit di cache web
-(Catatan submodul pelanggan di `modul/pelanggan-diskon.md`).
+(Catatan submodul pelanggan di `modul/pelanggan-diskon.md`). Sejak PW139
+(`frontend-web#119`, 1 Januari 2027) ubah dan hapus pelanggan juga
+memuat ulang daftar dan detail penjualan.
 
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
