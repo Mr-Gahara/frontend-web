@@ -1,10 +1,9 @@
 /**
- * Tanggal berlaku Kebijakan Privasi (PW87, keputusan Nizar 21 Desember 2026):
- * tanggal rilis web yang pertama kali memuat teks ini, ditulis "YYYY-MM-DD".
- * Diisi lewat PR kecil sebelum laporan "siap dirilis" di frontend-web#2,
- * dan diganti hanya bila isi kebijakan berubah.
+ * Tanggal berlaku Kebijakan Privasi, ditulis "YYYY-MM-DD" (LG2a). Diganti
+ * hanya bila isi kebijakan berubah. Sejak teks bagian 6 yang baru (PW119):
+ * 16 Januari 2027, sama dengan Syarat Layanan (Ridho, 25 Desember 2026).
  */
-export const TANGGAL_BERLAKU: string | null = "2027-01-01";
+export const TANGGAL_BERLAKU: string | null = "2027-01-16";
 
 /** "21 Desember 2026" untuk "YYYY-MM-DD"; null bila belum diisi atau tidak sah. */
 export function tanggalBerlaku(nilai: string | null = TANGGAL_BERLAKU): string | null {
@@ -19,9 +18,12 @@ export function tanggalBerlaku(nilai: string | null = TANGGAL_BERLAKU): string |
 /**
  * Versi Syarat Layanan yang ditampilkan web, "YYYY-MM-DD" (PW109, SY1a).
  * Nilai inilah yang dikirim sebagai bukti persetujuan, sehingga harus sama
- * persis dengan SYARAT_LAYANAN_VERSI di server. Selama null, lamannya 404 dan
- * tautan, kotak persetujuan, pengingat, serta penahan tidak tampil. Diisi
- * bersama TEKS_SYARAT_LAYANAN dalam satu PR, dan diganti hanya bila isinya
- * berubah, karena versi baru meminta persetujuan ulang seluruh toko.
+ * persis dengan SYARAT_LAYANAN_VERSI di server. Bila null, lamannya 404 dan
+ * tautan, kotak persetujuan, pengingat, serta penahan tidak tampil. Diganti
+ * bersama TEKS_SYARAT_LAYANAN dalam satu PR, hanya bila isinya berubah,
+ * karena versi baru meminta persetujuan ulang seluruh toko.
  */
-export const VERSI_SYARAT: string | null = null;
+export const VERSI_SYARAT: string | null = "2027-01-16";
+
+/** Nomor versi yang dibaca toko di /syarat-layanan; yang dikirim ke server VERSI_SYARAT. */
+export const NOMOR_VERSI_SYARAT = "1.0";

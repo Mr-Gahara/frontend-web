@@ -193,3 +193,12 @@ lagi memakai `apiClient`, dan `PelangganLama` dihapus.
 - Kontrak pelanggan dikoreksi terhadap `yoga` (`kontrak/payload.md`,
   `kontrak/endpoint.md`).
 - Keputusan pemilik proyek: `modul/pelanggan-diskon.md` (Modul Pelanggan dan diskon).
+- **Nama pelanggan yang diganti langsung tampil** di daftar dan detail
+  booking serta daftar member (PW128, `frontend-web#100`, 28 Desember
+  2026). Booking segar berkat backend `4b2bef0` (B412) tanpa perubahan
+  web, karena daftarnya selalu dimuat ulang saat halamannya dibuka.
+  Daftar member masih memuat nama lama sampai 5 menit karena cache web:
+  mengubah pelanggan hanya membatalkan akar `pelanggan`. Kini akar
+  `membership` ikut dibatalkan (`usePerbaruiPelanggan`). Dijaga
+  `tests/e2e/pelanggan/nama-pelanggan-segar.spec.ts`, yang berpindah
+  halaman lewat sidebar karena `page.goto` membuang cache web.
