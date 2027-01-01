@@ -39,8 +39,8 @@ export function Daftar({ children, bernomor = false }: { children: ReactNode; be
   );
 }
 
-/** Tabel dua kolom yang digulir di dalam wadahnya bila layar sempit. */
-export function Tabel({ kepala, baris }: { kepala: [string, string]; baris: [ReactNode, ReactNode][] }) {
+/** Tabel yang digulir di dalam wadahnya bila layar sempit; setiap baris berisi sel sebanyak kepalanya. */
+export function Tabel({ kepala, baris }: { kepala: string[]; baris: ReactNode[][] }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-navy/15">
       <table className="w-full border-collapse text-left text-isi">
@@ -54,10 +54,13 @@ export function Tabel({ kepala, baris }: { kepala: [string, string]; baris: [Rea
           </tr>
         </thead>
         <tbody>
-          {baris.map(([a, b], i) => (
+          {baris.map((sel, i) => (
             <tr key={i} className="border-t border-navy/15 align-top">
-              <td className="px-4 py-2.5">{a}</td>
-              <td className="px-4 py-2.5">{b}</td>
+              {sel.map((isi, k) => (
+                <td key={k} className="px-4 py-2.5">
+                  {isi}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>
