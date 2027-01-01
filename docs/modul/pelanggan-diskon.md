@@ -180,6 +180,12 @@ lagi memakai `apiClient`, dan `PelangganLama` dihapus.
 - Dialog konfirmasi buat dan hapus kini hanya tertutup saat berhasil
   (keputusan Fase 0), label terhubung ke isiannya, dan daftar yang gagal
   dimuat tampil sebagai pesan.
+- **Menghapus pelanggan ikut membatalkan akar `membership`** (PW137,
+  `frontend-web#115`, 29 Desember 2026). Mulai backend `dad94da` hapus
+  mengganti nama menjadi "Pelanggan dihapus" dan membuang kontaknya,
+  sedangkan daftar member segar 5 menit di web. Dijaga
+  `hapus-pelanggan.test.tsx` dan
+  `tests/e2e/pelanggan/hapus-pelanggan-membership.spec.ts`.
 - Backend menjawab 200 saat nomor HP, email, atau alamat dikosongkan
   tanpa mengubah nilainya (`kontrak/temuan.md` butir 104); web mengirim
   teks kosong lalu memperingatkan dari hasil simpan (PD5a), dan skenario
