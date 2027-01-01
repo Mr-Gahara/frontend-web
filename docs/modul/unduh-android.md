@@ -85,6 +85,16 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   `bagian-syarat-sistem.tsx`. Bukan dari `versi.json`, agar kontrak
   AR108 tidak berubah.
 
+### Jalan masuk ke laman (Nizar, 1 Januari 2027, PW140, `frontend-web#121`)
+
+- `/unduh` ditautkan dari laman utama (hero dan kaki laman, LU8a di
+  `modul/ui-ux.md`), `/login` (baris sendiri di atas tautan legal), dan
+  setup selesai (PW91). Semuanya memakai `PATH_UNDUH` di
+  `features/setup/tombol-aplikasi.tsx`. Di `tachyonpos.com` alamat itu
+  dialihkan 308 ke `app`, seperti tautan akun lain.
+- Arah sebaliknya tetap tidak ada: `/unduh` tidak menaut ke laman utama
+  (UA4a).
+
 ## Catatan
 
 - Rute `app/unduh/page.tsx` berada di luar `/dashboard`, sehingga tidak
