@@ -68,11 +68,6 @@ penahan bagi Owner toko lama (SY1a sampai SY3a di
 sebelum 16 Januari 2027. Sejak PW116
 (`frontend-web#76`) Nanti saja berlaku di semua tab.
 
-**PW131 (`frontend-web#106`, 1 Januari 2027):** cetak struk Tutup Kasir
-diuji di printer termal 80 mm. Struk panjang tidak lagi mengecil: kertas
-mengikuti printer, teks hitam penuh, dan struk biasa muat satu lembar
-(`modul/keuangan.md`; yang belum diuji di `referensi/utang-pengujian.md`).
-
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
 koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,
@@ -106,6 +101,11 @@ staf berlokasi kerja menerima arus kas seluruh toko, sehingga laman
 meminta laporan dan menampilkan tombol Unduh bagi semua pemegang
 `read-laporan`. Dirilis sesudah atau bersama backend itu; dengan backend
 lama staf berlokasi kerja akan mendapat galat 403, bukan keterangan.
+
+**PW131 (`frontend-web#106`, 1 Januari 2027):** cetak struk Tutup Kasir
+diuji di printer termal 80 mm. Struk panjang tidak lagi mengecil: kertas
+mengikuti printer, teks hitam penuh, dan struk biasa muat satu lembar
+(`modul/keuangan.md`; yang belum diuji di `referensi/utang-pengujian.md`).
 
 **PW78 (`frontend-web#3`, 22 Desember 2026):** inventaris gudang punya
 menu "Hapus dari gudang" di baris stok 0 bagi pemegang

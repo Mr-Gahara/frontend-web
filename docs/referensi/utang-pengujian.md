@@ -278,7 +278,9 @@ skip bersyarat data, dan catatan proses.
   driver Windows V8, kertas bawaan 72,1 x 297 mm) dengan Microsoft Edge:
   struk biasa satu lembar utuh, struk 30 produk dua lembar dengan ukuran
   tulisan yang sama. Belum diuji: kertas panjang 3276 mm, Google Chrome,
-  dan printer 58 mm. BP-ECO58D memotong tulisan juga pada huruf bawaan
+  printer A4, dan printer 58 mm. Lebar struk di kertas 58 mm dan letaknya
+  di tengah kertas A4 hanya dibuktikan dari ukuran di browser; tepi atas
+  di A4 tetap 3 mm. BP-ECO58D memotong tulisan juga pada huruf bawaan
   printernya sendiri, sehingga hasilnya tidak dipakai.
 - **Lihat semua di panel lonceng (LN19a) hanya teruji di test integrasi**
   (`tests/integration/components/notifikasi`), karena akun uji per

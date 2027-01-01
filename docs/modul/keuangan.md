@@ -615,6 +615,8 @@ seluruh mesin kasir di outlet per shift atau hari toko (B375, B376).
   dan garis dicetak hitam penuh, karena navy dan abu-abu pudar di printer
   termal. Teks cetak 12 px dengan jarak rapat, sehingga label muat satu
   baris dan struk biasa muat satu lembar 297 mm; tampilan layar tetap.
+  Di kertas yang lebih lebar dari 80 mm (A4, simpan sebagai PDF) struk
+  berada di tengah (`frontend-web#123`).
 - Unduh laporan (PW12, `e42caa9`, keputusan rancangan butir 37): tombol
   "Unduh" bergaris tepi di samping Cetak struk, menu PDF dan Excel saja
   (backend menolak format lain), hanya periode TUTUP; berkas dari
