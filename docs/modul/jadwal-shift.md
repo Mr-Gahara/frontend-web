@@ -327,13 +327,14 @@ laman Pengguna) dan Rekap Absensi bulanan.
 - **AB7a: riwayat absensi belum di web.** `GET /absensi` hanya
   berhalaman, tanpa saring staf, tanggal, maupun lokasi, dan tidak
   dibatasi lokasi kerja pembaca; dilaporkan sebagai
-  `kontrak/temuan.md` butir 209. Laman riwayat dibuat sesudah backend
-  menyediakan saring dan pembatasannya (PW83).
+  `kontrak/temuan.md` butir 209. Saring dan pembatasannya sudah ada di
+  `yoga` `bf31472` (belum dirilis); laman riwayat dibuat di PW83.
 - **AB8a: koreksi absensi belum di web.** Backend hanya mengizinkan
   pemegang `update-absensi` mengubah sesi yang belum pulang, dan absen
   atas nama staf lain wajib foto dan GPS; kebutuhan koreksi penuh
-  dilaporkan sebagai butir 210. Staf yang lupa absen pulang tetap ditutup
-  lewat aplikasi.
+  dilaporkan sebagai butir 210. Alurnya sudah ada di `yoga` `624ae20`
+  (P103, belum dirilis); koreksi dan absen manual di web dibuat di PW83.
+  Sampai itu dirilis, staf yang lupa absen pulang ditutup lewat aplikasi.
 - **AB9a: uji per peran absensi memakai data nyata setiap run.** Owner
   mengabsenkan masuk lalu pulang dua pengguna uji yang dipakai ulang
   ("E2E Peran Staff" di outlet, "E2E Lokasi Gudang" di gudang), dan
