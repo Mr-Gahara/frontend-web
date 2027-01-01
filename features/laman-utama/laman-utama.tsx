@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Download } from "lucide-react";
 import { TandaTachyon } from "@/features/auth/tanda-tachyon";
+import { PATH_UNDUH } from "@/features/setup/tombol-aplikasi";
 import { cn } from "@/lib/utils";
 import { IlustrasiDasbor } from "./ilustrasi-dasbor";
 import { LANGKAH, NAV_BAGIAN, PAKET, RUANG } from "./konten";
@@ -70,6 +72,15 @@ function Hero() {
             saat Anda masuk.
           </span>
         </p>
+        {/* <a>, bukan <Link>: di domain utama /unduh dialihkan ke domain web (LU7a, LU8a). */}
+        <a
+          href={PATH_UNDUH}
+          className="laman-naik inline-flex h-11 items-center justify-center gap-2 self-start rounded-lg border border-gading/60 px-5 text-isi font-bold text-gading outline-gading transition-colors hover:bg-gading/10 focus-visible:outline-2 focus-visible:outline-offset-2 md:h-[52px] md:px-7"
+          style={{ "--tunda": "360ms" } as React.CSSProperties}
+        >
+          <Download className="h-5 w-5" aria-hidden="true" />
+          Unduh aplikasi Android
+        </a>
       </section>
 
       <div className={cn(WADAH, "pt-9 md:pt-12")}>
@@ -235,6 +246,9 @@ function Kaki() {
                 {n.label}
               </a>
             ))}
+            <a href={PATH_UNDUH} className={cn("self-start", TAUTAN)}>
+              Unduh aplikasi Android
+            </a>
           </nav>
           <nav aria-label="Akun" className="flex flex-col gap-2.5 text-besar md:gap-3">
             <strong className="text-kecil uppercase tracking-[0.06em] md:text-isi">Akun</strong>

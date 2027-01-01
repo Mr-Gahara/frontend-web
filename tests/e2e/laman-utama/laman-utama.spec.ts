@@ -44,6 +44,43 @@ test.describe("Laman utama (tamu)", () => {
   });
 });
 
+test.describe("Unduh aplikasi Android (PW140)", () => {
+  for (const lebar of [390, 1280]) {
+    test(`LU8a: tombol di pembuka terlihat tanpa menggulir dan membuka /unduh di ${lebar} px`, async ({ page }) => {
+      await page.setViewportSize({ width: lebar, height: 844 });
+      await page.goto("/");
+      const tombol = page.getByRole("region", { name: "Toko Anda, terbaca dalam satu layar." }).getByRole("link", { name: "Unduh aplikasi Android" });
+      await expect(tombol).toBeInViewport({ ratio: 1 });
+      const isi = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(isi, `tanpa gulir samping di ${lebar} px`).toBeLessThanOrEqual(lebar);
+      await tombol.click();
+      await expect(page).toHaveURL(/\/unduh$/);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    });
+
+    test(`LU8a: tautan di kaki laman membuka /unduh di ${lebar} px`, async ({ page }) => {
+      await page.setViewportSize({ width: lebar, height: 844 });
+      await page.goto("/");
+      const tautan = page.getByRole("navigation", { name: "Produk" }).getByRole("link", { name: "Unduh aplikasi Android" });
+      await tautan.scrollIntoViewIfNeeded();
+      await tautan.click();
+      await expect(page).toHaveURL(/\/unduh$/);
+    });
+
+    test(`login: tautan di dekat Kebijakan Privasi membuka /unduh di ${lebar} px`, async ({ page }) => {
+      await page.setViewportSize({ width: lebar, height: 844 });
+      await page.goto("/login");
+      const tautan = page.getByRole("main").getByRole("link", { name: "Unduh aplikasi Android" });
+      await expect(tautan).toBeVisible();
+      await expect(page.getByRole("main").getByRole("link", { name: "Kebijakan Privasi" })).toBeVisible();
+      const isi = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(isi, `tanpa gulir samping di ${lebar} px`).toBeLessThanOrEqual(lebar);
+      await tautan.click();
+      await expect(page).toHaveURL(/\/unduh$/);
+    });
+  }
+});
+
 test.describe("Laman utama (sudah masuk)", () => {
   test("paket: setiap fitur berpenanda sesuai plan, tanpa gulir samping di tiga lebar", async ({ page }) => {
     // Deskripsi gaya A di kartu B (pemilik proyek, 24 November 2026); aturan plan

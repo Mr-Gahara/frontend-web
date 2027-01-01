@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { VERSI_SYARAT } from "@/features/legal/berlaku";
 import { KOMPONEN_SYARAT, SYARAT_SISTEM, teksSyaratAndroid } from "@/features/unduh-android/syarat-sistem";
 
 /**
@@ -151,6 +152,8 @@ test.describe("Laman unduhan Android (tamu)", () => {
     // Sejak PW87 kaki laman memuat tautan legal publik (keputusan Nizar, frontend-web#14).
     expect(tautan).toEqual([
       "http://localhost:3000/berkas/android/tachyon-pos-1.0.0.apk",
+      // Syarat Layanan ditautkan selama VERSI_SYARAT terisi (PW109).
+      ...(VERSI_SYARAT ? ["/syarat-layanan"] : []),
       "/kebijakan-privasi",
       "/hapus-akun",
     ]);
