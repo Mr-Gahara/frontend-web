@@ -33,7 +33,7 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
   sejak tanggal rilis" tanpa angka, dan vitest menampilkan pengingat
   (todo) tanpa membuat CI merah. Rilis pertama memakai `2027-01-01`;
   sejak LG6a `2027-01-16`, sama dengan Syarat Layanan (Ridho, 25
-  Desember 2026, `frontend-web#83`).
+  Desember 2026, `frontend-web#83`); kosong lagi sejak LG7a.
 - **LG3a: kerangka publik bersama.** Header dan kaki laman `/unduh`
   dipisah menjadi `KerangkaPublik` (`components/kerangka-publik.tsx`),
   dipakai `/unduh`, `/kebijakan-privasi`, dan `/hapus-akun`. Kaki
@@ -65,12 +65,24 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
   toko, sesudah rilis itu tayang dan sebelum 16 Januari 2027 (bagian 10
   kebijakan; keputusan Ridho, 25 Desember 2026).
 
+### Dari tiket (Ridho, 27 Desember 2026)
+
+- **LG7a: cadangan memuat foto absensi dan logo** (PW126,
+  `frontend-web#98`). Baris Backblaze di bagian 5 dan butir cadangan di
+  bagian 6 diganti kata per kata. Syarat Layanan dan laman hapus akun
+  sudah dicocokkan dan tidak berubah: yang pertama merujuk Kebijakan
+  Privasi, dan 30 hari ada di dalam 120 hari yang ditulis laman kedua.
+  Cadangannya (`backend-js#110`) baru dinyalakan sesudah teks ini tayang
+  dan berlaku, dan toko diberi tahu Ridho lewat email sebelum itu.
+- **`TANGGAL_BERLAKU` dikosongkan** (dialog Nizar, 1 Januari 2027), karena
+  tanggalnya baru ditetapkan Ridho sesudah rilis kedua. Ditolak:
+  membiarkan `2027-01-16`, karena bila terlupa teks baru tayang dengan
+  tanggal lama tanpa pengingat.
+
 ## Utang terbuka
 
-- `TANGGAL_BERLAKU` `2027-01-16` mengandaikan rilis web kedua
-  (`frontend-web#75`) tayang sebelum tanggal itu. Bila rilisnya bergeser
-  melewatinya, tanyakan tanggal baru ke Ridho sebelum image web dibangun
-  (LG2a).
+- `TANGGAL_BERLAKU` kosong: isi tanggal dari Ridho lewat PR kecil sebelum
+  laporan "siap dirilis" di `frontend-web#99` (LG2a, LG7a).
 - Teks bagian gaji tayang sesudah `backend-js#63` dirilis (catatan
   Ridho di `frontend-web#14`); lamannya tidak menunggu.
 - Bagian 12 syarat layanan menjanjikan penghapusan otomatis sesudah 6
