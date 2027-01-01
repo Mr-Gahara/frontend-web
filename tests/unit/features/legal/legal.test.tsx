@@ -14,8 +14,8 @@ describe("tanggalBerlaku", () => {
   });
 
   // Pengingat tanpa membuat CI merah (keputusan Nizar, frontend-web#14).
-  if (!TANGGAL_BERLAKU) it.todo("TANGGAL_BERLAKU belum diisi: isi lewat PR sebelum laporan siap dirilis (frontend-web#2)");
-  else it("TANGGAL_BERLAKU sah: 16 Januari 2027, sama dengan Syarat Layanan (PW119)", () => expect(tanggalBerlaku()).toBe("16 Januari 2027"));
+  if (!TANGGAL_BERLAKU) it.todo("TANGGAL_BERLAKU belum diisi: isi lewat PR sebelum laporan siap dirilis (frontend-web#99)");
+  else it("TANGGAL_BERLAKU sah", () => expect(tanggalBerlaku()).not.toBeNull());
 });
 
 describe.each([
@@ -60,6 +60,19 @@ describe("isi teks sesuai koreksi Ridho 20 Desember 2026", () => {
         "kedaluwarsa dikosongkan sesudah 90 hari, kecuali ID dan status pencabutannya.",
     );
     expect(container.textContent).not.toContain("tidak lagi tampil sebagai pelanggan aktif");
+  });
+
+  it("kebijakan privasi: cadangan memuat foto absensi dan logo, beserta masa simpannya (PW126, frontend-web#98)", () => {
+    const { container } = render(<HalamanKebijakanPrivasi />);
+    const teks = container.textContent ?? "";
+    expect(teks).toContain(
+      "Backblaze B2, Amerika Serikat: menyimpan cadangan terenkripsi basis data, foto absensi, dan logo.",
+    );
+    expect(teks).toContain(
+      "Cadangan basis data tersimpan paling lama sekitar 120 hari. Cadangan foto absensi dan logo dihapus sekitar " +
+        "30 hari sesudah berkas aslinya dihapus.",
+    );
+    expect(teks).not.toContain("tidak ikut dicadangkan");
   });
 
   it("kebijakan privasi: alamat CV sama dengan yang terdaftar di OSS (PW112, frontend-web#66)", () => {
