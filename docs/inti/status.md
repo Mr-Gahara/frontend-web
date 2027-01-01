@@ -54,11 +54,12 @@ selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
 `modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
 aplikasi menerima intent dari browser (`frontend-flutter#82`).
 
-**PW109 (`frontend-web#57`, 22 Desember 2026):** laman
+**PW109 (`frontend-web#57`, 22 dan 24 Desember 2026):** laman
 `/syarat-layanan`, kotak persetujuan di `/daftar`, serta dialog dan
-penahan bagi Owner toko lama sudah ada, tetapi tidak tampil sampai
-`VERSI_SYARAT` dan teks finalnya diisi (SY1a sampai SY3a di
-`modul/laman-legal.md`). Tayang sebelum 16 Januari 2027. Sejak PW116
+penahan bagi Owner toko lama (SY1a sampai SY3a di
+`modul/laman-legal.md`). Teks final Ridho terpasang dengan
+`VERSI_SYARAT` `2027-01-16`; ikut rilis web kedua (`frontend-web#75`)
+sebelum 16 Januari 2027. Sejak PW116
 (`frontend-web#76`) Nanti saja berlaku di semua tab.
 
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
@@ -262,10 +263,11 @@ PW81 sesudahnya selesai (`dbea3eb`); berikutnya PW63.
 1 Januari 2027, pengujian di produksi 1 sampai 16 Januari 2027, dan
 siap dipakai 16 Januari 2027 (`frontend-web#27`, `#2`).
 
-**Keadaan (22 Desember 2026):** produksi berjalan sejak 30 November
+**Keadaan (24 Desember 2026):** produksi berjalan sejak 30 November
 2026; image web masih `3d06c8f` sejak 3 Desember 2026 (PW55, Produksi di
 VPS, di bawah), memuat sampai PW56. Seluruh kode web sesudahnya belum
-dirilis (`frontend-web#2`). Kode backend acuan `yoga` `0382107`; backend
+dirilis (`frontend-web#2`). Kode backend acuan `yoga` `e7596ef`, commit
+yang disepakati untuk suite penuh dan rilis 1 Januari 2027; backend
 di VPS `3a307c5` (`backend-js#58`, 20 Desember 2026, dicatat Ridho).
 Rilis web dikerjakan sesudah backend dalam sesi yang sama, termasuk seed
 izin dan migrasi `izinBacaDiskon` (`backend-js#48`), karena PW78, PW104,
@@ -287,11 +289,12 @@ Keadaan 22 Desember 2026; yang berlaku label dan papan tiket:
 3. **Menunggu rilis oleh Ridho:** PW63 (`frontend-web#2`, kirim ke
    produksi), dikerjakan sesudah seluruh pekerjaan frontend yang
    terbuka (Urutan rilis di `referensi/antrean-web.md`).
-4. **Menunggu backend:** PW83 (riwayat dan koreksi absensi; butir 209
-   dan 210, `frontend-web#4`), dan PW85 (tinggal butir 206, `#5`).
+4. **Menunggu backend:** PW85 (tinggal butir 206, `#5`). PW83 (riwayat
+   dan koreksi absensi, `frontend-web#4`) tidak lagi menunggu: butir 209
+   dan 210 sudah di `yoga` `624ae20`, untuk rilis kedua.
    Backendnya sudah di `yoga` dan menunggu rilis produksi: PW99
    (`/unduh`, `#38`), PW107 (perangkat sendiri, `#54`), dan PW109
-   (syarat layanan, `#57`, juga menunggu teks final Ridho). Langkah
+   (syarat layanan, `#57`). Langkah
    pertama setiap sesi tetap memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu
    petakan paket baru di `referensi/antrean-web.md`. Backend dijalankan
