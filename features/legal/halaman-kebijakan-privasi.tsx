@@ -9,7 +9,8 @@ import { Bagian, Daftar, Email, JudulLaman, P, Tabel } from "./teks-legal";
  * komentar frontend-web#14 tanggal yang sama: sumber data, ID instalasi
  * Firebase, transfer ke luar Indonesia, masa simpan Crashlytics dan
  * penghapusan otomatis, kalimat risiko di bagian 7 dibuang, tenggat 3 x 24 jam
- * di bagian 9, dan sebutan gaji dihapus.
+ * di bagian 9, dan sebutan gaji dihapus. Butir penghapusan data di bagian 6
+ * memakai teks frontend-web#83 (24 Desember 2026), sesudah AR114 backend.
  */
 export function HalamanKebijakanPrivasi() {
   const berlaku = tanggalBerlaku();
@@ -174,9 +175,10 @@ export function HalamanKebijakanPrivasi() {
             Cadangan basis data tersimpan paling lama sekitar 120 hari. Foto absensi dan logo tidak ikut dicadangkan.
           </li>
           <li>
-            Pelanggan yang dihapus toko tidak lagi tampil sebagai pelanggan aktif, tetapi datanya tetap tersimpan untuk
-            riwayat transaksi. Data pegawai yang memiliki riwayat absensi, sebagian data kerja pegawai, dan catatan
-            perangkat juga dapat tetap tersimpan sampai akun toko dihapus.
+            Bila toko menghapus pelanggan, nama, nomor HP, email, dan alamatnya dihapus; transaksinya tetap tersimpan
+            tanpa data itu. Data pegawai yang memiliki riwayat absensi dapat tetap tersimpan sampai akun toko dihapus,
+            sedangkan data kerja pegawai lain ikut terhapus bersama pegawainya. Data perangkat yang dicabut atau
+            kedaluwarsa dikosongkan sesudah 90 hari, kecuali ID dan status pencabutannya.
           </li>
           <li>Laporan crash disimpan Firebase Crashlytics selama 90 hari sebelum proses penghapusannya dimulai.</li>
           <li>
