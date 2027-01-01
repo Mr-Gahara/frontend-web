@@ -384,6 +384,8 @@ input.no-spinner[type="number"] {
     display: block !important;
     width: 100%;
     max-width: 80mm;
+    /* Di kertas yang lebih lebar (A4, PDF) struk di tengah, tidak menempel tepi kiri. */
+    margin-inline: auto;
   }
   [data-area-cetak] * {
     color: #000 !important;

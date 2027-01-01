@@ -45,6 +45,8 @@ async function detailPeriode(page: Page, auth: Auth, id: string): Promise<Period
   return baca.data;
 }
 
+const PX_PER_MM = 96 / 25.4;
+
 const baris = (page: Page) => page.getByRole("row").filter({ has: page.getByRole("cell") });
 
 /**
@@ -277,6 +279,24 @@ test.describe("Laporan Tutup Kasir", () => {
 
     // Kertas 58 mm (area cetak 48 mm): lebar struk menyesuaikan, tidak melebar ke luar kertas.
     expect(await jumlahLembar(page, 48, 3276), "satu lembar di kertas panjang 58 mm").toBe(1);
+    const ukuranAwal = page.viewportSize()!;
+    for (const { kertas, mm } of [{ kertas: "58 mm", mm: 48 }, { kertas: "80 mm", mm: 72.1 }, { kertas: "A4", mm: 210 }]) {
+      const lebar = Math.floor(mm * PX_PER_MM);
+      await page.setViewportSize({ width: lebar, height: 1000 });
+      const letak = await cetak.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        // Tepi kanan teks paling luar, termasuk teks yang meluber dari kotaknya.
+        const jangkauan = document.createRange();
+        jangkauan.selectNodeContents(el);
+        const teks = Math.max(...[...jangkauan.getClientRects()].map((k) => k.right));
+        return { kiri: r.left, kanan: r.right, lebar: r.width, teks };
+      });
+      expect(letak.teks, `teks tidak keluar dari struk di kertas ${kertas}`).toBeLessThanOrEqual(letak.kanan + 0.5);
+      expect(letak.kanan, `struk tidak keluar dari kertas ${kertas}`).toBeLessThanOrEqual(lebar + 0.5);
+      expect(Math.abs(letak.kiri - (lebar - letak.kanan)), `struk di tengah kertas ${kertas}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(letak.lebar - Math.min(lebar, 80 * PX_PER_MM)), `lebar struk di kertas ${kertas}`).toBeLessThanOrEqual(1);
+    }
+    await page.setViewportSize(ukuranAwal);
     await page.emulateMedia({ media: "screen" });
   });
 
@@ -286,7 +306,8 @@ test.describe("Laporan Tutup Kasir", () => {
     await bukaDenganAuth(page, URL_LAPORAN_TUTUP_KASIR);
     const tutup = (await isi<PeriodeKasir[]>(await tDaftar)).find((p) => p.status === "TUTUP");
     test.skip(!tutup, "belum ada periode tertutup");
-    // Laporan nyata dengan daftar produk diganti; hanya respons di browser yang diubah.
+    // simulasi: jumlah produk terjual di periode nyata tidak dapat ditentukan, sedangkan uji ini butuh struk pendek
+    // dan struk yang pasti melebihi satu lembar; hanya daftar produk di respons laporan nyata yang diganti
     let jumlahProduk = 5;
     await page.route(`**/sesikasir/periode/${tutup!.id}*`, async (route) => {
       const res = await route.fetch();
@@ -308,7 +329,7 @@ test.describe("Laporan Tutup Kasir", () => {
     jumlahProduk = 60;
     await page.reload();
     await expect(cetak.getByText("Produk Uji 60", { exact: true })).toBeVisible();
-    const tinggiMm = (await cetak.evaluate((el) => el.getBoundingClientRect().height)) / (96 / 25.4);
+    const tinggiMm = (await cetak.evaluate((el) => el.getBoundingClientRect().height)) / PX_PER_MM;
     expect(tinggiMm, "struk uji lebih panjang dari kertas").toBeGreaterThan(297);
 
     // Kertas bawaan BP-LITE80L 72,1 x 297 mm: dikecilkan berarti satu lembar saja.
