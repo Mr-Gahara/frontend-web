@@ -76,7 +76,7 @@ Label yang sama di kedua repo:
 | `prioritas:tinggi`, `prioritas:sedang`, `prioritas:rendah` | Urutan kerja |
 
 Judul tiket web tetap memakai kode paket agar rujukan lama tersambung:
-`PWnn: <isi>`. Kode berikutnya PW119. Kode yang sudah ada di
+`PWnn: <isi>`. Kode berikutnya PW122. Kode yang sudah ada di
 `referensi/antrean-web.md` tidak dipakai ulang.
 
 ## Alur satu tiket web
