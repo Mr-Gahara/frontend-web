@@ -55,25 +55,42 @@ export interface PerbaruiPelangganVars {
   payload: PerbaruiPelangganPayload;
 }
 
-/** Hasilnya pelanggan tersimpan, yang dibandingkan halaman dengan payload (PD5a). */
+/**
+ * Hasilnya pelanggan tersimpan, yang dibandingkan halaman dengan payload (PD5a).
+ * Akar membership ikut diinvalidasi karena daftarnya memuat nama dan nomor HP
+ * pelanggan dan segar 5 menit (PW128). Booking tidak perlu: daftarnya selalu
+ * dimuat ulang saat halamannya dibuka (features/sesi-booking/hooks.ts).
+ */
 export function usePerbaruiPelanggan(opsi: OpsiMutasi<Pelanggan, PerbaruiPelangganVars> = {}) {
+  const queryClient = useQueryClient();
   const invalidasi = useInvalidasiPelanggan();
   return useMutation({
     mutationFn: ({ id, payload }: PerbaruiPelangganVars) => pelangganApi.perbarui(id, payload),
     onSuccess: async (...args) => {
-      await invalidasi();
+      await Promise.all([
+        invalidasi(),
+        queryClient.invalidateQueries({ queryKey: queryKeys.membership.semua }),
+      ]);
       opsi.onSuccess?.(...args);
     },
     onError: opsi.onError,
   });
 }
 
+/**
+ * Akar membership ikut diinvalidasi: daftarnya memuat nama dan nomor HP yang
+ * disamarkan backend saat pelanggan dihapus, dan segar 5 menit (PW137).
+ */
 export function useHapusPelanggan(opsi: OpsiMutasi<unknown, string> = {}) {
+  const queryClient = useQueryClient();
   const invalidasi = useInvalidasiPelanggan();
   return useMutation({
     mutationFn: (id: string) => pelangganApi.hapus(id),
     onSuccess: async (...args) => {
-      await invalidasi();
+      await Promise.all([
+        invalidasi(),
+        queryClient.invalidateQueries({ queryKey: queryKeys.membership.semua }),
+      ]);
       opsi.onSuccess?.(...args);
     },
     onError: opsi.onError,

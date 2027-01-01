@@ -137,7 +137,7 @@ cara lama, untuk menelusuri riwayat.
 | PW80 | Bukti PDF arus kas terbaca sesudah backend memperbaiki lebar kolom (butir 204) | Menunggu backend | Belum | - |
 | PW81 | Absensi di web: uji monitoring dan rekap per peran, dan keputusan riwayat serta koreksi absensi | Keputusan | Selesai | `dbea3eb` |
 | PW82 | Dokumen sinkron sesudah PW77: utang pengujian, merah disengaja butir 207, cakupan PW63, dan urutan rilis | Sekarang | Selesai | `89cd05f` |
-| PW83 | Riwayat dan koreksi absensi di web, sesudah backend menyediakan saring dan alur koreksi (butir 209 dan 210) | Menunggu backend | Belum | - |
+| PW83 | Riwayat dan koreksi absensi di web, sesudah backend menyediakan saring dan alur koreksi (butir 209 dan 210) | Sekarang | Belum | - |
 | PW84 | Dokumen sinkron sesudah PW81: ringkasan status ke arsip, cakupan PW63, dan PW81 hanya uji | Sekarang | Selesai | `9f8a7ae` |
 | PW85 | Langkah sesudah backend maju, bukti ulang butir 205 sampai 207 (tiket `frontend-web#5`) | Menunggu backend | Belum | - |
 

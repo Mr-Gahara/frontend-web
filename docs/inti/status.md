@@ -49,23 +49,41 @@ Sebelumnya isian Stok Fisik, catatan opname, dan jumlah revisi surat
 jalan kehilangan fokus sesudah satu ketikan, dan menu baris Pelanggan
 tertutup saat data lain tiba. Bug ini ada di produksi `3d06c8f`.
 
+**PW128 (`frontend-web#100`, 28 Desember 2026):** nama pelanggan yang
+diganti terbukti langsung tampil di daftar dan detail booking (B412), dan
+kini juga di daftar member, yang sebelumnya menahan nama lama sampai 5
+menit karena cache web (Catatan submodul pelanggan di
+`modul/pelanggan-diskon.md`).
+
 **PW91 (`frontend-web#18`, 19 dan 21 Desember 2026):** halaman setup
 selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
 `modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
 aplikasi menerima intent dari browser (`frontend-flutter#82`).
 
-**PW109 (`frontend-web#57`, 22 Desember 2026):** laman
+**PW109 (`frontend-web#57`, 22 dan 24 Desember 2026):** laman
 `/syarat-layanan`, kotak persetujuan di `/daftar`, serta dialog dan
-penahan bagi Owner toko lama sudah ada, tetapi tidak tampil sampai
-`VERSI_SYARAT` dan teks finalnya diisi (SY1a sampai SY3a di
-`modul/laman-legal.md`). Tayang sebelum 16 Januari 2027. Sejak PW116
+penahan bagi Owner toko lama (SY1a sampai SY3a di
+`modul/laman-legal.md`). Teks final Ridho terpasang dengan
+`VERSI_SYARAT` `2027-01-16`; ikut rilis web kedua (`frontend-web#75`)
+sebelum 16 Januari 2027. Sejak PW116
 (`frontend-web#76`) Nanti saja berlaku di semua tab.
+
+**PW137 (`frontend-web#115`, 29 Desember 2026):** menghapus pelanggan
+ikut memuat ulang daftar member, sehingga nama dan nomor HP yang
+disamarkan backend mulai rilis kedua tidak tertahan 5 menit di cache web
+(Catatan submodul pelanggan di `modul/pelanggan-diskon.md`).
 
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
 koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,
 Profil Toko, dan Akun Toko (`modul/laman-legal.md`). `TANGGAL_BERLAKU`
-diisi 1 Januari 2027, jadwal rilis web dari Ridho (`frontend-web#2`).
+rilis pertama 1 Januari 2027 (`frontend-web#2`), lalu berganti di PW119.
+
+**PW119 (`frontend-web#83`, 24 dan 25 Desember 2026):** Kebijakan Privasi
+bagian 6 menulis data yang dihapus toko benar-benar hilang (LG6a di
+`modul/laman-legal.md`), mengikuti AR114 backend (`yoga` `5419502`), dan
+berlaku 16 Januari 2027. Ikut rilis web kedua (`frontend-web#75`),
+sesudah migrasi `hapusDataPribadi` diterapkan di produksi.
 
 **PW112 (`frontend-web#66`, 22 Desember 2026):** alamat CV di Kebijakan
 Privasi dibetulkan sesuai OSS (LG5a di `modul/laman-legal.md`). Perlu
@@ -75,6 +93,12 @@ tayang sebelum 1 Januari 2027.
 bukan Owner melihat keterangan, bukan tombol Setujui (OP1a di
 `modul/inventaris.md`), mengikuti backend `yoga` `5c5a1a4` (butir 205).
 Uji per peran outlet dan gudang disesuaikan; butir 207 juga terbukti.
+
+**PW129 (`frontend-web#101`, 28 Desember 2026):** paket yang dilaporkan
+`npm audit` diperbarui tanpa versi mayor (`zod` 4.6.7, `es-toolkit`
+1.54.0, `source-map-js` 1.3.0). Paket produksi 0 kerentanan. Yang tersisa
+hanya `exceljs` beserta `unzipper` dan `uuid`, karena hanya dipakai uji
+dan perbaikannya versi mayor.
 
 **PW106 (`frontend-web#49`, 19 Desember 2026):** keterangan LR7a di
 laman Arus Kas dicabut. Sejak backend `yoga` `b60067f` (P94, butir 201)
@@ -288,8 +312,9 @@ Keadaan 1 Januari 2027; yang berlaku label dan papan tiket:
    24 Desember 2026).
 3. **Rilis oleh Ridho:** PW63 (`frontend-web#2`) selesai 1 Januari 2027;
    berikutnya rilis kedua (`frontend-web#75`).
-4. **Menunggu backend:** PW83 (riwayat dan koreksi absensi; butir 209
-   dan 210, `frontend-web#4`), dan PW85 (tinggal butir 206, `#5`).
+4. **Menunggu backend:** PW85 (tinggal butir 206, `#5`). PW83 (riwayat
+   dan koreksi absensi, `frontend-web#4`) tidak lagi menunggu: butir 209
+   dan 210 sudah di `yoga` `624ae20`, untuk rilis kedua.
    Backendnya sudah di produksi sejak 1 Januari 2027: PW99 (`/unduh`,
    `#38`) dan PW107 (perangkat sendiri, `#54`). PW109 (syarat layanan,
    `#57`) menunggu rilis kedua (`backend-js#67`). Langkah
