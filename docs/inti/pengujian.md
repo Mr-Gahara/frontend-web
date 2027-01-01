@@ -12,18 +12,17 @@ riwayat baseline dan utang yang lunas di `arsip/riwayat-pengujian.md`.
 
 ## Baseline
 
-**Suite penuh 6 Desember 2026 siang, utuh** (web `36f5757`, backend
-`ridho` lokal `ec32023`, pukul 10.49 sampai 12.11 WIB, PW62, dengan
-charger tersambung dan `systemd-inhibit`): e2e 887 lolos dan 2 dilewati
-dari 889 dalam 82,0 menit, tanpa gagal maupun flaky; termasuk spec
-ber-OTP. Vitest 1455 lolos dari 165 berkas pada kode yang sama
-(`4eba5b1`; sesudahnya hanya dokumen). Baseline utuh pertama terhadap
-backend `ec32023` (B397), sesudah PW60, PW64, dan PW72; menggantikan
-PW58. Kedua yang dilewati sama dengan PW58, bersyarat data dan
-teridentifikasi dari laporan JSON: periode jurnal stok
-(`inventaris/jurnalStok/lihat-jurnal-stok`, FL11a) dan Terima Barang
-gudang di `tampilan/tautan-nomor-daftar` (`referensi/utang-pengujian.md`).
-Tidak ada perubahan kode atau harapan spec.
+**Suite penuh 24 Desember 2026, utuh** (web `d989ca1`, backend `yoga`
+`e7596ef`, `next dev`, mesin Nizar, pukul 14.00 sampai 16.36 WIB, akun
+uji Pro dan kredensial admin uji): e2e 905 lolos, 4 gagal, dan 11
+dilewati dari 920 dalam 156 menit; termasuk spec ber-OTP. Diulang
+sendiri, dua lolos: lonceng perangkat menunggu izin (respons sudah
+dibuang browser) dan tandai selesai booking (batas 30 detik). Dua gagal
+lagi: kartu akun admin di 640 px (cacat tampilan, PW121) dan ekspor
+stock opname bulan berjalan (data uji melewati batas 10.000 baris; bulan
+sebelumnya lolos). Yang dilewati: lima skenario syarat layanan
+(`frontend-web#57`), tiga syarat sistem (PW103), dan tiga bersyarat data.
+Menggantikan PW62.
 
 Baseline 16 dan 17 November 2026, dari penyesuaian backend `4a19be8`
 sampai suite penuh per penyesuaian backend `3570bd4`, dan baseline
@@ -42,7 +41,8 @@ suite penuh 27 November 2026 pada 28 November 2026, suite penuh
 sama, dan suite penuh utuh 2 Desember 2026 malam (PW46) pada
 3 Desember 2026, dan suite penuh utuh 3 Desember 2026 pagi (PW54) pada
 5 Desember 2026, dan suite penuh utuh 5 Desember 2026 siang (PW58) pada
-6 Desember 2026; yang tersisa di atas hanya suite penuh terbaru, yang
+6 Desember 2026, dan suite penuh utuh 6 Desember 2026 siang (PW62) pada
+24 Desember 2026; yang tersisa di atas hanya suite penuh terbaru, yang
 juga run utuh terakhir.
 
 **Kelompok uji per peran 6 Desember 2026** (PW64, web `2d978d9`
@@ -233,8 +233,11 @@ Pola kegagalan yang berulang:
 | Tangkapan atau ukuran gaya tidak berubah sesudah token tema baru, atau kelas token tidak berpengaruh | Dev server melayani CSS basi setelah `git stash` bolak-balik atau perubahan `@theme`; `touch app/globals.css` tidak selalu cukup. Periksa `getComputedStyle` atau aturan di `document.styleSheets` lebih dulu; bila kosong, hentikan dev server, hapus `.next/dev`, lalu jalankan ulang (14 November 2026, tipografi CV24a). Setelah `git stash` bolak-balik, hasil e2e juga tidak dapat dipercaya sampai dev server dimulai ulang: label kartu `tabel:hidden` tampil di 1280 px dan tampak seperti regresi spec (17 November 2026, LT1a). Dev server yang baru dinyalakan di atas `.next/dev` lama juga dapat menjawab 404 untuk setiap rute di bawah layout bertingkat (inventaris, pengaturan, keuangan), sedangkan `/dashboard/outlet` 200; bandingkan dengan `curl` beberapa rute yang tidak disentuh sebelum menelusuri kode (lonceng LN1a, 25 November 2026). Sebelum suite penuh PW41 seluruh rute, termasuk `/` dan `/login`, dijawab 404 begitu dev server menyala; `curl` `/login` sebelum memulai suite, dan bila 404, hapus `.next/dev` lalu jalankan ulang |
 | Halaman yang ada dijawab 404, sering `[id]/edit` atau `[id]/ubah`, dan `next build` gagal di `.next/dev/types/routes.d.ts` | Cache dev server rusak; ditemukan sesudah `.next/dev` tumbuh sampai 8,2 GB. Hentikan dev server, buang `.next/dev`, lalu jalankan ulang, atau uji terhadap hasil `next build` (22 Desember 2026, PW113) |
 | Isian di dalam tabel lolos di spec, tetapi pengguna hanya dapat mengetik satu angka | `fill()` mengisi nilai sekaligus. Untuk isian terkendali di sel tabel, tambahkan langkah `page.keyboard.type` sesudah kliknya (PW113) |
+| `next build` di Windows gagal dengan `Cannot find module '@tailwindcss/oxide-win32-x64-msvc'` sesudah `npm ci` | `package-lock.json` hanya mencatat biner Linux untuk paket itu; CI dan produksi tidak terdampak. Salin folder paket itu dengan versi yang sama dari `node_modules` checkout lain, hapus `.next` karena kegagalannya ikut tersimpan di cache, lalu build ulang (28 Desember 2026, PW129) |
+| `npm update` atau `npm audit fix` berhenti dengan `Cannot read properties of null (reading 'edgesOut')` | Galat npm 10.9.2 saat menyusun peer dependency `vitest`. Perbarui per kelompok paket; untuk `vite` dan `vitest` pakai `--legacy-peer-deps --package-lock-only`, lalu buktikan dengan `npm ci` biasa (28 Desember 2026, PW129) |
 | Kepala kolom tidak ditemukan atau label sel ikut terbaca di 1280 px, padahal tampilan tidak diubah | Sejak LT1a `DataTable` tampil sebagai kartu bila lebar alaminya melebihi wadah, misalnya karena data uji yang panjang. Periksa `[data-kartu]` lebih dulu; perbaiki dengan `meta.lebarBungkus` di kolom terlebar seperti LT2a, bukan dengan mengubah spec |
 | Klik tanggal kalender kena dua elemen (`strict mode violation`) untuk hari 22 sampai 31 | Grid kalender juga menampilkan tanggal bulan sebelumnya; pilih lewat `button[data-day="M/D/YYYY"]`, seperti `pilihTanggalKalender` di `tests/helpers/jadwal-uji.ts` (`2bcb1ce`) |
+| Teks pemberitahuan kena dua elemen (`strict mode violation`), hanya terhadap hasil `next build` | Dua simpan berurutan memunculkan pemberitahuan berteks sama, dan yang pertama belum hilang (sekitar 4 detik). Periksa yang pertama tampil lalu tunggu `toHaveCount(0)` sebelum simpan berikutnya; `.first()` lolos dari pemberitahuan lama tanpa membuktikan yang baru (`kelola-pelanggan.spec.ts`, 28 Desember 2026, PW130) |
 | Skenario `skipped` padahal data ujinya ada, sejak daftarnya berhalaman di server | Spec mencari data uji di respons pertama daftar, yang kini hanya satu halaman. Cari lewat query server (isi kotak cari lalu tunggu respons ber-`cari`), dan baca harapan dari `pagination.total` (skenario P18 bahan baku, 16 November 2026, `6ab81aa`) |
 | Gagal beberapa detik setelah jeda panjang di tengah suite, waktu habis menunggu URL atau elemen | Laptop ditangguhkan karena baterai lemah; `systemd-inhibit --what=idle:sleep` tidak menahannya. Cocokkan waktu `error-context.md` (`date -r`) dengan `journalctl -b \| grep -E "suspend\|resum"`; jalankan suite dengan charger tersambung (16 November 2026) |
 | Pengguna uji berakhir di "Siapa yang bertugas?" sesekali, dan backend mencatat `pin-refresh` 401 "Sesi tidak valid." tanpa rotasi lain di log | Spec berpindah halaman selagi `pin-refresh` dokumen sebelumnya berjalan: backend sudah memutar `tokenVersion`, tetapi cookie barunya tidak tersimpan. Pemicunya pemeriksaan ketiadaan (`toHaveCount(0)`) yang lolos sebelum izin terbaca, karena layout dan "Dashboard" di sidebar tampil sebelum sesi pulih. Dahului setiap `goto` dengan jangkar positif berizin. Logger PERF backend hanya mencatat pada `finish`, sehingga permintaan yang terpotong tidak tampak. Repro: `route.fetch`, kembalikan cookie lama, `route.abort`, lalu `goto` (`f80bd16`). Sejak backend `3570bd4` (B345) cookie lama diterima 30 detik, sehingga gejala ini hanya muncul bila jedanya lebih lama; spec `auth/tenggang-pin-refresh` menjaga masa tenggangnya |
