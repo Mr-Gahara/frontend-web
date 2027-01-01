@@ -192,7 +192,8 @@ lagi memakai `apiClient`, dan `PelangganLama` dihapus.
   bersama di `useInvalidasiNamaPelanggan`. Backend membaca daftar
   penjualan langsung dari database, tetapi menyimpan detailnya 60 detik:
   detail yang dibuka tepat sebelum nama diganti masih dapat memuat nama
-  lama.
+  lama, paling lama sekitar 6 menit (60 detik di backend ditambah 5 menit
+  di web), sampai `backend-js#133` membersihkan cache detailnya.
 - Backend menjawab 200 saat nomor HP, email, atau alamat dikosongkan
   tanpa mengubah nilainya (`kontrak/temuan.md` butir 104); web mengirim
   teks kosong lalu memperingatkan dari hasil simpan (PD5a), dan skenario
