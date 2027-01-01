@@ -19,9 +19,12 @@ export function tanggalBerlaku(nilai: string | null = TANGGAL_BERLAKU): string |
 /**
  * Versi Syarat Layanan yang ditampilkan web, "YYYY-MM-DD" (PW109, SY1a).
  * Nilai inilah yang dikirim sebagai bukti persetujuan, sehingga harus sama
- * persis dengan SYARAT_LAYANAN_VERSI di server. Selama null, lamannya 404 dan
- * tautan, kotak persetujuan, pengingat, serta penahan tidak tampil. Diisi
- * bersama TEKS_SYARAT_LAYANAN dalam satu PR, dan diganti hanya bila isinya
- * berubah, karena versi baru meminta persetujuan ulang seluruh toko.
+ * persis dengan SYARAT_LAYANAN_VERSI di server. Bila null, lamannya 404 dan
+ * tautan, kotak persetujuan, pengingat, serta penahan tidak tampil. Diganti
+ * bersama TEKS_SYARAT_LAYANAN dalam satu PR, hanya bila isinya berubah,
+ * karena versi baru meminta persetujuan ulang seluruh toko.
  */
-export const VERSI_SYARAT: string | null = null;
+export const VERSI_SYARAT: string | null = "2027-01-16";
+
+/** Nomor versi yang dibaca toko di /syarat-layanan; yang dikirim ke server VERSI_SYARAT. */
+export const NOMOR_VERSI_SYARAT = "1.0";
