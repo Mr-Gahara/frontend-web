@@ -178,8 +178,12 @@ test.describe("Kelola pelanggan", () => {
   });
 
   test("ubah: tanpa perubahan tidak mengirim, perubahan hanya mengirim field yang berubah, dan pengosongan ditampilkan sesuai hasil server", async ({ page }) => {
+    // Empat kali simpan dan satu tunggu pemberitahuan hilang; 30 detik terlalu
+    // mepet saat dev server baru menyusun halamannya.
+    test.setTimeout(60_000);
     const auth = await bukaPelanggan(page);
     const data = dataUji();
+    const berhasil = page.getByText("Data pelanggan berhasil diperbarui.");
     let id: string | undefined;
     try {
       id = await buatLewatUi(page, auth, data);
@@ -208,9 +212,14 @@ test.describe("Kelola pelanggan", () => {
         const res = await tPut;
         expect(res.status(), "PUT /pelanggan/:id").toBe(200);
         expect(res.request().postDataJSON()).toEqual({ alamat: alamatBaru });
+        await expect(berhasil).toBeVisible();
         await expect(dialog).toBeHidden({ timeout: 15_000 });
         const tersimpan = (await daftarPelanggan(page, auth)).find((p) => p.id === id);
         expect(tersimpan).toMatchObject({ alamat: alamatBaru, nomorHp: data.nomorHp });
+        // Simpan berikutnya memunculkan pemberitahuan berteks sama. Yang ini
+        // ditunggu hilang agar tidak tertukar; di hasil build keduanya sempat
+        // tampil bersamaan (PW130).
+        await expect(berhasil).toHaveCount(0, { timeout: 10_000 });
       });
 
       await test.step("pengosongan nomor HP", async () => {
@@ -223,7 +232,7 @@ test.describe("Kelola pelanggan", () => {
         expect(res.request().postDataJSON()).toEqual({ nomorHp: "" });
         const hasil = (await res.json()).data as PelangganMentah;
         expect(hasil.nomorHp ?? "", "nomor HP di respons PUT").toBe("");
-        await expect(page.getByText("Data pelanggan berhasil diperbarui.")).toBeVisible();
+        await expect(berhasil).toBeVisible();
         await expect(dialog).toBeHidden({ timeout: 15_000 });
       });
     } finally {
