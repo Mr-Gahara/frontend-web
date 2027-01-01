@@ -208,9 +208,9 @@ UA4a di `modul/unduh-android.md`. Rilis Android pindah dari Google Play
 ke unduhan APK dari website, target Januari 2027 (Ridho, 10 Desember
 2026). Syarat Android 7.0 dipastikan dari minSdk 24 APK (UA2a,
 `frontend-flutter` PR #56).
-Sesudah merge: laman dibuktikan membaca `versi.json` sungguhan begitu
-Ridho merilis AR108 (`backend-js#28`), dan tayang bersama rilis web
-untuk `frontend-flutter#32`. Tautan kebijakan privasi menyusul lewat
+Tayang sejak rilis pertama, dan terbukti membaca `versi.json` sungguhan
+serta mengunduh APK v1.0.0 (PW99, `frontend-web#38`, 1 Januari 2027).
+Tautan kebijakan privasi menyusul lewat
 PW87 (`frontend-web#14`, UA1a). Uji di Windows: vitest 1528 lolos
 dari 1529 di 170 berkas; yang gagal kelengkapan `IZIN_HALAMAN` (GR3a),
 karena path Windows memakai `\`, juga di `main`, dan lolos di CI Linux.
@@ -315,9 +315,8 @@ Keadaan 22 Desember 2026; yang berlaku label dan papan tiket:
 4. **Menunggu backend:** PW85 (tinggal butir 206, `#5`). PW83 (riwayat
    dan koreksi absensi, `frontend-web#4`) tidak lagi menunggu: butir 209
    dan 210 sudah di `yoga` `624ae20`, untuk rilis kedua.
-   Backendnya sudah di `yoga` dan menunggu rilis produksi: PW99
-   (`/unduh`, `#38`), PW107 (perangkat sendiri, `#54`), dan PW109
-   (syarat layanan, `#57`). Langkah
+   Backendnya sudah di `yoga` dan menunggu rilis produksi: PW107
+   (perangkat sendiri, `#54`) dan PW109 (syarat layanan, `#57`). Langkah
    pertama setiap sesi tetap memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu
    petakan paket baru di `referensi/antrean-web.md`. Backend dijalankan

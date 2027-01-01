@@ -98,8 +98,15 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
   `GalatIsiVersi` untuk isi yang tidak sah, yang juga tidak diulang.
 - `alamatApk` hanya menerima `http` dan `https`, dan path relatif
   dibaca terhadap asal laman.
-- Sesudah AR108 di-merge, `deploy/README.md` perlu menyebut bahwa
-  `/berkas/android/*` dilayani Caddy, bukan Next (butir 8 tiket).
+- `/berkas/android/*` dilayani Caddy, bukan Next (`deploy/README.md`).
+- **Terbukti di produksi dengan `versi.json` sungguhan** (PW99,
+  `frontend-web#38`, 1 Januari 2027). Laman menampilkan versi 1.0.0,
+  1 Januari 2027, 66,2 MB (69.378.074 byte), dan "Rilis pertama.", sama
+  dengan berkasnya. Tombol Unduh APK ditekan di Chromium pada 1280 px dan
+  emulasi HP 390 px; kedua berkas ber-SHA-256 sama dengan `versi.json`.
+  Manifes APK-nya `versionCode` 2 dan minSdk 24, sehingga syarat Android
+  7.0 (UA2a) benar. Di HP sungguhan, Ridho mengunduh dan memasangnya
+  lewat tautan publik di OPPO A58.
 - **Tautan legal di kaki laman (PW87, LG3a).** Kerangka `/unduh` kini
   `KerangkaPublik` bersama laman legal, dan kaki lamannya menautkan
   Kebijakan Privasi dan Hapus Akun dan Data (melunasi catatan UA1a).
@@ -107,10 +114,6 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
 
 ## Utang terbuka
 
-- Membaca `versi.json` sungguhan baru dapat dibuktikan sesudah AR108
-  dirilis Ridho ke VPS (`referensi/utang-pengujian.md`).
-- Syarat Android 7.0 (minSdk 24, UA2a) dicocokkan sekali lagi dengan APK
-  yang dirilis, bersama pemeriksaan `versi.json` (`frontend-web#38`).
 - Gambar panduan dari MB19 lewat tiket lanjutan (UA3a).
 - Isi syarat sistem menunggu MB41 (SS2a); tiga skenario SS1a di spec
   `unduh-android` dilewati sampai konstantanya terisi.

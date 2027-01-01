@@ -9,7 +9,7 @@ konfigurasi produksi ada di repo backend: `docker-compose.prod.yml`,
 
 | Domain | Isi |
 |---|---|
-| `https://app.tachyonpos.com` (`WEB_DOMAIN`) | Seluruh web. `/api/*` diteruskan Caddy langsung ke `backend:4000`, sisanya ke `frontend:3000` |
+| `https://app.tachyonpos.com` (`WEB_DOMAIN`) | Seluruh web. `/api/*` diteruskan Caddy langsung ke `backend:4000`, `/berkas/android/*` (APK dan `versi.json`) disajikan Caddy dari folder volume VPS (backend AR108), sisanya ke `frontend:3000` |
 | `https://tachyonpos.com` (`LANDING_DOMAIN`) | Hanya laman pengenalan `/` beserta `/_next/*` dan `/favicon.ico`. Path lain dialihkan 308 ke `app` dengan path dan query utuh, `/api/*` dijawab Caddy 401 tanpa ke backend (backend B390) |
 | `https://www.tachyonpos.com` | Dialihkan 308 ke `tachyonpos.com` |
 | `https://api.tachyonpos.com` (`API_DOMAIN`) | API untuk aplikasi Flutter |
