@@ -156,6 +156,32 @@ test.describe("Syarat layanan, versi terisi", () => {
     expect(catatan.setujui).toEqual([{ versi: VERSI_SYARAT }]);
   });
 
+  test("Owner di 3 hari terakhir diingatkan lagi esok harinya tanpa login ulang", async ({ page }) => {
+    const kini = Date.now();
+    await jawabSyarat(
+      page,
+      status({ diingatkanPada: new Date(kini - 12 * SEHARI).toISOString(), batasPada: new Date(kini + 2 * SEHARI).toISOString() }),
+    );
+    await masuk(page);
+    const dialog = page.getByRole("dialog", { name: "Syarat layanan Tachyon POS" });
+    await expect(dialog).toBeVisible({ timeout: 15_000 });
+    await dialog.getByRole("button", { name: "Nanti saja" }).click();
+    await expect(dialog).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByRole("button", { name: /^Pemberitahuan/ })).toBeVisible({ timeout: 15_000 });
+    await page.waitForLoadState("networkidle");
+    await expect(dialog, "hari yang sama tidak muncul lagi").toHaveCount(0);
+
+    // Hari menundanya dimundurkan satu hari, pengganti menunggu sampai besok.
+    await page.evaluate((sehari) => {
+      const kunci = "tachyon.syarat.ditunda";
+      const [id, hari] = (localStorage.getItem(kunci) ?? "").split("|");
+      localStorage.setItem(kunci, `${id}|${new Date(Date.parse(hari) - sehari).toISOString().slice(0, 10)}`);
+    }, SEHARI);
+    await page.reload();
+    await expect(dialog, "esok harinya muncul lagi").toBeVisible({ timeout: 15_000 });
+  });
+
   test("Owner sesudah 14 hari ditahan di setiap menu kecuali Akun Toko, di HP dan desktop", async ({ page }) => {
     const catatan = await jawabSyarat(page, status({ lewatBatas: true }));
     await masuk(page);
