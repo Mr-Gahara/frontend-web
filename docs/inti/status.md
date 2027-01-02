@@ -85,6 +85,11 @@ bagian 6 menulis data yang dihapus toko benar-benar hilang (LG6a di
 berlaku 16 Januari 2027. Ikut rilis web kedua (`frontend-web#75`),
 sesudah migrasi `hapusDataPribadi` diterapkan di produksi.
 
+**PW142 (`frontend-web#128`, 2 Januari 2027):** tahun hak cipta di kaki
+laman utama dan laman publik mengikuti tahun berjalan, sebelumnya tertulis
+tetap 2026 (LG3a di `modul/laman-legal.md`). Temuan uji produksi tahap 1
+(`frontend-web#118`).
+
 **PW112 (`frontend-web#66`, 22 Desember 2026):** alamat CV di Kebijakan
 Privasi dibetulkan sesuai OSS (LG5a di `modul/laman-legal.md`). Perlu
 tayang sebelum 1 Januari 2027.

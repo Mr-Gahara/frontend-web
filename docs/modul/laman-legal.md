@@ -41,6 +41,11 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
   sekaligus tautan dari `/unduh` yang dijanjikan di UA1a. Kedua laman
   di luar `/dashboard`, sehingga terbuka tanpa sesi dan tidak memuat
   sidebar, data toko, harga, plan, atau tautan daftar dan langganan.
+  Baris hak ciptanya `HakCipta` (`components/hak-cipta.tsx`), dipakai
+  juga di laman utama (PW142, `frontend-web#128`). Tahunnya dibaca di
+  browser pengunjung, tidak pernah di bawah 2027. Ditolak: dihitung saat
+  build, karena kedua laman statis dan tahunnya basi bila tidak ada rilis
+  sesudah tahun baru.
 - **LG4a: tautan masuk.** Baris kecil di bawah form login akun, kartu
   "Privasi dan data" di Profil Toko, dan tautan "Hapus Akun dan Data"
   di bagian Hapus akun dan toko pada Akun Toko.
