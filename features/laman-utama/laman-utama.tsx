@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { HakCipta } from "@/components/hak-cipta";
 import { TandaTachyon } from "@/features/auth/tanda-tachyon";
 import { cn } from "@/lib/utils";
+import { HakCipta } from "@/components/hak-cipta";
 import { IlustrasiDasbor } from "./ilustrasi-dasbor";
 import { LANGKAH, NAV_BAGIAN, PAKET, RUANG } from "./konten";
 import { Muncul } from "./muncul";
