@@ -45,7 +45,20 @@ async function detailPeriode(page: Page, auth: Auth, id: string): Promise<Period
   return baca.data;
 }
 
+const PX_PER_MM = 96 / 25.4;
+
 const baris = (page: Page) => page.getByRole("row").filter({ has: page.getByRole("cell") });
+
+/**
+ * Jumlah lembar bila dicetak ke kertas printer berukuran tetap (mm). Seperti
+ * dialog cetak, isi dikecilkan ke kertas bila @page meminta ukuran lain
+ * (preferCSSPageSize dimatikan).
+ */
+async function jumlahLembar(page: Page, lebarMm: number, tinggiMm: number) {
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  const pdf = await page.pdf({ width: `${lebarMm}mm`, height: `${tinggiMm}mm`, preferCSSPageSize: false });
+  return [...pdf.toString("latin1").matchAll(/\/MediaBox\s*\[/g)].length;
+}
 
 test.describe("Laporan Tutup Kasir", () => {
   test("menu Laporan membuka daftar; setiap baris sama dengan respons, dan filter periode dikirim ke server", async ({
@@ -221,7 +234,7 @@ test.describe("Laporan Tutup Kasir", () => {
     await expect(page).toHaveURL(new RegExp(`${URL_LAPORAN_TUTUP_KASIR}$`));
   });
 
-  test("cetak struk: tombol memanggil cetak browser, dan halaman cetak hanya struk di kertas 80 mm (PW11)", async ({
+  test("cetak struk: tombol memanggil cetak browser, dan halaman cetak hanya struk mengikuti kertas printer (PW11, PW131)", async ({
     page,
   }) => {
     await login(page);
@@ -257,18 +270,71 @@ test.describe("Laporan Tutup Kasir", () => {
     await expect(cetak.getByRole("region", { name: "Transaksi penjualan" })).toContainText(waktuStruk(lap.ditutupPada));
     await expect(cetak).toContainText(angkaStruk(lap.totalProdukTerjual));
 
-    // Ukuran kertas nyata dari @page: lebar 80 mm (226,77 pt), satu lembar setinggi isi.
-    // page.pdf tidak memicu beforeprint seperti dialog cetak browser, sehingga dipicu di sini.
-    await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
-    const tinggiArea = await page.locator("[data-area-cetak]").evaluate((el) => el.getBoundingClientRect().height);
-    const pdf = (await page.pdf({ preferCSSPageSize: true })).toString("latin1");
-    const kotak = [...pdf.matchAll(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)\s*\]/g)].map((m) => [Number(m[1]), Number(m[2])]);
-    expect(kotak.length, "satu lembar").toBe(1);
-    expect(Math.abs(kotak[0][0] - (80 / 25.4) * 72), "lebar kertas 80 mm").toBeLessThan(1);
-    // Tinggi kertas = tinggi struk dibulatkan ke atas per milimeter (px ke pt: 72/96).
-    const tinggiPt = (Math.ceil(tinggiArea / (96 / 25.4)) * 72) / 25.4;
-    expect(Math.abs(kotak[0][1] - tinggiPt), "tinggi kertas setinggi struk").toBeLessThan(1);
+    // Printer termal hanya punya hitam: teks dan garis dicetak hitam penuh.
+    const warna = await cetak.evaluate((el) => ({
+      teks: getComputedStyle(el.querySelector("dt")!).color,
+      garis: getComputedStyle(el.querySelector("hr")!).borderTopColor,
+    }));
+    expect(warna).toEqual({ teks: "rgb(0, 0, 0)", garis: "rgb(0, 0, 0)" });
+
+    // Kertas 58 mm (area cetak 48 mm): lebar struk menyesuaikan, tidak melebar ke luar kertas.
+    expect(await jumlahLembar(page, 48, 3276), "satu lembar di kertas panjang 58 mm").toBe(1);
+    const ukuranAwal = page.viewportSize()!;
+    for (const { kertas, mm } of [{ kertas: "58 mm", mm: 48 }, { kertas: "80 mm", mm: 72.1 }, { kertas: "A4", mm: 210 }]) {
+      const lebar = Math.floor(mm * PX_PER_MM);
+      await page.setViewportSize({ width: lebar, height: 1000 });
+      const letak = await cetak.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        // Tepi kanan teks paling luar, termasuk teks yang meluber dari kotaknya.
+        const jangkauan = document.createRange();
+        jangkauan.selectNodeContents(el);
+        const teks = Math.max(...[...jangkauan.getClientRects()].map((k) => k.right));
+        return { kiri: r.left, kanan: r.right, lebar: r.width, teks };
+      });
+      expect(letak.teks, `teks tidak keluar dari struk di kertas ${kertas}`).toBeLessThanOrEqual(letak.kanan + 0.5);
+      expect(letak.kanan, `struk tidak keluar dari kertas ${kertas}`).toBeLessThanOrEqual(lebar + 0.5);
+      expect(Math.abs(letak.kiri - (lebar - letak.kanan)), `struk di tengah kertas ${kertas}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(letak.lebar - Math.min(lebar, 80 * PX_PER_MM)), `lebar struk di kertas ${kertas}`).toBeLessThanOrEqual(1);
+    }
+    await page.setViewportSize(ukuranAwal);
     await page.emulateMedia({ media: "screen" });
+  });
+
+  test("cetak struk: struk biasa satu lembar, struk panjang berlanjut ke lembar berikutnya, tidak dikecilkan ke satu lembar (PW131)", async ({ page }) => {
+    await login(page);
+    const tDaftar = tungguDaftar(page);
+    await bukaDenganAuth(page, URL_LAPORAN_TUTUP_KASIR);
+    const tutup = (await isi<PeriodeKasir[]>(await tDaftar)).find((p) => p.status === "TUTUP");
+    test.skip(!tutup, "belum ada periode tertutup");
+    // simulasi: jumlah produk terjual di periode nyata tidak dapat ditentukan, sedangkan uji ini butuh struk pendek
+    // dan struk yang pasti melebihi satu lembar; hanya daftar produk di respons laporan nyata yang diganti
+    let jumlahProduk = 5;
+    await page.route(`**/sesikasir/periode/${tutup!.id}*`, async (route) => {
+      const res = await route.fetch();
+      const badan = (await res.json()) as { data: PeriodeKasirDetail };
+      badan.data.laporan!.produkTerjual = Array.from({ length: jumlahProduk }, (_, i) => ({
+        produkID: `uji-${i}`,
+        namaProduk: `Produk Uji ${i + 1}`,
+        jumlah: i + 1,
+      }));
+      await route.fulfill({ response: res, json: badan });
+    });
+    await page.goto(`${URL_LAPORAN_TUTUP_KASIR}/${tutup!.id}`);
+    await expect(page.getByRole("button", { name: "Cetak struk" })).toBeVisible({ timeout: 20_000 });
+    await page.emulateMedia({ media: "print" });
+    const cetak = page.getByRole("article", { name: "Struk cetak laporan tutup kasir" });
+    await expect(cetak.getByText("Produk Uji 5", { exact: true })).toBeVisible();
+    expect(await jumlahLembar(page, 72.1, 297), "struk biasa di kertas 297 mm").toBe(1);
+
+    jumlahProduk = 60;
+    await page.reload();
+    await expect(cetak.getByText("Produk Uji 60", { exact: true })).toBeVisible();
+    const tinggiMm = (await cetak.evaluate((el) => el.getBoundingClientRect().height)) / PX_PER_MM;
+    expect(tinggiMm, "struk uji lebih panjang dari kertas").toBeGreaterThan(297);
+
+    // Kertas bawaan BP-LITE80L 72,1 x 297 mm: dikecilkan berarti satu lembar saja.
+    expect(await jumlahLembar(page, 72.1, 297), "lembar di kertas 297 mm").toBeGreaterThanOrEqual(Math.ceil(tinggiMm / 297));
+    expect(await jumlahLembar(page, 72.1, 3276), "satu lembar di kertas panjang").toBe(1);
   });
 
   test("unduh PDF dan Excel: berkas dari backend, isi Excel sama dengan laporan (PW12)", async ({ page }) => {

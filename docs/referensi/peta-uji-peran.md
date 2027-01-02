@@ -42,16 +42,17 @@ berisi pemberitahuan yang tindakannya boleh dibuka, dan Ganti pengguna.
 | Template | Level | Izin | Rute terbuka | Rute ditolak | Skenario khusus |
 |---|---|---|---|---|---|
 | Guest | 5 | 6 | 5 | 101 | lihat catatan |
-| Staff | 10 | 15 | 22 | 84 | 36 |
+| Staff | 10 | 15 | 18 | 88 | 36 |
 | Kasir | 20 | 41 | 35 | 71 | lihat catatan |
-| Supervisor | 40 | 51 | 60 | 46 | lihat catatan |
+| Supervisor | 40 | 51 | 57 | 49 | lihat catatan |
 | Manajer | 60 | 126 | 101 | 5 | lihat catatan |
 | General Manajer | 80 | 143 | 104 | 2 | lihat catatan |
 
 Jumlah rute 106: entri `IZIN_HALAMAN` ditambah `/dashboard`.
 
 Angka di atas sesudah GR11a dan GR12a (PW72, 6 Desember 2026) dan TR8a
-(PW67, 6 Desember 2026), `modul/akses.md`; tabel per peran di bawah
+(PW67, 6 Desember 2026), serta GR6b (PW135, 29 Desember 2026; angkanya
+dibuktikan uji per peran), `modul/akses.md`; tabel per peran di bawah
 masih isi PW61, dengan perubahan berikut yang berlaku di atasnya:
 
 - Guest: hanya `D`, `D/profil`, `O/penjualan`, `O/penjualan/[id]`, dan
@@ -68,6 +69,10 @@ masih isi PW61, dengan perubahan berikut yang berlaku di atasnya:
   anggota dan paket penuh.
 - Kasir memegang `update-penjualan` sejak PW66 (TR7a, `modul/akses.md`):
   Finalisasi invoice Draft dan Void Draft atau Belum Bayar tanpa bayar.
+- GR6b (PW135): Aset, Tarif, dan Tipe Aset ditolak bagi Staff dan
+  Supervisor, dan Metode Pembayaran ditolak bagi Staff, sehingga baris
+  "Daftar" keempatnya di tabel per peran dan Skenario PW67 dan PW70 tidak
+  berlaku lagi bagi peran itu.
 - Skenario khusus keenam rute PW66 (penjualan, pelanggan, membership)
   berlaku menurut bagian Skenario PW66 di bawah, yang mengoreksi baris
   tabel per peran untuk rute itu; reservasi, diskon, dan pengaturan

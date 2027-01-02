@@ -48,6 +48,14 @@ GR:
   masing-masing (keputusan rancangan butir 14).
 - **GR6a: daftar aset, tarif, dan tipe aset tanpa syarat**, mengikuti
   `GET` backend yang tanpa izin; halaman buat dan ubahnya mengikuti GR5a.
+  Digantikan GR6b.
+- **GR6b: daftar aset, tarif, tipe aset, dan metode pembayaran menuntut
+  salah satu izin pemakai atau pengelolanya** (PW135, Nizar, 29 Desember
+  2026), dengan daftar izin yang sama seperti backend (P104,
+  `backend-js#11`). Daftar Aset ditutup bagi Staff dan Supervisor walau
+  backend menerima `read-dashboard-outlet`: keduanya tidak punya menu ke
+  sana, dan status aset tetap tampil di panel Status Venue Dashboard. Tab
+  reservasi yang lamannya tertutup disembunyikan.
 - **GR7a: data pendukung form menjadi syarat hanya bila wajib untuk
   menyimpan**, misalnya kategori di form produk dan akun tujuan di buat
   metode pembayaran. Data opsional tetap menampilkan pesan gagal memuat
@@ -376,7 +384,7 @@ dan 14, atas pilihan pemilik proyek dalam dialog PW73:
 - Buat Reservasi Baru di kepala modul reservasi mengikuti gerbang laman
   buat reservasi (`bolehBuatReservasi`, `features/sesi-booking/izin.ts`),
   karena Staff dan Supervisor membuka master reservasi tanpa
-  `create-booking`.
+  `create-booking` (sampai GR6b menutupnya).
 
 Kolom Aksi Produk dan Kategori kosong bila tidak ada aksi baris, seperti
 Pajak dan Bahan Baku. Tidak ada template bawaan yang memegang izin

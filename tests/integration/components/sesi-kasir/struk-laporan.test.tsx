@@ -122,16 +122,11 @@ describe("Integration - struk cetak (PW11)", () => {
     expect(within(area as HTMLElement).getByRole("article", { name: "Struk cetak laporan tutup kasir" })).toBeInTheDocument();
   });
 
-  it("beforeprint menyetel kertas 80 mm setinggi struk, dan dibuang saat laman ditinggal", async () => {
+  it("ukuran kertas tidak dipaksakan saat cetak, agar struk panjang tidak dikecilkan (PW131)", async () => {
     const { AreaCetakStruk } = await import("@/features/sesi-kasir/area-cetak-struk");
-    const { unmount } = render(<AreaCetakStruk laporan={LAPORAN} />);
-    const area = document.body.querySelector<HTMLElement>(":scope > [data-area-cetak]")!;
-    // jsdom tidak menghitung tata letak; tinggi struk dibuat 500 px (132,3 mm).
-    area.getBoundingClientRect = () => ({ height: 500 }) as DOMRect;
+    render(<AreaCetakStruk laporan={LAPORAN} />);
     window.dispatchEvent(new Event("beforeprint"));
-    expect(document.getElementById("ukuran-kertas-struk")?.textContent).toBe("@page { size: 80mm 133mm; margin: 0; }");
-    expect(area.getAttribute("style"), "gaya ukur sementara dikembalikan").toBeNull();
-    unmount();
-    expect(document.getElementById("ukuran-kertas-struk")).toBeNull();
+    const gaya = Array.from(document.querySelectorAll("style")).map((s) => s.textContent ?? "");
+    expect(gaya.filter((g) => g.includes("@page"))).toEqual([]);
   });
 });

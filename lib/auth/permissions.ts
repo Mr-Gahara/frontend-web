@@ -216,6 +216,37 @@ export function bolehLintasOutlet(
 export type SyaratIzin = Izin | readonly Izin[];
 
 /**
+ * Pembaca daftar aset, tarif, dan tipe aset: pemakai booking atau pengelola
+ * salah satunya (GR6b, PW135), sama dengan IZIN_BACA_MASTER_BOOKING backend.
+ * Backend juga menerima read-dashboard-outlet untuk GET /aset demi panel
+ * Status Venue; laman daftar Aset sengaja tidak (keputusan Nizar, PW135).
+ */
+const BACA_MASTER_BOOKING: readonly Izin[] = [
+  IZIN.booking,
+  IZIN.buatBooking,
+  IZIN.ubahBooking,
+  IZIN.buatAset,
+  IZIN.ubahAset,
+  IZIN.hapusAset,
+  IZIN.buatTarif,
+  IZIN.ubahTarif,
+  IZIN.hapusTarif,
+  IZIN.buatTipeAset,
+  IZIN.ubahTipeAset,
+  IZIN.hapusTipeAset,
+];
+
+/** Pembaca metode pembayaran: kasir, pencatat pembayaran, atau pengelolanya (GR6b, PW135). */
+const BACA_METODE_PEMBAYARAN: readonly Izin[] = [
+  IZIN.aksesPos,
+  IZIN.buatPenjualan,
+  IZIN.buatPembayaran,
+  IZIN.ubahPembayaran,
+  IZIN.buatMetodePembayaran,
+  IZIN.ubahMetodePembayaran,
+];
+
+/**
  * Izin yang dibutuhkan setiap halaman.
  *
  * Halaman ditampilkan bila pengguna memiliki SELURUH izin dalam daftar,
@@ -227,9 +258,9 @@ export type SyaratIzin = Izin | readonly Izin[];
  * memeriksa read-absensi di route (B141). Laporan memeriksa
  * read-laporan sejak backend 465b438, dan pelanggan memeriksa read-pelanggan
  * sejak backend nizar 8dc6211; gate keduanya sudah dipasang lebih dulu
- * memakai permission yang ada di seed. Untuk data referensi yang memang
- * dibutuhkan kasir saat transaksi (aset, metode pembayaran, tarif, tipe
- * aset), gate tidak dipasang. Laman Promo & Diskon memeriksa read-diskon
+ * memakai permission yang ada di seed. Laman daftar aset, tarif, tipe aset,
+ * dan metode pembayaran cukup salah satu izin pemakai atau pengelolanya,
+ * seperti backend (P104, PW135). Laman Promo & Diskon memeriksa read-diskon
  * sejak backend 09f83db (P93, PW105).
  */
 export const IZIN_HALAMAN: Record<string, readonly SyaratIzin[]> = {
@@ -286,14 +317,14 @@ export const IZIN_HALAMAN: Record<string, readonly SyaratIzin[]> = {
   "/dashboard/outlet/membership": [[IZIN.membership, IZIN.paketMembership]],
   "/dashboard/outlet/reservasi": [IZIN.booking],
   "/dashboard/outlet/reservasi/buatReservasi": [IZIN.booking, IZIN.pelanggan, IZIN.buatBooking],
-  // Master reservasi: GET tanpa izin di backend (keputusan GR6a).
-  "/dashboard/outlet/reservasi/aset": [],
+  // Master reservasi: cukup salah satu izin booking atau pengelola (GR6b).
+  "/dashboard/outlet/reservasi/aset": [BACA_MASTER_BOOKING],
   "/dashboard/outlet/reservasi/aset/buatAset": [IZIN.buatAset],
   "/dashboard/outlet/reservasi/aset/[id]/edit": [IZIN.ubahAset],
-  "/dashboard/outlet/reservasi/tarif": [],
+  "/dashboard/outlet/reservasi/tarif": [BACA_MASTER_BOOKING],
   "/dashboard/outlet/reservasi/tarif/buatTarif": [IZIN.buatTarif],
   "/dashboard/outlet/reservasi/tarif/[id]/edit": [IZIN.ubahTarif],
-  "/dashboard/outlet/reservasi/tipeAset": [],
+  "/dashboard/outlet/reservasi/tipeAset": [BACA_MASTER_BOOKING],
   "/dashboard/outlet/reservasi/tipeAset/buatTipeAset": [IZIN.buatTipeAset],
   "/dashboard/outlet/reservasi/tipeAset/[id]/edit": [IZIN.ubahTipeAset],
   // Daftar lengkap, termasuk Non-Aktif, hanya bagi read-diskon (backend
@@ -304,7 +335,7 @@ export const IZIN_HALAMAN: Record<string, readonly SyaratIzin[]> = {
   // Bukan menu sidebar: dibaca halaman pajak dan kartu indeks pengaturan.
   // GET /pajak menerima read-pajak atau akses-pos sejak backend fc29433.
   "/dashboard/outlet/pengaturan/pajak": [[IZIN.pajak, IZIN.aksesPos]],
-  "/dashboard/outlet/pengaturan/metodePembayaran": [],
+  "/dashboard/outlet/pengaturan/metodePembayaran": [BACA_METODE_PEMBAYARAN],
   // Akun tujuan wajib saat membuat metode, sehingga read-akunkas ikut (GR7a).
   "/dashboard/outlet/pengaturan/metodePembayaran/buatMetodePembayaran": [IZIN.akunKas, IZIN.buatMetodePembayaran],
   "/dashboard/outlet/pengaturan/metodePembayaran/[id]": [IZIN.ubahMetodePembayaran],

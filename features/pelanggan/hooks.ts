@@ -38,6 +38,22 @@ function useInvalidasiPelanggan() {
   return () => queryClient.invalidateQueries({ queryKey: queryKeys.pelanggan.semua });
 }
 
+/**
+ * Untuk ubah dan hapus. Membership (PW128, PW137) dan penjualan (PW139) ikut
+ * diinvalidasi karena daftarnya memuat nama pelanggan dan segar 5 menit.
+ * Booking tidak perlu: daftarnya selalu dimuat ulang saat halamannya dibuka
+ * (features/sesi-booking/hooks.ts).
+ */
+function useInvalidasiNamaPelanggan() {
+  const queryClient = useQueryClient();
+  return () =>
+    Promise.all(
+      [queryKeys.pelanggan.semua, queryKeys.membership.semua, queryKeys.penjualan.semua].map((queryKey) =>
+        queryClient.invalidateQueries({ queryKey }),
+      ),
+    );
+}
+
 export function useBuatPelanggan(opsi: OpsiMutasi<Pelanggan, BuatPelangganPayload> = {}) {
   const invalidasi = useInvalidasiPelanggan();
   return useMutation({
@@ -57,7 +73,7 @@ export interface PerbaruiPelangganVars {
 
 /** Hasilnya pelanggan tersimpan, yang dibandingkan halaman dengan payload (PD5a). */
 export function usePerbaruiPelanggan(opsi: OpsiMutasi<Pelanggan, PerbaruiPelangganVars> = {}) {
-  const invalidasi = useInvalidasiPelanggan();
+  const invalidasi = useInvalidasiNamaPelanggan();
   return useMutation({
     mutationFn: ({ id, payload }: PerbaruiPelangganVars) => pelangganApi.perbarui(id, payload),
     onSuccess: async (...args) => {
@@ -69,7 +85,7 @@ export function usePerbaruiPelanggan(opsi: OpsiMutasi<Pelanggan, PerbaruiPelangg
 }
 
 export function useHapusPelanggan(opsi: OpsiMutasi<unknown, string> = {}) {
-  const invalidasi = useInvalidasiPelanggan();
+  const invalidasi = useInvalidasiNamaPelanggan();
   return useMutation({
     mutationFn: (id: string) => pelangganApi.hapus(id),
     onSuccess: async (...args) => {
