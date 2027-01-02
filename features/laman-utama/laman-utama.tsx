@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HakCipta } from "@/components/hak-cipta";
 import { TandaTachyon } from "@/features/auth/tanda-tachyon";
 import { cn } from "@/lib/utils";
 import { IlustrasiDasbor } from "./ilustrasi-dasbor";
@@ -247,7 +248,7 @@ function Kaki() {
           </nav>
         </div>
         <div className="flex flex-col gap-1 border-t border-navy/20 pt-4 text-kecil md:flex-row md:justify-between md:pt-5 md:text-isi">
-          <span>© 2026 Tachyon POS. Hak cipta dilindungi.</span>
+          <HakCipta />
           <span>Dibuat untuk toko di Indonesia</span>
         </div>
       </div>

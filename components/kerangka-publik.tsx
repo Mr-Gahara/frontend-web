@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { HakCipta } from "@/components/hak-cipta";
 import { TandaTachyon } from "@/features/auth/tanda-tachyon";
 import { VERSI_SYARAT } from "@/features/legal/berlaku";
 import { cn } from "@/lib/utils";
@@ -53,7 +54,7 @@ export function KerangkaPublik({ children, lebarBaca = false }: { children: Reac
           </nav>
           <div className="flex flex-col gap-1 md:flex-row md:justify-between">
             <span>Tachyon POS dikembangkan dan diterbitkan oleh C.V. TACHYON TECH LABS.</span>
-            <span>© 2026 Tachyon POS. Hak cipta dilindungi.</span>
+            <HakCipta />
           </div>
         </div>
       </footer>
