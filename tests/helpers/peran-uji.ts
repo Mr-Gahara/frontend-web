@@ -51,13 +51,15 @@ export const lokasiBawaan = (id: IdTemplate): LokasiUji => (LOKASI_OUTLET.includ
  * Penjualan, detailnya, Ringkasan Laba/Rugi, Profil, dan /dashboard) dan
  * GR12a (Kasir: sesi booking, master reservasi, membership; Supervisor ke
  * atas: membership), dan TR8a (PW67: Supervisor ke atas membuka Mesin Kasir
- * dan Laporan Tutup Kasir beserta rinciannya).
+ * dan Laporan Tutup Kasir beserta rinciannya). GR6b (PW135) menutup Aset,
+ * Tarif, dan Tipe Aset bagi Staff dan Supervisor, dan Metode Pembayaran
+ * bagi Staff.
  */
 export const TERBUKA_PETA: Record<IdTemplate, number> = {
   guest: 5,
-  staff: 22,
+  staff: 18,
   kasir: 35,
-  supervisor: 60,
+  supervisor: 57,
   manajer: 101,
   "general-manajer": 104,
 };

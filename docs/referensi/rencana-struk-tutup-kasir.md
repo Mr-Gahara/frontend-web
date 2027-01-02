@@ -156,10 +156,10 @@ PW09 sampai PW13 (`referensi/antrean-web.md`):
    di grup Laporan dengan daftar periode dan laman laporan bersusunan
    struk, serta tautan dari rincian sesi lewat `periodeKasirID`
    (PT1a sampai PT5a).
-2. **Cetak dari browser** untuk periode TUTUP: halaman cetak selebar
-   struk (80 mm) lewat `window.print`, tanpa driver printer khusus. Ikut
-   MVP (keputusan 8), selesai di PW11 (`c289fd9`): kertas 80 mm setinggi
-   struk, satu lembar.
+2. **Cetak dari browser** untuk periode TUTUP lewat `window.print`. Ikut
+   MVP (keputusan 8), selesai di PW11 (`c289fd9`). Sejak PW131
+   (`frontend-web#106`) ukuran kertasnya mengikuti printer, dan struk
+   panjang berlanjut ke lembar berikutnya (`modul/keuangan.md`).
 3. **Unduh** PDF atau Excel dari `?format=`, mengikuti keputusan
    rancangan butir 37 (berkas dibangun backend). Ikut MVP (keputusan 8),
    selesai di PW12 (`e42caa9`).
