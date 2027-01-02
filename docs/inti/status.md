@@ -286,15 +286,15 @@ PW81 sesudahnya selesai (`dbea3eb`); berikutnya PW63.
 1 Januari 2027, pengujian di produksi 1 sampai 16 Januari 2027, dan
 siap dipakai 16 Januari 2027 (`frontend-web#27`, `#2`).
 
-**Keadaan (24 Desember 2026):** produksi berjalan sejak 30 November
-2026; image web masih `3d06c8f` sejak 3 Desember 2026 (PW55, Produksi di
-VPS, di bawah), memuat sampai PW56. Seluruh kode web sesudahnya belum
-dirilis (`frontend-web#2`). Kode backend acuan `yoga` `e7596ef`, commit
-yang disepakati untuk suite penuh dan rilis 1 Januari 2027; backend
-di VPS `3a307c5` (`backend-js#58`, 20 Desember 2026, dicatat Ridho).
-Rilis web dikerjakan sesudah backend dalam sesi yang sama, termasuk seed
-izin dan migrasi `izinBacaDiskon` (`backend-js#48`), karena PW78, PW104,
-PW105, PW106, dan PW111 mengikuti backend `yoga`.
+**Keadaan (1 Januari 2027):** rilis web pertama selesai (PW63,
+`frontend-web#2`). Produksi memuat web `d989ca12` sejak pukul 15.11 WIB
+dan backend `e7596ef`, yang dirilis lebih dulu di sesi yang sama beserta
+seed izin dan migrasinya (`backend-js#48`, `backend-js#38`). Diperiksa
+Ridho di produksi: laman publik, diskon Owner dan kasir, role dari
+templat General Manajer, dan satu transaksi kasir sampai Lunas. APK
+v1.0.0 dan `versi.json` tayang di `/unduh` pada hari yang sama
+(`frontend-flutter#32`). Rilis web berikutnya: kedua `frontend-web#75`
+(sebelum 16 Januari 2027), lalu ketiga `frontend-web#99`.
 Ringkasan PW15 sampai PW60, PW62, PW64, PW66 sampai PW77, dan PW79
 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2, 7, dan
@@ -304,19 +304,20 @@ dipindah ke
 (`inti/tiket-dan-pr.md`), satu tiket per sesi lewat
 `/lanjut-frontend-web <nomor issue>`. Sebelumnya
 `referensi/antrean-web.md`, paket kecil berkode `PW01` sampai `PW85`.
-Keadaan 22 Desember 2026; yang berlaku label dan papan tiket:
+Keadaan 1 Januari 2027; yang berlaku label dan papan tiket:
 
 1. **Urutan kerja:** `frontend-web#27`, diatur Ridho.
 2. **Suite e2e penuh dan per peran sebelum rilis:** dijalankan Nizar,
-   lalu dilaporkan di `frontend-web#2`.
-3. **Menunggu rilis oleh Ridho:** PW63 (`frontend-web#2`, kirim ke
-   produksi), dikerjakan sesudah seluruh pekerjaan frontend yang
-   terbuka (Urutan rilis di `referensi/antrean-web.md`).
+   lalu dilaporkan di tiket rilisnya (rilis pertama di `frontend-web#2`,
+   24 Desember 2026).
+3. **Rilis oleh Ridho:** PW63 (`frontend-web#2`) selesai 1 Januari 2027;
+   berikutnya rilis kedua (`frontend-web#75`).
 4. **Menunggu backend:** PW85 (tinggal butir 206, `#5`). PW83 (riwayat
    dan koreksi absensi, `frontend-web#4`) tidak lagi menunggu: butir 209
    dan 210 sudah di `yoga` `624ae20`, untuk rilis kedua.
-   Backendnya sudah di `yoga` dan menunggu rilis produksi: PW107
-   (perangkat sendiri, `#54`) dan PW109 (syarat layanan, `#57`). Langkah
+   Backendnya sudah di produksi sejak 1 Januari 2027: PW107 (perangkat
+   sendiri, `#54`). PW109 (syarat layanan, `#57`) menunggu rilis kedua
+   (`backend-js#67`). Langkah
    pertama setiap sesi tetap memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu
    petakan paket baru di `referensi/antrean-web.md`. Backend dijalankan
@@ -413,15 +414,9 @@ B390), API aplikasi di `https://api.tachyonpos.com`. Frontend berjalan
 sebagai container di VPS yang sama, di belakang Caddy backend, dengan
 image yang dibangun di laptop dan dikirim lewat `deploy/kirimFrontend.sh`
 repo backend; VPS tidak pernah membangunnya. Commit web di produksi:
-`3d06c8f` (PW55, 3 Desember 2026, kode sama dengan `dec65e5`;
-sebelumnya `405efbe` dari PW50, tersimpan sebagai
-`pos-frontend:sebelum-202612031144` untuk rollback). Backend di VPS
-per 3 Desember 2026 masih `d4b8967` (dicek PW55), dan sejak 4 Desember
-2026 `d96b005` (catatan backend `docs/klien/web.md` W1, dicek dari VPS
-5 Desember 2026, PW57), lalu `3a307c5` (AR97, B397; klaim backend,
-belum dicek dari VPS; dicatat Ridho 20 Desember 2026 di
-`backend-js#58`). Web produksi belum memuat PW60 dan perubahan
-kode sesudahnya (PW63, rinciannya di `referensi/antrean-web.md`). Rilis
+`d989ca12` (PW63, 1 Januari 2027; sebelumnya `3d06c8f` dari PW55,
+tersimpan sebagai `pos-frontend:sebelum-202701011511` untuk rollback).
+Backend di VPS `e7596ef` sejak hari yang sama, dicek dari VPS. Rilis
 backend dikerjakan dari repo backend.
 Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
 backend (`deploy/RUNBOOK.md`).

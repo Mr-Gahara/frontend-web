@@ -22,7 +22,7 @@ pertama. Rewrite `/api` di `next.config.ts` hanya dipakai di development.
 |---|---|
 | Image | `pos-frontend:<commit web>` dan `latest`, Next.js output standalone, Node 22, user `node` |
 | Sumber daya | Sekitar 165 MB RAM saat berjalan; build memuncak sekitar 2 GB (7 November 2026) |
-| Commit di produksi | `3d06c8f` (dikirim 3 Desember 2026, PW55, kode sama dengan `dec65e5`; sebelumnya `405efbe`, tag rollback `sebelum-202612031144`) |
+| Commit di produksi | `d989ca12` (dikirim 1 Januari 2027, PW63, `frontend-web#2`; sebelumnya `3d06c8f` dari PW55, tag rollback `sebelum-202701011511`) |
 
 ## Rilis
 
