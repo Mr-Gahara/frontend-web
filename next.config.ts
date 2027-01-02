@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Produksi di VPS: build menghasilkan .next/standalone (server.js beserta
   // node_modules yang dibutuhkan saja), dijalankan di container di belakang
-  // Caddy (deploy/README.md). Dev server dan e2e tetap memakai next dev.
+  // Caddy (deploy/README.md). Suite penuh sebelum rilis memakainya juga.
   output: "standalone",
   allowedDevOrigins: [
     "*.ngrok-free.app",  // wildcard semua ngrok URL
