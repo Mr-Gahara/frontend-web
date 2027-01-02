@@ -37,7 +37,7 @@ import { BASIS, api, bukaDenganAuth, type Auth } from "./transfer-uji";
  * - Master reservasi rantai penuh: tipe aset, aset bertipe itu, dan tarif untuk
  *   tipe itu dibuat lalu diubah lewat form; GM menghapus ketiganya lewat menu
  *   baris (tarif, aset, lalu tipe aset); data Kasir dan Manajer dihapus Owner
- *   lewat API. Staff dan Supervisor hanya daftar tanpa tombol.
+ *   lewat API. Staff dan Supervisor ditolak di ketiganya (GR6b).
  * - Diskon: Manajer dan GM menambah diskon Non-Aktif, mengubah nilainya,
  *   mengaktifkan, lalu menonaktifkan (tidak dapat dihapus; menumpuk).
  * - Profil Toko: GM mengubah catatan kaki struk dan jam buka satu hari lalu

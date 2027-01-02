@@ -123,6 +123,12 @@ di `/unduh` sudah ada, tetapi tidak tampil sampai `SYARAT_SISTEM` diisi
 dari tabel MB41 yang disetujui Ridho (SS1a dan SS2a di
 `modul/unduh-android.md`). SHA-256 tidak lagi ditampilkan (UA5a).
 
+**PW135 (`frontend-web#111`, 29 Desember 2026):** laman daftar Aset,
+Tarif, Kategori Aset, dan Metode Pembayaran menuntut salah satu izin
+pemakai atau pengelolanya (GR6b di `modul/akses.md`). Sebaiknya tayang
+paling lambat bersama rilis backend yang memuat `backend-js#11`. Bukti
+ulang respons API per peran tetap di `frontend-web#5`.
+
 **PW98 (`frontend-web#37`, 18 Desember 2026):** spec
 `tampilan/tanpa-melebar` memeriksa setiap rute dari `app/**/page.tsx` di
 390, 768, dan 1280 px, termasuk wadah gulir dashboard, menggantikan
