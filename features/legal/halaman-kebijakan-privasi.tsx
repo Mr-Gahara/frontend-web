@@ -11,6 +11,7 @@ import { Bagian, Daftar, Email, JudulLaman, P, Tabel } from "./teks-legal";
  * penghapusan otomatis, kalimat risiko di bagian 7 dibuang, tenggat 3 x 24 jam
  * di bagian 9, dan sebutan gaji dihapus. Butir penghapusan data di bagian 6
  * memakai teks frontend-web#83 (24 Desember 2026), sesudah AR114 backend.
+ * Cadangan foto absensi dan logo di bagian 5 dan 6 dari frontend-web#98.
  */
 export function HalamanKebijakanPrivasi() {
   const berlaku = tanggalBerlaku();
@@ -130,7 +131,8 @@ export function HalamanKebijakanPrivasi() {
             <strong>Brevo:</strong> mengirim kode verifikasi ke email akun.
           </li>
           <li>
-            <strong>Backblaze B2, Amerika Serikat:</strong> menyimpan cadangan basis data terenkripsi.
+            <strong>Backblaze B2, Amerika Serikat:</strong> menyimpan cadangan terenkripsi basis data, foto absensi, dan
+            logo.
           </li>
           <li>
             <strong>Google Firebase Cloud Messaging:</strong> mengirim notifikasi, dengan memproses token notifikasi dan
@@ -172,7 +174,8 @@ export function HalamanKebijakanPrivasi() {
           <li>Data disimpan selama akun toko ada, kecuali disebutkan lain.</li>
           <li>Foto absensi dihapus otomatis sesudah sekitar 6 bulan.</li>
           <li>
-            Cadangan basis data tersimpan paling lama sekitar 120 hari. Foto absensi dan logo tidak ikut dicadangkan.
+            Cadangan basis data tersimpan paling lama sekitar 120 hari. Cadangan foto absensi dan logo dihapus sekitar 30
+            hari sesudah berkas aslinya dihapus.
           </li>
           <li>
             Bila toko menghapus pelanggan, nama, nomor HP, email, dan alamatnya dihapus; transaksinya tetap tersimpan

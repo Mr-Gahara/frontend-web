@@ -1,9 +1,10 @@
 /**
  * Tanggal berlaku Kebijakan Privasi, ditulis "YYYY-MM-DD" (LG2a). Diganti
- * hanya bila isi kebijakan berubah. Sejak teks bagian 6 yang baru (PW119):
- * 16 Januari 2027, sama dengan Syarat Layanan (Ridho, 25 Desember 2026).
+ * hanya bila isi kebijakan berubah. Kosong sejak teks cadangan foto dan logo
+ * (LG7a): tanggalnya ditetapkan Ridho saat rilis ketiga dijadwalkan
+ * (frontend-web#99), dan wajib diisi sebelum image web rilis itu dibangun.
  */
-export const TANGGAL_BERLAKU: string | null = "2027-01-16";
+export const TANGGAL_BERLAKU: string | null = null;
 
 /** "21 Desember 2026" untuk "YYYY-MM-DD"; null bila belum diisi atau tidak sah. */
 export function tanggalBerlaku(nilai: string | null = TANGGAL_BERLAKU): string | null {
