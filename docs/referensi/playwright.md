@@ -693,12 +693,15 @@ bersyarat).
 - Cetak dari browser diuji tanpa dialog cetak, yang tidak dapat
   dikendalikan Playwright: `window.print` diganti pencatat lewat
   `page.evaluate` sebelum tombol diklik, tampilan cetak lewat
-  `page.emulateMedia({ media: "print" })`, dan ukuran kertas dari
-  `page.pdf({ preferCSSPageSize: true })` dengan membaca `/MediaBox` PDF
-  (pt; 80 mm = 226,77). `page.pdf` tidak memicu `beforeprint`, sehingga
-  peristiwa itu dipicu sendiri dengan `dispatchEvent` sebelumnya
-  (`keuangan/laporan-tutup-kasir`, PW11). Untuk melihat hasilnya,
-  simpan PDF lalu ubah dengan `pdftoppm -png`.
+  `page.emulateMedia({ media: "print" })`, dan jumlah lembar dari
+  `/MediaBox` PDF seukuran kertas printer: `page.pdf` dengan `width`,
+  `height`, dan `preferCSSPageSize: false`. Pilihan itu meniru dialog
+  cetak, yang mengecilkan isi bila `@page` meminta ukuran lain;
+  `preferCSSPageSize: true` tidak menampakkannya, sehingga struk panjang
+  yang mengecil di printer lolos di PW11. `page.pdf` tidak memicu
+  `beforeprint`, sehingga peristiwa itu dipicu sendiri dengan
+  `dispatchEvent` sebelumnya (`keuangan/laporan-tutup-kasir`, PW131).
+  Untuk melihat hasilnya, simpan PDF lalu ubah dengan `pdftoppm -png`.
 - Perilaku lintas domain produksi (Caddy, pengalihan, CORS) diuji lokal,
   bukan di produksi: Caddyfile backend dijalankan di container dengan
   domain `*.internal` (sertifikat internal Caddy), image frontend yang

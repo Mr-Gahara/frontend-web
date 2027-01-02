@@ -10,10 +10,12 @@ import { queryKeys } from "@/lib/queryKeys";
 import { useSession } from "@/lib/auth/useSession";
 import type { BuatRoleRequest, PerbaruiRoleRequest, Role } from "@/types/role";
 
-export function useDaftarRole() {
+/** enabled: false bagi pengguna tanpa read-role, yang pasti dijawab 403. */
+export function useDaftarRole(opsi: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: queryKeys.roles.daftar(),
     queryFn: roleApi.daftar,
+    enabled: opsi.enabled ?? true,
   });
 }
 

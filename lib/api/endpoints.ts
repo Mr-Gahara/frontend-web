@@ -228,6 +228,10 @@ export const EP = {
   absensi: {
     monitoring: "/absensi/monitoring",
     rekap: "/absensi/rekap",
+    daftar: "/absensi",
+    detail: (id: string) => `/absensi/${id}`,
+    koreksi: (id: string) => `/absensi/${id}/koreksi`,
+    manual: "/absensi/manual",
   },
 
   izinCuti: {

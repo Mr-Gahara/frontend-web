@@ -10,7 +10,7 @@ export default function ReservasiLayout({ children }: { children: React.ReactNod
   const router = useRouter(); // ✅ dipanggil sebagai hook, bukan di-import langsung
   const { permissions } = useSession();
   // Mengikuti gerbang laman buat reservasi (keputusan rancangan butir 14, PW73):
-  // Staff dan Supervisor membuka master reservasi tanpa membuat booking.
+  // pengelola aset atau tarif dapat membuka modul ini tanpa membuat booking.
   const bolehBuat = bolehBuatReservasi(permissions);
 
   return (

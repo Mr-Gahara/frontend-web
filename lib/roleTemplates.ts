@@ -119,7 +119,7 @@ export const ROLE_TEMPLATES: RoleTemplate[] = [
       "create-booking",
       "update-booking",
       // Master reservasi (aset, tarif, tipe aset) tanpa hapus; bacanya
-      // cukup login di backend (GR6a).
+      // ikut izin booking dan pengelola di bawah (GR6b).
       "create-aset",
       "update-aset",
       "create-tarif",

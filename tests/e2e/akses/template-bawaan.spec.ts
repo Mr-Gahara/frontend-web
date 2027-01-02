@@ -14,6 +14,8 @@ import { ROLE_TEMPLATES } from "../../../lib/roleTemplates";
  *   read-location, tanpa meminta daftar lokasi, dengan aksi menurut izinnya.
  * - Dialog pengguna memperingatkan peran kelola stok tanpa lokasi kerja,
  *   dan lokasi kerja Gudang bagi peran tanpa read-dashboard-gudang (PW75).
+ * - Staff dan Supervisor tidak membuka Aset, Tarif, dan Kategori Aset; Staff
+ *   juga tidak membuka Metode Pembayaran (GR6b, PW135).
  */
 /** Membuka grup sidebar bila masih tertutup; grup laman aktif sudah terbuka. */
 async function bukaGrup(page: Page, nama: string) {
@@ -29,6 +31,14 @@ const PERAN_GUEST: PeranUji = {
   deskripsi: "Peran uji berizin persis template Guest (PW60)",
   izin: (nama) => izinTemplate("guest").includes(nama),
   level: 5,
+};
+
+const PERAN_STAFF: PeranUji = {
+  nama: "E2E Bawaan Staff",
+  pin: "582926",
+  deskripsi: "Peran uji berizin persis template Staff (PW135)",
+  izin: (nama) => izinTemplate("staff").includes(nama),
+  level: 10,
 };
 
 const PERAN_KASIR: PeranUji = {
@@ -128,7 +138,10 @@ test.describe("template Guest", () => {
       };
       await page.goto(rute);
       page.on("request", catat);
-      await expect(page.getByText(PESAN_PERAN_KEUANGAN), rute).toBeVisible({ timeout: 20_000 });
+      // Izin keduanya tidak dipegang Guest, sehingga pesannya menyebut izin
+      // yang dibutuhkan (GR6b), bukan batas peran baca keuangan.
+      const pesan = /metodePembayaran|reservasi/.test(rute) ? PESAN_TANPA_IZIN : PESAN_PERAN_KEUANGAN;
+      await expect(page.getByText(pesan), rute).toBeVisible({ timeout: 20_000 });
       await page.waitForLoadState("networkidle");
       page.off("request", catat);
       expect(new URL(page.url()).pathname, rute).toBe(rute);
@@ -229,6 +242,46 @@ test.describe("template Kasir", () => {
 
     expect(daftarLokasi, "daftar lokasi tidak diminta tanpa read-location").toEqual([]);
   });
+});
+
+test.describe("data induk booking dan metode pembayaran (GR6b, PW135)", () => {
+  const MASTER = ["aset", "tarif", "tipeAset"].map((m) => `/dashboard/outlet/reservasi/${m}`);
+  const METODE = "/dashboard/outlet/pengaturan/metodePembayaran";
+
+  for (const { peran, tutup, metode } of [
+    { peran: PERAN_STAFF, tutup: [...MASTER, METODE], metode: false },
+    { peran: PERAN_SUPERVISOR, tutup: MASTER, metode: true },
+  ]) {
+    test(`${peran.nama}: laman tertutup tanpa permintaan data, Status Venue tetap tampil`, async ({ page }) => {
+      test.setTimeout(120_000);
+      await login(page);
+      await masukSebagai(page, peran);
+
+      const aset = page.waitForResponse((r) => /\/api\/aset(\?|$)/.test(r.url()) && r.request().method() === "GET");
+      await page.goto("/dashboard/outlet");
+      await expect(page.getByText("Status Venue", { exact: true })).toBeVisible({ timeout: 20_000 });
+      expect((await aset).status(), "panel Status Venue membaca aset").toBe(200);
+
+      for (const rute of tutup) {
+        const diminta: string[] = [];
+        const catat = (r: { url: () => string }) => {
+          if (/\/api\/(aset|tarif|tipeaset|metodepembayaran)(\/|\?|$)/i.test(r.url())) diminta.push(r.url());
+        };
+        await page.goto("/dashboard/profil");
+        await page.waitForLoadState("networkidle");
+        page.on("request", catat);
+        await page.goto(rute);
+        await expect(page.getByText(PESAN_TANPA_IZIN), rute).toBeVisible({ timeout: 20_000 });
+        await page.waitForLoadState("networkidle");
+        page.off("request", catat);
+        expect(diminta, `${rute}: data laman tidak diminta`).toEqual([]);
+      }
+
+      await page.goto("/dashboard/outlet/pengaturan");
+      await expect(page.getByText("Profil Toko", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
+      await expect(page.getByRole("main").getByText("Metode Pembayaran", { exact: true })).toHaveCount(metode ? 1 : 0);
+    });
+  }
 });
 
 test.describe("sidebar di laman gudang yang ditolak", () => {

@@ -74,15 +74,12 @@ describe("bolehBukaRute", () => {
     expect(bolehBukaRute(rute, [IZIN.aksesPos])).toBe(false);
   });
 
-  it("halaman berizin per bagian dan master reservasi terbuka tanpa izin (PO14a, DN1a, GR6a)", () => {
+  it("halaman berizin per bagian terbuka tanpa izin (PO14a, DN1a)", () => {
     for (const rute of [
       "/dashboard",
       "/dashboard/profil",
       `${OUTLET}/pengaturan/toko`,
       `${OUTLET}/keuangan/akunkas/pindahDana`,
-      `${OUTLET}/reservasi/aset`,
-      `${OUTLET}/reservasi/tarif`,
-      `${OUTLET}/reservasi/tipeAset`,
     ]) {
       expect(bolehBukaRute(rute, []), rute).toBe(true);
     }

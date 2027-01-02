@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { JAWAB_GAGAL, login } from "../../helpers/transfer-uji";
 import { cocok, pantauPermintaan, unik } from "../../helpers/reservasi-uji";
-import { masukBacaSaja } from "../../helpers/terkunci-uji";
+import { masukBacaSaja, masukSebagai, type PeranUji } from "../../helpers/terkunci-uji";
 
 /*
  * Spec pembanding metode pembayaran (modul Pengaturan outlet, submodul 1,
@@ -142,10 +142,32 @@ test.describe("E2E — Pengaturan metode pembayaran (pembanding)", () => {
   });
 });
 
-test.describe("Metode pembayaran: pengguna baca-saja", () => {
-  test("daftar tampil tanpa Tambah Metode dan tanpa menu aksi baris", async ({ page }) => {
+/** Pemakai metode tanpa izin mengelolanya, seperti Supervisor (GR6b, PW135). */
+const PERAN_PEMAKAI: PeranUji = {
+  nama: "E2E Pemakai Metode",
+  pin: "582927",
+  deskripsi: "Peran uji berizin read-* dan akses-pos (PW135)",
+  izin: (nama) => nama.startsWith("read-") || nama === "akses-pos",
+};
+
+test.describe("Metode pembayaran: tanpa izin mengelola", () => {
+  test("hanya izin baca: laman ditolak tanpa meminta daftarnya (GR6b)", async ({ page }) => {
     await login(page);
     await masukBacaSaja(page);
+    const diminta: string[] = [];
+    page.on("request", (r) => {
+      if (POLA_DAFTAR.test(r.url())) diminta.push(r.url());
+    });
+    await page.goto(URL_DAFTAR);
+    await expect(page.getByText(/Anda tidak memiliki izin membuka/)).toBeVisible({ timeout: 20_000 });
+    await page.waitForLoadState("networkidle");
+    expect(diminta).toEqual([]);
+  });
+
+  test("akses-pos: daftar tampil tanpa Tambah Metode dan tanpa menu aksi baris", async ({ page }) => {
+    test.setTimeout(60_000);
+    await login(page);
+    await masukSebagai(page, PERAN_PEMAKAI);
     const daftar = await bukaDaftar(page);
     expect(daftar.length, "tenant uji punya metode pembayaran").toBeGreaterThan(0);
     await cari(page, daftar[0].namaPembayaran);

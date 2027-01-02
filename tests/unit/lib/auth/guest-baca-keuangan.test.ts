@@ -44,8 +44,10 @@ describe("peran baca keuangan (GR11a)", () => {
     expect(bolehBukaRute(rute, izin("general-manajer"))).toBe(true);
   });
 
-  it("Pengaturan Outlet dan master reservasi tetap terbuka bagi Staff", () => {
-    for (const rute of DITUTUP.slice(0, 6)) expect(bolehBukaRute(rute, izin("staff")), rute).toBe(true);
+  it("Pengaturan Outlet dan Profil Toko tetap terbuka bagi Staff", () => {
+    for (const rute of ["/dashboard/outlet/pengaturan", "/dashboard/outlet/pengaturan/toko"]) {
+      expect(bolehBukaRute(rute, izin("staff")), rute).toBe(true);
+    }
   });
 
   it("Guest hanya membuka Profil, Penjualan beserta detailnya, dan Ringkasan Laba/Rugi", () => {
