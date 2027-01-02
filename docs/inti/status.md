@@ -312,7 +312,7 @@ Keadaan 1 Januari 2027; yang berlaku label dan papan tiket:
    24 Desember 2026).
 3. **Rilis oleh Ridho:** PW63 (`frontend-web#2`) selesai 1 Januari 2027;
    berikutnya rilis kedua (`frontend-web#75`).
-4. **Menunggu backend:** PW85 (tinggal butir 206, `#5`). PW83 (riwayat
+4. **Menunggu backend:** PW85 (`#5`) selesai dengan butir 206. PW83 (riwayat
    dan koreksi absensi, `frontend-web#4`) tidak lagi menunggu: butir 209
    dan 210 sudah di `yoga` `624ae20`, untuk rilis kedua.
    Backendnya sudah di produksi sejak 1 Januari 2027: PW99 (`/unduh`,
