@@ -53,7 +53,7 @@ const HALAMAN_STOK: Halaman[] = [
   },
   { url: "/dashboard/outlet/inventaris/pembelianStok", judul: "Pembelian Stok", api: /\/api\/pembelianstok(\?|$)/i },
   { url: "/dashboard/gudang/pembelianStok", judul: "Pembelian Stok", api: /\/api\/pembelianstok(\?|$)/i },
-  { url: "/dashboard/outlet/rekap-absensi", judul: "Rekap Absensi", api: /\/api\/absensi\/rekap(\?|$)/i },
+  { url: "/dashboard/outlet/rekap-absensi", judul: "Absensi", api: /\/api\/absensi\/rekap(\?|$)/i },
 ];
 
 const ditolak = (page: Page) => page.getByRole("heading", { name: "Akses ditolak" });

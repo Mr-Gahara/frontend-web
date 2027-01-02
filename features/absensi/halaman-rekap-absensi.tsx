@@ -1,12 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { CalendarCheck2, ChevronDown } from "lucide-react";
 import { PemilihBulan } from "@/components/unduh/pemilih-bulan";
 import { TombolUnduhLaporan } from "@/components/unduh/tombol-unduh-laporan";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useTanggalHariIni } from "@/hooks/use-hari-ini";
+import { useTabUrl } from "@/hooks/use-tab-url";
 import { isForbidden, pesanError } from "@/lib/api/error";
 import { formatAngka } from "@/lib/format";
 import { PILIHAN_FORMAT_DAFTAR, geserBulan, keBulan } from "@/lib/unduh";
@@ -24,20 +26,72 @@ import {
   teksTerlambat,
   totalRekap,
 } from "./rekap";
+import { SLUG_TAB_ABSENSI, TAB_ABSENSI, type TabAbsensi } from "./riwayat";
+import { TabRiwayatAbsensi } from "./tab-riwayat";
 
 /** Tabel tujuh kolom hanya bila isi selebar 52rem (sekitar 888 px di layar 1280); di bawahnya daftar berincian. */
 const KELAS_TABEL = "hidden @[52rem]:block";
 const KELAS_DAFTAR = "@[52rem]:hidden";
 
+const KELAS_TRIGGER =
+  "h-10 rounded-lg text-isi font-semibold text-cokelat data-[state=active]:bg-permukaan data-[state=active]:font-bold data-[state=active]:text-navy data-[state=active]:shadow-sm sm:h-9 after:hidden";
+
+/** Laman absensi ruang outlet: tab Rekap bulanan (bawaan) dan Riwayat (RA1a, PW83). */
+function IsiHalamanAbsensi() {
+  const [tab, pilihTab] = useTabUrl<TabAbsensi>(SLUG_TAB_ABSENSI, TAB_ABSENSI, "rekap");
+  return (
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:px-4 sm:py-8">
+      <div className="flex min-w-0 items-center gap-3">
+        <div className="shrink-0 rounded-lg border border-navy/10 bg-gading p-2 shadow-sm">
+          <CalendarCheck2 className="h-6 w-6 text-karamel" aria-hidden="true" />
+        </div>
+        <div className="min-w-0 space-y-0.5">
+          <h1 className="text-judul font-bold tracking-tight text-navy">Absensi</h1>
+          <p className="text-isi font-medium text-navy/60">
+            {tab === "rekap"
+              ? "Kehadiran setiap staf dalam satu bulan, dihitung per shift."
+              : "Setiap absen staf, beserta koreksinya."}
+          </p>
+        </div>
+      </div>
+      <Tabs value={tab} onValueChange={(nilai) => pilihTab(nilai as TabAbsensi)} className="flex w-full flex-col gap-6">
+        <TabsList aria-label="Absensi" className="grid h-auto! w-full grid-cols-2 gap-1 rounded-xl bg-krem p-1 sm:max-w-90">
+          <TabsTrigger value="rekap" className={KELAS_TRIGGER}>
+            Rekap bulanan
+          </TabsTrigger>
+          <TabsTrigger value="riwayat" className={KELAS_TRIGGER}>
+            Riwayat
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="rekap">
+          <TabRekapBulanan />
+        </TabsContent>
+        <TabsContent value="riwayat">
+          <TabRiwayatAbsensi />
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
+
+/** useSearchParams (tab di URL) membutuhkan batas Suspense. */
+export function HalamanRekapAbsensi() {
+  return (
+    <Suspense fallback={null}>
+      <IsiHalamanAbsensi />
+    </Suspense>
+  );
+}
+
 /**
- * Laman Rekap Absensi ruang outlet (desain D kanvas "Rekap Absensi"; pemilik
+ * Tab Rekap bulanan (desain D kanvas "Rekap Absensi"; pemilik
  * proyek, 23 November 2026): kartu ringkasan, tabel ringkas tujuh kolom
  * dengan baris TOTAL di desktop, dan di tablet serta HP daftar per staf yang
  * barisnya dibuka untuk rincian lengkap. Data GET /absensi/rekap?bulan=
  * (B358); "Tidak hadir" dihitung per shift (P86), bukan status alpha harian
  * yang masih ditunda (DB3a). Unduhan CSV atau Excel memuat seluruh kolom.
  */
-export function HalamanRekapAbsensi() {
+function TabRekapBulanan() {
   const hariIni = useTanggalHariIni();
   const [bulanTampil, setBulanTampil] = useState(() => geserBulan(hariIni, 0));
   const bulan = keBulan(bulanTampil);
@@ -46,27 +100,16 @@ export function HalamanRekapAbsensi() {
   const staf = rekap.data?.data ?? [];
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:px-4 sm:py-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="shrink-0 rounded-lg border border-navy/10 bg-gading p-2 shadow-sm">
-            <CalendarCheck2 className="h-6 w-6 text-karamel" aria-hidden="true" />
-          </div>
-          <div className="min-w-0 space-y-0.5">
-            <h1 className="text-judul font-bold tracking-tight text-navy">Rekap Absensi</h1>
-            <p className="text-isi font-medium text-navy/60">Kehadiran setiap staf dalam satu bulan, dihitung per shift.</p>
-          </div>
-        </div>
-        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-          <PemilihBulan bulan={bulanTampil} onUbah={setBulanTampil} hariIni={hariIni} label="Bulan rekap" className="w-full sm:w-56" />
-          <TombolUnduhLaporan
-            label="Unduh"
-            pilihan={PILIHAN_FORMAT_DAFTAR}
-            disabled={!rekap.lokasiId}
-            unduh={(format) => absensiApi.unduhRekap(bulan, rekap.lokasiId!, format)}
-            className="h-[42px] w-full sm:w-auto"
-          />
-        </div>
+    <div className="flex flex-col gap-6">
+      <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
+        <PemilihBulan bulan={bulanTampil} onUbah={setBulanTampil} hariIni={hariIni} label="Bulan rekap" className="w-full sm:w-56" />
+        <TombolUnduhLaporan
+          label="Unduh"
+          pilihan={PILIHAN_FORMAT_DAFTAR}
+          disabled={!rekap.lokasiId}
+          unduh={(format) => absensiApi.unduhRekap(bulan, rekap.lokasiId!, format)}
+          className="h-[42px] w-full sm:w-auto"
+        />
       </div>
 
       {rekap.isLoading ? (
