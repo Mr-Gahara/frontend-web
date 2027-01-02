@@ -164,7 +164,7 @@ Ditambahkan 6 Oktober 2026 (`bc388c6`). Gate diturunkan dari hook data yang dipa
 | `/dashboard/outlet/keuangan/laporanTutupKasir` | `read-sesi-kasir` | `/sesikasir/periode` | Daftar periode laporan tutup kasir, anak menu Tutup Kasir di grup Laporan (PW10, PT1a) |
 | `/dashboard/outlet/keuangan/laporanTutupKasir/[id]` | `read-sesi-kasir` | `/sesikasir/periode/:id` | Laporan bersusunan struk; keterangan selama periode BUKA (PT4a) |
 | `/dashboard/outlet/pengeluaran/catatBeban` | `read-kategori-beban`, `read-akunkas`, `create-beban-operasional` | `/kategoribeban`, `/akunkas` | Form; kategori dan akun kas wajib (GR5a, GR7a) |
-| `/dashboard/outlet/pengaturan/metodePembayaran` | - | `/metodepembayaran` | `GET` tanpa izin di backend |
+| `/dashboard/outlet/pengaturan/metodePembayaran` | `akses-pos`, `create-penjualan`, `create-pembayaran`, `update-pembayaran`, `create-metode-pembayaran`, atau `update-metode-pembayaran` | `/metodepembayaran` | Daftar (GR6b) |
 | `/dashboard/outlet/pengaturan/metodePembayaran/buatMetodePembayaran` | `read-akunkas`, `create-metode-pembayaran` | `/akunkas` | Form; akun tujuan wajib |
 | `/dashboard/outlet/pengaturan/metodePembayaran/[id]` | `update-metode-pembayaran` | `/metodepembayaran/:id`; `/akunkas` opsional | Form; `read-akunkas` hanya untuk pindah akun |
 | `/dashboard/outlet/pengaturan/kategoriBeban` | `read-kategori-beban` | `/kategoribeban` | Daftar dengan dialog tambah, ganti nama, dan hapus; tombol mengikuti `create-`, `update-`, dan `delete-kategori-beban` (BO4a) |
@@ -177,12 +177,12 @@ Ditambahkan 6 Oktober 2026 (`bc388c6`). Gate diturunkan dari hook data yang dipa
 | `/dashboard/outlet/penjualan/[id]` | `read-penjualan` | `/penjualan/:id` | Detail; aksi mengikuti `aksiPenjualan`. Booking dimuat lewat `/sesibooking/:id` bagi pemegang `read-booking` (`729c16a`) |
 | `/dashboard/outlet/penjualan/[id]/pembayaran` | `read-penjualan`, `create-pembayaran` | `/penjualan/:id`, `/metodepembayaran` | Form |
 | `/dashboard/outlet/reservasi/buatReservasi` | `read-booking`, `read-pelanggan`, `create-booking` | `/sesibooking`, `/aset`, `/pelanggan`, `/diskon` | Form |
-| `/dashboard/outlet/reservasi/aset` | - | `/aset` | `GET` tanpa izin di backend (GR6a) |
+| `/dashboard/outlet/reservasi/aset` | `read-booking`, `create-booking`, `update-booking`, atau `create-`, `update-`, `delete-` untuk `aset`, `tarif`, `tipe-aset` (salah satu) | `/aset` | Daftar (GR6b). Backend P104 juga menerima `read-dashboard-outlet` demi panel Status Venue; lamannya tidak |
 | `/dashboard/outlet/reservasi/aset/buatAset` | `create-aset` | `/tipeaset` | Form |
 | `/dashboard/outlet/reservasi/aset/[id]/edit` | `update-aset` | `/aset/:id`, `/tipeaset` | Form |
-| `/dashboard/outlet/reservasi/tarif` | - | `/tarif` | `GET` tanpa izin di backend (GR6a) |
+| `/dashboard/outlet/reservasi/tarif` | sama dengan `reservasi/aset` | `/tarif` | Daftar (GR6b) |
 | `/dashboard/outlet/reservasi/tarif/buatTarif` | `create-tarif` | `/tipeaset` | Form |
 | `/dashboard/outlet/reservasi/tarif/[id]/edit` | `update-tarif` | `/tarif/:id`, `/tipeaset` | Form |
-| `/dashboard/outlet/reservasi/tipeAset` | - | `/tipeaset` | `GET` tanpa izin di backend (GR6a) |
+| `/dashboard/outlet/reservasi/tipeAset` | sama dengan `reservasi/aset` | `/tipeaset` | Daftar (GR6b) |
 | `/dashboard/outlet/reservasi/tipeAset/buatTipeAset` | `create-tipe-aset` | - | Form |
 | `/dashboard/outlet/reservasi/tipeAset/[id]/edit` | `update-tipe-aset` | `/tipeaset/:id` | Form |

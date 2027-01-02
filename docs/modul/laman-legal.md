@@ -31,7 +31,9 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
   sebelum laporan "siap dirilis" di `frontend-web#2`, dan diganti hanya
   bila isi kebijakan berubah. Selama kosong, laman menulis "Berlaku
   sejak tanggal rilis" tanpa angka, dan vitest menampilkan pengingat
-  (todo) tanpa membuat CI merah.
+  (todo) tanpa membuat CI merah. Rilis pertama memakai `2027-01-01`;
+  sejak LG6a `2027-01-16`, sama dengan Syarat Layanan (Ridho, 25
+  Desember 2026, `frontend-web#83`).
 - **LG3a: kerangka publik bersama.** Header dan kaki laman `/unduh`
   dipisah menjadi `KerangkaPublik` (`components/kerangka-publik.tsx`),
   dipakai `/unduh`, `/kebijakan-privasi`, dan `/hapus-akun`. Kaki
@@ -51,14 +53,24 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
   pendaftaran PSE dan D-U-N-S. Laman syarat layanan
   (`frontend-web#57`) memakai alamat yang sama.
 
+### Dari tiket (Ridho, 24 Desember 2026)
+
+- **LG6a: data yang dihapus toko benar-benar hilang** (PW119,
+  `frontend-web#83`). Butir penghapusan di bagian 6 diganti kata per
+  kata, mengikuti AR114 backend (`yoga` `5419502`). Laman hapus akun
+  sudah dicocokkan dan tidak berubah: isinya tentang penghapusan
+  seluruh akun toko. Teks ini baru boleh tayang sesudah migrasi
+  `hapusDataPribadi` diterapkan di produksi, pada rilis web kedua
+  (`frontend-web#75`). Perubahannya diberitahukan Ridho lewat email akun
+  toko, sesudah rilis itu tayang dan sebelum 16 Januari 2027 (bagian 10
+  kebijakan; keputusan Ridho, 25 Desember 2026).
+
 ## Utang terbuka
 
-- `TANGGAL_BERLAKU` diisi `2027-01-01`, tanggal rilis web pertama (Ridho,
-  21 Desember 2026, `frontend-web#2`). Bila rilisnya bergeser, tanggal
-  ini ikut diubah sebelum image web dibangun (LG2a).
-- Bagian 6 dan laman hapus akun perlu diperbarui bila
-  `backend-js#41` mengubah cara penghapusan data (catatan Ridho di
-  `frontend-web#13`).
+- `TANGGAL_BERLAKU` `2027-01-16` mengandaikan rilis web kedua
+  (`frontend-web#75`) tayang sebelum tanggal itu. Bila rilisnya bergeser
+  melewatinya, tanyakan tanggal baru ke Ridho sebelum image web dibangun
+  (LG2a).
 - Teks bagian gaji tayang sesudah `backend-js#63` dirilis (catatan
   Ridho di `frontend-web#14`); lamannya tidak menunggu.
 - Bagian 12 syarat layanan menjanjikan penghapusan otomatis sesudah 6
@@ -89,6 +101,12 @@ backend (`yoga` `7a1e61b`).
 - **SY3a: isi halaman diganti.** Sesudah `lewatBatas`, isi setiap menu
   diganti kartu persetujuan di luar `GerbangRute`; sidebar tetap ada
   sehingga Keluar tersedia. Akun Toko tetap terbuka untuk hapus akun.
+- **SY4a: diingatkan lagi di 3 hari terakhir, sekali sehari** (dialog
+  Nizar, 24 Desember 2026, PW116 `frontend-web#76`). Owner yang tidak
+  pernah keluar sebelumnya hanya melihat dialog sekali, lalu tertahan
+  tanpa peringatan. Pada tanggal batas dan dua hari sebelumnya, Nanti
+  saja hanya berlaku sampai hari berganti (`tundaBerlaku`,
+  `features/syarat-layanan/tunda.ts`).
 
 Penerapannya:
 

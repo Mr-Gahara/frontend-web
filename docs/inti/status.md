@@ -49,6 +49,12 @@ Sebelumnya isian Stok Fisik, catatan opname, dan jumlah revisi surat
 jalan kehilangan fokus sesudah satu ketikan, dan menu baris Pelanggan
 tertutup saat data lain tiba. Bug ini ada di produksi `3d06c8f`.
 
+**PW128 (`frontend-web#100`, 28 Desember 2026):** nama pelanggan yang
+diganti terbukti langsung tampil di daftar dan detail booking (B412), dan
+kini juga di daftar member, yang sebelumnya menahan nama lama sampai 5
+menit karena cache web (Catatan submodul pelanggan di
+`modul/pelanggan-diskon.md`).
+
 **PW91 (`frontend-web#18`, 19 dan 21 Desember 2026):** halaman setup
 selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
 `modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
@@ -62,11 +68,24 @@ penahan bagi Owner toko lama (SY1a sampai SY3a di
 sebelum 16 Januari 2027. Sejak PW116
 (`frontend-web#76`) Nanti saja berlaku di semua tab.
 
+**PW137 (`frontend-web#115`, 29 Desember 2026):** menghapus pelanggan
+ikut memuat ulang daftar member, sehingga nama dan nomor HP yang
+disamarkan backend mulai rilis kedua tidak tertahan 5 menit di cache web
+(Catatan submodul pelanggan di `modul/pelanggan-diskon.md`). Sejak PW139
+(`frontend-web#119`, 1 Januari 2027) ubah dan hapus pelanggan juga
+memuat ulang daftar dan detail penjualan.
+
 **PW87 (`frontend-web#14`, 21 Desember 2026):** laman publik
 `/kebijakan-privasi` dan `/hapus-akun` dengan teks Ridho beserta
 koreksinya, kerangka publik bersama `/unduh`, dan tautan dari login,
 Profil Toko, dan Akun Toko (`modul/laman-legal.md`). `TANGGAL_BERLAKU`
-diisi 1 Januari 2027, jadwal rilis web dari Ridho (`frontend-web#2`).
+rilis pertama 1 Januari 2027 (`frontend-web#2`), lalu berganti di PW119.
+
+**PW119 (`frontend-web#83`, 24 dan 25 Desember 2026):** Kebijakan Privasi
+bagian 6 menulis data yang dihapus toko benar-benar hilang (LG6a di
+`modul/laman-legal.md`), mengikuti AR114 backend (`yoga` `5419502`), dan
+berlaku 16 Januari 2027. Ikut rilis web kedua (`frontend-web#75`),
+sesudah migrasi `hapusDataPribadi` diterapkan di produksi.
 
 **PW112 (`frontend-web#66`, 22 Desember 2026):** alamat CV di Kebijakan
 Privasi dibetulkan sesuai OSS (LG5a di `modul/laman-legal.md`). Perlu
@@ -77,12 +96,23 @@ bukan Owner melihat keterangan, bukan tombol Setujui (OP1a di
 `modul/inventaris.md`), mengikuti backend `yoga` `5c5a1a4` (butir 205).
 Uji per peran outlet dan gudang disesuaikan; butir 207 juga terbukti.
 
+**PW129 (`frontend-web#101`, 28 Desember 2026):** paket yang dilaporkan
+`npm audit` diperbarui tanpa versi mayor (`zod` 4.6.7, `es-toolkit`
+1.54.0, `source-map-js` 1.3.0). Paket produksi 0 kerentanan. Yang tersisa
+hanya `exceljs` beserta `unzipper` dan `uuid`, karena hanya dipakai uji
+dan perbaikannya versi mayor.
+
 **PW106 (`frontend-web#49`, 19 Desember 2026):** keterangan LR7a di
 laman Arus Kas dicabut. Sejak backend `yoga` `b60067f` (P94, butir 201)
 staf berlokasi kerja menerima arus kas seluruh toko, sehingga laman
 meminta laporan dan menampilkan tombol Unduh bagi semua pemegang
 `read-laporan`. Dirilis sesudah atau bersama backend itu; dengan backend
 lama staf berlokasi kerja akan mendapat galat 403, bukan keterangan.
+
+**PW131 (`frontend-web#106`, 1 Januari 2027):** cetak struk Tutup Kasir
+diuji di printer termal 80 mm. Struk panjang tidak lagi mengecil: kertas
+mengikuti printer, teks hitam penuh, dan struk biasa muat satu lembar
+(`modul/keuangan.md`; yang belum diuji di `referensi/utang-pengujian.md`).
 
 **PW78 (`frontend-web#3`, 22 Desember 2026):** inventaris gudang punya
 menu "Hapus dari gudang" di baris stok 0 bagi pemegang
@@ -105,6 +135,12 @@ sama karena bahan ujinya dihapus di akhir.
 di `/unduh` sudah ada, tetapi tidak tampil sampai `SYARAT_SISTEM` diisi
 dari tabel MB41 yang disetujui Ridho (SS1a dan SS2a di
 `modul/unduh-android.md`). SHA-256 tidak lagi ditampilkan (UA5a).
+
+**PW135 (`frontend-web#111`, 29 Desember 2026):** laman daftar Aset,
+Tarif, Kategori Aset, dan Metode Pembayaran menuntut salah satu izin
+pemakai atau pengelolanya (GR6b di `modul/akses.md`). Sebaiknya tayang
+paling lambat bersama rilis backend yang memuat `backend-js#11`. Bukti
+ulang respons API per peran tetap di `frontend-web#5`.
 
 **PW98 (`frontend-web#37`, 18 Desember 2026):** spec
 `tampilan/tanpa-melebar` memeriksa setiap rute dari `app/**/page.tsx` di
@@ -269,15 +305,15 @@ PW81 sesudahnya selesai (`dbea3eb`); berikutnya PW63.
 1 Januari 2027, pengujian di produksi 1 sampai 16 Januari 2027, dan
 siap dipakai 16 Januari 2027 (`frontend-web#27`, `#2`).
 
-**Keadaan (24 Desember 2026):** produksi berjalan sejak 30 November
-2026; image web masih `3d06c8f` sejak 3 Desember 2026 (PW55, Produksi di
-VPS, di bawah), memuat sampai PW56. Seluruh kode web sesudahnya belum
-dirilis (`frontend-web#2`). Kode backend acuan `yoga` `e7596ef`, commit
-yang disepakati untuk suite penuh dan rilis 1 Januari 2027; backend
-di VPS `3a307c5` (`backend-js#58`, 20 Desember 2026, dicatat Ridho).
-Rilis web dikerjakan sesudah backend dalam sesi yang sama, termasuk seed
-izin dan migrasi `izinBacaDiskon` (`backend-js#48`), karena PW78, PW104,
-PW105, PW106, dan PW111 mengikuti backend `yoga`.
+**Keadaan (1 Januari 2027):** rilis web pertama selesai (PW63,
+`frontend-web#2`). Produksi memuat web `d989ca12` sejak pukul 15.11 WIB
+dan backend `e7596ef`, yang dirilis lebih dulu di sesi yang sama beserta
+seed izin dan migrasinya (`backend-js#48`, `backend-js#38`). Diperiksa
+Ridho di produksi: laman publik, diskon Owner dan kasir, role dari
+templat General Manajer, dan satu transaksi kasir sampai Lunas. APK
+v1.0.0 dan `versi.json` tayang di `/unduh` pada hari yang sama
+(`frontend-flutter#32`). Rilis web berikutnya: kedua `frontend-web#75`
+(sebelum 16 Januari 2027), lalu ketiga `frontend-web#99`.
 Ringkasan PW15 sampai PW60, PW62, PW64, PW66 sampai PW77, dan PW79
 dipindah ke
 `arsip/catatan-putaran.md` (Status yang selesai, dipindah 2, 7, dan
@@ -287,20 +323,20 @@ dipindah ke
 (`inti/tiket-dan-pr.md`), satu tiket per sesi lewat
 `/lanjut-frontend-web <nomor issue>`. Sebelumnya
 `referensi/antrean-web.md`, paket kecil berkode `PW01` sampai `PW85`.
-Keadaan 22 Desember 2026; yang berlaku label dan papan tiket:
+Keadaan 1 Januari 2027; yang berlaku label dan papan tiket:
 
 1. **Urutan kerja:** `frontend-web#27`, diatur Ridho.
 2. **Suite e2e penuh dan per peran sebelum rilis:** dijalankan Nizar,
-   lalu dilaporkan di `frontend-web#2`.
-3. **Menunggu rilis oleh Ridho:** PW63 (`frontend-web#2`, kirim ke
-   produksi), dikerjakan sesudah seluruh pekerjaan frontend yang
-   terbuka (Urutan rilis di `referensi/antrean-web.md`).
+   lalu dilaporkan di tiket rilisnya (rilis pertama di `frontend-web#2`,
+   24 Desember 2026).
+3. **Rilis oleh Ridho:** PW63 (`frontend-web#2`) selesai 1 Januari 2027;
+   berikutnya rilis kedua (`frontend-web#75`).
 4. **Menunggu backend:** PW85 (tinggal butir 206, `#5`). PW83 (riwayat
    dan koreksi absensi, `frontend-web#4`) tidak lagi menunggu: butir 209
    dan 210 sudah di `yoga` `624ae20`, untuk rilis kedua.
-   Backendnya sudah di `yoga` dan menunggu rilis produksi: PW99
-   (`/unduh`, `#38`), PW107 (perangkat sendiri, `#54`), dan PW109
-   (syarat layanan, `#57`). Langkah
+   Backendnya sudah di produksi sejak 1 Januari 2027: PW99 (`/unduh`,
+   `#38`) dan PW107 (perangkat sendiri, `#54`). PW109 (syarat layanan,
+   `#57`) menunggu rilis kedua (`backend-js#67`). Langkah
    pertama setiap sesi tetap memeriksa apakah cabang backend maju; bila maju, baca
    `docs/klien/web.md` backend (catatan khusus web sejak AR86) lalu
    petakan paket baru di `referensi/antrean-web.md`. Backend dijalankan
@@ -397,15 +433,9 @@ B390), API aplikasi di `https://api.tachyonpos.com`. Frontend berjalan
 sebagai container di VPS yang sama, di belakang Caddy backend, dengan
 image yang dibangun di laptop dan dikirim lewat `deploy/kirimFrontend.sh`
 repo backend; VPS tidak pernah membangunnya. Commit web di produksi:
-`3d06c8f` (PW55, 3 Desember 2026, kode sama dengan `dec65e5`;
-sebelumnya `405efbe` dari PW50, tersimpan sebagai
-`pos-frontend:sebelum-202612031144` untuk rollback). Backend di VPS
-per 3 Desember 2026 masih `d4b8967` (dicek PW55), dan sejak 4 Desember
-2026 `d96b005` (catatan backend `docs/klien/web.md` W1, dicek dari VPS
-5 Desember 2026, PW57), lalu `3a307c5` (AR97, B397; klaim backend,
-belum dicek dari VPS; dicatat Ridho 20 Desember 2026 di
-`backend-js#58`). Web produksi belum memuat PW60 dan perubahan
-kode sesudahnya (PW63, rinciannya di `referensi/antrean-web.md`). Rilis
+`d989ca12` (PW63, 1 Januari 2027; sebelumnya `3d06c8f` dari PW55,
+tersimpan sebagai `pos-frontend:sebelum-202701011511` untuk rollback).
+Backend di VPS `e7596ef` sejak hari yang sama, dicek dari VPS. Rilis
 backend dikerjakan dari repo backend.
 Rincian sisi web di `deploy/README.md`, konfigurasinya di repo
 backend (`deploy/RUNBOOK.md`).

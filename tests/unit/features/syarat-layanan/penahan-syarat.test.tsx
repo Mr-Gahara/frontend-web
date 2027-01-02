@@ -5,6 +5,7 @@ import { ApiError } from "@/lib/api/error";
 import type { StatusSyarat } from "@/features/syarat-layanan/api";
 import { PenahanSyarat } from "@/features/syarat-layanan/penahan-syarat";
 import { lupakanTundaSyarat } from "@/features/syarat-layanan/tunda";
+import { keTanggalLokal } from "@/lib/waktu";
 
 const V = "2027-01-10";
 const sesi = vi.hoisted(() => ({ role: "Owner" }));
@@ -73,6 +74,22 @@ describe("PenahanSyarat (PW109)", () => {
     unmount();
     pasang();
     await waitFor(() => expect(api.status).toHaveBeenCalledTimes(2));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("3 hari terakhir: dialog muncul lagi esok harinya walau sudah Nanti saja, dan sekali saja di hari yang sama (SY4a)", async () => {
+    const HARI = 86_400_000;
+    const batasPada = new Date(Date.now() + HARI).toISOString();
+    api.status.mockResolvedValue(status({ diingatkanPada: new Date(Date.now() - 13 * HARI).toISOString(), batasPada }));
+    api.catatPengingat.mockResolvedValue(status({ diingatkanPada: new Date(Date.now() - 13 * HARI).toISOString(), batasPada }));
+    localStorage.setItem("tachyon.syarat.ditunda", `p1|${keTanggalLokal(new Date(Date.now() - HARI))}`);
+    const { unmount } = pasang();
+    fireEvent.click(await screen.findByRole("button", { name: "Nanti saja" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    unmount();
+    pasang();
+    await waitFor(() => expect(api.status).toHaveBeenCalledTimes(2));
+    await new Promise((r) => setTimeout(r, 20));
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 

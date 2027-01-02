@@ -15,8 +15,9 @@ import { planMencakup } from "@/lib/auth/fitur-plan";
 
 /**
  * Dashboard outlet. Panel yang izinnya tidak dipegang tidak dipasang
- * (features/dashboard-outlet/izin.ts); petak venue selalu tampil, karena
- * GET /aset tanpa izin di backend.
+ * (features/dashboard-outlet/izin.ts). Petak venue tampil tanpa syarat izin
+ * tambahan: backend menerima read-dashboard-outlet, izin laman ini, untuk
+ * GET /aset (P104, backend-js#11); sebelum P104 route itu cukup login.
  */
 export function HalamanDashboardOutlet() {
   const { permissions, plan } = useSession();
