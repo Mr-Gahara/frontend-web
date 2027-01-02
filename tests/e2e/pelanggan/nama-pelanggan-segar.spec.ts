@@ -13,7 +13,7 @@ import {
 
 /*
  * Nama pelanggan yang diganti langsung tampil di booking dan membership
- * (PW128, B412). Halaman tujuan dibuka lebih dulu agar cache web dan cache
+ * (PW128, B412), serta daftar penjualan (PW139). Halaman tujuan dibuka lebih dulu agar cache web dan cache
  * backend sama-sama berisi nama lama, lalu perpindahan halaman lewat sidebar:
  * page.goto dan reload membuang cache React Query dan menyembunyikan nama
  * yang basi. Pelanggan fixture booking dipulihkan namanya di finally.
@@ -21,9 +21,10 @@ import {
 
 const URL_RESERVASI = BASIS + "/dashboard/outlet/reservasi";
 const URL_MEMBERSHIP = BASIS + "/dashboard/outlet/membership";
+const URL_PENJUALAN = BASIS + "/dashboard/outlet/penjualan";
 const URL_PELANGGAN = BASIS + "/dashboard/outlet/pelanggan";
 const PREFIKS_PAKET = "E2E Paket Segar";
-/** Jauh di bawah cache 60 detik (booking) dan 5 menit (membership) di web. */
+/** Jauh di bawah cache 60 detik (booking) dan 5 menit (membership, penjualan) di web. */
 const BATAS_SEGAR = 10_000;
 
 type Mentah = { id?: string; _id?: string };
@@ -33,6 +34,15 @@ const idDari = (x: Mentah) => String(x.id ?? x._id);
 async function lewatSidebar(page: Page, menu: string, url: string) {
   await page.locator('[data-sidebar="sidebar"]').getByRole("button", { name: menu, exact: true }).click();
   await page.waitForURL(url);
+}
+
+/** Penjualan berada di submenu Keuangan, yang dapat masih tertutup. */
+async function bukaPenjualanLewatSidebar(page: Page) {
+  const sidebar = page.locator("[data-sidebar=\"sidebar\"]");
+  const tautan = sidebar.locator("[data-sidebar=\"menu-sub-button\"]").getByText("Penjualan", { exact: true });
+  if (!(await tautan.isVisible())) await sidebar.getByRole("button", { name: "Keuangan", exact: true }).click();
+  await tautan.click();
+  await page.waitForURL(URL_PENJUALAN);
 }
 
 /** Mengganti nama pelanggan lewat dialog Edit di laman Pelanggan. */
@@ -100,6 +110,29 @@ test.describe("Nama pelanggan yang diganti langsung tampil (PW128, B412)", () =>
       await expect(barisAset.getByText(baru, { exact: true })).toBeVisible({ timeout: BATAS_SEGAR });
       await expect(barisAset.getByText(NAMA_PELANGGAN_BOOKING, { exact: true })).toHaveCount(0);
       expect(await namaDiDetail(b.id), "detail booking sesudah nama diganti").toBe(baru);
+    } finally {
+      await pulihkanNama(page, auth, fx.pelangganId);
+      await batalkanBooking(page, auth, penjualanId);
+    }
+  });
+
+  test("di daftar penjualan", async ({ page }) => {
+    const auth = await bukaDenganAuth(page, URL_PENJUALAN);
+    const fx = await siapkanFixtureBooking(page, auth);
+    await bersihkanSisaBooking(page, auth, fx);
+    const { mulai, selesai } = rentangSekarang();
+    const baru = "E2E Nama Baru " + unik();
+    let penjualanId: string | undefined;
+    try {
+      penjualanId = (await buatBooking(page, auth, fx, mulai, selesai)).dataPenjualan?.id;
+      await page.goto(URL_PENJUALAN);
+      const baris = page.locator("tbody tr").filter({ has: page.locator(`a[href$="/penjualan/${penjualanId}"]`) });
+      await expect(baris).toContainText(NAMA_PELANGGAN_BOOKING, { timeout: 15_000 });
+
+      await lewatSidebar(page, "Pelanggan", URL_PELANGGAN);
+      await gantiNama(page, NAMA_PELANGGAN_BOOKING, baru);
+      await bukaPenjualanLewatSidebar(page);
+      await expect(baris).toContainText(baru, { timeout: BATAS_SEGAR });
     } finally {
       await pulihkanNama(page, auth, fx.pelangganId);
       await batalkanBooking(page, auth, penjualanId);

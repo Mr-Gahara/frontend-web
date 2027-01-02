@@ -184,8 +184,16 @@ lagi memakai `apiClient`, dan `PelangganLama` dihapus.
   `frontend-web#115`, 29 Desember 2026). Mulai backend `dad94da` hapus
   mengganti nama menjadi "Pelanggan dihapus" dan membuang kontaknya,
   sedangkan daftar member segar 5 menit di web. Dijaga
-  `hapus-pelanggan.test.tsx` dan
+  `nama-pelanggan-segar.test.tsx` dan
   `tests/e2e/pelanggan/hapus-pelanggan-membership.spec.ts`.
+- **Ubah dan hapus pelanggan juga membatalkan akar `penjualan`** (PW139,
+  `frontend-web#119`, 1 Januari 2027), karena daftar dan detail penjualan
+  memuat nama pelanggan dan segar 5 menit di web. Ketiga akar dibatalkan
+  bersama di `useInvalidasiNamaPelanggan`. Backend membaca daftar
+  penjualan langsung dari database, tetapi menyimpan detailnya 60 detik:
+  detail yang dibuka tepat sebelum nama diganti masih dapat memuat nama
+  lama, paling lama sekitar 6 menit (60 detik di backend ditambah 5 menit
+  di web), sampai `backend-js#133` membersihkan cache detailnya.
 - Backend menjawab 200 saat nomor HP, email, atau alamat dikosongkan
   tanpa mengubah nilainya (`kontrak/temuan.md` butir 104); web mengirim
   teks kosong lalu memperingatkan dari hasil simpan (PD5a), dan skenario
