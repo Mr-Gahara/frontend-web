@@ -605,8 +605,18 @@ seluruh mesin kasir di outlet per shift atau hari toko (B375, B376).
 - Cetak struk (PW11, `c289fd9`, keputusan 8): tombol "Cetak struk" hanya
   untuk periode TUTUP, memanggil `window.print`. Salinan struk khusus cetak
   dipasang di body (`AreaCetakStruk`), dan `@media print` menyembunyikan
-  seluruh aplikasi selainnya. Kertas 80 mm setinggi struk disetel pada
-  `beforeprint`, sehingga berlaku juga dari menu cetak browser.
+  seluruh aplikasi selainnya.
+- **Kertas struk mengikuti printer (PW131, `frontend-web#106`, keputusan
+  Nizar 31 Desember 2026)**, menggantikan kertas 80 mm setinggi struk dari
+  PW11. `@page` tidak menulis `size`, karena ukuran yang berbeda dari
+  kertas printer membuat browser mengecilkan seluruh struk ke satu lembar.
+  Lebarnya selebar kertas, paling lebar 80 mm; struk yang lebih panjang
+  dari kertas berlanjut ke lembar berikutnya tanpa membelah baris. Teks
+  dan garis dicetak hitam penuh, karena navy dan abu-abu pudar di printer
+  termal. Teks cetak 12 px dengan jarak rapat, sehingga label muat satu
+  baris dan struk biasa muat satu lembar 297 mm; tampilan layar tetap.
+  Di kertas yang lebih lebar dari 80 mm (A4, simpan sebagai PDF) struk
+  berada di tengah (`frontend-web#123`).
 - Unduh laporan (PW12, `e42caa9`, keputusan rancangan butir 37): tombol
   "Unduh" bergaris tepi di samping Cetak struk, menu PDF dan Excel saja
   (backend menolak format lain), hanya periode TUTUP; berkas dari

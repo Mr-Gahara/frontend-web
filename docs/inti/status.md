@@ -107,6 +107,11 @@ meminta laporan dan menampilkan tombol Unduh bagi semua pemegang
 `read-laporan`. Dirilis sesudah atau bersama backend itu; dengan backend
 lama staf berlokasi kerja akan mendapat galat 403, bukan keterangan.
 
+**PW131 (`frontend-web#106`, 1 Januari 2027):** cetak struk Tutup Kasir
+diuji di printer termal 80 mm. Struk panjang tidak lagi mengecil: kertas
+mengikuti printer, teks hitam penuh, dan struk biasa muat satu lembar
+(`modul/keuangan.md`; yang belum diuji di `referensi/utang-pengujian.md`).
+
 **PW78 (`frontend-web#3`, 22 Desember 2026):** inventaris gudang punya
 menu "Hapus dari gudang" di baris stok 0 bagi pemegang
 `delete-inventory` (HG1a dan HG2a di `modul/gudang.md`). Dirilis sesudah
