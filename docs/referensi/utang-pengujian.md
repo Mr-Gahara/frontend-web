@@ -58,12 +58,6 @@ stok saat ini.
   direkam statusnya di `api.spec.ts` tanpa dinilai. Harapannya ditulis
   sesudah backend memutuskan izin bacanya, bersama butir 200 (diskon,
   `backend-js#4`).
-- **`versi.json` sungguhan di `/unduh`** (PW95, AR108 `backend-js#27`):
-  spec `unduh-android` membuktikan keadaan berhasil dengan `versi.json`
-  tiruan (`// simulasi:`), karena berkasnya disajikan Caddy, bukan Next.
-  Sesudah Ridho merilis AR108 ke VPS (`backend-js#28`), buka
-  `https://app.tachyonpos.com/unduh` dan cocokkan info versi serta
-  tautan APK dengan berkas di VPS (`modul/unduh-android.md`).
 
 Sebelumnya tidak ada sejak backend `c4aae0d` (PW25, 28 November 2026)
 sampai PW76 dan PW77 (9 Desember 2026). Ketiga skenario merah disengaja
