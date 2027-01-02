@@ -132,9 +132,9 @@ cara lama, untuk menelusuri riwayat.
 | PW75 | Uji per peran: variasi lokasi kerja (Outlet dan Gudang untuk setiap template) | Sekarang | Selesai | `7665b3c` |
 | PW76 | Uji per peran: alur lintas peran (pengaju dan penyetuju) | Sekarang | Selesai | `3312679` |
 | PW77 | Uji per peran lewat API: endpoint yang tidak dijanjikan template dijawab backend | Sekarang | Selesai | `15bc3d4` |
-| PW78 | Hapus barang gudang yang salah dimasukkan, sesudah backend menjaga `DELETE /inventory/:id` (butir 203) | Menunggu backend | Belum | - |
+| PW78 | Hapus barang gudang yang salah dimasukkan, sesudah backend menjaga `DELETE /inventory/:id` (butir 203) | Menunggu backend | Selesai | `dd9cafb` |
 | PW79 | Kasir PW68 gagal di kelompok per peran utuh (cari stok sesudah Unduh) | Sekarang | Selesai | `eded55c` |
-| PW80 | Bukti PDF arus kas terbaca sesudah backend memperbaiki lebar kolom (butir 204) | Menunggu backend | Belum | - |
+| PW80 | Bukti PDF arus kas terbaca sesudah backend memperbaiki lebar kolom (butir 204) | Menunggu backend | Selesai | `8bdd6f3` |
 | PW81 | Absensi di web: uji monitoring dan rekap per peran, dan keputusan riwayat serta koreksi absensi | Keputusan | Selesai | `dbea3eb` |
 | PW82 | Dokumen sinkron sesudah PW77: utang pengujian, merah disengaja butir 207, cakupan PW63, dan urutan rilis | Sekarang | Selesai | `89cd05f` |
 | PW83 | Riwayat dan koreksi absensi di web, sesudah backend menyediakan saring dan alur koreksi (butir 209 dan 210) | Sekarang | Belum | - |
@@ -177,10 +177,10 @@ dan PW68 sampai PW70 selesai 7 Desember 2026, serta PW71 selesai
 8 Desember 2026, serta PW74 sampai PW77 selesai 9 Desember 2026,
 lewat dialog keputusan. PW81 (dialog PW77) selesai 9 Desember 2026
 lewat dialog keputusan; PW83 (dialog PW81) menunggu backend butir 209
-dan 210. PW78 (dialog PW69) menunggu
+dan 210. PW78 (dialog PW69) selesai 22 Desember 2026 sesudah
 backend memasang penjaga butir 203. PW79 (laporan sisa 8 Desember
-2026) selesai. PW80 (temuan pemilik proyek 8 Desember 2026) menunggu
-backend memperbaiki butir 204.
+2026) selesai. PW80 (temuan pemilik proyek 8 Desember 2026) selesai
+22 Desember 2026 sesudah backend memperbaiki butir 204.
 PW62 selesai (suite penuh utuh terhadap `ec32023`); PW63 atas izin
 pemilik proyek. PW82 dari laporan sisa 9 Desember 2026, dokumen saja;
 selesai. PW84 dari laporan sisa 9 Desember 2026 sesudah PW81, dokumen

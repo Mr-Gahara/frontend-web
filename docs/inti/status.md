@@ -196,7 +196,8 @@ sesudah serah terima: rilis PW63 oleh Ridho, nomor tiket backend butir
 pekerjaan Ridho sendiri (`inti/tiket-dan-pr.md`).
 
 PW90 (`frontend-web#17`, 11 Desember 2026): dokumen web disinkronkan
-dengan aplikasi mobile `4036487`: Ajis pemegang mobile (kode `MBnn`,
+dengan aplikasi mobile `frontend-flutter@4036487`: Ajis pemegang
+mobile (kode `MBnn`,
 label `menunggu:mobile`), butir 31 tertutup, layar akun toko di
 aplikasi dan nama paket di `modul/setup-akun.md`, dan skill mobile di
 `referensi/skill-claude-code.md`.

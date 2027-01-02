@@ -71,8 +71,6 @@ aplikasi mobile. Teksnya ditulis Ridho (`frontend-web#13`, 20 Desember
   (`frontend-web#75`) tayang sebelum tanggal itu. Bila rilisnya bergeser
   melewatinya, tanyakan tanggal baru ke Ridho sebelum image web dibangun
   (LG2a).
-- Teks bagian gaji tayang sesudah `backend-js#63` dirilis (catatan
-  Ridho di `frontend-web#14`); lamannya tidak menunggu.
 - Bagian 12 syarat layanan menjanjikan penghapusan otomatis sesudah 6
   bulan beserta emailnya, sama dengan Kebijakan Privasi. Backendnya
   belum ada (`backend-js#60`).

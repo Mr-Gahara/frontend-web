@@ -673,8 +673,8 @@ Diperbarui dari `nizar` `4759208` pada 4 November 2026:
 
 ## Utang terbuka
 
-- Layar aplikasi yang menyentuh akun toko (aplikasi `frontend-flutter`
-  `main` `4036487`, 9 Desember 2026, PW90): aplikasi membuka website
+- Layar aplikasi yang menyentuh akun toko (aplikasi `main`
+  `frontend-flutter@4036487`, 9 Desember 2026, PW90): aplikasi membuka website
   untuk `/daftar`, `/lupa-password`, `/lupa-pin`, dan setup wizard.
   Pembuangan `/daftar` dari aplikasi demi kebijakan Google Play
   (`frontend-flutter#2`, MB02) ditunda bersama jalur Google Play, karena

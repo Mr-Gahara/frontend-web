@@ -32,10 +32,10 @@ D-U-N-S terbit. Laman ini juga dibuka dialog pembaruan di aplikasi
 
 ### Dari dialog (Nizar, 10 Desember 2026)
 
-- **UA1a: belum ada tautan kebijakan privasi.** Laman PW87
-  (`frontend-web#14`) belum ada dan menunggu teks `frontend-web#13`;
-  tautan 404 dihindari bila web dirilis lebih dulu. PW87 yang menambah
-  tautan dari `/unduh` (komentar di `frontend-web#14`).
+- **UA1a: tautan kebijakan privasi menyusul di PW87.** Saat `/unduh`
+  dibuat lamannya belum ada, sehingga tautan 404 dihindari. Sejak PW87
+  (`frontend-web#14`) tautannya ada di kaki `/unduh`, lewat
+  `components/kerangka-publik.tsx`.
 - **UA2a: `versionName` dan `apk` wajib sah.** Bila tidak, atau
   `versi.json` gagal dibaca, seluruh info versi diganti pesan galat
   dengan tombol Coba lagi. Tanggal, ukuran (MB), dan catatan
