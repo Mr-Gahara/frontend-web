@@ -60,6 +60,11 @@ selesai punya tombol "Unduh aplikasi Android" ke `/unduh` (BA1a di
 `modul/setup-akun.md`). "Buka aplikasi" lewat intent ditunda sampai
 aplikasi menerima intent dari browser (`frontend-flutter#82`).
 
+**PW140 (`frontend-web#121`, 1 Januari 2027):** `/unduh` kini ditautkan
+juga dari laman utama (tombol di hero dan tautan di kaki laman, LU8a di
+`modul/ui-ux.md`) dan dari `/login`. Ikut rilis web kedua
+(`frontend-web#75`).
+
 **PW109 (`frontend-web#57`, 22 dan 24 Desember 2026):** laman
 `/syarat-layanan`, kotak persetujuan di `/daftar`, serta dialog dan
 penahan bagi Owner toko lama (SY1a sampai SY3a di

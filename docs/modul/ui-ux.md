@@ -677,7 +677,8 @@ di laman.
   titik ("Toko Anda, terbaca dalam satu layar.", penekanan sage pucat
   bergaris bawah), ruang outlet dan gudang desain C, tiga paket desain B,
   tahapan mulai dan banner desain A, lalu tanya jawab desain E dan kaki
-  laman krem. Tanpa tombol di hero, karena sudah ada di navbar. Tombol
+  laman krem. Tanpa tombol akun di hero, karena sudah ada di navbar
+  (tombol unduh aplikasi: LU8a). Tombol
   Coba gratis di banner gading bertulisan navy, bukan karamel.
 - **LU2a: ilustrasi dasbor sebagai komponen tiruan**
   (`ilustrasi-dasbor.tsx`), bukan gambar tangkapan. Ditulis pada ukuran
@@ -736,6 +737,15 @@ di laman.
   CORS; ketujuh tautan akun mendarat di app dalam 702 sampai 724 ms. Pesan
   commit `7fb0371` menulis 704 sampai 739 ms dari run yang baru mengklik
   empat tautan.
+- **LU8a: "Unduh aplikasi Android" di hero dan kaki laman** (Nizar,
+  1 Januari 2027, PW140, `frontend-web#121`). Tombol bergaris di bawah
+  kalimat pembuka, sehingga terlihat di HP dan desktop tanpa menggulir,
+  dan tautan terakhir di kolom Produk kaki laman. Ini mengubah LU1a yang
+  semula tanpa tombol apa pun di hero. Keduanya `<a href>` ke
+  `PATH_UNDUH`, sama seperti tautan akun (LU7a), dan tampil juga bagi
+  pengunjung yang sudah masuk. Ditolak: tombol ketiga di banner "Buka
+  kasir pertama Anda hari ini" (baru terlihat sesudah menggulir jauh)
+  dan kaki laman saja (mudah terlewat).
 
 ### Kerapian seluruh laman
 

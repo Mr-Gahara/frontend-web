@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { URL_HAPUS_AKUN, URL_KEBIJAKAN_PRIVASI, URL_SYARAT_LAYANAN } from "@/components/kerangka-publik";
 import { VERSI_SYARAT } from "@/features/legal/berlaku";
+import { PATH_UNDUH } from "@/features/setup/tombol-aplikasi";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -191,6 +192,12 @@ export function HalamanLoginAkun() {
               className="rounded-sm font-semibold text-navy underline decoration-karamel decoration-2 underline-offset-[3px] hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
             >
               Daftar
+            </Link>
+          </p>
+          {/* Aplikasi Android (PW140). */}
+          <p className="text-center text-kecil">
+            <Link href={PATH_UNDUH} className="rounded-sm font-semibold text-navy underline decoration-karamel decoration-2 underline-offset-[3px] hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy">
+              Unduh aplikasi Android
             </Link>
           </p>
           {/* Laman legal publik (PW87). */}
