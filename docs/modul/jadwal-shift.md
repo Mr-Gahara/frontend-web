@@ -353,9 +353,13 @@ kontrak backend.
   (`?tab=riwayat`), sehingga menu tidak bertambah. Riwayat disaring
   menurut rentang tanggal dan staf, dan selalu mengirim `locationID`
   ruang seperti rekap.
-- **RA2a: detail absen memuat riwayat koreksi dan foto.** Fotonya
-  menyusul, karena jalurnya di luar `/api` sehingga tidak terjangkau dari
-  domain web (`kontrak/temuan.md` butir 214).
+- **RA2a: detail absen memuat riwayat koreksi dan foto.** Foto masuk dan
+  pulang berdampingan di atas rincian, dan diketuk untuk melihat ukuran
+  penuh (PW122, dialog 26 Desember 2026). Berkasnya diambil dengan token
+  lewat `GET /absensi/:id/foto/:jenis` (butir 214, B423) hanya bila
+  field fotonya terisi, dan tidak disimpan sesudah dialog ditutup.
+  Path tetap terisi sesudah berkasnya dihapus otomatis (6 bulan),
+  sehingga 404 ditampilkan sebagai keterangan, bukan galat.
 - **RA3a: koreksi dan absen manual lewat dialog dengan alasan wajib.**
   Koreksi hanya mengirim yang berubah. Waktu dibandingkan per menit,
   karena detik absen asli tidak ada di isian. Jam ditulis dan dikirim
@@ -364,12 +368,15 @@ kontrak backend.
   disimpan, karena backend tidak membatasi durasi dan absen tidak dapat
   dihapus. Detail diambil ulang setiap dibuka, dan Koreksi menunggu data
   itu (tinjauan PR #91, 25 Desember 2026).
-- **RA4a: aksi disembunyikan bila pasti ditolak.** Koreksi menuntut
-  `update-absensi` dan absen manual `create-absensi` beserta
-  `read-pengguna`. Absen sendiri serta absen staf berlevel role setara
-  atau lebih tinggi tanpa aksi, kecuali bagi Owner (P103, B422). Level
-  dibaca dari `GET /role`; tanpa `read-role` aksinya tetap tampil dan
-  penolakan backend muncul di dialog.
+- **RA4a: aksi disembunyikan bila pasti ditolak.** Tombol Koreksi
+  mengikuti `dapatDikoreksi` di detail absen (B424, PW125), yang sudah
+  memperhitungkan izin, absen sendiri, level role, lokasi kerja, dan
+  Owner. Absen manual menuntut `create-absensi` beserta `read-pengguna`;
+  pilihan stafnya belum bertanda, sehingga diri sendiri dan staf berlevel
+  role setara atau lebih tinggi disaring web, kecuali bagi Owner (P103,
+  B422). Level itu dibaca dari `GET /role`; tanpa `read-role` semua staf
+  selain diri sendiri tetap ditawarkan dan penolakan backend muncul di
+  dialog.
 - **RA5a: periode bawaan awal bulan sampai hari ini.** Halaman tanpa
   jumlah total, karena backend hanya mengirim `hasMore`.
 
@@ -430,11 +437,17 @@ modul ini yang memakai `apiClient`.
 
 ## Utang terbuka
 
-- Foto absen di detail menunggu backend (RA2a, butir 214).
+- Tombol Koreksi (RA4a) butuh backend yang memuat `ab7b2cd`. Di backend
+  sebelumnya `dapatDikoreksi` belum dikirim, sehingga tombolnya hilang
+  bagi semua peran, termasuk Owner (PW125).
+- Foto absen (RA2a) butuh backend yang memuat `a9b2145`. Di backend
+  sebelumnya jalurnya belum ada dan dijawab 404, sehingga setiap foto
+  tampak sudah dihapus. Uji fotonya menambah satu absen berfoto permanen
+  setiap run (PW122).
 - Uji riwayat dan koreksi absensi butuh backend `yoga` sesudah B422
   (PR `backend-js#102`); di backend sebelumnya `jadwal/riwayat-absensi`
   dan `tests/peran/riwayat-absensi.spec.ts` gagal. Setiap run menambah absen
-  manual permanen (satu di e2e, tiga di uji peran), karena absensi tidak
+  manual permanen (satu di e2e, enam di uji peran), karena absensi tidak
   dapat dihapus (PW83).
 
 Utang lain yang selesai dipindah ke `arsip/catatan-putaran.md` (Utang

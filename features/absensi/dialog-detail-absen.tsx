@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Skeleton } from "@/components/ui/skeleton";
 import { pesanError } from "@/lib/api/error";
 import type { Absensi, AbsensiDetail, EntriKoreksi } from "@/types/absensi";
+import { FotoAbsen } from "./foto-absen";
 import { useDetailAbsensi } from "./hooks";
 import { PesanGalat } from "./isian-absen";
 import { jamWIB } from "./ringkasan";
@@ -13,17 +14,14 @@ import { namaLokasi, namaStaf, tanggalWIB, teksDurasi, teksStatus } from "./riwa
 const waktuLengkapWIB = (iso: string | null) => (iso ? `${tanggalWIB(iso)}, ${jamWIB(iso)}` : "Belum pulang");
 
 /**
- * Detail satu absen beserta riwayat koreksinya (RA2a). Foto masuk dan pulang
- * menyusul sesudah backend menyajikannya di bawah /api (temuan butir 214).
+ * Detail satu absen beserta foto masuk, foto pulang, dan riwayat koreksinya (RA2a).
  */
 export function DialogDetailAbsen({
   absen,
-  bolehKoreksi,
   onKoreksi,
   onTutup,
 }: {
   absen: Absensi;
-  bolehKoreksi: boolean;
   /** Menerima data detail terbaru, bukan baris daftar. */
   onKoreksi: (absen: AbsensiDetail) => void;
   onTutup: () => void;
@@ -50,7 +48,7 @@ export function DialogDetailAbsen({
             Tutup
           </Button>
           {/* Menunggu data terbaru, agar koreksi tidak menimpa jam pulang yang baru masuk. */}
-          {bolehKoreksi && detail.isSuccess && (
+          {detail.isSuccess && detail.data.dapatDikoreksi && (
             <Button
               type="button"
               onClick={() => onKoreksi(detail.data)}
@@ -80,6 +78,7 @@ function IsiDetail({ a }: { a: AbsensiDetail }) {
   ];
   return (
     <>
+      <FotoAbsen a={a} />
       <dl className="divide-y divide-navy/10 rounded-xl border border-navy/10 bg-permukaan">
         {baris.map(([label, nilai]) => (
           <div key={label} className="flex items-start justify-between gap-4 px-4 py-2.5">

@@ -14,7 +14,7 @@ import { useLokasiRuang } from "@/features/inventaris/hooks";
 import { queryKeys } from "@/lib/queryKeys";
 import { keTanggalLokal } from "@/lib/waktu";
 import { ulangKecuali4xx } from "@/lib/api/ulang";
-import type { PayloadAbsenManual, PayloadKoreksiAbsensi } from "@/types/absensi";
+import type { JenisFotoAbsen, PayloadAbsenManual, PayloadKoreksiAbsensi } from "@/types/absensi";
 import { paramRiwayat, type FilterRiwayat } from "./riwayat";
 
 export function useMonitoringAbsensi(
@@ -89,6 +89,22 @@ export function useDetailAbsensi(id: string) {
     queryKey: queryKeys.absensi.detail(id),
     queryFn: () => absensiApi.detail(id),
     staleTime: 0,
+    retry: ulangKecuali4xx(3),
+  });
+}
+
+/**
+ * Foto absen sebagai Blob. Kunci memuat jalurnya, yang berganti bila foto
+ * diganti. Isinya wajah pegawai dan backend mengirim no-store, sehingga
+ * tidak disimpan sesudah dialog ditutup (gcTime 0).
+ */
+export function useFotoAbsensi(id: string, jenis: JenisFotoAbsen, jalur: string | null) {
+  return useQuery({
+    queryKey: queryKeys.absensi.foto(id, jenis, jalur ?? ""),
+    queryFn: () => absensiApi.foto(id, jenis),
+    enabled: jalur !== null,
+    staleTime: Infinity,
+    gcTime: 0,
     retry: ulangKecuali4xx(3),
   });
 }

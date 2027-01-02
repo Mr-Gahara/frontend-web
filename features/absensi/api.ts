@@ -11,6 +11,7 @@ import { apiClient } from "@/lib/apiClient";
 import type {
   AbsensiDetail,
   HalamanAbsensi,
+  JenisFotoAbsen,
   MonitoringAbsensiResponse,
   PayloadAbsenManual,
   PayloadKoreksiAbsensi,
@@ -36,6 +37,10 @@ export const absensiApi = {
 
   /** Detail beserta riwayatKoreksi. */
   detail: (id: string) => apiData.get<AbsensiDetail>(EP.absensi.detail(id)),
+
+  /** Berkas foto WebP, diambil dengan token karena tidak dapat menjadi <img src> (B423). */
+  foto: async (id: string, jenis: JenisFotoAbsen) =>
+    (await apiClient.unduh(EP.absensi.foto(id, jenis), {}, "foto.webp", "pengguna")).berkas,
 
   /** Koreksi waktu dan keterangan (B421, update-absensi). */
   koreksi: (id: string, payload: PayloadKoreksiAbsensi) =>

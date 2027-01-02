@@ -2,7 +2,7 @@ import { LEVEL_OWNER } from "@/features/akun-toko/izin";
 import { IZIN } from "@/lib/auth/permissions";
 import type { SlugTab } from "@/lib/tab-url";
 import { gabungTeksWaktu, keTanggalLokal, keTeksWaktu, waktuLengkap, WAKTU_KOSONG, type NilaiWaktu } from "@/lib/waktu";
-import type { Absensi, PayloadKoreksiAbsensi } from "@/types/absensi";
+import type { Absensi, AbsensiDetail, JenisFotoAbsen, PayloadKoreksiAbsensi } from "@/types/absensi";
 import type { PenggunaItem } from "@/types/pengguna";
 import type { Role } from "@/types/role";
 
@@ -38,15 +38,22 @@ export function paramRiwayat(filter: FilterRiwayat, lokasiId: string, halaman: n
   };
 }
 
-export const idStaf = (a: Pick<Absensi, "penggunaID">) =>
-  typeof a.penggunaID === "string" ? a.penggunaID : (a.penggunaID?.id ?? null);
-
 /** Staf yang akunnya sudah dihapus tetap punya riwayat absen. */
 export const namaStaf = (a: Pick<Absensi, "penggunaID">) =>
   (typeof a.penggunaID === "object" && a.penggunaID?.nama) || "Staf tidak ditemukan";
 
 export const namaLokasi = (a: Pick<Absensi, "lokasiID">) =>
   (typeof a.lokasiID === "object" && a.lokasiID?.nama) || "-";
+
+/** Path foto di dokumen absen, atau null bila absennya tanpa foto. */
+export const jalurFoto = (a: Pick<AbsensiDetail, "fotoMasuk" | "fotoSelesai">, jenis: JenisFotoAbsen) =>
+  (jenis === "masuk" ? a.fotoMasuk : a.fotoSelesai) || null;
+
+/** Alasan absen tanpa foto: belum pulang, atau dicatat atasan lewat absen manual maupun koreksi. */
+export function keteranganTanpaFoto(a: Pick<Absensi, "waktuSelesai" | "manual">, jenis: JenisFotoAbsen): string {
+  if (jenis === "selesai" && !a.waktuSelesai) return "Belum absen pulang";
+  return a.manual ? "Absen manual, tanpa foto" : "Tanpa foto";
+}
 
 /** Level role per id staf. Staf yang rolenya tidak ditemukan tidak dimuat. */
 export function petaLevelStaf(
@@ -63,10 +70,11 @@ export function petaLevelStaf(
 }
 
 /**
- * Aksi di tab Riwayat. Selain Owner, absen sendiri dan absen staf berlevel role
- * setara atau lebih tinggi dijawab 403 (P103, B422), sehingga aksinya
- * disembunyikan. Level yang tidak terbaca (tanpa read-role) tidak menyembunyikan
- * apa pun; penolakan backend tampil di dialognya.
+ * Izin tab Riwayat dan pilihan staf Absen manual. Selain Owner, mencatat absen
+ * sendiri atau staf berlevel role setara atau lebih tinggi dijawab 403 (P103,
+ * B422), sehingga stafnya tidak ditawarkan. Level yang tidak terbaca (tanpa
+ * read-role) tidak menyembunyikan siapa pun; penolakan backend tampil di
+ * dialognya. Koreksi memakai dapatDikoreksi dari backend (RA4a).
  */
 export function aksiAbsensi(
   izin: readonly string[],
@@ -74,20 +82,18 @@ export function aksiAbsensi(
   level: number,
   levelStaf: ReadonlyMap<string, number> = new Map(),
 ) {
-  const bolehUntuk = (staf: string | null) => {
+  const bolehUntuk = (staf: string) => {
     if (level >= LEVEL_OWNER) return true;
-    if (staf === null || staf === penggunaId) return false;
+    if (staf === penggunaId) return false;
     const levelnya = levelStaf.get(staf);
     // Level 0 berarti role pelakunya sendiri tidak terbaca.
     return level === 0 || levelnya === undefined || levelnya < level;
   };
-  const ubah = izin.includes(IZIN.ubahAbsensi);
   // Absen manual memilih staf dari GET /pengguna, yang menuntut read-pengguna.
   const bacaStaf = izin.includes(IZIN.pengguna);
   return {
     bacaStaf,
     manual: izin.includes(IZIN.buatAbsensi) && bacaStaf,
-    koreksi: (a: Pick<Absensi, "penggunaID">) => ubah && bolehUntuk(idStaf(a)),
     bolehUntuk,
   };
 }

@@ -73,7 +73,6 @@ export const IZIN = {
   role: "read-role",
   absensi: "read-absensi",
   buatAbsensi: "create-absensi",
-  ubahAbsensi: "update-absensi",
   izinCuti: "read-izin-cuti",
   shift: "read-shift",
   polaRoster: "read-pola-roster",
