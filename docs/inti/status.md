@@ -85,10 +85,6 @@ bagian 6 menulis data yang dihapus toko benar-benar hilang (LG6a di
 berlaku 16 Januari 2027. Ikut rilis web kedua (`frontend-web#75`),
 sesudah migrasi `hapusDataPribadi` diterapkan di produksi.
 
-**PW117 (`frontend-web#77`, 2 Januari 2027):** CI menjalankan `next build`
-lalu memeriksa `/login` dan `/unduh`, dan suite penuh sebelum rilis memakai
-hasil build (`inti/pengujian.md`, Menjalankan layanan uji).
-
 **PW112 (`frontend-web#66`, 22 Desember 2026):** alamat CV di Kebijakan
 Privasi dibetulkan sesuai OSS (LG5a di `modul/laman-legal.md`). Perlu
 tayang sebelum 1 Januari 2027.
@@ -97,6 +93,10 @@ tayang sebelum 1 Januari 2027.
 bukan Owner melihat keterangan, bukan tombol Setujui (OP1a di
 `modul/inventaris.md`), mengikuti backend `yoga` `5c5a1a4` (butir 205).
 Uji per peran outlet dan gudang disesuaikan; butir 207 juga terbukti.
+
+**PW117 (`frontend-web#77`, 2 Januari 2027):** CI menjalankan `next build`
+lalu memeriksa `/login` dan `/unduh`, dan suite penuh sebelum rilis memakai
+hasil build (`inti/pengujian.md`, Menjalankan layanan uji).
 
 **PW129 (`frontend-web#101`, 28 Desember 2026):** paket yang dilaporkan
 `npm audit` diperbarui tanpa versi mayor (`zod` 4.6.7, `es-toolkit`
