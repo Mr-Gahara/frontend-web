@@ -6,6 +6,8 @@ import {
   isianKoreksi,
   isianManual,
   isoWIB,
+  jalurFoto,
+  keteranganTanpaFoto,
   paramRiwayat,
   payloadKoreksi,
   payloadManual,
@@ -184,5 +186,19 @@ describe("payload absen manual (RA3a)", () => {
   it("alasan wajib dan pulang sesudah masuk", () => {
     expect(payloadManual({ ...isian, alasan: "" }, SEKARANG).galat).toBe("Alasan wajib diisi.");
     expect(payloadManual({ ...isian, pulangJam: { jam: "08", menit: "00" } }, SEKARANG).galat).toMatch(/sesudah waktu masuk/);
+  });
+});
+
+describe("foto absen (RA2a, PW122)", () => {
+  it("path kosong dan field yang tidak dikirim berarti tanpa foto", () => {
+    expect(jalurFoto({ fotoMasuk: "/uploads/a.webp", fotoSelesai: null }, "masuk")).toBe("/uploads/a.webp");
+    expect(jalurFoto({ fotoMasuk: "/uploads/a.webp", fotoSelesai: null }, "selesai")).toBeNull();
+    expect(jalurFoto({}, "masuk")).toBeNull();
+  });
+
+  it("keterangan membedakan belum pulang, absen manual, dan pulang lewat koreksi", () => {
+    expect(keteranganTanpaFoto({ waktuSelesai: null, manual: true }, "selesai")).toBe("Belum absen pulang");
+    expect(keteranganTanpaFoto({ waktuSelesai: null, manual: true }, "masuk")).toBe("Absen manual, tanpa foto");
+    expect(keteranganTanpaFoto({ waktuSelesai: "2026-12-01T10:00:00.000Z", manual: false }, "selesai")).toBe("Tanpa foto");
   });
 });

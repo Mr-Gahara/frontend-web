@@ -9,7 +9,7 @@ import type { AbsensiDetail } from "@/types/absensi";
 
 const { api, sesi, roleApi } = vi.hoisted(() => ({
   roleApi: { daftar: vi.fn() },
-  api: { riwayat: vi.fn(), detail: vi.fn(), koreksi: vi.fn(), manual: vi.fn() },
+  api: { riwayat: vi.fn(), detail: vi.fn(), koreksi: vi.fn(), manual: vi.fn(), foto: vi.fn() },
   sesi: { permissions: [] as string[], pengguna: { id: "atasan", role: "Manajer" } },
 }));
 vi.mock("@/features/absensi/api", () => ({ absensiApi: api }));
@@ -150,6 +150,61 @@ describe("tab Riwayat absensi (PW83)", () => {
     await user.click(within(lagi).getByRole("button", { name: "Koreksi" }));
     const dialog = await screen.findByRole("dialog", { name: "Koreksi absen" });
     expect(within(dialog).getByRole("textbox", { name: "Jam pulang (jam)" })).toHaveValue("17");
+  });
+
+  describe("foto absen (RA2a, PW122)", () => {
+    const JALUR = "/uploads/absensi/t1/2026-12/u1-masuk.webp";
+    const denganFoto = { ...SARI, fotoMasuk: JALUR, fotoSelesai: JALUR.replace("masuk", "selesai") };
+    beforeEach(() => {
+      URL.createObjectURL = vi.fn((b: Blob) => `blob:${b.size}`);
+      URL.revokeObjectURL = vi.fn();
+    });
+
+    it("foto masuk dan pulang tampil, dan dapat diperbesar", async () => {
+      api.detail.mockResolvedValue(denganFoto);
+      api.foto.mockImplementation(async (_id: string, jenis: string) => new Blob([jenis]));
+      const user = pasang();
+      const detail = await bukaDetail(user, "Sari");
+      expect(await within(detail).findByRole("img", { name: /^Foto masuk Sari/ })).toHaveAttribute("src", "blob:5");
+      expect(await within(detail).findByRole("img", { name: /^Foto pulang Sari/ })).toHaveAttribute("src", "blob:7");
+      expect(api.foto.mock.calls).toEqual([["a1", "masuk"], ["a1", "selesai"]]);
+
+      await user.click(within(detail).getByRole("button", { name: "Perbesar foto pulang" }));
+      const besar = await screen.findByRole("dialog", { name: "Foto pulang" });
+      expect(within(besar).getByRole("img")).toHaveAttribute("src", "blob:7");
+      await user.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("dialog", { name: "Foto pulang" })).not.toBeInTheDocument());
+      expect(screen.getByRole("dialog", { name: "Detail absen" })).toBeInTheDocument();
+    });
+
+    it("tanpa foto: alasannya tampil dan backend tidak diminta", async () => {
+      api.detail.mockResolvedValue({ ...SARI, manual: true, waktuSelesai: null, fotoMasuk: null, fotoSelesai: null });
+      const user = pasang();
+      const detail = await bukaDetail(user, "Sari");
+      expect(await within(detail).findByText("Absen manual, tanpa foto")).toBeInTheDocument();
+      expect(api.foto).not.toHaveBeenCalled();
+    });
+
+    it("foto yang sudah dihapus otomatis dijelaskan, bukan galat", async () => {
+      api.detail.mockResolvedValue({ ...denganFoto, fotoSelesai: null });
+      api.foto.mockRejectedValue(new ApiError(404, "Foto tidak ditemukan."));
+      const user = pasang();
+      const detail = await bukaDetail(user, "Sari");
+      expect(await within(detail).findByText(/dihapus otomatis sesudah 6 bulan/)).toBeInTheDocument();
+      expect(within(detail).queryByRole("alert")).not.toBeInTheDocument();
+      expect(within(detail).getByRole("button", { name: "Koreksi" })).toBeEnabled();
+    });
+
+    it("penolakan izin tampil, dan Coba lagi memuat ulang fotonya", async () => {
+      api.detail.mockResolvedValue({ ...denganFoto, fotoSelesai: null });
+      api.foto.mockRejectedValueOnce(new ApiError(403, "Anda tidak memiliki akses."));
+      const user = pasang();
+      const detail = await bukaDetail(user, "Sari");
+      expect(await within(detail).findByRole("alert")).toHaveTextContent("Anda tidak memiliki akses.");
+      api.foto.mockResolvedValue(new Blob(["x"]));
+      await user.click(within(detail).getByRole("button", { name: "Coba lagi" }));
+      expect(await within(detail).findByRole("img", { name: /^Foto masuk/ })).toBeInTheDocument();
+    });
   });
 
   it("penolakan backend tampil di dialog koreksi, isian tetap ada", async () => {

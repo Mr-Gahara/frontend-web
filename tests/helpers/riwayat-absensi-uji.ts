@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
+import { kirimAbsen } from "./absensi-peran-uji";
 import { api, type Auth } from "./transfer-uji";
 
 /*
@@ -44,6 +45,25 @@ export async function celahKosong(page: Page, auth: Auth, penggunaID: string): P
     }
   }
   throw new Error("Tidak ada celah kosong hari ini untuk absen manual uji");
+}
+
+/** Absen masuk berfoto lewat jalur aplikasi di Outlet; sesi yang masih terbuka ditutup lebih dulu. */
+export async function absenMasukBerfoto(page: Page, auth: Auth, penggunaID: string) {
+  const lokasi = await api<{ id?: string; _id?: string; tipe: string; koordinat?: { coordinates: [number, number] } }[]>(page, auth, "GET", "/location");
+  const outlet = lokasi.data.find((l) => l.tipe === "Outlet");
+  expect(outlet?.koordinat, "Outlet uji berkoordinat").toBeTruthy();
+  const [lng, lat] = outlet!.koordinat!.coordinates;
+  const titik = { id: String(outlet!.id ?? outlet!._id), lat, lng };
+  const pulang = async (id: string) => {
+    const r = await kirimAbsen(page, auth, "PUT", `/absensi/${id}`, "fotoSelesai", titik);
+    expect(r.status, `absen pulang berfoto: ${r.pesan}`).toBe(200);
+  };
+  const daftar = await api<AbsenUji[]>(page, auth, "GET", `/absensi?penggunaID=${penggunaID}&limit=100`);
+  for (const a of daftar.data.filter((x) => !x.waktuSelesai)) await pulang(a.id);
+  const r = await kirimAbsen(page, auth, "POST", "/absensi", "fotoMasuk", titik, penggunaID);
+  expect(r.status, `absen masuk berfoto: ${r.pesan}`).toBe(201);
+  const absen = (await api<AbsenUji>(page, auth, "GET", `/absensi/${r.data!.id}`)).data;
+  return { absen, pulang: () => pulang(absen.id) };
 }
 
 export const tambahMenit = (jam: string, menit: string, tambah: number) => {

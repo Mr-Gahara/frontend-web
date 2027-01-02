@@ -94,7 +94,13 @@ export interface EntriKoreksi {
   sesudah: NilaiKoreksi;
 }
 
+/** Jenis di jalur GET /absensi/:id/foto/:jenis (backend B423). */
+export type JenisFotoAbsen = "masuk" | "selesai";
+
 export interface AbsensiDetail extends Absensi {
+  /** Path berkas di server; tetap terisi sesudah fotonya dihapus otomatis (6 bulan). */
+  fotoMasuk?: string | null;
+  fotoSelesai?: string | null;
   riwayatKoreksi?: EntriKoreksi[];
 }
 

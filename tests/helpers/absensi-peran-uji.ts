@@ -72,7 +72,7 @@ async function fotoBukti(page: Page): Promise<Buffer> {
   return page.screenshot({ type: "jpeg", quality: 50, clip: { x: 0, y: 0, width: 16, height: 16 } });
 }
 
-async function kirimAbsen(
+export async function kirimAbsen(
   page: Page,
   owner: Auth,
   method: "POST" | "PUT",

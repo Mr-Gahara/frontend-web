@@ -2,7 +2,7 @@ import { LEVEL_OWNER } from "@/features/akun-toko/izin";
 import { IZIN } from "@/lib/auth/permissions";
 import type { SlugTab } from "@/lib/tab-url";
 import { gabungTeksWaktu, keTanggalLokal, keTeksWaktu, waktuLengkap, WAKTU_KOSONG, type NilaiWaktu } from "@/lib/waktu";
-import type { Absensi, PayloadKoreksiAbsensi } from "@/types/absensi";
+import type { Absensi, AbsensiDetail, JenisFotoAbsen, PayloadKoreksiAbsensi } from "@/types/absensi";
 import type { PenggunaItem } from "@/types/pengguna";
 import type { Role } from "@/types/role";
 
@@ -47,6 +47,16 @@ export const namaStaf = (a: Pick<Absensi, "penggunaID">) =>
 
 export const namaLokasi = (a: Pick<Absensi, "lokasiID">) =>
   (typeof a.lokasiID === "object" && a.lokasiID?.nama) || "-";
+
+/** Path foto di dokumen absen, atau null bila absennya tanpa foto. */
+export const jalurFoto = (a: Pick<AbsensiDetail, "fotoMasuk" | "fotoSelesai">, jenis: JenisFotoAbsen) =>
+  (jenis === "masuk" ? a.fotoMasuk : a.fotoSelesai) || null;
+
+/** Alasan absen tanpa foto: belum pulang, atau dicatat atasan lewat absen manual maupun koreksi. */
+export function keteranganTanpaFoto(a: Pick<Absensi, "waktuSelesai" | "manual">, jenis: JenisFotoAbsen): string {
+  if (jenis === "selesai" && !a.waktuSelesai) return "Belum absen pulang";
+  return a.manual ? "Absen manual, tanpa foto" : "Tanpa foto";
+}
 
 /** Level role per id staf. Staf yang rolenya tidak ditemukan tidak dimuat. */
 export function petaLevelStaf(

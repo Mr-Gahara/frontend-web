@@ -71,4 +71,17 @@ test("Manajer: koreksi hanya untuk staf di bawahnya, sama dengan jawaban backend
   expect(pilihan).toContain(bawahan.nama);
   expect(pilihan).not.toContain(atasan.nama);
   expect(pilihan).not.toContain(manajer.nama);
+
+  // Foto mengikuti izin detail absennya (RA2a, B423): Staff tanpa read-absensi
+  // ditolak untuk absen orang lain; absen manualnya sendiri memang tanpa foto.
+  await masukUlang(page);
+  await masukPeran(page, bawahan);
+  const staff = await bukaDenganAuth(page, "/dashboard");
+  for (const [p, status] of [
+    [atasan, 403],
+    [bawahan, 404],
+  ] as const) {
+    const foto = await api(page, staff, "GET", `/absensi/${absen[p.nama].id}/foto/masuk`);
+    expect(foto.status, `foto ${p.nama}: ${foto.pesan}`).toBe(status);
+  }
 });
