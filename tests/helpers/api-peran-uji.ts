@@ -18,9 +18,6 @@ import { api, bukaDenganAuth, type Auth } from "./transfer-uji";
  *   tanpa tombol di web (berkas helper jalur-aplikasi-uji.ts).
  * - Rute cukup login yang disaring controller: template tanpa izin baca
  *   semua hanya menerima baris miliknya sendiri.
- * - Master data tanpa izin baca (aset, tarif, tipe aset, metode
- *   pembayaran): dilaporkan ke backend (butir 206); statusnya dicatat tanpa
- *   harapan sampai diputuskan.
  * - Penyaringan ruang: Guest, Staff, dan Kasir berlokasi kerja Outlet
  *   meminta data gudang; wajib ditolak atau kosong tanpa baris gudang.
  *
@@ -42,9 +39,6 @@ const TIDAK_DIPANGGIL: { pola: RegExp; alasan: string }[] = [
   { pola: /^POST \/tenant$/, alasan: "setup tenant milik akun, bukan pengguna" },
   { pola: /^GET \/device\/events$/, alasan: "aliran SSE yang tidak pernah selesai" },
 ];
-
-/** Master data tanpa izin baca di seed backend: dicatat tanpa harapan (butir 206). */
-const MASTER_TANPA_IZIN = /^GET \/(aset|tarif|tipeaset|metodepembayaran)(\/:id)?$/;
 
 /** Daftar yang disaring controller menurut pemiliknya, beserta izin baca-semuanya. */
 export const MILIK_SENDIRI: { path: string; izin: string }[] = [
@@ -68,15 +62,14 @@ export const kelas = (status: number, pesan: string): Kelas =>
  * (diri sendiri dan pengguna lain berlevel rendah): DELETE /pengguna/:id
  * berisi id diri sendiri pernah menghapus pengguna uji itu (run pertama PW77).
  */
-const isiParam = (path: string) => path.replace(/:namaFile/, "logo.png").replace(/:id|:targetID|:userId/g, ID_PALSU);
+const isiParam = (path: string) => path.replace(/:namaFile/, "logo.png").replace(/:jenis/, "masuk").replace(/:id|:targetID|:userId/g, ID_PALSU);
 
 interface Panggilan {
   metode: Metode;
   path: string;
   alamat: string;
   harapan: string;
-  /** null berarti dicatat tanpa harapan. */
-  nilai: ((status: number, pesan: string) => boolean) | null;
+  nilai: (status: number, pesan: string) => boolean;
 }
 
 /** Panggilan dan harapan gerbang satu template, untuk seluruh route di cuplikan. */
@@ -94,10 +87,6 @@ export function rencanaGerbang(peran: PeranTemplate, idDiri: string, idLain: str
     const berId = /:[A-Za-z]+/.test(path);
     const tulis = metode !== "GET";
     let alamat = isiParam(path) + (QUERY_WAJIB[kunci] ?? "");
-    if (MASTER_TANPA_IZIN.test(kunci)) {
-      rencana.push({ metode, path, alamat, harapan: "dicatat tanpa harapan (butir 206)", nilai: null });
-      continue;
-    }
     if (jenis === "login") {
       rencana.push({ metode, path, alamat, harapan: "tanpa gerbang izin: bukan 403 tanpa-izin", nilai: (s, p) => kelas(s, p) !== "tanpa-izin" && s < 500 });
       continue;
@@ -171,7 +160,7 @@ export async function ujiGerbang(page: Page, peran: PeranTemplate, rekaman: Reka
   for (const p of rencana) {
     const r = await api<unknown>(page, auth, p.metode, p.alamat, p.metode === "GET" ? undefined : {});
     const k = kelas(r.status, r.pesan);
-    const cocok = p.nilai ? p.nilai(r.status, r.pesan) : true;
+    const cocok = p.nilai(r.status, r.pesan);
     const hasil = `${r.status} ${k}${r.pesan ? ": " + r.pesan.slice(0, 140) : ""}`;
     rekaman.tambah({ jenis: "api", rute: `${p.metode} ${p.path}`, alamat: p.alamat, harapan: p.harapan, hasil, cocok, catatan: k === "gerbang-lain" ? "403 dari gerbang lain" : "", foto: "" });
     if (!cocok) salah.push(`${p.metode} ${p.alamat}: harapan ${p.harapan}; hasil ${hasil}`);

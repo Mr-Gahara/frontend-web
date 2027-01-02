@@ -1,6 +1,6 @@
 /*
- * Cuplikan izin route backend `yoga` `811cabb` untuk uji per peran lewat API
- * (PW77; dicocokkan ulang dengan seluruh 271 route di PW110). Dibangkitkan dari keluaran `izin-route.js`
+ * Cuplikan izin route backend `yoga` `e953fa8` untuk uji per peran lewat API
+ * (PW77; dicocokkan ulang dengan seluruh 277 route di PW85). Dibangkitkan dari keluaran `izin-route.js`
  * (`referensi/helper-dan-shell.md`, Helper penggantian), dijalankan dari folder
  * backend karena butuh `.env` backend:
  *
@@ -22,6 +22,31 @@
 export type JenisGerbang = "izin" | "diriSendiri" | "login";
 export type Metode = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
+/** P104 (butir 206): data induk dibaca dengan salah satu izin yang membutuhkannya, IZIN_BACA_* di config/constants.js backend. */
+const IZIN_BACA_MASTER_BOOKING = [
+  "read-booking",
+  "create-booking",
+  "update-booking",
+  "create-aset",
+  "update-aset",
+  "delete-aset",
+  "create-tarif",
+  "update-tarif",
+  "delete-tarif",
+  "create-tipe-aset",
+  "update-tipe-aset",
+  "delete-tipe-aset",
+];
+const IZIN_BACA_ASET = [...IZIN_BACA_MASTER_BOOKING, "read-dashboard-outlet"];
+const IZIN_BACA_METODE_PEMBAYARAN = [
+  "akses-pos",
+  "create-penjualan",
+  "create-pembayaran",
+  "update-pembayaran",
+  "create-metode-pembayaran",
+  "update-metode-pembayaran",
+];
+
 export const IZIN_ENDPOINT_BACKEND: readonly (readonly [Metode, string, JenisGerbang, readonly string[]])[] = [
   ["POST", "/absensi", "login", []],
   ["GET", "/absensi", "login", []],
@@ -29,6 +54,9 @@ export const IZIN_ENDPOINT_BACKEND: readonly (readonly [Metode, string, JenisGer
   ["GET", "/absensi/rekap", "izin", ["read-absensi"]],
   ["GET", "/absensi/:id", "login", []],
   ["PUT", "/absensi/:id", "login", []],
+  ["POST", "/absensi/manual", "izin", ["create-absensi"]],
+  ["GET", "/absensi/:id/foto/:jenis", "login", []],
+  ["PATCH", "/absensi/:id/koreksi", "izin", ["update-absensi"]],
   ["GET", "/akunkas", "izin", ["read-akunkas"]],
   ["POST", "/akunkas", "izin", ["create-akunkas"]],
   ["GET", "/akunkas/mutasi", "izin", ["read-akunkas"]],
@@ -62,9 +90,12 @@ export const IZIN_ENDPOINT_BACKEND: readonly (readonly [Metode, string, JenisGer
   ["GET", "/akun/langganan/riwayat", "izin", ["read-langganan"]],
   ["POST", "/akun/profil/otp", "izin", ["update-akun"]],
   ["DELETE", "/akun/profil", "izin", ["update-akun"]],
-  ["GET", "/aset", "login", []],
+  ["GET", "/akun/syarat", "izin", ["read-akun"]],
+  ["POST", "/akun/syarat/pengingat", "izin", ["read-akun"]],
+  ["POST", "/akun/syarat/setujui", "izin", ["update-akun"]],
+  ["GET", "/aset", "izin", IZIN_BACA_ASET],
   ["POST", "/aset", "izin", ["create-aset"]],
-  ["GET", "/aset/:id", "login", []],
+  ["GET", "/aset/:id", "izin", IZIN_BACA_ASET],
   ["PUT", "/aset/:id", "izin", ["update-aset"]],
   ["DELETE", "/aset/:id", "izin", ["delete-aset"]],
   ["POST", "/bahanbaku", "izin", ["create-bahan"]],
@@ -152,9 +183,9 @@ export const IZIN_ENDPOINT_BACKEND: readonly (readonly [Metode, string, JenisGer
   ["GET", "/membership/:id", "izin", ["read-membership"]],
   ["PUT", "/membership/:id", "izin", ["update-membership"]],
   ["DELETE", "/membership/:id", "izin", ["delete-membership"]],
-  ["GET", "/metodepembayaran", "login", []],
+  ["GET", "/metodepembayaran", "izin", IZIN_BACA_METODE_PEMBAYARAN],
   ["POST", "/metodepembayaran", "izin", ["create-metode-pembayaran"]],
-  ["GET", "/metodepembayaran/:id", "login", []],
+  ["GET", "/metodepembayaran/:id", "izin", IZIN_BACA_METODE_PEMBAYARAN],
   ["PUT", "/metodepembayaran/:id", "izin", ["update-metode-pembayaran"]],
   ["POST", "/pajak", "izin", ["create-pajak"]],
   ["POST", "/pajak/simulasi-produk", "izin", ["read-pajak", "akses-pos"]],
@@ -268,9 +299,9 @@ export const IZIN_ENDPOINT_BACKEND: readonly (readonly [Metode, string, JenisGer
   ["PATCH", "/stockopname/:id/reject", "izin", ["review-stock-opname"]],
   ["PATCH", "/stockopname/:id/approve", "izin", ["review-stock-opname"]],
   ["PATCH", "/stockopname/:id/cancel", "izin", ["review-stock-opname"]],
-  ["GET", "/tarif", "login", []],
+  ["GET", "/tarif", "izin", IZIN_BACA_MASTER_BOOKING],
   ["POST", "/tarif", "izin", ["create-tarif"]],
-  ["GET", "/tarif/:id", "login", []],
+  ["GET", "/tarif/:id", "izin", IZIN_BACA_MASTER_BOOKING],
   ["PUT", "/tarif/:id", "izin", ["update-tarif"]],
   ["DELETE", "/tarif/:id", "izin", ["delete-tarif"]],
   ["GET", "/tenant", "login", []],
@@ -281,9 +312,9 @@ export const IZIN_ENDPOINT_BACKEND: readonly (readonly [Metode, string, JenisGer
   ["DELETE", "/tenant/:id/logo", "izin", ["update-tenant"]],
   ["GET", "/tenant/:id/logo/:namaFile", "login", []],
   ["DELETE", "/tenant/:id", "izin", ["delete-tenant"]],
-  ["GET", "/tipeaset", "login", []],
+  ["GET", "/tipeaset", "izin", IZIN_BACA_MASTER_BOOKING],
   ["POST", "/tipeaset", "izin", ["create-tipe-aset"]],
-  ["GET", "/tipeaset/:id", "login", []],
+  ["GET", "/tipeaset/:id", "izin", IZIN_BACA_MASTER_BOOKING],
   ["PUT", "/tipeaset/:id", "izin", ["update-tipe-aset"]],
   ["DELETE", "/tipeaset/:id", "izin", ["delete-tipe-aset"]],
   ["POST", "/transferstok", "izin", ["create-transfer-stok"]],

@@ -874,7 +874,7 @@ di ruang gudang (tidak berlaku, LK3a). Hasil: per berkas 6 lolos dalam
 `tests/peran/api.spec.ts` (helper `tests/helpers/api-peran-uji.ts`,
 `jalur-aplikasi-uji.ts`, dan peta `izin-endpoint-backend.ts` yang
 dibangkitkan dari backend `ec32023` lewat `izin-route.js`, dicocokkan
-ulang dengan `yoga` `811cabb` di PW110), dialog PW77
+ulang dengan 277 route `yoga` `e953fa8` di PW85), dialog PW77
 (9 Desember 2026). Satu test gerbang per template dan satu test jalur
 aplikasi. Rekaman di `test-results/peran-hasil/<template>/hasil-pw77.json`
 dan `api/hasil-pw77-jalur-aplikasi.json`.
@@ -891,8 +891,10 @@ dan `api/hasil-pw77-jalur-aplikasi.json`.
 
 Tidak dipanggil: `/akun/auth`, `/akun/admin`, pengirim OTP, hapus akun,
 pin-login dan sejenisnya, `POST /tenant`, dan `GET /device/events`
-(SSE). Tanpa harapan: `GET /aset`, `/tarif`, `/tipeaset`,
-`/metodepembayaran` (butir 206). Jalur aplikasi hanya diuji gerbangnya,
+(SSE). `GET /aset`, `/tarif`, `/tipeaset`, dan `/metodepembayaran`
+dinilai sejak PW85 (butir 206, P104 backend), sehingga uji ini merah
+terhadap backend sebelum `e953fa8`. Hasil PW85 (2 Januari 2027): 7 lolos,
+1716 pemeriksaan gerbang cocok. Jalur aplikasi hanya diuji gerbangnya,
 tanpa 2xx: absensi (foto dan GPS; butir 208, PW81), self-approve
 perangkat (OTP), transfer-primary, fcm-token, izin cuti dan
 device/approve (sudah di PW76), barang inventory dan posisi (tidak ada

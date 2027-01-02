@@ -53,11 +53,6 @@ stok saat ini.
 
 ## Menunggu backend
 
-- **Master data tanpa izin baca dicatat tanpa harapan** (butir 206, `backend-js#11`,
-  PW77): `GET /aset`, `/tarif`, `/tipeaset`, dan `/metodepembayaran`
-  direkam statusnya di `api.spec.ts` tanpa dinilai. Harapannya ditulis
-  sesudah backend memutuskan izin bacanya, bersama butir 200 (diskon,
-  `backend-js#4`).
 - **`versi.json` sungguhan di `/unduh`** (PW95, AR108 `backend-js#27`):
   spec `unduh-android` membuktikan keadaan berhasil dengan `versi.json`
   tiruan (`// simulasi:`), karena berkasnya disajikan Caddy, bukan Next.
