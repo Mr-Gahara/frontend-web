@@ -43,3 +43,19 @@ jobs:
       - name: Pemeriksa dokumen
         # Repo backend tidak tersedia di CI; hash commit backend diperiksa di mesin pengembang.
         run: npm run --silent docs:periksa
+
+      - name: Build
+        # Sama dengan tahap build Dockerfile. Kode yang lolos tsc tetap dapat gagal dibangun (PW117).
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: npm run build
+
+      - name: Server hasil build menjawab
+        # Kedua laman tidak membutuhkan backend; /login juga dipakai HEALTHCHECK Dockerfile.
+        run: |
+          npm start > server.log 2>&1 &
+          for laman in login unduh; do
+            kode=$(curl -s -o /dev/null -w '%{http_code}' --retry 20 --retry-delay 1 --retry-connrefused "http://127.0.0.1:3000/$laman" || true)
+            echo "/$laman $kode"
+            if [ "$kode" != 200 ]; then cat server.log; exit 1; fi
+          done

@@ -145,6 +145,26 @@ Suite penuh dijalankan dengan perintah `--reporter=line,json` di
 saja: tanpa laporan JSON skenario yang dilewati tidak dapat disebut
 tanpa run tambahan (PW41, satu dari dua tidak teridentifikasi).
 
+**Suite penuh dan uji per peran sebelum rilis memakai hasil build**, bukan
+`next dev` (Nizar, 2 Januari 2027, PW117, `frontend-web#77`), mulai suite
+rilis web kedua. Itu yang dipakai pelanggan, dan bug seperti PW114 hanya
+tampak di sana. Selama mengerjakan tiket, spec per berkas tetap boleh
+memakai `npm run dev`:
+
+```bash
+npm run build && npm start
+```
+
+Di Windows jalankan dari Git Bash, karena `npm run build` memakai `cp`.
+Hasil build tidak ikut berubah bila kode berubah: bangun ulang sebelum
+mengulang uji.
+
+Setiap Next.js dinaikkan, spec bertab dijalankan terhadap hasil build:
+`crud-produk`, `lihat-stok`, `lihat-pengajuan-stok`, dan
+`alur-transfer-stok`. CI hanya membuktikan hasil build terbangun dan
+menjawab `/login` serta `/unduh`; spec ini butuh backend yang tidak ada
+di CI.
+
 Mailpit menangkap email OTP (UJ1a): `docker start mailpit`, atau pertama
 kali `docker run -d --name mailpit -p 127.0.0.1:1025:1025 -p
 127.0.0.1:8025:8025 axllent/mailpit:v1.21`. Spec membaca kode lewat
