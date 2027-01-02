@@ -15,6 +15,19 @@ dipindah apa adanya dari `referensi/utang-pengujian.md`. PW98: 105 rute
 dashboard, 11 rute publik, dan 4 rute admin diperiksa; tiga rute edit
 transfer, pengajuan, dan pengiriman masih memakai `ID_UJI`. PW104:
 keterangan pelaku yang akunnya sudah dihapus tetap hanya terbukti unit.
+PW105: ketujuh skenario `akses/template-bawaan` dan kedua skenario
+`diskon/pilihan-kasir` lolos, begitu pula lonceng keenam template di
+kelompok uji per peran hari yang sama; dipindah 2 Januari 2027.
+
+- **Lonceng diskon per templat peran (PW105) belum terbukti lewat
+  `akses/template-bawaan`.** Di akun uji lokal Nizar (plan Basic, toko
+  baru 18 Desember 2026) empat skenario spec itu dan satu skenario
+  `diskon/pilihan-kasir` (buat reservasi) gagal sama persis di `main`
+  dan di branch PW105, karena sesi booking, gudang, dan data lain tidak
+  tersedia. Gerbang lonceng dibuktikan unit
+  (`tests/unit/features/diskon/izin.test.ts`) dan skenario e2e izin
+  kelola tanpa `read-diskon` di `diskon/izin-diskon`, yang tidak
+  meminta `GET /diskon` sama sekali.
 
 - **Tombol aplikasi di setup selesai (PW91, BA1a) belum terbukti e2e.**
   Langkahnya ada di `setup/setup` (tautan "Unduh aplikasi Android" ke

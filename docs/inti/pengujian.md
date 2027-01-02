@@ -45,6 +45,12 @@ sama, dan suite penuh utuh 2 Desember 2026 malam (PW46) pada
 24 Desember 2026; yang tersisa di atas hanya suite penuh terbaru, yang
 juga run utuh terakhir.
 
+**Kelompok uji per peran 24 Desember 2026, utuh** (web `d989ca1`,
+backend `yoga` `e7596ef`, `next dev`, mesin Nizar, pukul 16.42 sampai
+19.51 WIB, akun uji Pro): 126 lolos dari 126 dalam 188 menit, tanpa
+gagal, flaky, maupun dilewati. Ini run utuh terbaru, dengan gerbang API
+butir 207 ikut lolos; laporannya di `frontend-web#2`.
+
 **Kelompok uji per peran 6 Desember 2026** (PW64, web `2d978d9`
 ditambah kelompok ujinya di `37172fd`, backend `ridho` lokal
 `ec32023`, dengan charger tersambung dan `systemd-inhibit`): 17 lolos
@@ -283,8 +289,8 @@ satu putaran.
 ## Test yang ditandai fixme dan skip bersyarat
 
 Menunggu perbaikan backend di suite penuh: tidak ada sejak penyesuaian
-backend `ridho` `0024eb9` (kelompok per peran: tiga merah disengaja
-butir 207, di bawah). Ke-12 `test.fixme` yang terhitung di baseline sebelumnya
+backend `ridho` `0024eb9` (kelompok per peran: tidak ada sejak
+22 Desember 2026, di bawah). Ke-12 `test.fixme` yang terhitung di baseline sebelumnya
 dilepas pada 30 dan 31 Oktober 2026: sembilan skenario lintas outlet
 (B142, `2eb668a`), shift dan pola roster yang dibuat di ruang outlet tidak
 tampil di ruang gudang (B168, `8b5ad0f`), dan ubah pola roster (B128,

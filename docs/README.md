@@ -272,6 +272,11 @@ kalimat masih benar terhadap perilaku terbaru, apakah keputusan atau pelajaran
 sudah tercatat, dan apakah isi antarberkas bertentangan. Ketiganya dinilai
 lewat pencarian dampak dan diff.
 
+Hash commit hanya dicocokkan dengan repo web dan backend. Commit aplikasi
+mobile ditulis beserta reponya, misalnya `frontend-flutter@4036487`, sehingga
+asalnya jelas dan pemeriksa tidak mencarinya di kedua repo itu (Nizar,
+2 Januari 2027, `frontend-web#94`).
+
 ## Tata cara pembaruan per modul
 
 1. **Kode selesai dan di-commit** (`inti/cara-kerja.md`, Alur setiap
